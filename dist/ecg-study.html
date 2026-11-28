@@ -1,0 +1,983 @@
+<title>ECG Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>/* Layout: tracing paper is the hero (left/top), a reading panel beside it (stacks under 1180px). Offline: system font stacks only. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #1c2530; --muted: #5a6573; --line: #dde2e9; --accent: #0b6870; --accent-ink: #ffffff;
+  --paper: #fffafa; --grid-s: #f5cfd2; --grid-b: #e8a0a6; --trace: #121417; --ladder-bg: #fbfbfc; --ladder-line: #d4d8de;
+  --danger: #c62828; --recip: #1f5fbf; --inspect: #a85f00; --ok: #2e7d32; --normal: #1b8a3a; --warn: #b26a00;
+  --danger-bg: #fdecec; --ok-bg: #e9f5ea; --warn-bg: #fdf3e3;
+  --f-display: "Bahnschrift", "DIN Alternate", "Segoe UI Variable Display", system-ui, sans-serif;
+  --f-body: system-ui, "Segoe UI", Roboto, "Noto Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
+  --f-mono: "Cascadia Mono", ui-monospace, Consolas, "SFMono-Regular", monospace;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151a; --surface: #181e25; --ink: #e5e9ee; --muted: #9aa5b2; --line: #2b333d; --accent: #4fb3ba; --accent-ink: #0b1215;
+  --paper: #1a1416; --grid-s: #3a2428; --grid-b: #613038; --trace: #f1f1f1; --ladder-bg: #161b21; --ladder-line: #34404b;
+  --danger: #ff6b6b; --recip: #6ea8ff; --inspect: #f0a640; --ok: #6fcf75; --normal: #4cd27a; --warn: #f0a640;
+  --danger-bg: #3a1c1e; --ok-bg: #1a3020; --warn-bg: #3a2a14; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11151a; --surface: #181e25; --ink: #e5e9ee; --muted: #9aa5b2; --line: #2b333d; --accent: #4fb3ba; --accent-ink: #0b1215;
+  --paper: #1a1416; --grid-s: #3a2428; --grid-b: #613038; --trace: #f1f1f1; --ladder-bg: #161b21; --ladder-line: #34404b;
+  --danger: #ff6b6b; --recip: #6ea8ff; --inspect: #f0a640; --ok: #6fcf75; --normal: #4cd27a; --warn: #f0a640;
+  --danger-bg: #3a1c1e; --ok-bg: #1a3020; --warn-bg: #3a2a14; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--f-body); }
+* { box-sizing: border-box; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 10px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.brand { font: 600 18px/1 var(--f-display); letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
+.brand svg { color: var(--danger); }
+nav.modes, .tabs, .tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tabs { flex: 1 1 auto; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--muted); }
+.btn[aria-pressed="true"], .btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn kbd { font: 11px var(--f-mono); opacity: .7; margin-left: 4px; }
+.tab { border: 0; background: none; padding: 6px 8px; border-bottom: 2px solid transparent; cursor: pointer; }
+.tab.on { border-bottom-color: var(--accent); font-weight: 600; }
+main.atlas { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 16px; padding-block: 14px; align-items: start; }
+@media (max-width: 1180px) { main.atlas { grid-template-columns: minmax(0, 1fr); } }
+.tracing { min-width: 0; display: grid; gap: 8px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--muted); font-size: 13px; }
+.bar label { display: flex; align-items: center; gap: 6px; }
+.paperwrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); }
+.paperwrap canvas { display: block; }
+#ov { position: absolute; left: 0; top: 0; pointer-events: none; }
+#ov.active { pointer-events: auto; cursor: crosshair; touch-action: none; }
+.readout { font: 13px var(--f-mono); font-variant-numeric: tabular-nums; min-height: 1.5em; color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+.legend b { font-weight: 600; }
+.k-aff { color: var(--danger); } .k-rec { color: var(--recip); } .k-ins { color: var(--inspect); } .k-nor { color: var(--normal); }
+h2.sec { font: 600 12px/1.2 var(--f-display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0; }
+.panel { min-width: 0; display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
+.panel h1 { font: 600 22px/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.he { direction: rtl; text-align: right; unicode-bidi: isolate; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 11px/1.6 var(--f-mono); border: 1px solid var(--line); border-radius: 99px; padding: 0 8px; color: var(--muted); background: var(--bg); }
+.chip.ext { border-style: dashed; }
+.chip.yield { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+button.chip { cursor: pointer; }
+.risk { border-radius: var(--r); padding: 8px 10px; display: flex; gap: 8px; align-items: flex-start; font-size: 13px; }
+.risk.safe { background: var(--ok-bg); color: var(--ok); } .risk.urgent { background: var(--warn-bg); color: var(--warn); } .risk.lethal { background: var(--danger-bg); color: var(--danger); }
+.risk strong { white-space: nowrap; }
+.causal { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 6px; align-items: stretch; }
+.causal .box { border: 1px solid var(--line); border-radius: var(--r); padding: 8px; font-size: 12.5px; min-width: 0; }
+.causal .box b { display: block; font: 600 11px var(--f-display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 2px; }
+.causal .arr { align-self: center; color: var(--muted); }
+@media (max-width: 520px) { .causal { grid-template-columns: 1fr; } .causal .arr { transform: rotate(90deg); justify-self: center; } }
+ul.bul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; }
+.morph { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.morph input { width: 100%; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+ol.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+ol.check li { border: 1px solid var(--line); border-radius: var(--r); padding: 8px; display: grid; gap: 6px; }
+ol.check li.cur { border-color: var(--inspect); }
+.step-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.step-h .n { font: 600 13px var(--f-display); cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+.status { font: 600 11px var(--f-mono); padding: 0 6px; border-radius: 4px; }
+.status.ABNORMAL { background: var(--danger-bg); color: var(--danger); } .status.NORMAL { background: var(--ok-bg); color: var(--ok); }
+.verdict { font-size: 12px; } .verdict.right { color: var(--ok); } .verdict.wrong { color: var(--danger); }
+.ddx { border: 1px dashed var(--line); border-radius: var(--r); padding: 8px; font-size: 12.5px; }
+.ddx .d { display: inline-block; margin: 2px 4px 2px 0; padding: 0 6px; border-radius: 4px; background: var(--bg); }
+.ddx .d.hit { outline: 1px solid var(--accent); }
+table.meas { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table.meas td { padding: 3px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.meas td:nth-child(2) { font-family: var(--f-mono); white-space: nowrap; }
+.flag { color: var(--danger); font-weight: 600; }
+details { border-top: 1px solid var(--line); padding-top: 8px; }
+summary { cursor: pointer; font-weight: 600; }
+details > div { display: grid; gap: 8px; margin-top: 8px; font-size: 13px; }
+.giveaway { display: grid; gap: 6px; }
+.giveaway div { border-inline-start: 3px solid var(--accent); padding-inline-start: 8px; font-size: 13px; }
+.quote { background: var(--bg); border-radius: var(--r); padding: 8px 10px; font-size: 14px; }
+.axisbox { display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: center; font-size: 12.5px; }
+.blindq { display: grid; gap: 8px; }
+.quiz { padding-block: 40px; max-width: 640px; }
+@media (prefers-reduced-motion: no-preference) { .btn, .tab { transition: background .15s, border-color .15s; } }
+.btn-sub { display: block; font-size: 10.5px; opacity: .75; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.card { display: grid; gap: 4px; align-content: start; text-align: start; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); padding: 8px; cursor: pointer; min-height: 64px; }
+.card .he { font-size: 15px; font-weight: 600; }
+.card .en { font-size: 12.5px; }
+.card.on { border-color: var(--accent); background: var(--surface); }
+</style>
+<header class="top wrap">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h4l2-5 3 10 3-13 2 8h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>ECG Atlas</div>
+  <nav class="modes" aria-label="Mode"><button class="btn" data-mode="atlas">Atlas</button><button class="btn" data-mode="quiz">Quiz</button></nav>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Conditions"></div>
+  <div class="tools"><button class="btn" id="bLang" title="Hebrew / English content">עב</button><button class="btn" id="bTheme" title="Light / dark">◐</button></div>
+</header>
+<main class="atlas wrap" id="atlasView">
+  <section class="tracing" aria-label="12-lead tracing">
+    <div class="bar">
+      <button class="btn" id="bNew">New example<kbd>N</kbd></button>
+      <button class="btn" id="bSpot" aria-pressed="true">Spotlight<kbd>S</kbd></button>
+      <button class="btn" id="bOver" aria-pressed="false">Normal overlay</button>
+      <button class="btn" id="bCal" aria-pressed="false">Calipers<kbd>C</kbd></button>
+      <button class="btn" id="bLock" aria-pressed="false">Lock width<kbd>L</kbd></button>
+      <button class="btn" id="bRuler" aria-pressed="false">Rate ruler</button>
+      <button class="btn" id="bBlind" aria-pressed="false">Blind study<kbd>B</kbd></button>
+      <label for="noise">Realism <input type="range" id="noise" min="0" max="1" step="0.1" value="0"></label>
+      <span id="seedLbl"></span>
+    </div>
+    <div class="paperwrap" id="paperwrap"><canvas id="ecg"></canvas><canvas id="ov"></canvas></div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+    <div class="legend"><span><b class="k-aff">▲ red frame</b> affected leads</span><span><b class="k-rec">▼ blue frame</b> reciprocal</span><span><b class="k-ins">◎ amber</b> leads for the current checklist step</span><span><b class="k-nor">- - green dashed</b> normal overlay</span><span>25 mm/s · 10 mm/mV · Space reveals the next step · ←/→ condition</span></div>
+    <h2 class="sec">Extra leads: V4R · V7 · V8 · V9</h2>
+    <div class="paperwrap"><canvas id="extra"></canvas></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Condition"></aside>
+</main>
+<main class="wrap quiz" id="quizView" hidden>
+  <h1 style="font-family:var(--f-display)">Quiz</h1>
+  <p>The 3-tier quiz arrives in Phase 3. Its questions will link back into these Atlas pages.</p>
+</main>
+<script>window.ECG_DATA={"conditions":[{"id":"mobitz1","category":"brady","names":{"en":"Second-degree AV block, Mobitz type I (Wenckebach)","he":"חסם הולכה מדרגה שנייה מסוג מוביץ 1 (ונקבך)","aka":["Wenckebach","Mobitz I","2nd-degree AVB type 1","ונקבך"]},"examYield":{"level":"High","why":"Covered in all three ECG-bearing files (BR p.3–5, 7; HS p.46, 75–77, 79–80), in the BR decision tree, AV-block table and a clinical vignette (BR p.7)."},"causalChain":{"whatBreaks":{"en":"The AV node conducts each successive impulse more slowly (decremental conduction), until one impulse arrives while the node is still absolutely refractory.","he":"צומת ה-AV מוליך כל דחף באיטיות הולכת וגוברת (הולכה דקרמנטלית), עד שדחף אחד מגיע בזמן שהצומת עדיין ברפרקטוריות מוחלטת.","src":["HS p.77"]},"vectorEffect":{"en":"Atrial vector (P) is normal and regular; ventricular vector (QRS) is normal (His–Purkinje intact) but its timing slips later each beat, then one QRS is missing.","he":"וקטור העליות (P) תקין וסדיר; וקטור החדרים (QRS) תקין אך מופיע מאוחר יותר בכל פעימה, ואז קומפלקס אחד חסר.","src":["BR p.3","HS p.76"]},"onPaper":{"en":"PR gets longer beat by beat → a P wave with no QRS → the next PR is short again. QRS stays narrow.","he":"מקטע PR מתארך מפעימה לפעימה ← גל P ללא QRS ← ה-PR הבא שוב קצר. ה-QRS נשאר צר.","src":["BR p.3","HS p.46"]}},"defaultBullets":[{"en":"Progressive PR prolongation until a P wave is not conducted; the cycle restarts with a short PR.","he":"הארכה הדרגתית של PR עד גל P שלא מולך; המחזור מתחיל מחדש עם PR קצר.","src":["BR p.3","BR p.4"]},{"en":"Block is almost always in the AV node → narrow QRS, usually physiologic (athletes, high vagal tone, sleep).","he":"החסימה כמעט תמיד בצומת ה-AV ← QRS צר, לרוב פיזיולוגי (ספורטאים, טונוס וגאלי גבוה, שינה).","src":["BR p.3","BR p.5","HS p.75"]},{"en":"Benign: pacemaker only if symptomatic; it rarely progresses to complete block.","he":"שפיר: קוצב רק אם יש תסמינים; לעיתים רחוקות מתקדם לחסם מלא.","src":["BR p.5","BR p.7","HS p.76"]}],"digDeeper":{"en":"Each sinus impulse enters the AV node a little earlier in its relative refractory period, because the previous impulse took longer to cross. Partly recovered tissue conducts more slowly, so PR lengthens. Eventually an impulse hits the effective (absolute) refractory period and is blocked. The pause lets the node recover fully, so the next PR is the shortest. Vagal tone lengthens AV-node refractoriness; sympathetic tone and atropine shorten it.","he":"כל דחף סינוס מגיע לצומת ה-AV מוקדם יותר בתוך התקופה הרפרקטורית היחסית, כי הדחף הקודם עבר לאט יותר. רקמה שהתאוששה חלקית מוליכה לאט יותר ולכן PR מתארך, עד שדחף פוגע בתקופה הרפרקטורית המוחלטת ונחסם. בהפסקה הצומת מתאושש לגמרי, ולכן ה-PR הבא הוא הקצר ביותר.","src":["HS p.77 (author's add-on, marked 'pick up if interested')"]},"checklist":{"rate":{"finding":"Atrial rate normal (e.g. 60–100); ventricular rate lower than atrial (some P waves not conducted).","leads":["II rhythm strip"],"status":"ABNORMAL","src":["BR p.4"]},"rhythm":{"finding":"Regular P–P. R–R irregular in a repeating pattern ('grouped beating'), with a pause that contains the blocked P.","leads":["II rhythm strip"],"status":"ABNORMAL","src":["BR p.4"],"external":["Grouped beating, and R–R shortening before the drop [external — LITFL]"]},"pPr":{"finding":"Every P is normal sinus. PR increases progressively until one P is not followed by QRS; the post-pause PR is the shortest.","leads":["II","V1"],"status":"ABNORMAL","src":["BR p.3","BR p.4","HS p.46"]},"qrs":{"finding":"Narrow (\u003c120 ms): conduction below the AV node is normal.","leads":["V1","V6"],"status":"NORMAL","src":["BR p.5","HS p.79"]},"axis":{"finding":"Unaffected (normal, −30° to +90°).","leads":["I","aVF","II"],"status":"NORMAL","src":["HS p.39"]},"stT":{"finding":"No primary ST/T change. If an inferior STEMI is present, think of AV-node ischemia (RCA).","leads":["II","III","aVF"],"status":"NORMAL","src":["HS p.75","HS p.208"]}},"differentialNarrowing":{"afterRate":["sinus_brady","avb1","mobitz1","mobitz2","avb21","cavb","sss"],"afterRhythm":["mobitz1","mobitz2","avb21","cavb","sss"],"afterPPr":["mobitz1"],"rule":"PR lengthens before the drop and is shortest after it → Mobitz I. A constant PR before the drop would be Mobitz II; 2 P : 1 QRS throughout would be 2:1 block; no P–QRS relationship would be complete AV block."},"thresholds":[{"name":"PR, normal","value":"120–200 ms (3–5 small boxes)","src":["BR p.2","HS p.37"]},{"name":"PR in Mobitz I","value":"increases each beat, can exceed 200 ms before the drop; shortest after the drop","src":["BR p.3"]},{"name":"QRS","value":"narrow, \u003c110–120 ms","src":["BR p.2","BR p.5"]},{"name":"Conduction ratio","value":"typically 3:2, 4:3 or 5:4 (P:QRS)","src":[],"external":true}],"leads":{"inspect":["II (rhythm strip)","V1 (P waves clearest)"],"affected":[],"reciprocal":[],"artery":"If ischemic: inferior MI / RCA (AV-node branch)","artery_src":["HS p.75","HS p.208"]},"deadGiveaways":[{"name":"Longer, longer, longer — drop! Then you have a Wenckebach","en":"Progressive PR lengthening ending in a dropped beat.","src":[],"external":true},{"name":"Short PR after the pause","en":"The PR right after the dropped beat is the shortest in the cycle.","src":["BR p.3"]}],"mnemonics":[{"text":"Mobitz I = 'I' for 'Increasing PR' (AV node, benign). Mobitz II = 'II' for 'Infra-His' (dangerous, pace).","external":true}],"clinical":{"do":[{"en":"Treat the patient, not the number: if asymptomatic, observe; no pacemaker.","he":"לטפל במטופל ולא במספר: אם אין תסמינים, מעקב; אין צורך בקוצב.","src":["BR p.5","BR p.7"]},{"en":"Look for reversible causes: drugs (β-blockers, verapamil/diltiazem, digoxin), ischemia (inferior MI), high vagal tone, hyperkalemia.","he":"לחפש גורמים הפיכים: תרופות, איסכמיה (אוטם תחתון), טונוס וגאלי, היפרקלמיה.","src":["BR p.7","HS p.75"]},{"en":"If symptomatic and unstable: atropine helps (AV-node level), then pacing.","he":"אם סימפטומטי ולא יציב: אטרופין עוזר (ברמת הצומת), ואחר כך קיצוב.","src":["HS p.79","HS p.80","BR p.7"]}],"neverDo":[{"en":"Don't send an asymptomatic athlete for a pacemaker.","he":"לא לשלוח ספורטאי אסימפטומטי לקוצב.","src":["BR p.7"]},{"en":"Don't misread it as Mobitz II: check the PR before the drop, not only the drop.","he":"לא לבלבל עם מוביץ 2: לבדוק את ה-PR שלפני הנפילה.","src":["BR p.4"]}],"pacing":{"rule":"Permanent pacing only if symptomatic.","src":["BR p.5","BR p.7"]}},"vignettes":[{"id":"BR-case2","he":"בת 22, אצנית מרתון. ביצעה הולטר עקב פלפיטציות. ב-3 לפנות בוקר נקלטו מקטעי PR הולכים ומתארכים עד לנפילה של גל P. הופנתה בשאלה לקוצב.","en":"22-year-old female marathon runner, Holter for palpitations. At 3 a.m. there is progressive PR lengthening until a P wave is dropped (Mobitz I). Referred to ask about a pacemaker.","answer":"Asymptomatic Mobitz I does not need a pacemaker. It is very common, especially in athletes and during sleep (vagal tone).","src":["BR p.7"]}],"lookAlikes":[{"id":"mobitz2","tell":"In Mobitz II the PR is constant before the drop; Mobitz I has progressive PR prolongation."},{"id":"avb21","tell":"With 2:1 you can't see PR progression. A long conducted PR and narrow QRS favour type I."},{"id":"pac","tell":"A blocked PAC: the P comes early and looks different. In Mobitz I every P is on time and identical."},{"id":"sinus_brady","tell":"In sinus brady every P conducts with a constant PR."}],"interventions":{"exercise_atropine":"Better conduction (fewer drops, can become 1:1).","vagal":"Worse conduction (more drops, longer PR).","src":["BR p.3","HS p.78","HS p.79"]},"lecturerWords":{"he":"מקטע PR שהולך ומתארך, בשלב מסוים, לאחר גל P לא יופיע QRS, ומיד לאחר מכן יהיה מקטע PR קצר, וחוזר חלילה. לרוב בעיה פיזיולוגית (כמעט תמיד של ה-AV node), נפוצה באוכלוסייה ולרוב שפירה, ללא מופע קליני.","src":["BR p.3"]},"preset":{"base":"normal","rhythm":{"atrial":{"type":"sinus","rate":[65,95]},"av":{"mode":"wenckebach","pr0":[150,190],"increments":[[60,120],[25,60],[10,25]],"ratio":["3:2","4:3","5:4"],"site":"avnode"}},"morph":{"qrsDur":[80,100],"axis":[10,75]},"ladder":{"rows":["SA","A","AV","V"],"blockedAt":"AV","showDecrement":true}},"acceptance":["PR(n+1) > PR(n) for every conducted beat inside a cycle — measured on the signal (P waves found even when buried in the preceding T), within 30 ms of the schedule","exactly one non-conducted P per cycle; it follows the longest PR","PR right after the drop is the minimum PR of the cycle (and lower than the pre-drop PR by ≥40 ms)","PP interval constant within ±4%","QRS duration \u003c 120 ms in all leads","pause containing the blocked P \u003c 2 × PP","morph slider: no Wenckebach below 0.15; PR increments scale with the slider"],"risk":{"level":"safe","en":"Usually benign (AV-node level). Observe if asymptomatic.","he":"לרוב שפיר (ברמת הצומת). מעקב אם אין תסמינים.","src":["BR p.5","BR p.7"]},"flashcards":[{"he":"מקטע PR שהולך ומתארך","en":"PR interval that gets progressively longer","src":["BR p.3"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"חסם הולכה מדרגה שנייה","en":"Second-degree (AV) conduction block","src":["BR p.3"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"צומת ה-AV","en":"AV node: the level of block in Mobitz I","src":["BR p.3","HS p.75"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"הולכה דקרמנטלית","en":"Decremental conduction","src":["HS p.77"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"טונוס וגאלי","en":"Vagal tone (athletes, sleep)","src":["BR p.5","HS p.75"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"קוצב","en":"Pacemaker: only if symptomatic","src":["BR p.5","BR p.7"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."}]},{"id":"af","category":"tachy","names":{"en":"Atrial fibrillation","he":"פרפור עליות","aka":["AF","AFib","פרפור פרוזדורים","irregularly irregular"]},"examYield":{"level":"High","why":"Covered in TA p.3, 9–10 (narrow-irregular DDx, AF vs flutter table, management) and HS p.84, 89 (algorithm, mechanism, the '>200 + wide → accessory pathway' warning)."},"risk":{"level":"urgent","en":"Not immediately lethal, but stroke risk (LA-appendage clot). AF that is wide, irregular and >200/min = pre-excited AF: lethal if you give AV-node blockers.","he":"לא קטלני מיידית, אך סיכון לשבץ (קריש באוזנית). AF רחב, לא סדיר ומעל 200 = AF עם מסלול עוקף: קטלני אם נותנים חוסמי צומת.","src":["HS p.89","HS p.88"]},"causalChain":{"whatBreaks":{"en":"The atria lose organised activation: many chaotic micro re-entry wavelets fire at ~350–600/min, often triggered from the pulmonary veins.","he":"העליות מאבדות שפעול מאורגן: גלי מיקרו-חזרה כאוטיים רבים בקצב 350–600 לדקה, לרוב מטריגרים בוורידי הריאה.","src":["TA p.9","HS p.89"]},"vectorEffect":{"en":"There is no single atrial vector, so there is no P wave. The AV node filters the bombardment randomly, so ventricular vectors (normal QRS) arrive at random times.","he":"אין וקטור עלייתי אחיד ולכן אין גל P. צומת ה-AV מסנן את ההפגזה באקראי, ולכן הוקטורים החדריים (QRS תקין) מגיעים בזמנים אקראיים.","src":["TA p.3","TA p.10"]},"onPaper":{"en":"No P waves, a trembling baseline (f waves) and an irregularly irregular R–R. The QRS is narrow unless there is a BBB or an accessory pathway.","he":"אין גלי P, קו בסיס רועד (גלי f), ומרווחי R–R לא סדירים באופן לא סדיר. QRS צר אלא אם יש חסם צרור או מסלול עוקף.","src":["TA p.9","HS p.89"]}},"defaultBullets":[{"en":"Irregularly irregular R–R, no P waves, fibrillatory (f) baseline: the most common narrow irregular tachycardia.","he":"R–R לא סדיר לחלוטין, אין גלי P, קו בסיס פרפורי (f): הטכיקרדיה הצרה הלא-סדירה השכיחה ביותר.","src":["TA p.3","TA p.9"]},{"en":"Treat on three axes: rate control (β-blocker, diltiazem/verapamil, digoxin; target \u003c100–110 at rest), rhythm control, and anticoagulation by risk factors.","he":"טיפול בשלושה צירים: בקרת קצב (חוסמי β, דילטיאזם/ורפמיל, דיגוקסין; יעד \u003c100–110 במנוחה), בקרת מקצב, ונוגדי קרישה לפי גורמי סיכון.","src":["TA p.10","HS p.89"]},{"en":"Wide, irregular and >200/min = think accessory pathway (pre-excited AF): AV-node blockers are forbidden.","he":"רחב, לא סדיר ומעל 200 = לחשוב על מסלול עוקף (AF עם WPW): אסור לתת חוסמי צומת.","src":["HS p.88","HS p.89"]}],"digDeeper":{"en":"AF is maintained by multiple wandering wavelets; each needs a circuit of tissue that is excitable again by the time the wave returns, so atrial stretch, fibrosis and shortened refractoriness (structural change, inflammation, age) make AF self-sustaining. About 85% of the triggers sit in the pulmonary-vein sleeves, which is why pulmonary-vein isolation works. The AV node receives 350–600 impulses/min; many arrive while it is refractory (concealed conduction), so only a random subset reaches the ventricles. The ventricular rate therefore depends on AV-node refractoriness, which is exactly what rate-control drugs prolong. The atrial appendage stops contracting, blood stagnates and a clot can form; this is the stroke risk and the reason cardioversion needs anticoagulation, onset \u003c48 h or a TEE first.","he":"AF מתוחזק בידי גלים נודדים רבים; כל גל צריך מעגל של רקמה שחזרה להיות מעוררת כשהגל חוזר, ולכן מתיחת עליות, פיברוזיס וקיצור הרפרקטוריות הופכים את ה-AF למתמשך. כ-85% מהטריגרים בוורידי הריאה (ומכאן בידוד ורידי הריאה). צומת ה-AV מקבל 350–600 דחפים לדקה; רבים מגיעים כשהוא רפרקטורי, ולכן רק חלק אקראי מגיע לחדרים. האוזנית מפסיקה להתכווץ, הדם עומד ונוצר קריש — ומכאן סיכון השבץ.","src":["HS p.89","TA p.9","TA p.10"]},"checklist":{"rate":{"finding":"Ventricular rate variable; often fast (uncontrolled AF >100). Count QRS in a 10 s strip ×6, because 300/big boxes fails when irregular.","leads":["II rhythm strip"],"status":"ABNORMAL","src":["HS p.42","HS p.50","TA p.10"]},"rhythm":{"finding":"Irregularly irregular: no two R–R intervals alike and no repeating pattern.","leads":["II rhythm strip"],"status":"ABNORMAL","src":["TA p.9","HS p.41","HS p.84"]},"pPr":{"finding":"No P waves and therefore no PR. The baseline trembles with small irregular f waves, clearest in V1 and II.","leads":["V1","II"],"status":"ABNORMAL","src":["TA p.9","TA p.10"]},"qrs":{"finding":"Narrow (\u003c120 ms): conduction via the AV node and His–Purkinje. Wide = AF + BBB, or pre-excited AF if very fast (>200) and bizarre.","leads":["V1","V6"],"status":"NORMAL","src":["TA p.4","HS p.89"]},"axis":{"finding":"Unaffected (normal, −30° to +90°).","leads":["I","aVF","II"],"status":"NORMAL","src":["HS p.39"]},"stT":{"finding":"No primary change. Rate-related ST depression can occur; T waves vary slightly beat to beat because f waves sit on them.","leads":["V5","V6"],"status":"NORMAL","src":[],"external":["Rate-related ST depression in fast AF [external]"]}},"differentialNarrowing":{"afterRate":["sinus_tach","af","flutter","mat","avnrt","avrt","at","vt"],"afterRhythm":["af","mat","flutter","pre_excited_af"],"afterPPr":["af","pre_excited_af"],"afterQrs":["af"],"rule":"Irregular + no P waves + f-wave baseline → AF. ≥3 different P morphologies → MAT. Sawtooth F waves at 300/min (with variable block) → flutter. Wide, bizarre and >200 → pre-excited AF."},"thresholds":[{"name":"Atrial rate","value":"350–600/min, chaotic (flutter ~300, regular)","src":["TA p.9","HS p.89"]},{"name":"Ventricular rate","value":"irregular, up to ~200; >200 with wide QRS → accessory pathway","src":["HS p.89"]},{"name":"Rate-control target","value":"\u003c100–110 bpm at rest","src":["TA p.10"]},{"name":"Rate when irregular","value":"QRS count in a 6 s strip ×10 (or a 10 s strip ×6)","src":["HS p.42","HS p.50"]},{"name":"Cardioversion window","value":"onset \u003c48 h, or anticoagulated, or TEE excluded LAA clot","src":["HS p.89"]},{"name":"Stroke-risk score","value":"CHA₂DS₂-VASc (lectures only list HTN, diabetes, prior stroke)","src":[],"external":true}],"leads":{"inspect":["II (rhythm strip)","V1 (f waves clearest)"],"affected":["V1","II"],"reciprocal":[],"artery":"n/a (atrial substrate)","artery_src":[]},"deadGiveaways":[{"name":"Irregularly irregular + no P","en":"Random R–R with no P waves is AF until proven otherwise.","src":["TA p.9"]},{"name":"f waves in V1","en":"A fine trembling baseline, best seen in V1, replaces the P waves.","src":["TA p.10"]},{"name":"Irregular + wide + >200","en":"Think pre-excited AF (WPW): procainamide or DC shock, never AV-node blockers.","src":["HS p.88"]}],"mnemonics":[{"text":"AF = 'Anarchy of the Atria': no P, no pattern, no promise (of the next beat).","external":true},{"text":"Treatment ABC: Anticoagulate, Beat (rate) control, Cardiovert/rhythm control.","external":true}],"clinical":{"do":[{"en":"Unstable → synchronized electrical cardioversion.","he":"לא יציב ← היפוך חשמלי מסונכרן.","src":["HS p.89"]},{"en":"Stable → rate control with AV-node blockers: β-blocker, diltiazem/verapamil, digoxin (esp. HF or low activity).","he":"יציב ← בקרת קצב בחוסמי צומת: חוסמי β, דילטיאזם/ורפמיל, דיגוקסין (בעיקר באי-ספיקת לב או פעילות נמוכה).","src":["TA p.10","HS p.89"]},{"en":"Anticoagulate according to risk factors (HTN, diabetes, prior stroke).","he":"נוגדי קרישה לפי גורמי סיכון (יל\"ד, סוכרת, שבץ קודם).","src":["TA p.10"]},{"en":"Rhythm control: antiarrhythmics, DCC, or ablation (pulmonary-vein isolation) for chronic AF.","he":"בקרת מקצב: אנטי-אריתמיות, היפוך חשמלי, או אבלציה (בידוד ורידי ריאה).","src":["TA p.10","HS p.89"]}],"neverDo":[{"en":"Never cardiovert electively without anticoagulation, onset \u003c48 h, or a TEE excluding LAA clot.","he":"לא לבצע היפוך אלקטיבי ללא נוגדי קרישה, הופעה \u003c48 שעות, או TEE שולל קריש.","src":["HS p.89"]},{"en":"Never give AV-node blockers (β-blocker, CCB, digoxin, adenosine) in wide irregular AF >200: risk of VF.","he":"אסור לתת חוסמי צומת ב-AF רחב ולא סדיר מעל 200: סכנת VF.","src":["HS p.88"]}],"pacing":{"rule":"Not a pacing indication itself. (Slow AF from drugs/conduction disease is a separate brady problem.)","src":[],"external":true}},"vignettes":[{"id":"AF-v1","he":"בן 72, יל\"ד וסוכרת, מתלונן על דפיקות לב מזה יום. ל\"ד 132/80. באק\"ג: קצב לא סדיר לחלוטין 130 לדקה, ללא גלי P, QRS צר.","en":"72-year-old man with hypertension and diabetes, palpitations for one day. BP 132/80. ECG: irregularly irregular rhythm at 130/min, no P waves, narrow QRS.","answer":"AF with a fast ventricular response, haemodynamically stable. Rate control (β-blocker or diltiazem), anticoagulation (HTN + DM are risk factors), and only then consider rhythm control (\u003c48 h or TEE).","src":["TA p.10","HS p.89"],"external":true}],"lookAlikes":[{"id":"flutter","tell":"Flutter has organised sawtooth F waves at ~300 in II/III/aVF and V1, and a mostly regular R–R (2:1 → 150). It is irregular only with variable block, and then still in a regular-ratio pattern."},{"id":"mat","tell":"MAT is also irregular but has distinct P waves of ≥3 different shapes (COPD / lung disease)."},{"id":"sinus_arrhythmia","tell":"Sinus arrhythmia varies with breathing but every QRS has the same sinus P before it."},{"id":"pre_excited_af","tell":"Pre-excited AF is irregular too, but very fast (>200) with wide, bizarre and changing QRS."}],"interventions":{"vagal_adenosine":"Slows the ventricular response transiently, revealing the f waves; does not terminate AF.","av_blockers":"β-blocker / CCB / digoxin lower the ventricular rate (rate control).","src":["HS p.90","TA p.10"]},"lecturerWords":{"he":"פעילות עלייתית כאוטית ולא מאורגנת: לא סדיר באופן לא סדיר, אין גלי P ברורים, קו בסיס רועד (גלי f). אם AF עם QRS רחב וקצב מעל 200 — לחשוב על מסלול עוקף!","src":["TA p.9","HS p.89"]},"preset":{"base":"normal","rhythm":{"atrial":{"type":"af","rate":[75,140],"atrialRate":[350,600],"fAmp":[0.03,0.07]}},"morph":{"qrsDur":[80,100]},"ladder":{"rows":["SA","A","AV","V"],"blockedAt":"AV","chaoticA":true}},"acceptance":["no consistent P wave: P detected in \u003c80% of beats or PR SD ≥25 ms","R–R irregular: coefficient of variation ≥0.08 and ≤40% of consecutive R–R pairs equal within ±20 ms (a random R–R gives ~12%)","mean ventricular rate 60–160 bpm","QRS duration \u003c 120 ms","f-wave baseline amplitude in V1 ≤ 0.1 mV between complexes","ladder: chaotic atrial impulses (> 2 per QRS), more than half blocked in the AV node (concealed conduction)","morph slider: sinus with fading P at \u003c 0.3; f-wave amplitude and R–R irregularity grow with the slider"],"flashcards":[{"he":"פרפור עליות","en":"Atrial fibrillation","src":["TA p.9"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"לא סדיר באופן לא סדיר","en":"Irregularly irregular","src":["TA p.9"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"קו בסיס רועד (גלי f)","en":"Trembling baseline (fibrillatory f waves)","src":["TA p.9","TA p.10"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"בקרת קצב","en":"Rate control","src":["TA p.10"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"בקרת מקצב","en":"Rhythm control","src":["TA p.10"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"נוגדי קרישה","en":"Anticoagulation","src":["TA p.10"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"מסלול עוקף","en":"Accessory pathway (wide AF >200)","src":["HS p.88","HS p.89"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."}]},{"id":"lbbb","category":"cond","names":{"en":"Left bundle branch block (complete & incomplete) + Sgarbossa","he":"חסם צרור שמאלי","aka":["LBBB","Left BBB","חסם ענף שמאלי","Sgarbossa"]},"examYield":{"level":"High","why":"AB p.5–7 (mechanism, morphology, discordance, etiology) and HS p.68–69 (LITFL criteria + all three Sgarbossa criteria), plus the ACS pathway (HS p.131: new LBBB?). The gold Tier-3 question (T3-ISCH-007) is built on it."},"risk":{"level":"urgent","en":"Always pathologic (degenerative disease, cardiomyopathy, post-valve). NEW LBBB, or concordant ST changes, in chest pain = treat as STEMI.","he":"תמיד פתולוגי. LBBB חדש, או שינויי ST קונקורדנטיים, בכאב חזה = לטפל כ-STEMI.","src":["AB p.5","AB p.7","HS p.68","HS p.131"]},"causalChain":{"whatBreaks":{"en":"The left bundle does not conduct. The right bundle takes over: it activates the septum from right to left and the RV first, then the LV slowly, cell to cell.","he":"הצרור השמאלי אינו מוליך. הצרור הימני משתלט: משפעל את המחיצה מימין לשמאל ואת החדר הימני תחילה, ואז את החדר השמאלי באיטיות, מתא לתא.","src":["AB p.5","HS p.68"]},"vectorEffect":{"en":"The initial (septal) vector is reversed and points left and back, so the normal septal r in V1 and q in V5–V6 disappear. The large LV vector, slow and late, points left and posterior. Repolarization follows the abnormal depolarization, so ST/T point opposite to the QRS (secondary, discordant).","he":"הוקטור ההתחלתי (המחיצתי) הפוך ומכוון שמאלה ואחורה, ולכן נעלמים ה-r המחיצתי ב-V1 וה-q ב-V5–V6. וקטור החדר השמאלי, איטי ומאוחר, מכוון שמאלה ואחורה. הרה-פולריזציה עוקבת אחר הדה-פולריזציה החריגה ולכן ST/T הפוכים לכיוון ה-QRS (דיסקורדנטיים).","src":["AB p.5","AB p.6","HS p.68"]},"onPaper":{"en":"QRS ≥120 ms; QS or rS in V1–V3; broad notched monophasic R in I, aVL, V5–V6 with no septal q; ST/T discordant to the QRS.","he":"QRS ≥120 מ\"ש; QS או rS ב-V1–V3; R רחב, מחורץ וחד-פאזי ב-I, aVL, V5–V6 ללא q מחיצתי; ST/T דיסקורדנטיים.","src":["AB p.5","AB p.6","HS p.68"]}},"defaultBullets":[{"en":"QRS ≥120 ms (incomplete: 100–120) with a dominant S / QS in V1 and a broad, notched monophasic R in I, aVL, V5–V6 without a q.","he":"QRS ≥120 מ\"ש (חלקי: 100–120) עם S דומיננטי / QS ב-V1 ו-R רחב, מחורץ וחד-פאזי ב-I, aVL, V5–V6 ללא q.","src":["AB p.5","AB p.6","HS p.68"]},{"en":"Discordant ST/T is EXPECTED (STE in V1–V3, STD and T inversion laterally), so the usual STEMI rules don't apply: use Sgarbossa.","he":"ST/T דיסקורדנטי הוא צפוי (עליית ST ב-V1–V3, ירידה והיפוך T לטרליים) — כללי STEMI הרגילים לא חלים: משתמשים בסגרבוסה.","src":["AB p.6","HS p.68","HS p.69"]},{"en":"Always pathologic; NEW LBBB may mean a large MI; look for degenerative disease, cardiomyopathy, aortic/mitral valve intervention.","he":"תמיד פתולוגי; LBBB חדש עלול להעיד על אוטם נרחב; לחפש מחלה ניוונית, קרדיומיופתיה, התערבות במסתם אאורטלי/מיטרלי.","src":["AB p.5","AB p.6","AB p.7"]}],"digDeeper":{"en":"With the left bundle blocked, depolarization enters only via the right bundle. The septum is activated right→left (reversed initial vector), the RV next, and then the impulse crosses the septum and spreads through the LV myocardium cell to cell, far slower than Purkinje conduction. Hence the wide QRS and a notch, which marks the wavefront moving from septum to the LV free wall. The R-peak time in V5–V6 exceeds 60 ms because the lateral wall is the last to depolarize. Repolarization is also out of sequence, so the ST/T vector swings opposite to the main QRS vector: secondary (discordant) change. A primary injury current adds to this: if the ST moves in the SAME direction as the QRS (concordant), or the discordant elevation is disproportionate (≥25% of the S depth), the change cannot be explained by the block → Sgarbossa. The lecture quotes ~90% specificity for MI. The same logic applies to RV pacing, which also produces an LBBB-like QRS.","he":"כשהצרור השמאלי חסום, הדה-פולריזציה נכנסת רק דרך הצרור הימני: המחיצה משופעלת מימין לשמאל, אחריה החדר הימני, ואז הדחף חוצה ומתפשט בשריר החדר השמאלי מתא לתא — הרבה יותר לאט. מכאן QRS רחב וחריץ. הרה-פולריזציה גם היא בסדר הפוך, ולכן ה-ST/T הפוך ל-QRS (שינוי משני). אם ה-ST באותו כיוון כמו ה-QRS (קונקורדנטי), או שעליית ST דיסקורדנטית גדולה מ-25% מעומק ה-S — זה לא מוסבר על ידי החסם ← סגרבוסה (ספציפיות ~90%).","src":["AB p.5","AB p.6","HS p.68","HS p.69"]},"checklist":{"rate":{"finding":"Usually sinus at a normal rate; the block itself does not change the rate.","leads":["II rhythm strip"],"status":"NORMAL","src":["HS p.41"]},"rhythm":{"finding":"Regular; a P before every QRS with a constant PR (sinus with a conduction defect, not a ventricular rhythm).","leads":["II rhythm strip"],"status":"NORMAL","src":["HS p.41"]},"pPr":{"finding":"Normal P and PR (120–200 ms).","leads":["II","V1"],"status":"NORMAL","src":["HS p.37"]},"qrs":{"finding":"QRS ≥120 ms. V1–V3: QS or rS (mostly negative). I, aVL, V5–V6: broad, notched, monophasic R; no septal q; R-peak time >60 ms.","leads":["V1","V2","V3","I","aVL","V5","V6"],"status":"ABNORMAL","src":["AB p.5","AB p.6","HS p.68"]},"axis":{"finding":"Normal or leftward; full LBBB doesn't change the axis much (a hemiblock does).","leads":["I","aVF","II"],"status":"NORMAL","src":["AB p.5","AB p.7","HS p.40"]},"stT":{"finding":"Discordant ST/T: STE + upright T in V1–V3; STD + inverted T in I, aVL, V5–V6. Check Sgarbossa: any concordant STE ≥1 mm, concordant STD ≥1 mm in V1–V3, or discordant STE ≥25% of S.","leads":["V1","V2","V3","I","aVL","V5","V6"],"status":"ABNORMAL","src":["AB p.6","HS p.68","HS p.69"]}},"differentialNarrowing":{"afterRate":["lbbb","rbbb","ivcd","lahb","paced","lvh","vt","hyperk","wpw"],"afterRhythm":["lbbb","rbbb","ivcd","lahb","paced","lvh","hyperk","wpw"],"afterPPr":["lbbb","rbbb","ivcd","lahb","lvh","hyperk"],"afterQrs":["lbbb"],"afterStT":["lbbb"],"rule":"Wide QRS with QS/rS in V1 and a broad R without q in V6 → LBBB. rSR′ in V1 and a slurred S in V6 → RBBB. Wide but neither pattern → IVCD. Pacing spikes → paced. Short PR + delta → WPW."},"thresholds":[{"name":"QRS, complete LBBB","value":"≥120 ms","src":["AB p.5","HS p.68"]},{"name":"QRS, incomplete LBBB","value":"100–120 ms with LBBB morphology","src":["AB p.6","HS p.68"]},{"name":"R-peak time V5–V6","value":">60 ms","src":["HS p.68"]},{"name":"Sgarbossa A (strongest)","value":"concordant STE ≥1 mm in leads with a positive QRS (5 points)","src":["HS p.68","HS p.69"]},{"name":"Sgarbossa B","value":"concordant STD ≥1 mm in V1–V3 (3 points)","src":["HS p.69"]},{"name":"Sgarbossa C","value":"discordant STE ≥25% of the preceding S depth (lecture, modified/Smith); original ≥5 mm (2 points)","src":["HS p.69"]},{"name":"Specificity for MI","value":"~90% (as said in the lecture)","src":["HS p.68"]}],"leads":{"inspect":["V1","V6","I","aVL"],"affected":["V1","V2","V3","I","aVL","V5","V6"],"reciprocal":[],"artery":"New LBBB in ACS: large anterior MI (LAD supplies the septum/bundles)","artery_src":["AB p.7","HS p.212"]},"deadGiveaways":[{"name":"V1 down, V6 up, both wide","en":"Wide QS in V1 and a broad notched R in V6 with no q.","src":["AB p.5","AB p.7"]},{"name":"Discordance everywhere","en":"Every ST/T points away from its QRS, in almost all leads (in RBBB mainly V1–V3).","src":["AB p.6"]},{"name":"WiLLiaM","en":"W in V1 (QS/rS, notched), M in V6 = LBBB.","src":[],"external":true}],"mnemonics":[{"text":"WiLLiaM MaRRoW: LBBB = W in V1, M in V6; RBBB = M in V1, W in V6.","external":true},{"text":"Sgarbossa '5-3-2': concordant STE 5, concordant STD V1–V3 3, excessive discordant STE 2 (≥3 points = MI).","external":false}],"clinical":{"do":[{"en":"Compare with a previous ECG: is the LBBB new?","he":"להשוות לאק\"ג קודם: האם ה-LBBB חדש?","src":["HS p.68"]},{"en":"In chest pain, apply Sgarbossa; positive → manage as STEMI (cath lab).","he":"בכאב חזה — להפעיל קריטריוני סגרבוסה; חיובי ← לטפל כ-STEMI (צנתור).","src":["HS p.68","HS p.69","HS p.131"]},{"en":"Workup for structural disease (echo): cardiomyopathy, degenerative conduction disease, post-valve intervention.","he":"בירור למחלה מבנית (אקו): קרדיומיופתיה, מחלת הולכה ניוונית, לאחר התערבות מסתמית.","src":["AB p.6","AB p.7"]}],"neverDo":[{"en":"Never read the expected discordant STE in V1–V3 as an anterior STEMI.","he":"לא לפרש עליית ST דיסקורדנטית צפויה ב-V1–V3 כ-STEMI קדמי.","src":["AB p.6"]},{"en":"Never dismiss ST changes as 'just the block' without checking concordance.","he":"לא לבטל שינויי ST כ'רק החסם' בלי לבדוק קונקורדנטיות.","src":["HS p.69"]}],"pacing":{"rule":"LBBB alone is not a pacing indication. LBBB + other conduction disease (bi/trifascicular) is a different discussion.","src":["HS p.70"]}},"vignettes":[{"id":"LBBB-v1","he":"בן 71, LBBB ידוע, לחץ בחזה כ-50 דקות עם הזעה. באק\"ג: QRS רחב ועליית ST של 2 מ\"מ ב-V5–V6, באותו כיוון כמו ה-R.","en":"71-year-old man with known LBBB, 50 min of chest pressure with sweating. ECG: wide QRS and 2 mm ST elevation in V5–V6, in the same direction as the R.","answer":"Concordant STE ≥1 mm = Sgarbossa A (the strongest criterion) → STEMI equivalent → primary PCI.","src":["HS p.68","HS p.69"],"external":true}],"lookAlikes":[{"id":"rbbb","tell":"RBBB: rSR′ ('M') in V1–V3 and a wide slurred S in I/V6; the septal q is preserved."},{"id":"paced","tell":"A ventricular paced rhythm is LBBB-like but every QRS follows a pacing spike."},{"id":"lvh","tell":"LVH with strain: tall voltage and lateral STD/TWI, but QRS \u003c120 ms and a septal q is present."},{"id":"ivcd","tell":"Nonspecific IVCD: wide QRS that meets neither the LBBB nor the RBBB criteria."},{"id":"lahb","tell":"LAHB: axis −45° to −90°, rS in II/III/aVF, QRS only ~100–120 ms."}],"interventions":{"rate":"Rate-dependent LBBB can appear only at faster rates and vanish when the rate slows [external].","src":[],"external":true},"lecturerWords":{"he":"LBBB תמיד נחשב פתולוגי. ב-V1–V3: rS או QS; ב-V5–V6, I, aVL: R רחב חד-פאזי או מחורץ, ללא q. השינויים הדיסקורדנטיים צפויים ואינם איסכמיה — ולכן צריך קריטריונים מיוחדים (סגרבוסה); עליית ST קונקורדנטית היא הקריטריון החזק ביותר.","src":["AB p.5","AB p.6","HS p.68"]},"preset":{"base":"normal","morph":{"qrsDur":[130,170],"qShape":{"ic":0.16,"is":0.05,"mc":0.4,"ms":0.11,"tc":0.7,"ts":0.095},"vectors":{"qi":[0.3,0.1,-0.25],"qm":[0.8,0.35,-0.95],"qt":[1,0.25,-0.5],"scale":[0.9,1.25],"rotate":[-25,15]},"tDiscordant":[0.25,0.4],"stDisc":[0.07,0.13]},"variants":{"sgarbossa":{"st":[{"dir":[1,-0.4,0],"mag":[0.55,0.75],"limbOnly":true}],"stLead":{"V5":[0.4,0.55],"V6":[0.4,0.55]}}},"ladder":{"rows":["SA","A","AV","V"],"blockedAt":null}},"acceptance":["QRS duration ≥120 ms","V1: QS or rS — net QRS negative, R ≤ 0.1 mV and |S| > 3 × R","I and V6: broad monophasic R — R ≥ 0.5 mV, no septal q (Q ≥ −0.05 mV), S ≥ −0.1 mV","R-peak time in V6 > 60 ms","discordant ST: V1 ST > 0 and I/V6 ST \u003c 0; V1 STE \u003c 25% of S depth (Sgarbossa C negative by default)","T discordant: T V1 > 0, T V6 \u003c 0","variant sgarbossa: concordant STE ≥1 mm in ≥2 of I, aVL, V5, V6"],"flashcards":[{"he":"חסם צרור שמאלי","en":"Left bundle branch block","src":["AB p.5"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"דיסקורדנטי","en":"Discordant: ST/T opposite to the QRS (expected)","src":["AB p.6"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"קונקורדנטי","en":"Concordant: ST in the same direction as the QRS (suspect MI)","src":["HS p.69"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"R רחב ומחורץ","en":"Broad notched R (I, aVL, V5–V6)","src":["AB p.5","AB p.6"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"שפעול המחיצה","en":"Septal activation (reversed, right → left)","src":["AB p.5"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"קריטריוני סגרבוסה","en":"Sgarbossa criteria","src":["HS p.68","HS p.69"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."}]},{"id":"stemi_inf_rv","category":"isch","names":{"en":"Inferior STEMI with right-ventricular involvement (V4R)","he":"אוטם תחתון עם מעורבות חדר ימין","aka":["Inferior MI","IWMI","RV infarct","אוטם דופן תחתונה","RCA occlusion"]},"examYield":{"level":"High","why":"AB p.13, 16–17 (territory, reciprocal table, 'in EVERY inferior MI do V4R'), HS p.59–61 (when to take right leads, why the artery matters) and the HS p.208–210 case (hypotension, CAVB, fluids, NO nitrates)."},"risk":{"level":"lethal","en":"Acute coronary occlusion: time is myocardium. RV infarct = preload-dependent shock; CAVB can follow.","he":"חסימה כלילית חריפה: זמן הוא שריר. אוטם חדר ימין = שוק תלוי טעינה; ייתכן חסם מלא.","src":["HS p.132","HS p.210"]},"causalChain":{"whatBreaks":{"en":"Occlusion of the RCA (most often; sometimes LCx) causes transmural ischemia of the inferior wall, and with a proximal RCA lesion of the RV too. Injured cells leak K⁺ and rest at −70 instead of −90 mV.","he":"חסימת ה-RCA (לרוב; לעיתים LCx) גורמת לאיסכמיה טרנסמורלית של הדופן התחתונה, ובחסימה פרוקסימלית גם של החדר הימני. התאים הפגועים מאבדים K⁺ ונחים ב-70− במקום 90− מ\"ו.","src":["AB p.11","AB p.13","HS p.59"]},"vectorEffect":{"en":"At rest the injury current pulls the TP baseline away from the electrode facing the injury, so the ST looks elevated in leads facing the inferior wall (II, III, aVF) and RV (V4R). The ST vector points down and to the right, so leads facing the opposite (high lateral) wall show mirror depression (I, aVL).","he":"במנוחה זרם הפגיעה מוריד את קו ה-TP מתחת לאלקטרודה הפונה לאזור, ולכן ה-ST נראה מורם בחיבורים הפונים לדופן התחתונה (II, III, aVF) ולחדר הימני (V4R). וקטור ה-ST מכוון מטה וימינה, ולכן החיבורים מול הדופן הנגדית (לטרלית גבוהה) מראים ירידה מראה (I, aVL).","src":["AB p.11","AB p.16","HS p.52"]},"onPaper":{"en":"STE ≥1 mm in II, III, aVF (III > II suggests RCA) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.","he":"עליית ST ≥1 מ\"מ ב-II, III, aVF (III>II מרמז על RCA) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.","src":["AB p.17","HS p.61","HS p.64"]}},"defaultBullets":[{"en":"STE in II, III, aVF with reciprocal STD in I/aVL. In EVERY inferior MI record right-sided leads: STE in V4R (most sensitive and specific) = RV MI.","he":"עליית ST ב-II, III, aVF עם ירידה מראה ב-I/aVL. בכל אוטם תחתון לבצע חיבורים ימניים: עליית ST ב-V4R (הרגיש והספציפי ביותר) = אוטם חדר ימין.","src":["AB p.16","AB p.17","HS p.59"]},{"en":"RV infarct is preload-dependent: hypotension + raised JVP + clear lungs → IV fluids. NEVER nitrates (or PDE5 inhibitors).","he":"אוטם חדר ימין תלוי טעינה: תת-ל\"ד + גודש ורידי צוואר + ריאות נקיות ← נוזלים. לעולם לא ניטרטים (או מעכבי PDE5).","src":["HS p.59","HS p.210"]},{"en":"RCA supplies the AV node in most people → watch for AV block/CAVB (atropine, temporary pacing); primary PCI.","he":"ה-RCA מספק את צומת ה-AV ברוב האנשים ← לחשוד בחסם AV/חסם מלא (אטרופין, קיצוב זמני); צנתור ראשוני.","src":["HS p.59","HS p.208","HS p.210"]}],"digDeeper":{"en":"ST shifts are a baseline illusion. The ECG is AC-coupled to the TP segment, so the injury current at rest, flowing from the partly depolarized (−70 mV) cells toward healthy tissue, depresses the TP baseline under an electrode facing transmural injury. During the plateau (ST) all cells are depolarized and the current stops, so the ST 'returns' to true zero and appears ELEVATED relative to the depressed TP. Leads at ~180° to the injury vector see the mirror image (reciprocal depression), and its presence raises specificity versus early repolarization or pericarditis. Lead I and aVL look at the high lateral wall, opposite the inferior wall, so they are the reciprocal leads; V5–V6 look at the low lateral wall and are not. The RV is thin and 'electrically transparent' in the standard 12 leads, so right-sided leads (V4R, 5th ICS mid-clavicular on the right) are needed. A failing RV cannot push blood to the LV, so LV filling depends on venous pressure: nitrates (venodilators) collapse preload and cause shock.","he":"שינויי ST הם אשליה של קו הבסיס: זרם הפגיעה במנוחה מוריד את קו ה-TP מתחת לאלקטרודה הפונה לפגיעה טרנסמורלית. בזמן הפלטו (ST) כל התאים בדה-פולריזציה, הזרם נפסק, וה-ST 'חוזר' לאפס האמיתי ולכן נראה מורם ביחס ל-TP. חיבורים במרחק ~180° רואים תמונת ראי (ירידה הדדית). I ו-aVL מסתכלים על הדופן הלטרלית הגבוהה — מול הדופן התחתונה. החדר הימני 'שקוף' חשמלית ב-12 החיבורים ולכן נדרשים חיבורים ימניים (V4R). חדר ימין כושל תלוי בלחץ הוורידי — ניטרטים מורידים טעינה וגורמים לשוק.","src":["AB p.11","AB p.12","AB p.13","HS p.52","HS p.61","HS p.210"]},"checklist":{"rate":{"finding":"Often normal; bradycardia suggests AV-node ischemia (RCA) or vagal (Bezold–Jarisch) reflex.","leads":["II rhythm strip"],"status":"NORMAL","src":["HS p.59","HS p.210"],"external":["Bezold–Jarisch reflex [external]"]},"rhythm":{"finding":"Sinus here, but check every P for conduction: AV block / CAVB is common with RCA occlusion.","leads":["II rhythm strip"],"status":"NORMAL","src":["HS p.208","HS p.210"]},"pPr":{"finding":"Normal P/PR in this example. A lengthening PR or dropped beats = AV-node ischemia.","leads":["II"],"status":"NORMAL","src":["HS p.75","HS p.208"]},"qrs":{"finding":"Narrow. Early acute phase: no pathologic Q yet (Q appears over hours = necrosis).","leads":["II","III","aVF"],"status":"NORMAL","src":["AB p.14","HS p.58"]},"axis":{"finding":"Normal (later, inferior Q waves can shift the axis leftward).","leads":["I","aVF","II"],"status":"NORMAL","src":["HS p.40"]},"stT":{"finding":"STE ≥1 mm at the J point in II, III, aVF (III > II), reciprocal STD in I and aVL, and STE in V4R (RV). Hyperacute, broad T in the inferior leads.","leads":["II","III","aVF","I","aVL","V4R"],"status":"ABNORMAL","src":["AB p.11","AB p.16","AB p.17","HS p.61"]}},"differentialNarrowing":{"afterRate":["stemi_inf_rv","stemi_ant","stemi_post","pericarditis","ber","lbbb","lvh","brugada","lv_aneurysm"],"afterRhythm":["stemi_inf_rv","stemi_ant","stemi_post","pericarditis","ber","lbbb","lvh","brugada","lv_aneurysm"],"afterQrs":["stemi_inf_rv","stemi_ant","pericarditis","ber","brugada","lv_aneurysm"],"afterStT":["stemi_inf_rv"],"rule":"Territorial STE (II, III, aVF) + reciprocal STD (I, aVL) → inferior STEMI; + STE in V4R → RV involvement. Diffuse concave STE + PR depression, STD only in aVR → pericarditis. Stable concave STE with a J notch in a young man → early repolarization."},"thresholds":[{"name":"STE (limb leads, V1, V4–V6)","value":"≥1 mm at the J point in ≥2 contiguous leads","src":["AB p.11","HS p.57"]},{"name":"STE in V2–V3","value":"≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men \u003c40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'","src":["AB p.11","HS p.44"]},{"name":"Significant STD","value":">0.5 mm, horizontal or downsloping, ≥2 leads","src":["AB p.12"]},{"name":"Reference line","value":"TP segment (not PR)","src":["AB p.10","HS p.52"]},{"name":"Culprit artery","value":"inferior STE = RCA in ~80%, otherwise LCx (depends on dominance)","src":["HS p.59"]},{"name":"III > II","value":"suggests RCA (vs pericarditis II > III)","src":["HS p.64"]}],"leads":{"inspect":["II","III","aVF","I","aVL","V4R"],"affected":["II","III","aVF","V4R"],"reciprocal":["I","aVL"],"artery":"RCA (~80%) or LCx; RV involvement = proximal RCA","artery_src":["AB p.13","HS p.59"]},"deadGiveaways":[{"name":"Inferior up, high-lateral down","en":"STE II, III, aVF with mirror STD in aVL (often the first sign) and I.","src":["AB p.16","HS p.61"]},{"name":"V4R lights up","en":"STE in V4R in an inferior MI = RV infarct → fluids, no nitrates.","src":["AB p.17","HS p.210"]},{"name":"Hypotension + JVD + clear lungs","en":"The bedside triad of an RV infarct.","src":["HS p.210"]}],"mnemonics":[{"text":"'RV is Really Volume-dependent': fluids yes, nitrates never.","external":true},{"text":"III > II and STE in V4R → Right coronary.","external":true}],"clinical":{"do":[{"en":"ECG within 10 min; record V4R (and V7–V9 if V1–V3 depression) in every inferior MI.","he":"אק\"ג תוך 10 דקות; לבצע V4R (ו-V7–V9 אם יש ירידה ב-V1–V3) בכל אוטם תחתון.","src":["HS p.131","AB p.17","HS p.59"]},{"en":"Primary PCI (preferred reperfusion); aspirin 300 mg chewed + P2Y12, heparin, high-dose statin.","he":"צנתור ראשוני (שיטת הרה-פרפוזיה המועדפת); אספירין 300 מ\"ג ללעיסה + P2Y12, הפרין, סטטין במינון גבוה.","src":["HS p.132","HS p.210"]},{"en":"Hypotension from RV MI → IV fluids to raise preload.","he":"תת-ל\"ד מאוטם חדר ימין ← נוזלים לתוך הווריד להעלאת טעינה.","src":["HS p.210"]},{"en":"Bradycardia/AV block → atropine may be tried, then temporary transvenous pacing.","he":"ברדיקרדיה/חסם ← אפשר לנסות אטרופין, ואז קיצוב זמני דרך הווריד.","src":["HS p.210"]}],"neverDo":[{"en":"NEVER give nitrates in inferior/RV MI (preload drop → shock); nitrates are also contraindicated after PDE5 inhibitors.","he":"לעולם לא ניטרטים באוטם תחתון/חדר ימין (ירידת טעינה ← שוק); ניטרטים אסורים גם לאחר מעכבי PDE5.","src":["HS p.210"]},{"en":"Don't wait for troponin when the ECG shows STEMI.","he":"לא לחכות לטרופונין כשהאק\"ג מראה STEMI.","src":["HS p.131","HS p.132"]}],"pacing":{"rule":"Temporary transvenous pacing for haemodynamically significant high-grade AV block during the MI.","src":["HS p.59","HS p.210"]}},"vignettes":[{"id":"HS-case1","he":"בת 67, כאב לוחץ בחזה בלילה עם הקרנה ליד שמאל ולסת, הזעה ובחילה. ל\"ד 85/55, דופק ~100, גודש ורידי צוואר. באק\"ג: עליית ST ב-II, III, aVF וירידה מראה ב-I, aVL.","en":"67-year-old woman, night-time chest pressure radiating to the left arm and jaw, sweating and nausea. BP 85/55, HR ~100, raised JVP. ECG: STE in II, III, aVF with reciprocal STD in I and aVL.","answer":"Inferior STEMI with probable RV involvement (hypotension + JVD). Record V4R; give fluids, NO nitrates; DAPT + heparin + statin; primary PCI; watch for CAVB.","src":["HS p.208","HS p.209","HS p.210"]}],"lookAlikes":[{"id":"pericarditis","tell":"Pericarditis: diffuse concave STE that is not territorial, PR depression, STD only in aVR, II > III, no reciprocal STD."},{"id":"ber","tell":"Early repolarization: concave STE with a J notch in young men, stable on serial ECGs, no reciprocal change."},{"id":"stemi_post","tell":"Posterior MI: STD in V1–V3 with tall R and upright T; confirm with STE in V7–V9 (it often accompanies inferior MI)."},{"id":"hyperk","tell":"Hyperacute T of early MI is broad; hyperK T is narrow, pointed and diffuse, without territorial STE."}],"interventions":{"nitrates":"Drop preload → hypotension/shock in RV MI (contraindicated).","fluids":"Raise RV preload → BP improves.","reperfusion":"ST resolution, T inversion, Q may appear = signs that PCI succeeded.","src":["HS p.210"]},"lecturerWords":{"he":"אוטם תחתון וחדר ימין: עליית ST ב-II, III, aVF וירידה הדדית ב-I, aVL. בכל אוטם תחתון חובה לבצע חיבורים ימניים, במיוחד V4R (הרגיש והספציפי ביותר). לעולם לא לתת ניטרטים באוטם תחתון/חדר ימין!","src":["AB p.17","HS p.210"]},"preset":{"base":"normal","rhythm":{"atrial":{"type":"sinus","rate":[62,95]},"av":{"mode":"normal"}},"morph":{"qrsDur":[80,100]},"ladder":{"rows":["SA","A","AV","V"],"blockedAt":null},"defaultStage":"acute","stageLabel":"Evolution","stageOrder":["hyperacute","acute","hours","days","weeks"],"stageTimes":{"hyperacute":"first minutes","acute":"tens of minutes","hours":"several hours","days":"days","weeks":"weeks (old MI)"},"stages":{"hyperacute":{"st":[{"dir":[-0.25,0.9,-0.15],"mag":[0.03,0.06]}],"stLead":{"V4R":[0.02,0.06]},"tAdd":[{"dir":[-0.3,1,0],"mag":[0.45,0.65]}]},"acute":{"st":[{"dir":[-0.25,0.9,-0.15],"mag":[0.25,0.45]},{"dir":[-0.3,0.4,0.5],"mag":[0.12,0.2]}],"stLead":{"V4R":[0.1,0.2]},"tAdd":[{"dir":[-0.3,1,0],"mag":[0.15,0.3]}],"convex":[0.4,0.8]},"hours":{"st":[{"dir":[-0.25,0.9,-0.15],"mag":[0.2,0.32]},{"dir":[-0.3,0.4,0.5],"mag":[0.04,0.08]}],"stLead":{"V4R":[0.03,0.07]},"necrosis":{"dir":[-0.2,1,0],"q":[0.3,0.45],"rLoss":[0.5,0.7]},"tAdd":[{"dir":[-0.3,1,0],"mag":[-0.3,-0.15]}],"convex":[0.1,0.3]},"days":{"st":[{"dir":[-0.25,0.9,-0.15],"mag":[0.01,0.05]}],"necrosis":{"dir":[-0.2,1,0],"q":[0.3,0.45],"rLoss":[0.45,0.65]},"tAdd":[{"dir":[-0.3,1,0],"mag":[-0.7,-0.5]}]},"weeks":{"necrosis":{"dir":[-0.2,1,0],"q":[0.3,0.45],"rLoss":[0.45,0.65]},"tAdd":[{"dir":[-0.3,1,0],"mag":[-0.15,-0.05]}]}}},"acceptance":["acute (default): STE ≥1 mm at J+20 ms in II, III and aVF (2 contiguous: criteria met); ST in III > ST in II; reciprocal STD aVL ≤ −1 mm and I ≤ −0.5 mm; STE in V4R ≥1 mm; QRS \u003c 120 ms; sinus with P before every QRS","hyperacute: tall broad T in the inferior leads (max of II/III/aVF ≥ 0.4 mV, FWHM ≥ 95 ms), STE criteria not yet met","hours: STE in III still ≥1 mm; pathologic Q in III (≥1 mm deep, ≥30 ms); R in III lower than in the acute stage","days: ST in III back within ±1 mm; T in III inverted; Q persists","weeks: ST within ±0.5 mm; Q in III persists (electrical scar)"],"evolutionNote":{"en":"Natural course without reperfusion: hyperacute T (minutes) → convex 'tombstone' STE (tens of minutes) → pathologic Q + R loss + early T inversion (hours) → ST returns, T inverted, Q (days) → Q persists = old MI (weeks).","src":["AB p.14","AB p.15","HS p.58"]},"flashcards":[{"he":"אוטם דופן תחתונה","en":"Inferior wall MI","src":["AB p.13","AB p.17"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"עליית ST","en":"ST elevation","src":["AB p.11"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"ירידה הדדית (מראה)","en":"Reciprocal (mirror) ST depression","src":["AB p.15","AB p.16"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"חיבורים ימניים","en":"Right-sided leads (V4R)","src":["AB p.13","AB p.17"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"תלוי טעינה","en":"Preload-dependent (RV infarct)","src":["HS p.59","HS p.210"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"זרם פגיעה","en":"Injury current","src":["AB p.11"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"גל Q פתולוגי","en":"Pathologic Q wave (necrosis)","src":["AB p.15","HS p.58"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."}]},{"id":"hyperk","category":"lytes","names":{"en":"Hyperkalemia (mild / moderate / severe / sine wave)","he":"היפרקלמיה","aka":["High potassium","HyperK","עודף אשלגן","peaked T"]},"examYield":{"level":"High","why":"AB p.24–26 (cellular mechanism, staged ECG, lead-II figure at ~7 / ~8 / >10 mEq/L, treatment order) and HS p.49–50, 65 (mechanism, 'sinoventricular' rhythm, treatment). Called 'the most dangerous electrolyte disturbance' (AB p.24)."},"risk":{"level":"lethal","en":"The most dangerous electrolyte disturbance: it can progress within minutes to a sine wave → VF/asystole. ECG changes = give calcium now.","he":"הפרעת האלקטרוליטים המסוכנת ביותר: עלולה להתקדם תוך דקות לגל סינוס ← VF/אסיסטולה. שינויים באק\"ג = לתת סידן מיד.","src":["AB p.24","AB p.26"]},"causalChain":{"whatBreaks":{"en":"High extracellular K⁺ makes the resting membrane potential less negative. Na⁺ channels inactivate (slower phase 0), and K⁺ channels (IKr, IK1) conduct faster, so repolarization speeds up (shorter, steeper phase 2/3).","he":"K⁺ חוץ-תאי גבוה הופך את פוטנציאל המנוחה לפחות שלילי: תעלות Na⁺ עוברות אינאקטיבציה (פאזה 0 איטית), ותעלות K⁺ (IKr, IK1) מוליכות מהר יותר ולכן הרה-פולריזציה מואצת (פאזות 2/3 קצרות ותלולות).","src":["AB p.24","AB p.25","HS p.49"]},"vectorEffect":{"en":"A faster, more synchronous repolarization gives a tall, narrow T vector. Slower conduction in the atria (most sensitive), then the AV node and ventricles, gives a smaller and wider P, a longer PR and a wider QRS, until depolarization and repolarization merge.","he":"רה-פולריזציה מהירה ומסונכרנת ← וקטור T גבוה וצר. האטת הולכה בעליות (הרגישות ביותר), אחר כך בצומת ובחדרים ← P קטן ורחב, PR מתארך, QRS מתרחב, עד שהדה-פולריזציה והרה-פולריזציה מתמזגות.","src":["AB p.25","AB p.26"]},"onPaper":{"en":"Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.","he":"קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.","src":["AB p.25","AB p.26","HS p.50"]}},"defaultBullets":[{"en":"The earliest and classic sign is a tall, narrow-based, pointed, symmetric T, mainly in V2–V4, with a short QT.","he":"הסימן המוקדם והקלאסי: T גבוה, צר בבסיסו, מחודד וסימטרי, בעיקר ב-V2–V4, עם QT קצר.","src":["AB p.25"]},{"en":"Then the atria fail first: the P widens, flattens and disappears (sinoventricular rhythm), the PR lengthens and the QRS widens; finally a sine wave, then VF/asystole.","he":"אחר כך העליות נכשלות ראשונות: P מתרחב, משתטח ונעלם (קצב סינו-ונטריקולרי), PR מתארך ו-QRS מתרחב; לבסוף גל סינוס ← VF/אסיסטולה.","src":["AB p.25","AB p.26","HS p.50"]},{"en":"With ECG changes: (1) calcium gluconate to stabilize the membrane; (2) shift K⁺ into cells: insulin + glucose, β-agonist inhalation, bicarbonate; (3) remove K⁺.","he":"עם שינויים באק\"ג: (1) סידן גלוקונט לייצוב הממברנה; (2) הכנסת K⁺ לתאים: אינסולין + גלוקוז, אינהלציות β-אגוניסט, ביקרבונט; (3) הוצאת K⁺.","src":["AB p.26","HS p.65"]}],"digDeeper":{"en":"Resting potential follows the K⁺ gradient (Nernst), so raising extracellular K⁺ depolarizes the resting cell. At first this brings it closer to threshold (mild ↑ excitability); with sustained depolarization the Na⁺ channels' inactivation gates close and stay closed, so fewer channels are available: slower, smaller phase 0 and slower conduction everywhere. Paradoxically K⁺ conductance rises (IKr/IK1 are sensitive to extracellular K⁺), so repolarization is faster and more synchronous: a tall, narrow T and a short QT. 'Post-repolarization refractoriness' means the cell is repolarized but not negative enough to reset its Na⁺ channels, so refractoriness outlasts the AP. Atrial myocytes are the most sensitive: the P vanishes while the SA node still fires and drives the ventricles through internodal tracts (sinoventricular rhythm). The ECG correlates only loosely with the K⁺ level, so treat the ECG, not the number. Calcium raises the threshold potential back away from the resting potential; it does not lower K⁺.","he":"פוטנציאל המנוחה נקבע על פי שיפוע ה-K⁺, ולכן עליית K⁺ חוץ-תאי מקרבת אותו לסף. דה-פולריזציה מתמשכת סוגרת את שערי האינאקטיבציה של תעלות Na⁺ ← פאזה 0 איטית והולכה איטית. במקביל מוליכות K⁺ עולה ← רה-פולריזציה מהירה: T גבוה וצר ו-QT קצר. העליות הכי רגישות: ה-P נעלם בזמן שצומת הסינוס עדיין יורה ומפעיל את החדרים (קצב סינו-ונטריקולרי). סידן מרחיק את סף הפעולה ממצב המנוחה — אינו מוריד אשלגן.","src":["AB p.24","AB p.25","AB p.26","HS p.49"]},"checklist":{"rate":{"finding":"Normal in mild hyperK; bradycardia as conduction fails (severe).","leads":["II rhythm strip"],"status":"NORMAL","src":["AB p.25","HS p.65"]},"rhythm":{"finding":"Regular. In moderate–severe stages the 'sinus' rhythm may have no visible P (sinoventricular).","leads":["II rhythm strip"],"status":"ABNORMAL","src":["AB p.25","HS p.50"]},"pPr":{"finding":"Mild: normal P. Moderate: P wide and flat, PR prolonged (1st-degree or higher AVB). Severe: P gone.","leads":["II","V1"],"status":"ABNORMAL","src":["AB p.25"]},"qrs":{"finding":"Widens from the moderate stage onward and loses its sharp shape; extreme widening in severe (may mimic an atypical BBB); R amplitude falls.","leads":["V1","V6","II"],"status":"ABNORMAL","src":["AB p.25","HS p.65"]},"axis":{"finding":"Usually unchanged; with extreme widening the axis can become bizarre.","leads":["I","aVF"],"status":"NORMAL","src":[],"external":["Axis shifts in severe hyperK [external]"]},"stT":{"finding":"Tall, narrow, peaked, symmetric T: the 'tented' T, most marked in V2–V4. QT short. In the sine stage the QRS merges into the T.","leads":["V2","V3","V4","II"],"status":"ABNORMAL","src":["AB p.25","AB p.26","HS p.45"]}},"differentialNarrowing":{"afterRate":["hyperk","stemi_ant","ber","lvh","lbbb","ivcd","normal"],"afterRhythm":["hyperk","stemi_ant","ber","lvh","lbbb","ivcd"],"afterPPr":["hyperk"],"afterStT":["hyperk"],"rule":"Narrow, pointed, symmetric T with a short QT → hyperK. Broad hyperacute T + territorial STE → early STEMI. Tall asymmetric T with a J notch → early repolarization. Wide QRS + flat P + peaked T → hyperK until proven otherwise."},"thresholds":[{"name":"Normal K⁺","value":"3.5–5.0 (5.5) mEq/L","src":["AB p.20","AB p.26","HS p.49"]},{"name":"Lead-II figure stages","value":"peaked T ~7.0 · wide QRS + loss of P ~8.0 (–9) · sine wave >10 mEq/L (figure level)","src":["AB p.26"]},{"name":"T wave upper limit","value":"≤5 mm limb, ≤10 mm chest; symmetric tall peaked = hyperK / hyperacute","src":["HS p.45"]},{"name":"QRS wide","value":"≥120 ms","src":["AB p.2","HS p.66"]},{"name":"Hyperacute vs hyperK T","value":"if the T is narrow and pointy think hyperK (hyperacute T is broader)","src":["HS p.58"]}],"leads":{"inspect":["V2","V3","V4","II (P, PR, QRS)"],"affected":["V2","V3","V4"],"reciprocal":[],"artery":"n/a (metabolic, diffuse)","artery_src":[]},"deadGiveaways":[{"name":"Tented T","en":"A tall, narrow, pointed, symmetric T: you could prick your finger on it.","src":["AB p.25"]},{"name":"P disappears, QRS widens, T still peaked","en":"This triad means moderate-to-severe: give calcium now.","src":["AB p.25","AB p.26"]},{"name":"Sine wave","en":"A wide QRS fused with the T and no isoelectric segment = peri-arrest.","src":["AB p.26"]}],"mnemonics":[{"text":"'C BIG K DROP': Calcium, β-agonist, Insulin + Glucose, Kayexalate/binders, Diuretics/Dialysis.","external":true},{"text":"Order of ECG death: T up → P down → QRS out → sine → VF.","external":true}],"clinical":{"do":[{"en":"ECG changes → calcium gluconate IV immediately (membrane stabilization, does NOT lower K⁺).","he":"שינויים באק\"ג ← סידן גלוקונט לווריד מיד (ייצוב ממברנה, לא מוריד K⁺).","src":["AB p.26","HS p.65"]},{"en":"Shift K⁺ into cells: insulin with glucose (glucose prevents hypoglycemia), β-agonist inhalations, bicarbonate.","he":"הכנסת K⁺ לתאים: אינסולין עם גלוקוז (למניעת היפוגליקמיה), אינהלציות β-אגוניסט, ביקרבונט.","src":["AB p.26","HS p.65"]},{"en":"Remove K⁺: drugs that increase urinary/stool excretion (K binders), dialysis.","he":"הוצאת K⁺: תרופות להגברת הפרשה בשתן/בצואה (קושרי K), דיאליזה.","src":["AB p.26","HS p.65"]},{"en":"Look for the cause: renal failure/dialysis, K-sparing drugs.","he":"לחפש את הגורם: אי-ספיקת כליות/דיאליזה, תרופות חוסכות אשלגן.","src":["AB p.24","HS p.49"]}],"neverDo":[{"en":"Never wait for the lab value when the ECG already shows changes.","he":"לא לחכות לערך המעבדה כשהאק\"ג כבר מראה שינויים.","src":["AB p.26"],"external":true},{"en":"Don't assume calcium has lowered K⁺: it only buys time; shift and removal must follow.","he":"לא להניח שסידן הוריד את ה-K⁺ — הוא רק קונה זמן.","src":["AB p.26"]}],"pacing":{"rule":"Bradyarrhythmia from hyperK is treated by correcting K⁺ (calcium first), not primarily by pacing.","src":[],"external":true}},"vignettes":[{"id":"HK-v1","he":"בן 47, מטופל בדיאליזה, החמיץ שני טיפולים. חולשה. באק\"ג: גלי T גבוהים ומחודדים ב-V2–V4, גלי P שטוחים ו-QRS של 140 מ\"ש.","en":"47-year-old man on dialysis who missed two sessions, presenting with weakness. ECG: tall peaked T in V2–V4, flat P waves and a QRS of 140 ms.","answer":"Moderate–severe hyperkalemia. Calcium gluconate IV now, then insulin + glucose and β-agonist, then urgent dialysis.","src":["AB p.24","AB p.26"],"external":true}],"lookAlikes":[{"id":"stemi_ant","tell":"Hyperacute T of early MI is tall but BROAD and territorial, usually with STE and reciprocal change."},{"id":"ber","tell":"Early repolarization: tall but asymmetric T, J-point notch, concave STE, normal QT."},{"id":"lbbb","tell":"In severe hyperK the wide QRS can mimic a BBB, but the P is lost and the T is peaked and narrow."},{"id":"hypok","tell":"The opposite picture: flat T, prominent U, ST sagging, long QU."}],"interventions":{"calcium":"ECG normalizes within minutes (the membrane is stabilized) while K⁺ is unchanged.","insulin_glucose":"K⁺ falls within ~30 min; the T height decreases.","src":["AB p.26"],"external":true},"lecturerWords":{"he":"הפרעת האלקטרוליטים המסוכנת ביותר. קל: גלי T גבוהים, צרים ומחודדים (המוקדם והקלאסי), בעיקר V2–V4, וקיצור QT. בינוני: השטחה והיעלמות של גלי P, הארכת PR, QRS מתחיל להתרחב. קשה: הרחבה קיצונית של QRS ← דפוס גל סינוס ← VF או אסיסטולה.","src":["AB p.24","AB p.25","AB p.26"]},"preset":{"base":"normal","defaultStage":"moderate","stageOrder":["mild","moderate","severe","sine"],"stages":{"mild":{"tMult":[2.4,3.2],"tSym":true,"tSigma":[22,28],"qtc":[340,380]},"moderate":{"tMult":[2.2,3],"tSym":true,"tSigma":[24,30],"pAmp":[0.15,0.35],"pDur":[130,160],"prAdd":[45,90],"qrsDur":[118,145],"qtc":[350,390]},"severe":{"tMult":[2.2,2.8],"tSym":true,"tSigma":[26,34],"pAmp":0,"qrsDur":[165,210],"rMult":[0.55,0.75],"rate":[50,70]},"sine":{"tMult":[1.6,2.2],"tSym":true,"tSigma":[55,75],"pAmp":0,"qrsDur":[230,290],"rMult":[0.5,0.7],"rate":[38,55],"sine":true}},"ladder":{"rows":["SA","A","AV","V"],"blockedAt":null}},"acceptance":["all stages: peaked T — max T in V2–V4 ≥ 6 mm, T FWHM ≤ 100 ms and ≤ 85% of the same seed's normal T FWHM","mild: P present in ≥80% of beats with a constant PR; QRS \u003c 120 ms; QTc \u003c 400 ms","moderate: P amplitude in II ≤ 40% of the same seed's normal (or absent); PR (engine) ≥ normal + 45 ms; QRS ≥ 110 ms","severe: no P wave detected; QRS (engine) ≥ 165 ms; R amplitude reduced vs normal","sine: no P; QRS ≥ 230 ms; T starts before QRS ends — no isoelectric ST segment"],"flashcards":[{"he":"גלי T גבוהים ומחודדים","en":"Tall, peaked T waves","src":["AB p.25"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"השטחה והיעלמות של גלי P","en":"P-wave flattening and disappearance","src":["AB p.25"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"הרחבת QRS","en":"QRS widening","src":["AB p.25"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"דפוס גל סינוס","en":"Sine-wave pattern","src":["AB p.26"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"ייצוב ממברנה","en":"Membrane stabilization (calcium)","src":["AB p.26"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"סידן גלוקונט","en":"Calcium gluconate","src":["AB p.26"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."},{"he":"הכנסת אשלגן לתאים","en":"Shifting K⁺ into cells (insulin + glucose, β-agonist)","src":["AB p.26","HS p.65"],"note":"Hebrew term as phrased in the lecture summary; English gloss added."}]}],"index":{"normal":{"en":"Normal sinus rhythm","he":"קצב סינוס תקין","yield":"High"},"sinus_brady":{"en":"Sinus bradycardia","he":"ברדיקרדיה סינוסית","yield":"High"},"sss":{"en":"Sick sinus / tachy-brady","he":"תסמונת הסינוס החולה","yield":"High"},"avb1":{"en":"1st-degree AV block","he":"חסם AV מדרגה ראשונה","yield":"High"},"mobitz1":{"en":"2nd-degree AVB Mobitz I (Wenckebach)","he":"חסם מדרגה שנייה מוביץ 1 (ונקבך)","yield":"High"},"mobitz2":{"en":"2nd-degree AVB Mobitz II","he":"חסם מדרגה שנייה מוביץ 2","yield":"High"},"avb21":{"en":"2:1 AV block","he":"חסם 2:1","yield":"High"},"cavb":{"en":"Complete (3rd-degree) AV block","he":"חסם AV מלא (מדרגה שלישית)","yield":"High"},"pac":{"en":"Premature atrial contraction","he":"פעימה עלייתית מוקדמת (PAC)","yield":"Med"},"pvc":{"en":"Premature ventricular contraction","he":"פעימה חדרית מוקדמת (PVC)","yield":"Med"},"sinus_tach":{"en":"Sinus tachycardia","he":"טכיקרדיה סינוסית","yield":"Med"},"avnrt":{"en":"AVNRT","he":"AVNRT","yield":"High"},"avrt_ortho":{"en":"Orthodromic AVRT","he":"AVRT אורתודרומי","yield":"High"},"avrt_anti":{"en":"Antidromic AVRT","he":"AVRT אנטידרומי","yield":"Med"},"wpw":{"en":"WPW pattern in sinus","he":"WPW בקצב סינוס","yield":"High"},"af_wpw":{"en":"Pre-excited AF (AF + WPW)","he":"פרפור עליות עם WPW","yield":"High"},"atrial_tach":{"en":"Atrial tachycardia","he":"טכיקרדיה עלייתית","yield":"Med"},"flutter":{"en":"Atrial flutter (2:1 & variable)","he":"רפרוף עליות","yield":"High"},"af":{"en":"Atrial fibrillation","he":"פרפור עליות","yield":"High"},"mat":{"en":"Multifocal atrial tachycardia","he":"טכיקרדיה עלייתית רב-מוקדית (MAT)","yield":"Low"},"vt_mono":{"en":"Monomorphic VT","he":"טכיקרדיה חדרית מונומורפית","yield":"Med"},"svt_aberr":{"en":"SVT with aberrancy","he":"SVT עם הולכה אברנטית","yield":"Med"},"af_bbb":{"en":"AF with BBB","he":"פרפור עליות עם חסם צרור","yield":"Low"},"tdp":{"en":"Polymorphic VT / Torsades de pointes","he":"טורסד דה פואנט","yield":"Med"},"vf":{"en":"Ventricular fibrillation (added)","he":"פרפור חדרים","yield":"Med"},"rbbb":{"en":"RBBB (complete & incomplete)","he":"חסם צרור ימני","yield":"High"},"lbbb":{"en":"LBBB (complete & incomplete) + Sgarbossa","he":"חסם צרור שמאלי","yield":"High"},"lahb":{"en":"Left anterior hemiblock (LAFB)","he":"חסם המיסיב קדמי שמאלי","yield":"High"},"lphb":{"en":"Left posterior hemiblock (LPFB)","he":"חסם המיסיב אחורי שמאלי","yield":"Med"},"bifasc":{"en":"Bifascicular block (RBBB+LAHB / RBBB+LPHB)","he":"חסם דו-פסיקולרי","yield":"Med"},"trifasc":{"en":"Trifascicular block","he":"חסם תלת-פסיקולרי","yield":"Med"},"ivcd":{"en":"Nonspecific IVCD","he":"הפרעת הולכה תוך-חדרית לא ספציפית","yield":"Low"},"vpaced":{"en":"Ventricular paced rhythm","he":"קצב מקוצב חדרי","yield":"Low"},"nstemi":{"en":"Subendocardial ischemia / NSTEMI","he":"איסכמיה סאב-אנדוקרדיאלית / NSTEMI","yield":"High"},"stemi_antsep":{"en":"Anteroseptal STEMI","he":"אוטם קדמי-ספטלי","yield":"High"},"stemi_antlat":{"en":"Anterior / anterolateral STEMI","he":"אוטם קדמי / קדמי-לטרלי","yield":"High"},"stemi_ext_ant":{"en":"Extensive anterior STEMI","he":"אוטם קדמי נרחב","yield":"High"},"stemi_inf_rv":{"en":"Inferior STEMI + RV (V4R)","he":"אוטם תחתון + חדר ימין","yield":"High"},"stemi_post":{"en":"Posterior STEMI (V7–V9)","he":"אוטם אחורי","yield":"High"},"lmca":{"en":"Diffuse ischemia / LMCA (aVR)","he":"איסכמיה דיפוזית / גזע שמאלי","yield":"High"},"wellens":{"en":"Wellens syndrome (A & B)","he":"תסמונת וולנס","yield":"Med"},"pericarditis":{"en":"Acute pericarditis","he":"פריקרדיטיס","yield":"High"},"ber":{"en":"Benign early repolarization","he":"רה-פולריזציה מוקדמת שפירה","yield":"Med"},"brugada":{"en":"Brugada pattern","he":"תסמונת ברוגדה","yield":"Med"},"old_mi":{"en":"Old MI / LV aneurysm","he":"אוטם ישן / מפרצת חדר שמאל","yield":"Med"},"hyperacute":{"en":"Hyperacute T / MI evolution (helper preset)","he":"גלי T היפראקוטיים","yield":"Med"},"hypok":{"en":"Hypokalemia","he":"היפוקלמיה","yield":"High"},"hyperk":{"en":"Hyperkalemia (mild / mod / severe / sine)","he":"היפרקלמיה","yield":"High"},"rae":{"en":"Right atrial enlargement (P pulmonale)","he":"הגדלת עלייה ימנית","yield":"Med"},"lae":{"en":"Left atrial enlargement (P mitrale)","he":"הגדלת עלייה שמאלית","yield":"Med"},"biatrial":{"en":"Biatrial enlargement","he":"הגדלת שתי העליות","yield":"Low"},"lvh":{"en":"LVH (+ strain)","he":"היפרטרופיה של חדר שמאל","yield":"High"},"rvh":{"en":"RVH (+ strain)","he":"היפרטרופיה של חדר ימין","yield":"Med"},"apical_hcm":{"en":"Apical HCM (giant TWI)","he":"HCM אפיקלית","yield":"Low"}}};</script>
+<script>/* ECG engine: dipole-projection beat model + rhythm event scheduler + presets.
+   Units: time s (intervals named pr/qrsDur/qtc are ms), voltage mV.
+   Axes: x = patient left, y = inferior, z = anterior. */
+(function (root) {
+  'use strict';
+  const FS = 500;
+  const LEADS12 = ['I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
+  const EXTRA = ['V4R', 'V7', 'V8', 'V9'];
+  const ALL = LEADS12.concat(EXTRA);
+  const rad = d => d * Math.PI / 180;
+  // Chest leads in 3D: [azimuth in the horizontal plane from +x toward +z (anterior), elevation toward +y (inferior), gain].
+  // V1–V2 sit at the 4th ICS (≈ level with the electrical centre), V4–V6 at the 5th ICS (below it), so they see some inferior forces.
+  const CHEST = { V1: [120, -4, 1.0], V2: [92, -2, 1.4], V3: [72, 4, 1.5], V4: [52, 10, 1.5], V5: [28, 13, 1.3], V6: [0, 14, 1.0],
+    V4R: [150, 10, 0.8], V7: [-25, 12, 0.8], V8: [-45, 10, 0.7], V9: [-65, 8, 0.6] };
+  const S3 = Math.sqrt(3) / 2;
+  // Limb leads: Einthoven I(0°), II(60°), III(120°); augmented leads by Goldberger => gain √3/2.
+  const LV = { I: [1, 0, 0], II: [0.5, S3, 0], III: [-0.5, S3, 0], aVR: [-0.75, -S3 / 2, 0], aVL: [0.75, -S3 / 2, 0], aVF: [0, S3, 0] };
+  for (const k in CHEST) { const [a, e, g] = CHEST[k]; LV[k] = [Math.cos(rad(e)) * Math.cos(rad(a)) * g, Math.sin(rad(e)) * g, Math.cos(rad(e)) * Math.sin(rad(a)) * g]; }
+  const proj = (v, l) => v[0] * l[0] + v[1] * l[1] + v[2] * l[2];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const norm = a => { const m = Math.hypot(a[0], a[1], a[2]) || 1; return mul(a, 1 / m); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const lerpV = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+
+  function rng(seed) { // mulberry32
+    let a = (seed >>> 0) || 1;
+    return function () { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const U = (r, x) => Array.isArray(x) && x.length === 2 && typeof x[0] === 'number' ? x[0] + (x[1] - x[0]) * r() : x;
+  const pick = (r, a) => a[Math.floor(r() * a.length) % a.length];
+  const sample = (r, x) => (Array.isArray(x) && typeof x[0] === 'string') ? pick(r, x) : U(r, x);
+
+  const PRESETS = {};
+  function registerPresets(list) { for (const c of list) if (c && c.preset) PRESETS[c.id] = c.preset; return PRESETS; }
+
+  function frontal(axisDeg, mag, z) { const a = rad(axisDeg); return [Math.cos(a) * mag, Math.sin(a) * mag, z]; }
+
+  function sampleNormal(r) {
+    const p = { rate: U(r, [60, 95]), pr: U(r, [130, 190]), qrsDur: U(r, [80, 100]), axis: U(r, [10, 75]), qtc: U(r, [380, 420]),
+      pDur: U(r, [85, 110]), pAmp: 1, prAdd: 0, tMult: 1, rMult: 1, tSym: false, tSigma: 0, sine: false,
+      delta: 0, u: 0, stDisc: 0, convex: 0, st: [], stLead: {}, tAdd: [], tLead: {}, coved: {}, nec: null,
+      qShape: { ic: 0.15, is: 0.05, mc: 0.45, ms: 0.12, tc: 0.78, ts: 0.07 }, vec: {} };
+    p.qMag = U(r, [1.2, 1.6]);
+    p.vec.qm = frontal(p.axis, p.qMag, 0.1);
+    p.vec.qi = mul([-0.15, 0.05, 0.25], U(r, [0.7, 1.2]));
+    p.vec.qt = mul([-0.1, -0.15, -0.9], U(r, [0.8, 1.1]));
+    p.vec.t = frontal(p.axis + U(r, [-20, 15]), U(r, [0.28, 0.4]), 0.2 * U(r, [0.8, 1.3]));
+    p.vec.pRA = [0.02, 0.10, 0.10]; p.vec.pLA = [0.09, 0.07, -0.07];
+    return p;
+  }
+
+  const NUM = ['rate', 'pr', 'qrsDur', 'qtc', 'pDur', 'pAmp', 'prAdd', 'tMult', 'rMult', 'tSigma', 'delta', 'u', 'stDisc', 'convex'];
+  function sampleVec(r, v) { // [x,y,z] | {dir,mag}
+    if (Array.isArray(v)) return v.map(x => U(r, x));
+    return mul(norm(v.dir), U(r, v.mag));
+  }
+  function applyMorph(p, m, r, t) {
+    if (!m) return;
+    for (const k of NUM) if (k in m) { const v = sample(r, m[k]); p[k] = lerp(p[k], v, t); if (k === 'rate') p.rateSet = true; }
+    if ('axis' in m && !(m.vectors && m.vectors.qm)) { p.axis = lerp(p.axis, U(r, m.axis), t); p.vec.qm = frontal(p.axis, p.qMag, p.vec.qm[2]); }
+    if (m.tSym && t >= 0.5) p.tSym = true;
+    if (m.sine && t >= 0.5) p.sine = true;
+    if (m.qShape) for (const k in m.qShape) p.qShape[k] = lerp(p.qShape[k], U(r, m.qShape[k]), t);
+    if (m.vectors) {
+      const sc = U(r, m.vectors.scale || 1), rot = rad(U(r, m.vectors.rotate || 0));
+      for (const k of ['qi', 'qm', 'qt', 't', 'pRA', 'pLA']) if (m.vectors[k]) {
+        let v = mul(sampleVec(r, m.vectors[k]), k[0] === 'q' ? sc : 1);
+        if (k[0] === 'q' && rot) v = [v[0] * Math.cos(rot) - v[1] * Math.sin(rot), v[0] * Math.sin(rot) + v[1] * Math.cos(rot), v[2]];
+        p.vec[k] = lerpV(p.vec[k], v, t);
+      }
+    }
+    if (m.tDiscordant) { const d = norm(add(p.vec.qm, p.vec.qt)); p.vec.t = lerpV(p.vec.t, mul(d, -U(r, m.tDiscordant)), t); }
+    if (m.st) for (const s of m.st) { const v = mul(sampleVec(r, s), t); if (s.limbOnly) v.limb = true; p.st.push(v); }
+    if (m.stLead) for (const l in m.stLead) p.stLead[l] = (p.stLead[l] || 0) + U(r, m.stLead[l]) * t;
+    if (m.tAdd) for (const s of m.tAdd) p.tAdd.push(mul(sampleVec(r, s), t));
+    if (m.tLead) for (const l in m.tLead) p.tLead[l] = lerp(1, U(r, m.tLead[l]), t);
+    if (m.coved) for (const l in m.coved) p.coved[l] = U(r, m.coved[l]) * t;
+    if (m.necrosis) p.nec = { dir: norm(m.necrosis.dir), q: U(r, m.necrosis.q) * t, rLoss: U(r, m.necrosis.rLoss) * t };
+  }
+  /* Rhythm presets progress with the morph slider t:
+     sinus rate lerps; Wenckebach appears at t ≥ 0.15 with PR increments × t; AF: P fades and f waves grow,
+     the rhythm becomes AF at t ≥ 0.3 and R–R irregularity scales with t. All values are sampled first so the RNG stream is stable. */
+  function applyRhythm(rh, R, r, t, p) {
+    if (!R) return false;
+    let set = false;
+    if (R.atrial) {
+      const type = R.atrial.type || 'sinus', rate = R.atrial.rate ? U(r, R.atrial.rate) : rh.atrial.rate;
+      const fAmp = U(r, R.atrial.fAmp || [0.03, 0.07]), aRate = U(r, R.atrial.atrialRate || [350, 600]);
+      if (type === 'af') {
+        rh.fAmp = fAmp * t;
+        if (t >= 0.3) { rh.atrial = { type: 'af', rate, atrialRate: aRate }; rh.irr = t; set = true; }
+        else if (p) p.pAmp *= 1 - t / 0.3;
+      } else if (t > 0) { rh.atrial = { type, rate: lerp(rh.atrial.rate, rate, t) }; set = true; }
+    }
+    if (R.av) {
+      const a = R.av, o = { mode: a.mode, site: a.site };
+      if (a.pr0) o.pr0 = U(r, a.pr0);
+      if (a.pr) o.pr = U(r, a.pr);
+      if (a.increments) o.inc = a.increments.map(x => U(r, x));
+      if (a.ratio) o.ratio = sample(r, a.ratio);
+      if (a.escRate) o.escRate = U(r, a.escRate);
+      const basePr = rh.av.pr;
+      if (o.mode === 'wenckebach' || o.mode === 'mobitz2') {
+        if (t >= 0.15) { if (o.pr0 != null) o.pr0 = lerp(basePr, o.pr0, t); if (o.inc) o.inc = o.inc.map(x => x * t); rh.av = o; set = true; }
+      } else if (t >= 0.5 || o.mode === 'normal') { rh.av = o; set = true; }
+    }
+    return set;
+  }
+
+  // ---------- rhythm scheduler ----------
+  /* AF: chaotic atrial impulses (350–600/min) bombard an AV node whose refractory period is prolonged by
+     concealed (blocked but partly penetrating) impulses. The refractory period is calibrated so the mean
+     ventricular rate matches the preset. Long–short sequences can conduct aberrantly (Ashman). */
+  function afSchedule(rh, r, dur) {
+    const seed0 = Math.floor(r() * 4294967295), A = [];
+    { const ra = rng(seed0); for (let t = -3; t < dur; t += 60 / rh.atrial.atrialRate * (0.55 + 0.9 * ra())) A.push(t); }
+    const target = 60 / rh.atrial.rate;
+    function run(erp) {
+      const rr = rng(seed0 + 1), out = []; let last = -10, ref = erp;
+      for (const ta of A) {
+        const rec = ta - last;
+        if (rec > ref && rr() < Math.min(1, 0.06 + (rec - ref) / (1.5 * erp))) {
+          out.push({ ta, conducted: true, delay: 0.07 + 0.09 * Math.exp(-(rec - ref) / 0.15) });
+          last = ta; ref = erp * (0.7 + 0.6 * rr());
+        } else {
+          out.push({ ta, conducted: false });
+          if (rec > 0.5 * ref) ref += 0.12 * erp * rr(); // concealed conduction extends refractoriness
+        }
+      }
+      return out;
+    }
+    let erp = target * 0.6, ev;
+    for (let i = 0; i < 8; i++) {
+      ev = run(erp);
+      const c = ev.filter(e => e.conducted && e.ta > 0);
+      const m = c.length > 1 ? (c[c.length - 1].ta - c[0].ta) / (c.length - 1) : target;
+      erp *= Math.pow(target / m, 0.9);
+    }
+    const irr = rh.irr == null ? 1 : rh.irr, beats = [], segs = [];
+    const cond = ev.filter(e => e.conducted).map(e => ({ ta: e.ta, q: e.ta + e.delay, delay: e.delay }));
+    const rrs = []; for (let i = 1; i < cond.length; i++) rrs.push(cond[i].q - cond[i - 1].q);
+    const mean = rrs.reduce((a, x) => a + x, 0) / (rrs.length || 1);
+    let q = cond.length ? cond[0].q : 0;
+    const ra = rng(seed0 + 2);
+    for (let i = 0; i < cond.length; i++) {
+      if (i) q += Math.max(0.3, mean + (rrs[i - 1] - mean) * irr);
+      if (q < 0.05 || q >= dur) continue;
+      const prev = i > 1 ? rrs[i - 2] : mean, cur = i ? rrs[i - 1] : mean;
+      const aberrant = irr > 0.8 && prev > 1.3 * mean && cur < 0.7 * mean && ra() < 0.6;
+      beats.push({ p: null, q, pr: null, conducted: true, aberrant });
+      segs.push({ row: 'AV', t0: q - cond[i].delay, t1: q }, { row: 'V', t0: q, t1: q + 0.06 });
+    }
+    const conductedTa = new Set(cond.map(c => c.ta));
+    for (const e of ev) if (e.ta >= 0 && e.ta < dur) {
+      segs.push({ row: 'A', t0: e.ta, t1: e.ta + 0.035, chaos: true });
+      if (!conductedTa.has(e.ta)) segs.push({ row: 'AV', t0: e.ta + 0.035, t1: e.ta + 0.07, blocked: true, small: true });
+    }
+    return { beats, segs };
+  }
+  function schedule(rh, r, dur) {
+    if (rh.atrial.type === 'af') return afSchedule(rh, r, dur);
+    const beats = [], segs = [];
+    const V = (tq) => segs.push({ row: 'V', t0: tq, t1: tq + 0.06 });
+    const pp = 60 / rh.atrial.rate, av = rh.av;
+    const n = (av.mode === 'wenckebach' || av.mode === 'mobitz2') ? parseInt(av.ratio, 10) : 0;
+    let phase = n ? Math.floor(r() * n) : 0;
+    for (let t = 0.1 + r() * 0.5; t < dur; t += pp * (1 + (r() - 0.5) * 0.03)) {
+      let pr = null, cond = true;
+      if (av.mode === 'wenckebach') { const k = phase % n; if (k === n - 1) cond = false; else { pr = av.pr0; for (let i = 0; i < k; i++) pr += av.inc[Math.min(i, av.inc.length - 1)]; } phase++; }
+      else if (av.mode === 'mobitz2') { if (phase % n === n - 1) cond = false; else pr = av.pr; phase++; }
+      else if (av.mode === 'dissociation') cond = false;
+      else pr = av.pr;
+      const tq = cond ? t + pr / 1000 : null;
+      beats.push({ p: t, q: tq, pr, conducted: cond });
+      segs.push({ row: 'SA', t0: t - 0.03, t1: t - 0.03 }, { row: 'A', t0: t, t1: t + 0.06 });
+      if (cond) { segs.push({ row: 'AV', t0: t + 0.06, t1: tq }); V(tq); }
+      else segs.push({ row: 'AV', t0: t + 0.06, t1: t + 0.13, blocked: true });
+    }
+    if (av.mode === 'dissociation') {
+      const er = 60 / (av.escRate || 40);
+      for (let t = 0.3 + r() * er; t < dur; t += er) { beats.push({ p: null, q: t, pr: null, conducted: false, escape: true }); V(t); }
+      beats.sort((a, b) => (a.q ?? a.p) - (b.q ?? b.p));
+    }
+    return { beats, segs };
+  }
+
+  // ---------- synthesis ----------
+  function addGauss(out, fs, n, c, s, amps, sr) { // amps: per-lead peak; sr = right sigma (asymmetric)
+    const s2 = sr || s, i0 = Math.max(0, Math.floor((c - 4 * s) * fs)), i1 = Math.min(n - 1, Math.ceil((c + 4 * s2) * fs));
+    for (let i = i0; i <= i1; i++) {
+      const x = i / fs - c, sg = x < 0 ? s : s2, g = Math.exp(-0.5 * x * x / (sg * sg));
+      for (const l in amps) out[l][i] += amps[l] * g;
+    }
+  }
+  const smooth = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  function ampsOf(v, k, extra) { const a = {}; for (const l of ALL) a[l] = proj(v, LV[l]) * k * (extra ? (extra[l] ?? 1) : 1); return a; }
+
+  function synth(p, beats, rh, dur, fs, r) {
+    const n = Math.round(dur * fs), out = {};
+    for (const l of ALL) out[l] = new Float32Array(n);
+    const qbeats = beats.filter(b => b.q != null);
+    let meanRR = 60 / rh.atrial.rate;
+    if (qbeats.length > 2) meanRR = (qbeats[qbeats.length - 1].q - qbeats[0].q) / (qbeats.length - 1);
+    const pd = p.pDur / 1000, d = p.qrsDur / 1000, sh = p.qShape, rm = p.rMult;
+    let qm = p.vec.qm, qt = p.vec.qt;
+    if (p.nec) { const k = p.nec.rLoss, dv = p.nec.dir; qm = add(qm, mul(dv, -Math.max(0, dot(qm, dv)) * k)); qt = add(qt, mul(dv, -Math.max(0, dot(qt, dv)) * k)); }
+    const stV = p.st.filter(v => !v.limb).reduce(add, [0, 0, 0]), stL = p.st.filter(v => v.limb).reduce(add, [0, 0, 0]);
+    const qmt = add(qm, qt);
+    const stOff = {};
+    for (const l of ALL) stOff[l] = proj(stV, LV[l]) + (l[0] === 'V' ? 0 : proj(stL, LV[l])) + (p.stLead[l] || 0) - p.stDisc * proj(qmt, LV[l]) * rm;
+    const tVec = p.tAdd.reduce(add, mul(p.vec.t, p.tMult));
+    const rs = Math.max(0.7, Math.min(1.15, Math.sqrt(meanRR))); // repolarization shortens at faster rates
+    const sl = p.tSym ? p.tSigma / 1000 : 0.06 * rs, sr = p.tSym ? p.tSigma / 1000 : 0.04 * rs;
+    const QT = p.qtc / 1000 * Math.sqrt(meanRR);
+    for (const b of beats) {
+      if (b.p != null && p.pAmp > 0.001) {
+        addGauss(out, fs, n, b.p + 0.35 * pd, pd / 6.5, ampsOf(p.vec.pRA, p.pAmp));
+        addGauss(out, fs, n, b.p + 0.62 * pd, pd / 6, ampsOf(p.vec.pLA, p.pAmp));
+      }
+      if (b.q == null) continue;
+      const q = b.q, dd = b.escape ? Math.max(d, 0.14) : b.aberrant ? Math.max(d, 0.125) : d;
+      if (p.delta > 0) addGauss(out, fs, n, q + 0.25 * dd, 0.03, ampsOf(qm, 0.3 * p.delta));
+      addGauss(out, fs, n, q + sh.ic * dd, sh.is * dd, ampsOf(p.vec.qi, 1));
+      if (p.nec && p.nec.q > 0) addGauss(out, fs, n, q + 0.28 * dd, 0.11 * dd, ampsOf(p.nec.dir, -p.nec.q));
+      addGauss(out, fs, n, q + sh.mc * dd, sh.ms * dd, ampsOf(qm, rm));
+      addGauss(out, fs, n, q + sh.tc * dd, sh.ts * dd, ampsOf(qt, rm));
+      if (b.aberrant) addGauss(out, fs, n, q + 0.86 * dd, 0.06 * dd, ampsOf([-0.5, 0.05, 0.6], 1)); // RBBB-type terminal R′ (Ashman)
+      const J = q + dd;
+      const tp = p.sine ? q + 0.85 * dd + 0.4 * sl : Math.max(q + QT - 2.45 * sr, J + (p.tSym ? 3.4 * sl + 0.035 : dd >= 0.11 ? 2.45 * sl + 0.04 : 2.0 * sl + 0.02));
+      const te = tp + 2.45 * sr;
+      addGauss(out, fs, n, tp, sl, ampsOf(tVec, 1, p.tLead), sr);
+      if (p.u > 0) addGauss(out, fs, n, te + 0.07, 0.035, ampsOf(p.vec.t, p.u));
+      // injury current: ST/J offset plateau from late QRS to T end; convex = dome (tombstone) bulging above the straight ST
+      const s0 = q + 0.85 * dd, i0 = Math.max(0, Math.floor(s0 * fs)), i1 = Math.min(n - 1, Math.ceil(te * fs));
+      for (let i = i0; i <= i1; i++) {
+        const t = i / fs; let w = smooth((t - s0) / (0.15 * dd)) * (1 - smooth((t - tp) / (te - tp)));
+        if (p.convex > 0 && t > J && t < te) { const sn = Math.sin(Math.PI * (t - J) / (te - J)); w *= 1 + p.convex * sn * sn; }
+        for (const l of ALL) if (stOff[l]) out[l][i] += stOff[l] * w;
+        for (const l in p.coved) { const x = t - J; if (x > 0) out[l][i] += p.coved[l] * Math.exp(-x / 0.09) * smooth(x / 0.01); }
+      }
+    }
+    if (rh.fAmp > 0) {
+      const W = { V1: 1, II: 0.6, III: 0.6, aVF: 0.6, V4R: 0.8 }, f = [U(r, [5, 7.5]), U(r, [4, 6]), U(r, [7, 9])], ph = [r(), r(), r()].map(x => x * 6.283);
+      for (let i = 0; i < n; i++) {
+        const t = i / fs, mod = 0.75 + 0.25 * Math.sin(6.283 * 0.4 * t + ph[0]);
+        const v = rh.fAmp * mod * (0.6 * Math.sin(6.283 * f[0] * t + ph[0]) + 0.3 * Math.sin(6.283 * f[1] * t + ph[1]) + 0.1 * Math.sin(6.283 * f[2] * t + ph[2]));
+        for (const l of ALL) out[l][i] += v * (W[l] ?? 0.35);
+      }
+    }
+    return out;
+  }
+
+  function addNoise(out, level, r, fs) {
+    if (!(level > 0)) return;
+    const n = out.II.length, wf = U(r, [0.15, 0.35]), wph = r() * 6.283, gauss = () => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(6.283 * r());
+    for (const l of ALL) {
+      const x = out[l], wa = 0.15 * level * U(r, [0.5, 1]), lp = r() * 6.283; let e = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / fs; e = 0.6 * e + 0.4 * gauss();
+        x[i] += wa * Math.sin(6.283 * wf * t + wph + lp * 0.3) + 0.025 * level * e + 0.008 * level * Math.sin(6.283 * 50 * t);
+      }
+    }
+  }
+
+  /* generate({conditions:[id|{id,stage,variant}], seed, dur, morph(0..1), noise(0..1), normalMorph, beats, segs}) */
+  function generate(o) {
+    o = o || {};
+    const seed = o.seed == null ? 1 : o.seed, dur = o.dur || 10, t = o.morph == null ? 1 : o.morph, fs = FS;
+    const p = sampleNormal(rng(seed));
+    const rh = { atrial: { type: 'sinus', rate: p.rate }, av: { mode: 'normal', pr: p.pr }, fAmp: 0 };
+    let rhythmSet = false;
+    const conds = (o.conditions || []).map(c => typeof c === 'string' ? { id: c } : c);
+    for (const c of conds) {
+      const pre = PRESETS[c.id];
+      if (!pre) throw new Error('Unknown preset ' + c.id);
+      const r = rng(seed * 31 + hash(c.id));
+      if (applyRhythm(rh, pre.rhythm, r, t, o.normalMorph ? null : p)) rhythmSet = true;
+      if (!o.normalMorph) {
+        applyMorph(p, pre.morph, r, t);
+        const st = c.stage || pre.defaultStage;
+        if (pre.stages && st) applyMorph(p, pre.stages[st], r, t);
+        if (c.variant && pre.variants) applyMorph(p, pre.variants[c.variant], r, t);
+      }
+    }
+    if (o.normalMorph) rh.fAmp = 0;
+    if (rh.av.mode === 'normal') rh.av.pr = p.pr + p.prAdd;
+    if (!rhythmSet && rh.atrial.type === 'sinus') rh.atrial.rate = p.rate;
+    const sch = o.beats ? { beats: o.beats, segs: o.segs || [] } : schedule(rh, rng(seed * 7 + 3), dur);
+    const leads = synth(p, sch.beats, rh, dur, fs, rng(seed * 13 + 5));
+    if (o.noise) addNoise(leads, o.noise, rng(seed * 17 + 11), fs);
+    return { fs, dur, leads, beats: sch.beats, ladder: { rows: ['SA', 'A', 'AV', 'V'], segs: sch.segs }, params: p, rhythm: rh, conditions: conds, seed };
+  }
+
+  const api = { FS, LEADS12, EXTRA, ALL, LV, proj, rng, generate, registerPresets, PRESETS, schedule };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGEngine = api;
+})(typeof self !== 'undefined' ? self : this);
+
+;
+/* Measurements from the generated signal. Beat marks (ecg.beats[].q) only anchor the search
+   window, like a QRS detector; every fiducial is located on the waveform itself. */
+(function (root) {
+  'use strict';
+  const L12 = ['I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
+  const TH = { qtcM: 440, qtcF: 460, steMm: 1, steV23Mm: 2, cornellM: 24, cornellF: 20, cornellLitM: 28, sokolow: 35, prLo: 120, prHi: 200, qrsWide: 120, slope: 0.05, pEnv: 0.05 };
+  const med = a => { const s = a.filter(x => x != null && isFinite(x)).sort((x, y) => x - y); return s.length ? s[s.length >> 1] : null; };
+  const mean = a => a.reduce((s, x) => s + x, 0) / (a.length || 1);
+  const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) * (x - m)))); };
+
+  function measure(ecg, o) {
+    o = o || {};
+    const fs = ecg.fs, L = ecg.leads, n = L.II.length, I = t => Math.max(0, Math.min(n - 1, Math.round(t * fs)));
+    const sp = new Float32Array(n);
+    for (const l of L12) { const x = L[l]; for (let i = 1; i < n - 1; i++) sp[i] += Math.abs(x[i + 1] - x[i - 1]) * fs / 2; }
+    { const h = 5, f = new Float32Array(n); for (let i = 0; i < n; i++) { let m = 0; for (let j = Math.max(0, i - h); j <= Math.min(n - 1, i + h); j++) if (sp[j] > m) m = sp[j]; f[i] = m; } sp.set(f); }
+    const qb = ecg.beats.filter(b => b.q != null).sort((a, b) => a.q - b.q);
+    const leadsAll = Object.keys(L);
+    // ---- pass 1: QRS onset/offset from the 12-lead spatial slope (max-filtered to bridge the slope null at the R peak)
+    const out = qb.map((b, k) => {
+      const a = I(b.q), nextQ = k + 1 < qb.length ? I(qb[k + 1].q) : n - 1;
+      let pk = 0, pi = a;
+      for (let i = Math.max(1, a - I(0.03)); i <= Math.min(n - 2, a + I(0.12)); i++) if (sp[i] > pk) { pk = sp[i]; pi = i; }
+      const thr = TH.slope * pk;
+      let on = pi; while (on > 1 && sp[on - 1] > thr) on--;
+      let off = pi, quiet = 0;
+      for (let i = pi; i < Math.min(nextQ, pi + I(0.4)); i++) { if (sp[i] < thr) { if (++quiet >= 3) { off = i - 3; break; } } else { quiet = 0; off = i; } }
+      on = Math.min(pi, on + 5); off = Math.max(pi, off - 5);
+      return { t: b.q, conducted: b.conducted, aberrant: !!b.aberrant, on: on / fs, off: off / fs, qrs: (off - on) / fs * 1000, i0: on, i1: off, nextQ, complete: a > I(0.05) && off + I(0.45) < n };
+    });
+    // ---- pass 2: P waves. Subtract a median QRST template (aligned on QRS onset, cut at its own T end) of the
+    // previous beat, then search the residual in all 12 leads. This finds P waves buried in the preceding T.
+    const tl = I(0.75), tmpl = {}, src = out.filter(b => b.i0 + tl < n && !b.aberrant);
+    for (const l of L12) { const x = L[l], t = new Float32Array(tl); for (let j = 0; j < tl; j++) t[j] = src.length ? med(src.map(b => x[b.i0 + j])) : 0; tmpl[l] = t; }
+    let tCut = tl;
+    if (src.length) {
+      const j1 = Math.round(med(src.map(b => b.i1 - b.i0))) + I(0.04);
+      let best = null;
+      for (const l of ['II', 'V2', 'V3', 'V5']) { const t = tmpl[l], b0 = t[0]; let T = 0, ti = j1; for (let j = j1; j < tl; j++) if (Math.abs(t[j] - b0) > Math.abs(T)) { T = t[j] - b0; ti = j; } if (!best || Math.abs(T) > Math.abs(best.T)) best = { l, T, ti, b0 }; }
+      const t = tmpl[best.l]; let te = best.ti; while (te < tl - 1 && Math.abs(t[te] - best.b0) > 0.03 * Math.abs(best.T) && Math.abs(t[te + 1] - best.b0) <= Math.abs(t[te] - best.b0) + 1e-4) te++;
+      tCut = Math.min(tl, te + I(0.02));
+    }
+    function findP(bm, prev, ws, subtract) {
+      const we = bm.i0 - I(0.015);
+      if (we - ws < I(0.05)) return null;
+      const res = {};
+      for (const l of L12) {
+        const x = L[l], r = new Float32Array(we - ws + 1);
+        for (let i = ws; i <= we; i++) { const j = subtract && prev ? i - prev.i0 : -1; r[i - ws] = x[i] - (j >= 0 && j < tCut ? tmpl[l][j] - tmpl[l][0] : 0); }
+        const b0 = med(Array.from(r)); for (let i = 0; i < r.length; i++) r[i] -= b0;
+        res[l] = r;
+      }
+      const e = new Float32Array(we - ws + 1);
+      for (let i = 0; i < e.length; i++) { let s = 0; for (const l of L12) s += res[l][i] * res[l][i]; e[i] = Math.sqrt(s); }
+      let peaks = [];
+      for (let i = 2; i < e.length - 2; i++) if (e[i] >= TH.pEnv && e[i] >= e[i - 1] && e[i] > e[i + 1] && e[i] >= e[i - 2] && e[i] >= e[i + 2]) peaks.push(i);
+      if (!peaks.length) return null;
+      const top = Math.max(...peaks.map(i => e[i]));
+      peaks = peaks.filter(i => e[i] >= 0.5 * top);
+      // a P wave is two overlapping humps (RA, LA): merge peaks closer than 60 ms, take the latest group
+      const pkI = peaks[peaks.length - 1];
+      let g0 = pkI; for (let j = peaks.length - 2; j >= 0 && pkI - peaks[j] < I(0.06); j--) g0 = peaks[j];
+      let po = g0; while (po > 0 && e[po] > 0.1 * e[g0]) po--;
+      if (po === 0) return null;
+      let pa = 0; for (let i = po; i <= pkI; i++) pa = Math.max(pa, res.II[i]);
+      return { pOn: (ws + po) / fs, pr: (bm.i0 - ws - po) / fs * 1000, pAmp: pa };
+    }
+    // ---- pass 3: per-lead amplitudes, ST, T (baseline = PR segment just before QRS onset)
+    for (let k = 0; k < out.length; k++) {
+      const bm = out[k], on = bm.i0, off = bm.i1, nextQ = bm.nextQ, bl0 = Math.max(0, on - I(0.012));
+      bm.lead = {};
+      for (const l of leadsAll) {
+        const x = L[l], bl = x[bl0];
+        let R = 0, S = 0, ri = on;
+        for (let i = on; i <= off; i++) { const v = x[i] - bl; if (v > R) { R = v; ri = i; } if (v < S) S = v; }
+        let Q = 0, qi = on; for (let i = on; i < ri; i++) if (x[i] - bl < Q) { Q = x[i] - bl; qi = i; }
+        let qDur = 0;
+        if (R <= 0.03 && S < -0.1) { Q = S; let i = on; while (i <= off && x[i] - bl <= 0.03) i++; qDur = (i - on) / fs * 1000; } // QS complex
+        else if (Q < -0.03) { let a = qi, b = qi; while (a > on && x[a - 1] - bl < 0) a--; while (b < ri && x[b] - bl < 0) b++; qDur = (b - a) / fs * 1000; }
+        let si = on; for (let i = on; i <= off; i++) if (x[i] - bl <= S) { si = i; break; }
+        let r0 = 0; for (let i = on; i < si; i++) r0 = Math.max(r0, x[i] - bl);
+        let net = 0; for (let i = on; i <= off; i++) net += x[i] - bl;
+        const st = x[Math.min(n - 1, off + I(0.02))] - bl;
+        const tw0 = off + I(0.04), tw1 = Math.min(nextQ - I(0.05), off + I(0.6));
+        let T = 0, ti = tw0;
+        for (let i = tw0; i <= tw1; i++) { const v = x[i] - bl; if (Math.abs(v) > Math.abs(T)) { T = v; ti = i; } }
+        let te = ti; while (te < tw1 && Math.abs(x[te] - bl) > 0.05 * Math.abs(T) && Math.abs(x[te + 1] - bl) <= Math.abs(x[te] - bl) + 1e-4) te++;
+        let h0 = ti, h1 = ti; while (h0 > tw0 && Math.abs(x[h0] - bl) > 0.5 * Math.abs(T)) h0--; while (h1 < tw1 && Math.abs(x[h1] - bl) > 0.5 * Math.abs(T)) h1++;
+        bm.lead[l] = { R, S, Q, qDur, r0, net: net / fs * 1000, st, T, tEnd: te / fs, tFwhm: (h1 - h0) / fs * 1000, rPeakTime: (ri - on) / fs * 1000 };
+      }
+      bm.tEnd = ['II', 'V2', 'V3', 'V5'].map(l => bm.lead[l]).sort((a, b) => Math.abs(b.T) - Math.abs(a.T))[0].tEnd;
+      bm.qt = (bm.tEnd - bm.on) * 1000;
+    }
+    // ---- P search.
+    // Stage 1: isolated P waves in the quiet window after the previous T.
+    // Stage 2 (P buried in T): learn a 12-lead P template from the isolated ones and the P–P cadence, predict where
+    // every P must fall, build a P-free QRST template, subtract it, and refine each predicted P by multi-lead cross-correlation.
+    const iso = [];
+    for (let k = 0; k < out.length; k++) {
+      const bm = out[k], prev = out[k - 1];
+      const p = prev ? findP(bm, prev, I(prev.tEnd) + I(0.01), false) : findP(bm, null, Math.max(0, bm.i0 - I(0.5)), false);
+      if (p) { Object.assign(bm, p); iso.push(p.pOn); }
+    }
+    const missing = out.filter((b, k) => b.pr == null && k > 0);
+    if (missing.length && iso.length >= 2) {
+      const pw = I(0.18), pre = I(0.02), PT = {};
+      for (const l of L12) { const t = new Float32Array(pw); for (let j = 0; j < pw; j++) t[j] = med(iso.map(o => { const i0 = I(o) - pre; return L[l][i0 + j] - L[l][i0]; })) || 0; PT[l] = t; }
+      let pn = 0; for (const l of L12) for (let j = 0; j < pw; j++) pn += PT[l][j] * PT[l][j];
+      const ts = iso.slice().sort((a, b) => a - b), d = []; for (let i = 1; i < ts.length; i++) d.push(ts[i] - ts[i - 1]);
+      const d0 = Math.min(...d), PP = med(d.map(x => x / Math.max(1, Math.round(x / d0))));
+      const t0 = med(ts.map(x => x - Math.round((x - ts[0]) / PP) * PP));
+      const pred = []; for (let t = t0 - Math.floor(t0 / PP) * PP; t < n / fs; t += PP) pred.push(t);
+      const pRef = t => { const i = I(t) - pre; return i; };
+      // P-free QRST template: median over beats of (signal − P templates at the predicted positions)
+      const clean = {};
+      for (const l of L12) { const c = Float32Array.from(L[l]); for (const t of pred) { const i0 = pRef(t); for (let j = 0; j < pw; j++) if (i0 + j >= 0 && i0 + j < n) c[i0 + j] -= PT[l][j]; } clean[l] = c; }
+      const T2 = {}; for (const l of L12) { const t = new Float32Array(tl); for (let j = 0; j < tl; j++) t[j] = src.length ? med(src.map(b => clean[l][b.i0 + j])) : 0; T2[l] = t; }
+      for (const bm of missing) {
+        const k = out.indexOf(bm), prev = out[k - 1];
+        const cand = pred.filter(t => t < bm.on - 0.04 && t > bm.on - 0.65 && t > prev.on).pop();
+        if (cand == null) continue;
+        let best = null;
+        for (let lag = -I(0.06); lag <= I(0.06); lag++) {
+          const i0 = pRef(cand) + lag; if (i0 < 0 || i0 + pw >= n) continue;
+          let xy = 0, xx = 0;
+          for (const l of L12) {
+            const x = L[l], tp = T2[l]; let m0 = 0; const r = new Float32Array(pw);
+            for (let j = 0; j < pw; j++) { const jj = i0 + j - prev.i0; r[j] = x[i0 + j] - (jj >= 0 && jj < tl ? tp[jj] - tp[0] + x[prev.i0] : x[i0]); m0 += r[j]; }
+            const r0 = r[0]; for (let j = 0; j < pw; j++) { const v = r[j] - r0; xy += v * PT[l][j]; xx += v * v; }
+          }
+          const c = xy / Math.sqrt(xx * pn + 1e-12);
+          if (!best || c > best.c) best = { c, i0, amp: xy / pn };
+        }
+        if (best && best.c > 0.8 && best.amp > 0.4 && best.amp < 2.5) {
+          // onset: where the scaled template first exceeds 10% of its own envelope peak
+          let pk = 0; const env = j => { let s = 0; for (const l of L12) s += PT[l][j] * PT[l][j]; return Math.sqrt(s); };
+          for (let j = 0; j < pw; j++) pk = Math.max(pk, env(j));
+          let j = 0; while (j < pw && env(j) < 0.1 * pk) j++;
+          bm.pOn = (best.i0 + j) / fs; bm.pr = (bm.i0 - best.i0 - j) / fs * 1000; bm.pAmp = best.amp * Math.max(...PT.II); bm.pBuried = true;
+        }
+      }
+    }
+    for (let k = 1; k < out.length; k++) { const bm = out[k]; if (bm.pr == null) { const p = findP(bm, out[k - 1], out[k - 1].i1 + I(0.06), true); if (p) Object.assign(bm, p, { pBuried: true }); } }
+    const rr = []; for (let k = 1; k < out.length; k++) rr.push((out[k].on - out[k - 1].on) * 1000);
+    const use = out.filter(b => b.complete && b.conducted !== false && !b.aberrant);
+    const mRR = rr.length ? mean(rr) : null, hr = mRR ? 60000 / mRR : null;
+    const leads = {};
+    for (const l of leadsAll) {
+      leads[l] = {};
+      for (const f of ['r0', 'R', 'S', 'Q', 'qDur', 'net', 'st', 'T', 'tFwhm', 'rPeakTime']) leads[l][f] = med(use.map(b => b.lead[l][f]));
+    }
+    const mm = v => v * 10;
+    const qrs = med(use.map(b => b.qrs)), qt = med(use.map(b => b.qt));
+    const rrS = mRR ? mRR / 1000 : 1;
+    const qtc = qt / Math.sqrt(rrS), qtcF = qt / Math.cbrt(rrS);
+    const axis = Math.round(Math.atan2(leads.aVF.net / (Math.sqrt(3) / 2), leads.I.net) * 180 / Math.PI);
+    const prs = out.filter(b => b.pr != null).map(b => b.pr);
+    const pFrac = out.length ? prs.length / out.length : 0;
+    const sokolow = mm(Math.abs(leads.V1.S) + Math.max(leads.V5.R, leads.V6.R));
+    const cornell = mm(leads.aVL.R + Math.abs(leads.V3.S));
+    const sex = o.sex === 'F' ? 'F' : 'M';
+    const stMm = {}; for (const l of Object.keys(L)) stMm[l] = +(mm(leads[l].st)).toFixed(2);
+    return {
+      beats: out, rr, hr, rrCV: rr.length > 1 ? sd(rr) / mean(rr) : 0,
+      pr: med(prs), pWaves: { fraction: pFrac, prSD: prs.length > 1 ? sd(prs) : 0, present: pFrac >= 0.8 && (prs.length < 2 || sd(prs) < 25) },
+      qrs, qt, qtc, qtcF, axis, leads, stMm, sokolow, cornell,
+      flags: {
+        qtcLong: qtc > (sex === 'F' ? TH.qtcF : TH.qtcM), wideQrs: qrs >= TH.qrsWide,
+        lvhSokolow: sokolow > TH.sokolow, lvhCornell: cornell > (sex === 'F' ? TH.cornellF : TH.cornellM),
+        ste: steCriteria(stMm)
+      }, sex
+    };
+  }
+
+  // Contiguous groups (Cabrera order for limb leads, -aVR omitted)
+  const GROUPS = [['aVL', 'I', 'II', 'aVF', 'III'], ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'], ['V7', 'V8', 'V9']];
+  function steCriteria(stMm) {
+    const thr = l => (l === 'V2' || l === 'V3') ? TH.steV23Mm : TH.steMm;
+    const elevated = Object.keys(stMm).filter(l => stMm[l] >= thr(l));
+    const depressed = Object.keys(stMm).filter(l => stMm[l] <= -0.5);
+    let met = false; const pairs = [];
+    for (const g of GROUPS) for (let i = 0; i + 1 < g.length; i++) if (elevated.includes(g[i]) && elevated.includes(g[i + 1])) { met = true; pairs.push(g[i] + '+' + g[i + 1]); }
+    return { met, elevated, depressed, pairs };
+  }
+
+  const api = { measure, steCriteria, TH, GROUPS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGMeasure = api;
+})(typeof self !== 'undefined' ? self : this);
+
+;
+/* Paper geometry + canvas drawing (pure: takes a 2D context, no DOM lookups). 25 mm/s, 10 mm/mV. */
+(function (root) {
+  'use strict';
+  const SPEED = 25, GAIN = 10, MARGIN = 9; // mm (left margin holds the 1 mV calibration pulse)
+  const ROW = 30, LADDER = 20, COLW = 62.5;
+  const geom = mmPx => ({ mmPx, tToX: t => t * SPEED * mmPx, vToY: v => -v * GAIN * mmPx, xToT: x => x / (SPEED * mmPx) });
+  const caliper = (x1, x2, mmPx) => { const mm = Math.abs(x2 - x1) / mmPx, ms = mm / SPEED * 1000; return { mm, ms, bpm: ms > 0 ? 60000 / ms : 0 }; };
+  const snap = (x, dpr) => Math.round(x * dpr) / dpr; // pointer positions land on device pixels
+  const GRID12 = [['I', 'aVR', 'V1', 'V4'], ['II', 'aVL', 'V2', 'V5'], ['III', 'aVF', 'V3', 'V6']];
+  // Layout in mm: 3×4 + rhythm strip + ladder. Returns cells {lead,x,y(baseline),w,t0,t1}
+  function layout() {
+    const cells = [];
+    GRID12.forEach((row, r) => row.forEach((lead, c) => cells.push({ lead, x: MARGIN + c * COLW, y: r * ROW + ROW * 0.55, top: r * ROW, h: ROW, w: COLW, t0: c * 2.5, t1: (c + 1) * 2.5 })));
+    cells.push({ lead: 'II', rhythm: true, x: MARGIN, y: 3 * ROW + ROW * 0.55, top: 3 * ROW, h: ROW, w: 4 * COLW, t0: 0, t1: 10 });
+    return { cells, width: MARGIN + 4 * COLW + 2, gridHeight: 4 * ROW, ladderTop: 4 * ROW, height: 4 * ROW + LADDER };
+  }
+  function layoutExtra(leads) {
+    return { cells: leads.map((lead, i) => ({ lead, x: MARGIN + i * COLW, y: ROW * 0.55, top: 0, h: ROW, w: COLW, t0: 0, t1: 2.5 })), width: MARGIN + 4 * COLW + 2, gridHeight: ROW, height: ROW };
+  }
+  function drawGrid(ctx, wmm, hmm, mmPx, th) {
+    ctx.fillStyle = th.paper; ctx.fillRect(0, 0, wmm * mmPx, hmm * mmPx);
+    for (const big of [false, true]) {
+      ctx.beginPath(); ctx.strokeStyle = big ? th.gridBig : th.gridSmall; ctx.lineWidth = big ? 1 : 0.5;
+      for (let x = 0; x <= wmm; x++) if ((x % 5 === 0) === big) { const X = Math.round(x * mmPx) + 0.5; ctx.moveTo(X, 0); ctx.lineTo(X, hmm * mmPx); }
+      for (let y = 0; y <= hmm; y++) if ((y % 5 === 0) === big) { const Y = Math.round(y * mmPx) + 0.5; ctx.moveTo(0, Y); ctx.lineTo(wmm * mmPx, Y); }
+      ctx.stroke();
+    }
+  }
+  // 1 mV × 200 ms calibration pulse with its baseline at (xmm, ymm)
+  function drawCal(ctx, xmm, ymm, mmPx, color) {
+    const g = geom(mmPx), x0 = xmm * mmPx, y0 = ymm * mmPx, w = g.tToX(0.2), h = g.vToY(1);
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+    ctx.moveTo(x0 - 1.5 * mmPx, y0); ctx.lineTo(x0, y0); ctx.lineTo(x0, y0 + h); ctx.lineTo(x0 + w, y0 + h); ctx.lineTo(x0 + w, y0); ctx.lineTo(x0 + w + 1.5 * mmPx, y0);
+    ctx.stroke();
+    return { w, h };
+  }
+  function drawTrace(ctx, x, fs, cell, mmPx, style) {
+    const g = geom(mmPx), i0 = Math.round(cell.t0 * fs), i1 = Math.min(x.length - 1, Math.round(cell.t1 * fs));
+    ctx.beginPath(); ctx.strokeStyle = style.color; ctx.lineWidth = style.width || 1.3; ctx.setLineDash(style.dash || []);
+    for (let i = i0; i <= i1; i++) {
+      const X = cell.x * mmPx + g.tToX(i / fs - cell.t0), Y = cell.y * mmPx + g.vToY(x[i]);
+      i === i0 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  // Lewis ladder: rows SA/A/AV/V, one row = LADDER/4 mm, x aligned with the rhythm strip
+  function drawLadder(ctx, lad, topmm, xmm, mmPx, th) {
+    const rh = LADDER / 4, g = geom(mmPx), X = t => (xmm * mmPx) + g.tToX(t);
+    ctx.fillStyle = th.ladderBg; ctx.fillRect(0, topmm * mmPx, (xmm + 4 * COLW + 2) * mmPx, LADDER * mmPx);
+    ctx.font = `${Math.max(9, 2.6 * mmPx)}px system-ui, sans-serif`; ctx.textBaseline = 'middle';
+    lad.rows.forEach((r, i) => {
+      const y = (topmm + i * rh) * mmPx;
+      ctx.strokeStyle = th.ladderLine; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(xmm * mmPx, y); ctx.lineTo(X(10), y); ctx.stroke();
+      ctx.fillStyle = th.ink; ctx.fillText(r, 1 * mmPx, y + rh * mmPx / 2);
+    });
+    const rowY = r => (topmm + lad.rows.indexOf(r) * rh) * mmPx;
+    for (const s of lad.segs) {
+      const y0 = rowY(s.row), y1 = y0 + rh * mmPx;
+      ctx.strokeStyle = s.blocked ? th.danger : th.ink; ctx.lineWidth = s.chaos || s.small ? 0.8 : 1.4; ctx.beginPath();
+      if (s.row === 'SA') { ctx.arc(X(s.t0), y0 + rh * mmPx / 2, 1.6, 0, 6.3); ctx.fillStyle = th.ink; ctx.fill(); continue; }
+      if (s.chaos) { ctx.moveTo(X(s.t0), y0 + rh * mmPx * 0.2); ctx.lineTo(X(s.t1), y1 - rh * mmPx * 0.2); ctx.stroke(); continue; }
+      const yb = s.blocked ? y0 + rh * mmPx * 0.55 : y1;
+      ctx.moveTo(X(s.t0), y0); ctx.lineTo(X(s.t1), yb); ctx.stroke();
+      if (s.blocked) { const h = s.small ? 0.8 : 2.2; ctx.lineWidth = s.small ? 2 : 3; ctx.beginPath(); ctx.moveTo(X(s.t1) - h * mmPx, yb); ctx.lineTo(X(s.t1) + h * mmPx, yb); ctx.stroke(); }
+    }
+  }
+  const api = { SPEED, GAIN, MARGIN, ROW, LADDER, COLW, GRID12, geom, caliper, snap, layout, layoutExtra, drawGrid, drawCal, drawTrace, drawLadder };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGPaper = api;
+})(typeof self !== 'undefined' ? self : this);
+
+;
+/* Atlas UI. Globals: ECGEngine, ECGMeasure, ECGPaper, ECG_DATA {conditions:[], index:{id:{en,he}}} */
+(function () {
+  'use strict';
+  const E = ECGEngine, M = ECGMeasure, P = ECGPaper, D = ECG_DATA;
+  E.registerPresets(D.conditions);
+  const COND = {}; D.conditions.forEach(c => { COND[c.id] = c; });
+  const ORDER = D.conditions.map(c => c.id);
+  const STEPS = [['rate', 'Rate', 'afterRate'], ['rhythm', 'Rhythm', 'afterRhythm'], ['pPr', 'P wave & PR', 'afterPPr'], ['qrs', 'QRS', 'afterQrs'], ['axis', 'Axis', 'afterAxis'], ['stT', 'ST & T', 'afterStT']];
+  const LEADNAMES = E.ALL.slice().sort((a, b) => b.length - a.length);
+  const $ = (s, el) => (el || document).querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const store = { get(k, d) { try { const v = localStorage.getItem('ecg.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('ecg.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } } };
+
+  const S = { id: ORDER[0], seed: 1, stage: null, variant: null, morph: 1, noise: 0, spotlight: true, overlay: false, blind: false,
+    tool: null, lock: false, cal: null, ruler: null, lang: store.get('lang', 'en'), sex: 'M', revealed: {}, pred: {}, cur: -1,
+    axisPred: null, blindGuess: null, lecturer: false, flip: {} };
+  let ecg, clean, normal, meas, mmPx = 4, dpr = 1;
+  const T = t => (S.lang === 'he' && t && t.he) ? `<span class="he" lang="he" dir="rtl">${esc(t.he)}</span>` : esc(t && (t.en || t.text || t));
+  const name = id => (COND[id] && COND[id].names.en) || (D.index[id] && D.index[id].en) || id;
+
+  // ---------- routing: #atlas-<id>[-<variant|stage>] | #quiz ----------
+  function parseHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h === 'quiz') return { mode: 'quiz' };
+    const m = h.match(/^atlas[-/]([a-z0-9_]+)(?:[-?](?:view=)?([a-z0-9_]+))?/i);
+    return m && COND[m[1]] ? { mode: 'atlas', id: m[1], sub: m[2] } : { mode: 'atlas' };
+  }
+  function setHash() { const sub = S.variant || (S.stage && S.stage !== (COND[S.id].preset.defaultStage) ? S.stage : ''); const h = '#atlas-' + S.id + (sub ? '-' + sub : ''); if (location.hash !== h) history.replaceState(null, '', h); }
+  function route() {
+    const r = parseHash();
+    $('#atlasView').hidden = r.mode !== 'atlas'; $('#quizView').hidden = r.mode !== 'quiz';
+    document.querySelectorAll('nav.modes .btn').forEach(b => b.classList.toggle('on', b.dataset.mode === r.mode));
+    if (r.mode !== 'atlas') return;
+    if (r.id && r.id !== S.id) selectCond(r.id, true);
+    if (r.sub) { const pre = COND[S.id].preset; if (pre.stages && pre.stages[r.sub]) S.stage = r.sub; else if (pre.variants && pre.variants[r.sub]) S.variant = r.sub; }
+    renderAll();
+  }
+
+  function selectCond(id, noHash) {
+    S.id = id; S.stage = COND[id].preset.defaultStage || null; S.variant = null; S.morph = 1; S.revealed = {}; S.pred = {}; S.cur = -1; S.axisPred = null; S.blindGuess = null; S.lecturer = false;
+    if (!noHash) setHash();
+  }
+
+  // ---------- generation ----------
+  function gen() {
+    const c = { id: S.id, stage: S.stage || undefined, variant: S.variant || undefined };
+    const o = { seed: S.seed, conditions: [c], morph: S.morph };
+    clean = E.generate(o);
+    ecg = S.noise ? E.generate(Object.assign({ noise: S.noise }, o)) : clean;
+    normal = E.generate({ seed: S.seed, conditions: [c], morph: S.morph, normalMorph: true, beats: clean.beats, segs: clean.ladder.segs });
+    meas = M.measure(clean, { sex: S.sex });
+  }
+
+  // ---------- drawing ----------
+  function theme() { const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+    return { paper: v('--paper'), gridSmall: v('--grid-s'), gridBig: v('--grid-b'), trace: v('--trace'), ink: v('--ink'), danger: v('--danger'), recip: v('--recip'), inspect: v('--inspect'), normal: v('--normal'), ladderBg: v('--ladder-bg'), ladderLine: v('--ladder-line'), muted: v('--muted') }; }
+  function leadsOf(list) { const out = new Set(); (list || []).forEach(s => { let str = ' ' + s + ' '; if (/rhythm/i.test(s)) out.add('II*'); for (const l of LEADNAMES) { const re = new RegExp('(^|[^A-Za-z0-9])' + l + '(?![A-Za-z0-9])'); if (re.test(str)) { out.add(l); str = str.replace(re, '$1'); } } }); return out; }
+  function roles() {
+    const c = COND[S.id], r = { aff: new Set(), rec: new Set(), ins: new Set() };
+    if (S.spotlight && !(S.blind && !S.blindGuess)) { (c.leads.affected || []).forEach(l => r.aff.add(l)); (c.leads.reciprocal || []).forEach(l => r.rec.add(l)); }
+    if (S.cur >= 0) r.ins = leadsOf(c.checklist[STEPS[S.cur][0]].leads);
+    return r;
+  }
+  function sizeCanvas(cv, wmm, hmm) { cv.style.width = (wmm * mmPx) + 'px'; cv.style.height = (hmm * mmPx) + 'px'; cv.width = Math.round(wmm * mmPx * dpr); cv.height = Math.round(hmm * mmPx * dpr); const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return ctx; }
+  function drawSheet(cv, lay, src, th, rl, withLadder) {
+    const ctx = sizeCanvas(cv, lay.width, lay.height);
+    P.drawGrid(ctx, lay.width, lay.gridHeight, mmPx, th);
+    ctx.font = `600 ${Math.max(10, 3 * mmPx)}px system-ui, sans-serif`; ctx.textBaseline = 'top';
+    const anyRole = rl.aff.size + rl.rec.size + rl.ins.size > 0;
+    for (const cell of lay.cells) {
+      const key = cell.rhythm ? 'II*' : cell.lead;
+      const role = rl.ins.has(key) || (cell.rhythm && rl.ins.has('II*')) ? 'ins' : rl.aff.has(cell.lead) && !cell.rhythm ? 'aff' : rl.rec.has(cell.lead) && !cell.rhythm ? 'rec' : null;
+      if (cell.x === P.MARGIN) P.drawCal(ctx, 2, cell.y, mmPx, th.trace);
+      ctx.globalAlpha = (S.spotlight && anyRole && !role) ? 0.25 : 1;
+      if (S.overlay && normal) P.drawTrace(ctx, normal.leads[cell.lead], normal.fs, cell, mmPx, { color: th.normal, dash: [5, 4], width: 1.2 });
+      P.drawTrace(ctx, src.leads[cell.lead], src.fs, cell, mmPx, { color: th.trace });
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = th.ink; ctx.fillText(cell.rhythm ? 'II  rhythm strip · 10 s' : cell.lead, (cell.x + 1) * mmPx, (cell.top + 1) * mmPx);
+      if (role) {
+        const col = { aff: th.danger, rec: th.recip, ins: th.inspect }[role], tag = { aff: '▲ affected', rec: '▼ reciprocal', ins: '◎ inspect' }[role];
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.strokeRect(cell.x * mmPx + 1, cell.top * mmPx + 1, cell.w * mmPx - 2, cell.h * mmPx - 2);
+        ctx.fillStyle = col; ctx.font = `600 ${Math.max(9, 2.6 * mmPx)}px system-ui, sans-serif`; ctx.fillText(tag, (cell.x + 1) * mmPx, (cell.top + cell.h - 4) * mmPx);
+        ctx.font = `600 ${Math.max(10, 3 * mmPx)}px system-ui, sans-serif`;
+      }
+    }
+    if (withLadder) P.drawLadder(ctx, src.ladder, lay.ladderTop, P.MARGIN, mmPx, th);
+  }
+  function drawAll() {
+    const wrap = $('#paperwrap'), lay = P.layout();
+    dpr = window.devicePixelRatio || 1;
+    mmPx = Math.max(2.4, Math.min(5, (wrap.clientWidth - 2) / lay.width));
+    const th = theme(), rl = roles();
+    drawSheet($('#ecg'), lay, ecg, th, rl, true);
+    drawSheet($('#extra'), P.layoutExtra(E.EXTRA), ecg, th, rl, false);
+    drawOverlay();
+  }
+  function drawOverlay() {
+    const lay = P.layout(), cv = $('#ov'), ctx = sizeCanvas(cv, lay.width, lay.height), th = theme();
+    cv.classList.toggle('active', !!S.tool);
+    let txt = '';
+    if (S.tool === 'cal' && S.cal) {
+      const { x1, x2 } = S.cal, r = P.caliper(x1, x2, mmPx);
+      ctx.strokeStyle = th.accent || th.inspect; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (const x of [x1, x2]) { ctx.moveTo(x, 0); ctx.lineTo(x, lay.gridHeight * mmPx); }
+      const y = (S.cal.y || 20); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+      txt = `Calipers: ${r.ms.toFixed(0)} ms · ${r.mm.toFixed(1)} mm (${(r.mm).toFixed(1)} small boxes) · ${r.bpm ? r.bpm.toFixed(0) : '–'} bpm${S.lock ? ' · width locked (drag to slide)' : ''}`;
+    } else if (S.tool === 'cal') txt = 'Calipers: drag across the tracing. L locks the width so you can slide it beat to beat.';
+    if (S.tool === 'ruler') {
+      if (S.ruler != null) {
+        ctx.strokeStyle = th.inspect; ctx.fillStyle = th.inspect; ctx.lineWidth = 1.5; ctx.font = `600 ${Math.max(10, 2.8 * mmPx)}px system-ui`; ctx.textBaseline = 'bottom';
+        const y = S.rulerY || 20;
+        [0, 300, 150, 100, 75, 60, 50, 43, 37].forEach((bpm, k) => { const x = S.ruler + k * 5 * mmPx; ctx.beginPath(); ctx.moveTo(x, y - 6); ctx.lineTo(x, y + 6); ctx.stroke(); if (k) ctx.fillText(String(bpm), x - 6, y - 7); });
+        ctx.beginPath(); ctx.moveTo(S.ruler, y); ctx.lineTo(S.ruler + 40 * mmPx, y); ctx.stroke();
+        txt = 'Rate ruler: 300 / big boxes. Read the tick where the next R lands.';
+      } else txt = 'Rate ruler: click on an R wave that sits on a thick line.';
+    }
+    $('#readout').textContent = txt;
+  }
+
+  // ---------- calipers / ruler pointer events ----------
+  function bindPointer() {
+    const cv = $('#ov'); let drag = null;
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: P.snap(e.clientX - r.left, dpr), y: e.clientY - r.top }; };
+    cv.addEventListener('pointerdown', e => {
+      const p = pos(e); cv.setPointerCapture(e.pointerId);
+      if (S.tool === 'ruler') { S.ruler = p.x; S.rulerY = p.y; drawOverlay(); return; }
+      if (S.tool !== 'cal') return;
+      if (S.lock && S.cal) drag = { mode: 'slide', dx: p.x - S.cal.x1 }; else { S.cal = { x1: p.x, x2: p.x, y: p.y }; drag = { mode: 'new' }; }
+      drawOverlay();
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!drag) return; const p = pos(e);
+      if (drag.mode === 'new') S.cal.x2 = p.x; else { const w = S.cal.x2 - S.cal.x1; S.cal.x1 = p.x - drag.dx; S.cal.x2 = S.cal.x1 + w; S.cal.y = p.y; }
+      drawOverlay();
+    });
+    const end = () => { drag = null; };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  }
+
+  // ---------- panel ----------
+  const srcChips = list => (list || []).map(s => `<span class="chip">${esc(s)}</span>`).join('');
+  function allSources(c) { const set = new Set(); JSON.stringify(c, (k, v) => { if ((k === 'src' || k === 'artery_src') && Array.isArray(v)) v.forEach(x => set.add(String(x).replace(/\s*\(.*\)$/, ''))); return v; }); return [...set].sort(); }
+  function ddxNow(c) {
+    let list = null;
+    STEPS.forEach(([k, , key], i) => { if (S.revealed[k] && c.differentialNarrowing[key]) list = c.differentialNarrowing[key]; });
+    if (!list) return '<div class="ddx"><b>Live differential</b> · reveal checklist steps to narrow it.</div>';
+    return `<div class="ddx"><b>Live differential (${list.length})</b><div>${list.map(id => `<span class="d${id === c.id && !(S.blind && !S.blindGuess) ? ' hit' : ''}">${esc(name(id))}</span>`).join('')}</div>${list.length === 1 && !(S.blind && !S.blindGuess) ? `<div style="margin-top:4px">${esc(c.differentialNarrowing.rule)}</div>` : ''}</div>`;
+  }
+  function checklistHtml(c) {
+    return `<ol class="check">${STEPS.map(([k, label], i) => {
+      const st = c.checklist[k], rev = S.revealed[k], pr = S.pred[k];
+      const verdict = rev && pr ? `<span class="verdict ${pr === st.status ? 'right' : 'wrong'}">${pr === st.status ? '✓ your prediction matched' : '✗ you predicted ' + pr.toLowerCase()}</span>` : '';
+      return `<li class="${S.cur === i ? 'cur' : ''}"><div class="step-h"><button class="n" data-step="${i}">${i + 1}. ${label}</button>${rev ? `<span class="status ${st.status}">${st.status === 'NORMAL' ? '✓ NORMAL' : '! ABNORMAL'}</span>` : `<span class="seg"><button class="btn" data-pred="${k}" data-v="NORMAL">Normal</button><button class="btn" data-pred="${k}" data-v="ABNORMAL">Abnormal</button></span>`}</div>
+        ${rev ? `<div>${esc(st.finding)}</div><div class="chips">${srcChips(st.src)}${(st.external || []).map(x => `<span class="chip ext">${esc(x)}</span>`).join('')}</div>${verdict}` : `<div class="legend">Predict first, then it reveals. Leads to inspect: ${esc((st.leads || []).join(', '))}</div>`}</li>`;
+    }).join('')}</ol>`;
+  }
+  function measHtml() {
+    const m = meas, f = (v, d = 0) => v == null || !isFinite(v) ? '–' : v.toFixed(d), ste = m.flags.ste;
+    const rows = [
+      ['Heart rate', `${f(m.hr)} bpm`, m.rrCV > 0.08 ? '<span class="flag">irregular R–R</span>' : 'regular'],
+      ['PR', m.pWaves.present ? `${f(m.pr)} ms` : '–', m.pWaves.present ? (m.pr > 200 ? '<span class="flag">&gt;200</span>' : m.pr < 120 ? '<span class="flag">&lt;120</span>' : '120–200') : (m.pWaves.fraction ? 'variable / not every beat' : 'no P waves')],
+      ['QRS', `${f(m.qrs)} ms`, m.flags.wideQrs ? '<span class="flag">≥120 wide</span>' : '&lt;120'],
+      ['QT / QTc Bazett', `${f(m.qt)} / ${f(m.qtc)} ms`, m.flags.qtcLong ? `<span class="flag">long (&gt;${S.sex === 'F' ? 460 : 440} ${S.sex})</span>` : `≤${S.sex === 'F' ? 460 : 440} (${S.sex})`],
+      ['QTc Fridericia', `${f(m.qtcF)} ms`, '<span class="chip ext">external</span>'],
+      ['Frontal axis', `${m.axis}°`, m.axis >= -30 && m.axis <= 90 ? 'normal (−30 to +90)' : m.axis < -30 && m.axis >= -90 ? '<span class="flag">LAD</span>' : m.axis > 90 && m.axis <= 180 ? '<span class="flag">RAD</span>' : '<span class="flag">extreme</span>'],
+      ['Sokolow–Lyon', `${f(m.sokolow, 1)} mm`, m.flags.lvhSokolow ? '<span class="flag">&gt;35 LVH</span>' : '≤35'],
+      ['Cornell', `${f(m.cornell, 1)} mm`, (m.flags.lvhCornell ? '<span class="flag">LVH</span> ' : '') + `lecture &gt;${S.sex === 'F' ? 20 : 24} (${S.sex}); literature &gt;28 M <span class="chip ext">external</span>`],
+      ['ST criteria', ste.met ? `<span class="flag">STE ${esc(ste.pairs.join(', '))}</span>` : 'not met', `STE ≥1 mm in 2 contiguous; V2–V3 ≥2 mm. STD: ${esc(ste.depressed.join(', ') || 'none')}`]
+    ];
+    return `<table class="meas"><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+      <div class="seg"><span class="legend">Sex for thresholds:</span><button class="btn ${S.sex === 'M' ? 'on' : ''}" data-sex="M">Male</button><button class="btn ${S.sex === 'F' ? 'on' : ''}" data-sex="F">Female</button></div>`;
+  }
+  function axisHtml() {
+    const a = meas.axis, quad = a >= -30 && a <= 90 ? 'Normal' : a < -30 && a >= -90 ? 'LAD' : a > 90 && a <= 180 ? 'RAD' : 'Extreme';
+    const I = meas.leads.I.net, F = meas.leads.aVF.net, sg = v => v >= 0 ? '+' : '−';
+    if (!S.axisPred) return `<div><h2 class="sec">Axis finder</h2><div class="legend" style="margin:4px 0">Look at the net QRS in I and aVF, then predict:</div><div class="seg">${['Normal', 'LAD', 'RAD', 'Extreme'].map(q => `<button class="btn" data-axis="${q}">${q}</button>`).join('')}</div></div>`;
+    const ax = a * Math.PI / 180, R = 56, cx = 64, cy = 64;
+    const spokes = [['I', 0], ['II', 60], ['III', 120], ['aVF', 90], ['aVL', -30], ['aVR', -150]].map(([n, d]) => { const r = d * Math.PI / 180; return `<line x1="${cx}" y1="${cy}" x2="${cx + R * Math.cos(r)}" y2="${cy + R * Math.sin(r)}" stroke="currentColor" stroke-opacity=".35"/><text x="${cx + (R + 2) * Math.cos(r)}" y="${cy + (R + 2) * Math.sin(r) + 3}" font-size="9" fill="currentColor" text-anchor="middle">${n}</text>`; }).join('');
+    return `<div><h2 class="sec">Axis finder</h2><div class="axisbox"><svg viewBox="-6 -6 140 140" width="140" height="140" role="img" aria-label="Hexaxial wheel, axis ${a} degrees"><path d="M${cx} ${cy} L${cx + R * Math.cos(-Math.PI / 6)} ${cy + R * Math.sin(-Math.PI / 6)} A${R} ${R} 0 0 1 ${cx} ${cy + R} Z" fill="var(--ok)" fill-opacity=".15"/>${spokes}<line x1="${cx}" y1="${cy}" x2="${cx + R * Math.cos(ax)}" y2="${cy + R * Math.sin(ax)}" stroke="var(--danger)" stroke-width="3"/></svg>
+      <div>Lead I net ${sg(I)}, aVF net ${sg(F)} → <b>${a}°</b>, ${quad}.<br><span class="verdict ${S.axisPred === quad ? 'right' : 'wrong'}">${S.axisPred === quad ? '✓ matched' : '✗ you predicted ' + S.axisPred}</span><br><span class="legend">I+ aVF+ → 0 to +90; I+ aVF− → check II (positive = normal to −30). HS p.39–40</span></div></div></div>`;
+  }
+  function flashHtml(c) {
+    if (!c.flashcards) return '';
+    const known = c.flashcards.filter((f, i) => S.flip[c.id + i]).length;
+    return `<div><h2 class="sec">Hebrew lecture terms · ${known}/${c.flashcards.length} flipped</h2><div class="cards">${c.flashcards.map((f, i) => { const on = S.flip[c.id + i]; return `<button class="card${on ? ' on' : ''}" data-flip="${i}" aria-pressed="${!!on}"><span class="he" lang="he" dir="rtl">${esc(f.he)}</span>${on ? `<span class="en">${esc(f.en)}</span><span class="chips">${srcChips(f.src)}</span>` : '<span class="legend">Say the English, then flip</span>'}</button>`; }).join('')}</div></div>`;
+  }
+  function renderPanel() {
+    const c = COND[S.id], el = $('#panel'), pre = c.preset, hidden = S.blind && !S.blindGuess;
+    const riskIcon = { safe: '✓ Safe', urgent: '! Urgent', lethal: '⚠ Lethal' };
+    const stageSel = pre.stages ? `<div><h2 class="sec">${esc(pre.stageLabel || 'Stage')}</h2><div class="seg">${(pre.stageOrder || Object.keys(pre.stages)).map(s => `<button class="btn ${S.stage === s ? 'on' : ''}" data-stage="${s}">${s}${pre.stageTimes ? `<span class="btn-sub">${esc(pre.stageTimes[s])}</span>` : ''}</button>`).join('')}</div>${c.evolutionNote ? `<div class="legend" style="margin-top:6px">${esc(c.evolutionNote.en)} ${srcChips(c.evolutionNote.src)}</div>` : ''}</div>` : '';
+    const varSel = pre.variants ? `<div><h2 class="sec">View</h2><div class="seg"><button class="btn ${!S.variant ? 'on' : ''}" data-variant="">${esc(c.id.toUpperCase())} alone</button>${Object.keys(pre.variants).map(v => `<button class="btn ${S.variant === v ? 'on' : ''}" data-variant="${v}">+ ${v} (MI)</button>`).join('')}</div></div>` : '';
+    const morph = `<div class="morph"><span>Normal</span><input type="range" id="morph" min="0" max="1" step="0.05" value="${S.morph}" aria-label="Normal to pathology morph"><span>${hidden ? 'Pathology' : esc(c.id)}</span></div>`;
+    const blindTop = S.blind ? `<div class="blindq"><h1>Blind case</h1><div class="legend">Work through the checklist, predicting each step before you reveal it. Then commit to a diagnosis.</div>
+      ${S.blindGuess ? `<div class="risk ${S.blindGuess === c.id ? 'safe' : 'lethal'}"><strong>${S.blindGuess === c.id ? '✓ Correct' : '✗ Not quite'}</strong><span>This was ${esc(c.names.en)}.</span></div>` : `<div class="seg">${ORDER.map(id => `<button class="btn" data-guess="${id}">${esc(name(id))}</button>`).join('')}</div>`}</div>` : '';
+    if (hidden) { el.innerHTML = blindTop + morph + checklistHtml(c) + ddxNow(c) + axisHtml(); return; }
+    el.innerHTML = blindTop + `
+      <div><h1>${esc(c.names.en)}</h1><div class="he" lang="he" dir="rtl">${esc(c.names.he)}</div></div>
+      <div class="chips"><span class="chip yield">Exam yield: ${esc(c.examYield.level)}</span>${c.names.aka.slice(0, 3).map(a => `<span class="chip">${esc(a)}</span>`).join('')}<button class="chip" id="lectBtn" aria-expanded="${S.lecturer}">❝ Lecturer's words</button></div>
+      ${S.lecturer ? `<div class="quote he" lang="he" dir="rtl">${esc(c.lecturerWords.he)} <span class="chips" style="display:inline-flex">${srcChips(c.lecturerWords.src)}</span></div>` : ''}
+      ${c.risk ? `<div class="risk ${c.risk.level}"><strong>${riskIcon[c.risk.level]}</strong><span>${T(c.risk)}</span></div>` : ''}
+      ${stageSel}${varSel}${morph}
+      <div class="causal">${[['What breaks', c.causalChain.whatBreaks], ['Vector effect', c.causalChain.vectorEffect], ['On paper', c.causalChain.onPaper]].map(([h, x], i) => `${i ? '<span class="arr" aria-hidden="true">→</span>' : ''}<div class="box"><b>${h}</b>${T(x)}</div>`).join('')}</div>
+      <ul class="bul">${c.defaultBullets.map(b => `<li>${T(b)}</li>`).join('')}</ul>
+      <div><h2 class="sec">6-step checklist</h2></div>${checklistHtml(c)}${ddxNow(c)}
+      <div><h2 class="sec">Measured on this tracing</h2></div>${measHtml()}
+      ${axisHtml()}
+      ${flashHtml(c)}
+      <div><h2 class="sec">Dead giveaways</h2><div class="giveaway">${c.deadGiveaways.map(g => `<div><b>${esc(g.name)}</b>. ${esc(g.en)} ${g.external ? '<span class="chip ext">external</span>' : srcChips(g.src)}</div>`).join('')}</div></div>
+      <details><summary>Dig deeper</summary><div>
+        <p style="margin:0">${T(c.digDeeper)}</p><div class="chips">${srcChips(c.digDeeper.src)}</div>
+        <h2 class="sec">Thresholds</h2><table class="meas"><tbody>${c.thresholds.map(t => `<tr><td>${esc(t.name)}</td><td style="white-space:normal;font-family:inherit">${esc(t.value)}</td><td>${t.external ? '<span class="chip ext">external</span>' : srcChips(t.src)}</td></tr>`).join('')}</tbody></table>
+        <h2 class="sec">Do</h2><ul class="bul">${c.clinical.do.map(x => `<li>${T(x)} ${srcChips(x.src)}</li>`).join('')}</ul>
+        <h2 class="sec">Never do</h2><ul class="bul">${c.clinical.neverDo.map(x => `<li>${T(x)} ${srcChips(x.src)}</li>`).join('')}</ul>
+        <h2 class="sec">Look-alikes</h2><ul class="bul">${c.lookAlikes.map(x => `<li><b>${esc(name(x.id))}</b>: ${esc(x.tell)}</li>`).join('')}</ul>
+        <h2 class="sec">Mnemonics</h2><ul class="bul">${c.mnemonics.map(x => `<li>${esc(x.text)} ${x.external ? '<span class="chip ext">external</span>' : ''}</li>`).join('')}</ul>
+        ${c.vignettes.map(v => `<h2 class="sec">Vignette</h2><div class="he" lang="he" dir="rtl">${esc(v.he)}</div><div>${esc(v.en)}</div><div><b>Answer:</b> ${esc(v.answer)}</div><div class="chips">${srcChips(v.src)}${v.external ? '<span class="chip ext">details invented [external]</span>' : ''}</div>`).join('')}
+      </div></details>
+      <div><h2 class="sec">Sources</h2><div class="chips">${srcChips(allSources(c))}</div></div>`;
+  }
+  function renderTabs() {
+    $('#tabs').innerHTML = ORDER.map(id => `<button class="tab ${id === S.id ? 'on' : ''}" data-cond="${id}">${S.blind && !S.blindGuess ? '?' : esc(COND[id].names.aka[0] || id)}</button>`).join('');
+    const set = (id, v) => { const b = $(id); if (b) b.setAttribute('aria-pressed', String(!!v)); };
+    set('#bSpot', S.spotlight); set('#bOver', S.overlay); set('#bBlind', S.blind); set('#bCal', S.tool === 'cal'); set('#bRuler', S.tool === 'ruler'); set('#bLock', S.lock);
+    $('#bLang').textContent = S.lang === 'he' ? 'EN' : 'עב';
+    $('#seedLbl').textContent = 'Example #' + S.seed;
+  }
+  function renderAll() { gen(); renderTabs(); renderPanel(); drawAll(); }
+
+  // ---------- actions ----------
+  function revealNext() { const i = STEPS.findIndex(([k]) => !S.revealed[k]); if (i < 0) return; S.revealed[STEPS[i][0]] = true; S.cur = i; renderPanel(); drawAll(); }
+  function newExample() { S.seed = 1 + Math.floor(Math.random() * 99999); if (S.blind) { selectCond(ORDER[Math.floor(Math.random() * ORDER.length)], true); const pre = COND[S.id].preset; if (pre.stages) S.stage = pre.stageOrder[Math.floor(Math.random() * pre.stageOrder.length)]; } else { S.revealed = {}; S.pred = {}; S.cur = -1; S.axisPred = null; } S.cal = null; renderAll(); }
+  function toggleBlind() { S.blind = !S.blind; if (S.blind) { S.overlay = false; newExample(); } else { S.blindGuess = null; setHash(); renderAll(); } }
+  function step(d) { const i = (ORDER.indexOf(S.id) + d + ORDER.length) % ORDER.length; selectCond(ORDER[i]); renderAll(); }
+  function bind() {
+    document.addEventListener('click', e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const ds = t.dataset;
+      if (ds.cond) { selectCond(ds.cond); renderAll(); }
+      else if (ds.pred) { S.pred[ds.pred] = ds.v; S.revealed[ds.pred] = true; S.cur = STEPS.findIndex(s => s[0] === ds.pred); renderPanel(); drawAll(); }
+      else if (ds.step) { S.cur = S.cur === +ds.step ? -1 : +ds.step; renderPanel(); drawAll(); }
+      else if (ds.stage) { S.stage = ds.stage; setHash(); renderAll(); }
+      else if ('variant' in ds) { S.variant = ds.variant || null; setHash(); renderAll(); }
+      else if (ds.guess) { S.blindGuess = ds.guess; renderTabs(); renderPanel(); drawAll(); }
+      else if (ds.flip) { const k = S.id + ds.flip; S.flip[k] = !S.flip[k]; renderPanel(); }
+      else if (ds.axis) { S.axisPred = ds.axis; renderPanel(); }
+      else if (ds.sex) { S.sex = ds.sex; meas = M.measure(clean, { sex: S.sex }); renderPanel(); }
+      else if (ds.mode) { location.hash = ds.mode === 'quiz' ? 'quiz' : 'atlas-' + S.id; }
+      else if (t.id === 'lectBtn') { S.lecturer = !S.lecturer; renderPanel(); }
+      else if (t.id === 'bNew') newExample();
+      else if (t.id === 'bSpot') { S.spotlight = !S.spotlight; renderTabs(); drawAll(); }
+      else if (t.id === 'bOver') { S.overlay = !S.overlay; renderTabs(); drawAll(); }
+      else if (t.id === 'bBlind') toggleBlind();
+      else if (t.id === 'bCal') { S.tool = S.tool === 'cal' ? null : 'cal'; renderTabs(); drawOverlay(); }
+      else if (t.id === 'bRuler') { S.tool = S.tool === 'ruler' ? null : 'ruler'; renderTabs(); drawOverlay(); }
+      else if (t.id === 'bLock') { S.lock = !S.lock; renderTabs(); drawOverlay(); }
+      else if (t.id === 'bLang') { S.lang = S.lang === 'he' ? 'en' : 'he'; store.set('lang', S.lang); renderTabs(); renderPanel(); }
+      else if (t.id === 'bTheme') { const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = nx; store.set('theme', nx); drawAll(); }
+    });
+    document.addEventListener('input', e => {
+      if (e.target.id === 'morph') { S.morph = +e.target.value; gen(); drawAll(); }
+      if (e.target.id === 'noise') { S.noise = +e.target.value; gen(); drawAll(); }
+    });
+    document.addEventListener('change', e => { if (e.target.id === 'morph') renderPanel(); });
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
+      const k = e.key;
+      if (k === ' ') { e.preventDefault(); revealNext(); }
+      else if (k === 'n' || k === 'N') newExample();
+      else if (k === 's' || k === 'S') { S.spotlight = !S.spotlight; renderTabs(); drawAll(); }
+      else if (k === 'b' || k === 'B') toggleBlind();
+      else if (k === 'c' || k === 'C') { S.tool = S.tool === 'cal' ? null : 'cal'; renderTabs(); drawOverlay(); }
+      else if (k === 'l' || k === 'L') { S.lock = !S.lock; renderTabs(); drawOverlay(); }
+      else if (k === 'ArrowRight' && e.target.type !== 'range') step(1);
+      else if (k === 'ArrowLeft' && e.target.type !== 'range') step(-1);
+    });
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 80); });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+    window.addEventListener('hashchange', route);
+    bindPointer();
+  }
+  const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
+  bind(); route();
+})();
+</script>

@@ -1,0 +1,110 @@
+{
+  "id": "mobitz1",
+  "category": "brady",
+  "names": {
+    "en": "Second-degree AV block, Mobitz type I (Wenckebach)",
+    "he": "חסם הולכה מדרגה שנייה מסוג מוביץ 1 (ונקבך)",
+    "aka": ["Wenckebach", "Mobitz I", "2nd-degree AVB type 1", "ונקבך"]
+  },
+  "examYield": { "level": "High", "why": "Covered in all three ECG-bearing files (BR p.3–5, 7; HS p.46, 75–77, 79–80), in the BR decision tree, AV-block table and a clinical vignette (BR p.7)." },
+
+  "causalChain": {
+    "whatBreaks": { "en": "The AV node conducts each successive impulse more slowly (decremental conduction), until one impulse arrives while the node is still absolutely refractory.", "he": "צומת ה-AV מוליך כל דחף באיטיות הולכת וגוברת (הולכה דקרמנטלית), עד שדחף אחד מגיע בזמן שהצומת עדיין ברפרקטוריות מוחלטת.", "src": ["HS p.77"] },
+    "vectorEffect": { "en": "Atrial vector (P) is normal and regular; ventricular vector (QRS) is normal (His–Purkinje intact) but its timing slips later each beat, then one QRS is missing.", "he": "וקטור העליות (P) תקין וסדיר; וקטור החדרים (QRS) תקין אך מופיע מאוחר יותר בכל פעימה, ואז קומפלקס אחד חסר.", "src": ["BR p.3", "HS p.76"] },
+    "onPaper": { "en": "PR gets longer beat by beat → a P wave with no QRS → the next PR is short again. QRS stays narrow.", "he": "מקטע PR מתארך מפעימה לפעימה ← גל P ללא QRS ← ה-PR הבא שוב קצר. ה-QRS נשאר צר.", "src": ["BR p.3", "HS p.46"] }
+  },
+
+  "defaultBullets": [
+    { "en": "Progressive PR prolongation until a P wave is not conducted; the cycle restarts with a short PR.", "he": "הארכה הדרגתית של PR עד גל P שלא מולך; המחזור מתחיל מחדש עם PR קצר.", "src": ["BR p.3", "BR p.4"] },
+    { "en": "Block is almost always in the AV node → narrow QRS, usually physiologic (athletes, high vagal tone, sleep).", "he": "החסימה כמעט תמיד בצומת ה-AV ← QRS צר, לרוב פיזיולוגי (ספורטאים, טונוס וגאלי גבוה, שינה).", "src": ["BR p.3", "BR p.5", "HS p.75"] },
+    { "en": "Benign: pacemaker only if symptomatic; it rarely progresses to complete block.", "he": "שפיר: קוצב רק אם יש תסמינים; לעיתים רחוקות מתקדם לחסם מלא.", "src": ["BR p.5", "BR p.7", "HS p.76"] }
+  ],
+
+  "digDeeper": {
+    "en": "Each sinus impulse enters the AV node a little earlier in its relative refractory period, because the previous impulse took longer to cross. Partly recovered tissue conducts more slowly, so PR lengthens. Eventually an impulse hits the effective (absolute) refractory period and is blocked. The pause lets the node recover fully, so the next PR is the shortest. Vagal tone lengthens AV-node refractoriness; sympathetic tone and atropine shorten it.",
+    "he": "כל דחף סינוס מגיע לצומת ה-AV מוקדם יותר בתוך התקופה הרפרקטורית היחסית, כי הדחף הקודם עבר לאט יותר. רקמה שהתאוששה חלקית מוליכה לאט יותר ולכן PR מתארך, עד שדחף פוגע בתקופה הרפרקטורית המוחלטת ונחסם. בהפסקה הצומת מתאושש לגמרי, ולכן ה-PR הבא הוא הקצר ביותר.",
+    "src": ["HS p.77 (author's add-on, marked 'pick up if interested')"]
+  },
+
+  "checklist": {
+    "rate":   { "finding": "Atrial rate normal (e.g. 60–100); ventricular rate lower than atrial (some P waves not conducted).", "leads": ["II rhythm strip"], "status": "ABNORMAL", "src": ["BR p.4"] },
+    "rhythm": { "finding": "Regular P–P. R–R irregular in a repeating pattern ('grouped beating'), with a pause that contains the blocked P.", "leads": ["II rhythm strip"], "status": "ABNORMAL", "src": ["BR p.4"], "external": ["Grouped beating, and R–R shortening before the drop [external — LITFL]"] },
+    "pPr":    { "finding": "Every P is normal sinus. PR increases progressively until one P is not followed by QRS; the post-pause PR is the shortest.", "leads": ["II", "V1"], "status": "ABNORMAL", "src": ["BR p.3", "BR p.4", "HS p.46"] },
+    "qrs":    { "finding": "Narrow (<120 ms): conduction below the AV node is normal.", "leads": ["V1", "V6"], "status": "NORMAL", "src": ["BR p.5", "HS p.79"] },
+    "axis":   { "finding": "Unaffected (normal, −30° to +90°).", "leads": ["I", "aVF", "II"], "status": "NORMAL", "src": ["HS p.39"] },
+    "stT":    { "finding": "No primary ST/T change. If an inferior STEMI is present, think of AV-node ischemia (RCA).", "leads": ["II", "III", "aVF"], "status": "NORMAL", "src": ["HS p.75", "HS p.208"] }
+  },
+  "differentialNarrowing": {
+    "afterRate":   ["sinus_brady", "avb1", "mobitz1", "mobitz2", "avb21", "cavb", "sss"],
+    "afterRhythm": ["mobitz1", "mobitz2", "avb21", "cavb", "sss"],
+    "afterPPr":    ["mobitz1"],
+    "rule": "PR lengthens before the drop and is shortest after it → Mobitz I. A constant PR before the drop would be Mobitz II; 2 P : 1 QRS throughout would be 2:1 block; no P–QRS relationship would be complete AV block."
+  },
+
+  "thresholds": [
+    { "name": "PR, normal", "value": "120–200 ms (3–5 small boxes)", "src": ["BR p.2", "HS p.37"] },
+    { "name": "PR in Mobitz I", "value": "increases each beat, can exceed 200 ms before the drop; shortest after the drop", "src": ["BR p.3"] },
+    { "name": "QRS", "value": "narrow, <110–120 ms", "src": ["BR p.2", "BR p.5"] },
+    { "name": "Conduction ratio", "value": "typically 3:2, 4:3 or 5:4 (P:QRS)", "src": [], "external": true }
+  ],
+  "leads": { "inspect": ["II (rhythm strip)", "V1 (P waves clearest)"], "affected": [], "reciprocal": [], "artery": "If ischemic: inferior MI / RCA (AV-node branch)", "artery_src": ["HS p.75", "HS p.208"] },
+
+  "deadGiveaways": [
+    { "name": "Longer, longer, longer — drop! Then you have a Wenckebach", "en": "Progressive PR lengthening ending in a dropped beat.", "src": [], "external": true },
+    { "name": "Short PR after the pause", "en": "The PR right after the dropped beat is the shortest in the cycle.", "src": ["BR p.3"] }
+  ],
+  "mnemonics": [
+    { "text": "Mobitz I = 'I' for 'Increasing PR' (AV node, benign). Mobitz II = 'II' for 'Infra-His' (dangerous, pace).", "external": true }
+  ],
+
+  "clinical": {
+    "do": [
+      { "en": "Treat the patient, not the number: if asymptomatic, observe; no pacemaker.", "he": "לטפל במטופל ולא במספר: אם אין תסמינים, מעקב; אין צורך בקוצב.", "src": ["BR p.5", "BR p.7"] },
+      { "en": "Look for reversible causes: drugs (β-blockers, verapamil/diltiazem, digoxin), ischemia (inferior MI), high vagal tone, hyperkalemia.", "he": "לחפש גורמים הפיכים: תרופות, איסכמיה (אוטם תחתון), טונוס וגאלי, היפרקלמיה.", "src": ["BR p.7", "HS p.75"] },
+      { "en": "If symptomatic and unstable: atropine helps (AV-node level), then pacing.", "he": "אם סימפטומטי ולא יציב: אטרופין עוזר (ברמת הצומת), ואחר כך קיצוב.", "src": ["HS p.79", "HS p.80", "BR p.7"] }
+    ],
+    "neverDo": [
+      { "en": "Don't send an asymptomatic athlete for a pacemaker.", "he": "לא לשלוח ספורטאי אסימפטומטי לקוצב.", "src": ["BR p.7"] },
+      { "en": "Don't misread it as Mobitz II: check the PR before the drop, not only the drop.", "he": "לא לבלבל עם מוביץ 2: לבדוק את ה-PR שלפני הנפילה.", "src": ["BR p.4"] }
+    ],
+    "pacing": { "rule": "Permanent pacing only if symptomatic.", "src": ["BR p.5", "BR p.7"] }
+  },
+
+  "vignettes": [
+    {
+      "id": "BR-case2",
+      "he": "בת 22, אצנית מרתון. ביצעה הולטר עקב פלפיטציות. ב-3 לפנות בוקר נקלטו מקטעי PR הולכים ומתארכים עד לנפילה של גל P. הופנתה בשאלה לקוצב.",
+      "en": "22-year-old female marathon runner, Holter for palpitations. At 3 a.m. there is progressive PR lengthening until a P wave is dropped (Mobitz I). Referred to ask about a pacemaker.",
+      "answer": "Asymptomatic Mobitz I does not need a pacemaker. It is very common, especially in athletes and during sleep (vagal tone).",
+      "src": ["BR p.7"]
+    }
+  ],
+
+  "lookAlikes": [
+    { "id": "mobitz2", "tell": "In Mobitz II the PR is constant before the drop; Mobitz I has progressive PR prolongation." },
+    { "id": "avb21", "tell": "With 2:1 you can't see PR progression. A long conducted PR and narrow QRS favour type I." },
+    { "id": "pac", "tell": "A blocked PAC: the P comes early and looks different. In Mobitz I every P is on time and identical." },
+    { "id": "sinus_brady", "tell": "In sinus brady every P conducts with a constant PR." }
+  ],
+  "interventions": {
+    "exercise_atropine": "Better conduction (fewer drops, can become 1:1).",
+    "vagal": "Worse conduction (more drops, longer PR).",
+    "src": ["BR p.3", "HS p.78", "HS p.79"]
+  },
+  "lecturerWords": { "he": "מקטע PR שהולך ומתארך, בשלב מסוים, לאחר גל P לא יופיע QRS, ומיד לאחר מכן יהיה מקטע PR קצר, וחוזר חלילה. לרוב בעיה פיזיולוגית (כמעט תמיד של ה-AV node), נפוצה באוכלוסייה ולרוב שפירה, ללא מופע קליני.", "src": ["BR p.3"] },
+
+  "preset": {
+    "base": "normal",
+    "rhythm": { "atrial": { "type": "sinus", "rate": [65, 95] }, "av": { "mode": "wenckebach", "pr0": [150, 190], "increments": [[60, 120], [25, 60], [10, 25]], "ratio": ["3:2", "4:3", "5:4"], "site": "avnode" } },
+    "morph": { "qrsDur": [80, 100], "axis": [10, 75] },
+    "ladder": { "rows": ["SA", "A", "AV", "V"], "blockedAt": "AV", "showDecrement": true }
+  },
+  "acceptance": [
+    "PR(n+1) > PR(n) for every conducted beat inside a cycle",
+    "exactly one non-conducted P per cycle; it follows the longest PR",
+    "PR right after the drop is the minimum PR of the cycle (and lower than the pre-drop PR by ≥40 ms)",
+    "PP interval constant within ±4%",
+    "QRS duration < 120 ms in all leads",
+    "pause containing the blocked P < 2 × PP"
+  ]
+}

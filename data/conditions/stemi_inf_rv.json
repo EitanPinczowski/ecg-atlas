@@ -1,0 +1,772 @@
+{
+  "id": "stemi_inf_rv",
+  "category": "isch",
+  "names": {
+    "en": "Inferior STEMI with right-ventricular involvement (V4R)",
+    "he": "אוטם תחתון עם מעורבות חדר ימין",
+    "aka": [
+      "Inferior MI",
+      "IWMI",
+      "RV infarct",
+      "אוטם דופן תחתונה",
+      "RCA occlusion"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.13, 16–17 (territory, reciprocal table, 'in EVERY inferior MI do V4R'), HS p.59–61 (when to take right leads, why the artery matters) and the HS p.208–210 case (hypotension, CAVB, fluids, NO nitrates)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Acute coronary occlusion: time is myocardium. RV infarct = preload-dependent shock; CAVB can follow.",
+    "he": "חסימה כלילית חריפה: זמן הוא שריר. אוטם חדר ימין = שוק תלוי טעינה; ייתכן חסם מלא.",
+    "src": [
+      "HS p.132",
+      "HS p.210"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Occlusion of the RCA (most often; sometimes LCx) causes transmural ischemia of the inferior wall, and with a proximal RCA lesion of the RV too. Injured cells leak K⁺ and rest at −70 instead of −90 mV.",
+      "he": "חסימת ה-RCA (לרוב; לעיתים LCx) גורמת לאיסכמיה טרנסמורלית של הדופן התחתונה, ובחסימה פרוקסימלית גם של החדר הימני. התאים הפגועים מאבדים K⁺ ונחים ב-70− במקום 90− מ\"ו.",
+      "src": [
+        "AB p.11",
+        "AB p.13",
+        "HS p.59"
+      ]
+    },
+    "vectorEffect": {
+      "en": "At rest the injury current pulls the TP baseline away from the electrode facing the injury, so the ST looks elevated in leads facing the inferior wall (II, III, aVF) and RV (V4R). The ST vector points down and to the right, so leads facing the opposite (high lateral) wall show mirror depression (I, aVL).",
+      "he": "במנוחה זרם הפגיעה מוריד את קו ה-TP מתחת לאלקטרודה הפונה לאזור, ולכן ה-ST נראה מורם בחיבורים הפונים לדופן התחתונה (II, III, aVF) ולחדר הימני (V4R). וקטור ה-ST מכוון מטה וימינה, ולכן החיבורים מול הדופן הנגדית (לטרלית גבוהה) מראים ירידה מראה (I, aVL).",
+      "src": [
+        "AB p.11",
+        "AB p.16",
+        "HS p.52"
+      ]
+    },
+    "onPaper": {
+      "en": "STE ≥1 mm in II, III, aVF (III > II suggests RCA) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.",
+      "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III>II מרמז על RCA) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.",
+      "src": [
+        "AB p.17",
+        "HS p.61",
+        "HS p.64"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "STE in II, III, aVF with reciprocal STD in I/aVL. In EVERY inferior MI record right-sided leads: STE in V4R (most sensitive and specific) = RV MI.",
+      "he": "עליית ST ב-II, III, aVF עם ירידה מראה ב-I/aVL. בכל אוטם תחתון לבצע חיבורים ימניים: עליית ST ב-V4R (הרגיש והספציפי ביותר) = אוטם חדר ימין.",
+      "src": [
+        "AB p.16",
+        "AB p.17",
+        "HS p.59"
+      ]
+    },
+    {
+      "en": "RV infarct is preload-dependent: hypotension + raised JVP + clear lungs → IV fluids. NEVER nitrates (or PDE5 inhibitors).",
+      "he": "אוטם חדר ימין תלוי טעינה: תת-ל\"ד + גודש ורידי צוואר + ריאות נקיות ← נוזלים. לעולם לא ניטרטים (או מעכבי PDE5).",
+      "src": [
+        "HS p.59",
+        "HS p.210"
+      ]
+    },
+    {
+      "en": "RCA supplies the AV node in most people → watch for AV block/CAVB (atropine, temporary pacing); primary PCI.",
+      "he": "ה-RCA מספק את צומת ה-AV ברוב האנשים ← לחשוד בחסם AV/חסם מלא (אטרופין, קיצוב זמני); צנתור ראשוני.",
+      "src": [
+        "HS p.59",
+        "HS p.208",
+        "HS p.210"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "ST shifts are a baseline illusion. The ECG is AC-coupled to the TP segment, so the injury current at rest, flowing from the partly depolarized (−70 mV) cells toward healthy tissue, depresses the TP baseline under an electrode facing transmural injury. During the plateau (ST) all cells are depolarized and the current stops, so the ST 'returns' to true zero and appears ELEVATED relative to the depressed TP. Leads at ~180° to the injury vector see the mirror image (reciprocal depression), and its presence raises specificity versus early repolarization or pericarditis. Lead I and aVL look at the high lateral wall, opposite the inferior wall, so they are the reciprocal leads; V5–V6 look at the low lateral wall and are not. The RV is thin and 'electrically transparent' in the standard 12 leads, so right-sided leads (V4R, 5th ICS mid-clavicular on the right) are needed. A failing RV cannot push blood to the LV, so LV filling depends on venous pressure: nitrates (venodilators) collapse preload and cause shock.",
+    "he": "שינויי ST הם אשליה של קו הבסיס: זרם הפגיעה במנוחה מוריד את קו ה-TP מתחת לאלקטרודה הפונה לפגיעה טרנסמורלית. בזמן הפלטו (ST) כל התאים בדה-פולריזציה, הזרם נפסק, וה-ST 'חוזר' לאפס האמיתי ולכן נראה מורם ביחס ל-TP. חיבורים במרחק ~180° רואים תמונת ראי (ירידה הדדית). I ו-aVL מסתכלים על הדופן הלטרלית הגבוהה — מול הדופן התחתונה. החדר הימני 'שקוף' חשמלית ב-12 החיבורים ולכן נדרשים חיבורים ימניים (V4R). חדר ימין כושל תלוי בלחץ הוורידי — ניטרטים מורידים טעינה וגורמים לשוק.",
+    "src": [
+      "AB p.11",
+      "AB p.12",
+      "AB p.13",
+      "HS p.52",
+      "HS p.61",
+      "HS p.210"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Often normal; bradycardia suggests AV-node ischemia (RCA) or vagal (Bezold–Jarisch) reflex.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.59",
+        "HS p.210"
+      ],
+      "external": [
+        "Bezold–Jarisch reflex [external]"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus here, but check every P for conduction: AV block / CAVB is common with RCA occlusion.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.208",
+        "HS p.210"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal P/PR in this example. A lengthening PR or dropped beats = AV-node ischemia.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.75",
+        "HS p.208"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow. Early acute phase: no pathologic Q yet (Q appears over hours = necrosis).",
+      "leads": [
+        "II",
+        "III",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.14",
+        "HS p.58"
+      ]
+    },
+    "axis": {
+      "finding": "Normal (later, inferior Q waves can shift the axis leftward).",
+      "leads": [
+        "I",
+        "aVF",
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "STE ≥1 mm at the J point in II, III, aVF (III > II), reciprocal STD in I and aVL, and STE in V4R (RV). Hyperacute, broad T in the inferior leads.",
+      "leads": [
+        "II",
+        "III",
+        "aVF",
+        "I",
+        "aVL",
+        "V4R"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.11",
+        "AB p.16",
+        "AB p.17",
+        "HS p.61"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "stemi_inf_rv",
+      "stemi_ant",
+      "stemi_post",
+      "pericarditis",
+      "ber",
+      "lbbb",
+      "lvh",
+      "brugada",
+      "lv_aneurysm"
+    ],
+    "afterRhythm": [
+      "stemi_inf_rv",
+      "stemi_ant",
+      "stemi_post",
+      "pericarditis",
+      "ber",
+      "lbbb",
+      "lvh",
+      "brugada",
+      "lv_aneurysm"
+    ],
+    "afterQrs": [
+      "stemi_inf_rv",
+      "stemi_ant",
+      "pericarditis",
+      "ber",
+      "brugada",
+      "lv_aneurysm"
+    ],
+    "afterStT": [
+      "stemi_inf_rv"
+    ],
+    "rule": "Territorial STE (II, III, aVF) + reciprocal STD (I, aVL) → inferior STEMI; + STE in V4R → RV involvement. Diffuse concave STE + PR depression, STD only in aVR → pericarditis. Stable concave STE with a J notch in a young man → early repolarization."
+  },
+  "thresholds": [
+    {
+      "name": "STE (limb leads, V1, V4–V6)",
+      "value": "≥1 mm at the J point in ≥2 contiguous leads",
+      "src": [
+        "AB p.11",
+        "HS p.57"
+      ]
+    },
+    {
+      "name": "STE in V2–V3",
+      "value": "≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men <40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'",
+      "src": [
+        "AB p.11",
+        "HS p.44"
+      ]
+    },
+    {
+      "name": "Significant STD",
+      "value": ">0.5 mm, horizontal or downsloping, ≥2 leads",
+      "src": [
+        "AB p.12"
+      ]
+    },
+    {
+      "name": "Reference line",
+      "value": "TP segment (not PR)",
+      "src": [
+        "AB p.10",
+        "HS p.52"
+      ]
+    },
+    {
+      "name": "Culprit artery",
+      "value": "inferior STE = RCA in ~80%, otherwise LCx (depends on dominance)",
+      "src": [
+        "HS p.59"
+      ]
+    },
+    {
+      "name": "III > II",
+      "value": "suggests RCA (vs pericarditis II > III)",
+      "src": [
+        "HS p.64"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "III",
+      "aVF",
+      "I",
+      "aVL",
+      "V4R"
+    ],
+    "affected": [
+      "II",
+      "III",
+      "aVF",
+      "V4R"
+    ],
+    "reciprocal": [
+      "I",
+      "aVL"
+    ],
+    "artery": "RCA (~80%) or LCx; RV involvement = proximal RCA",
+    "artery_src": [
+      "AB p.13",
+      "HS p.59"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Inferior up, high-lateral down",
+      "en": "STE II, III, aVF with mirror STD in aVL (often the first sign) and I.",
+      "src": [
+        "AB p.16",
+        "HS p.61"
+      ]
+    },
+    {
+      "name": "V4R lights up",
+      "en": "STE in V4R in an inferior MI = RV infarct → fluids, no nitrates.",
+      "src": [
+        "AB p.17",
+        "HS p.210"
+      ]
+    },
+    {
+      "name": "Hypotension + JVD + clear lungs",
+      "en": "The bedside triad of an RV infarct.",
+      "src": [
+        "HS p.210"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "'RV is Really Volume-dependent': fluids yes, nitrates never.",
+      "external": true
+    },
+    {
+      "text": "III > II and STE in V4R → Right coronary.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "ECG within 10 min; record V4R (and V7–V9 if V1–V3 depression) in every inferior MI.",
+        "he": "אק\"ג תוך 10 דקות; לבצע V4R (ו-V7–V9 אם יש ירידה ב-V1–V3) בכל אוטם תחתון.",
+        "src": [
+          "HS p.131",
+          "AB p.17",
+          "HS p.59"
+        ]
+      },
+      {
+        "en": "Primary PCI (preferred reperfusion); aspirin 300 mg chewed + P2Y12, heparin, high-dose statin.",
+        "he": "צנתור ראשוני (שיטת הרה-פרפוזיה המועדפת); אספירין 300 מ\"ג ללעיסה + P2Y12, הפרין, סטטין במינון גבוה.",
+        "src": [
+          "HS p.132",
+          "HS p.210"
+        ]
+      },
+      {
+        "en": "Hypotension from RV MI → IV fluids to raise preload.",
+        "he": "תת-ל\"ד מאוטם חדר ימין ← נוזלים לתוך הווריד להעלאת טעינה.",
+        "src": [
+          "HS p.210"
+        ]
+      },
+      {
+        "en": "Bradycardia/AV block → atropine may be tried, then temporary transvenous pacing.",
+        "he": "ברדיקרדיה/חסם ← אפשר לנסות אטרופין, ואז קיצוב זמני דרך הווריד.",
+        "src": [
+          "HS p.210"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "NEVER give nitrates in inferior/RV MI (preload drop → shock); nitrates are also contraindicated after PDE5 inhibitors.",
+        "he": "לעולם לא ניטרטים באוטם תחתון/חדר ימין (ירידת טעינה ← שוק); ניטרטים אסורים גם לאחר מעכבי PDE5.",
+        "src": [
+          "HS p.210"
+        ]
+      },
+      {
+        "en": "Don't wait for troponin when the ECG shows STEMI.",
+        "he": "לא לחכות לטרופונין כשהאק\"ג מראה STEMI.",
+        "src": [
+          "HS p.131",
+          "HS p.132"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Temporary transvenous pacing for haemodynamically significant high-grade AV block during the MI.",
+      "src": [
+        "HS p.59",
+        "HS p.210"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "HS-case1",
+      "he": "בת 67, כאב לוחץ בחזה בלילה עם הקרנה ליד שמאל ולסת, הזעה ובחילה. ל\"ד 85/55, דופק ~100, גודש ורידי צוואר. באק\"ג: עליית ST ב-II, III, aVF וירידה מראה ב-I, aVL.",
+      "en": "67-year-old woman, night-time chest pressure radiating to the left arm and jaw, sweating and nausea. BP 85/55, HR ~100, raised JVP. ECG: STE in II, III, aVF with reciprocal STD in I and aVL.",
+      "answer": "Inferior STEMI with probable RV involvement (hypotension + JVD). Record V4R; give fluids, NO nitrates; DAPT + heparin + statin; primary PCI; watch for CAVB.",
+      "src": [
+        "HS p.208",
+        "HS p.209",
+        "HS p.210"
+      ]
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "pericarditis",
+      "tell": "Pericarditis: diffuse concave STE that is not territorial, PR depression, STD only in aVR, II > III, no reciprocal STD."
+    },
+    {
+      "id": "ber",
+      "tell": "Early repolarization: concave STE with a J notch in young men, stable on serial ECGs, no reciprocal change."
+    },
+    {
+      "id": "stemi_post",
+      "tell": "Posterior MI: STD in V1–V3 with tall R and upright T; confirm with STE in V7–V9 (it often accompanies inferior MI)."
+    },
+    {
+      "id": "hyperk",
+      "tell": "Hyperacute T of early MI is broad; hyperK T is narrow, pointed and diffuse, without territorial STE."
+    }
+  ],
+  "interventions": {
+    "nitrates": "Drop preload → hypotension/shock in RV MI (contraindicated).",
+    "fluids": "Raise RV preload → BP improves.",
+    "reperfusion": "ST resolution, T inversion, Q may appear = signs that PCI succeeded.",
+    "src": [
+      "HS p.210"
+    ]
+  },
+  "lecturerWords": {
+    "he": "אוטם תחתון וחדר ימין: עליית ST ב-II, III, aVF וירידה הדדית ב-I, aVL. בכל אוטם תחתון חובה לבצע חיבורים ימניים, במיוחד V4R (הרגיש והספציפי ביותר). לעולם לא לתת ניטרטים באוטם תחתון/חדר ימין!",
+    "src": [
+      "AB p.17",
+      "HS p.210"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          62,
+          95
+        ]
+      },
+      "av": {
+        "mode": "normal"
+      }
+    },
+    "morph": {
+      "qrsDur": [
+        80,
+        100
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    },
+    "defaultStage": "acute",
+    "stageLabel": "Evolution",
+    "stageOrder": [
+      "hyperacute",
+      "acute",
+      "hours",
+      "days",
+      "weeks"
+    ],
+    "stageTimes": {
+      "hyperacute": "first minutes",
+      "acute": "tens of minutes",
+      "hours": "several hours",
+      "days": "days",
+      "weeks": "weeks (old MI)"
+    },
+    "stages": {
+      "hyperacute": {
+        "st": [
+          {
+            "dir": [
+              -0.25,
+              0.9,
+              -0.15
+            ],
+            "mag": [
+              0.03,
+              0.06
+            ]
+          }
+        ],
+        "stLead": {
+          "V4R": [
+            0.02,
+            0.06
+          ]
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.3,
+              1,
+              0
+            ],
+            "mag": [
+              0.45,
+              0.65
+            ]
+          }
+        ]
+      },
+      "acute": {
+        "st": [
+          {
+            "dir": [
+              -0.25,
+              0.9,
+              -0.15
+            ],
+            "mag": [
+              0.25,
+              0.45
+            ]
+          },
+          {
+            "dir": [
+              -0.3,
+              0.4,
+              0.5
+            ],
+            "mag": [
+              0.12,
+              0.2
+            ]
+          }
+        ],
+        "stLead": {
+          "V4R": [
+            0.1,
+            0.2
+          ]
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.3,
+              1,
+              0
+            ],
+            "mag": [
+              0.15,
+              0.3
+            ]
+          }
+        ],
+        "convex": [
+          0.4,
+          0.8
+        ]
+      },
+      "hours": {
+        "st": [
+          {
+            "dir": [
+              -0.25,
+              0.9,
+              -0.15
+            ],
+            "mag": [
+              0.2,
+              0.32
+            ]
+          },
+          {
+            "dir": [
+              -0.3,
+              0.4,
+              0.5
+            ],
+            "mag": [
+              0.04,
+              0.08
+            ]
+          }
+        ],
+        "stLead": {
+          "V4R": [
+            0.03,
+            0.07
+          ]
+        },
+        "necrosis": {
+          "dir": [
+            -0.2,
+            1,
+            0
+          ],
+          "q": [
+            0.3,
+            0.45
+          ],
+          "rLoss": [
+            0.5,
+            0.7
+          ]
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.3,
+              1,
+              0
+            ],
+            "mag": [
+              -0.3,
+              -0.15
+            ]
+          }
+        ],
+        "convex": [
+          0.1,
+          0.3
+        ]
+      },
+      "days": {
+        "st": [
+          {
+            "dir": [
+              -0.25,
+              0.9,
+              -0.15
+            ],
+            "mag": [
+              0.01,
+              0.05
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            -0.2,
+            1,
+            0
+          ],
+          "q": [
+            0.3,
+            0.45
+          ],
+          "rLoss": [
+            0.45,
+            0.65
+          ]
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.3,
+              1,
+              0
+            ],
+            "mag": [
+              -0.7,
+              -0.5
+            ]
+          }
+        ]
+      },
+      "weeks": {
+        "necrosis": {
+          "dir": [
+            -0.2,
+            1,
+            0
+          ],
+          "q": [
+            0.3,
+            0.45
+          ],
+          "rLoss": [
+            0.45,
+            0.65
+          ]
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.3,
+              1,
+              0
+            ],
+            "mag": [
+              -0.15,
+              -0.05
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "acceptance": [
+    "acute (default): STE ≥1 mm at J+20 ms in II, III and aVF (2 contiguous: criteria met); ST in III > ST in II; reciprocal STD aVL ≤ −1 mm and I ≤ −0.5 mm; STE in V4R ≥1 mm; QRS < 120 ms; sinus with P before every QRS",
+    "hyperacute: tall broad T in the inferior leads (max of II/III/aVF ≥ 0.4 mV, FWHM ≥ 95 ms), STE criteria not yet met",
+    "hours: STE in III still ≥1 mm; pathologic Q in III (≥1 mm deep, ≥30 ms); R in III lower than in the acute stage",
+    "days: ST in III back within ±1 mm; T in III inverted; Q persists",
+    "weeks: ST within ±0.5 mm; Q in III persists (electrical scar)"
+  ],
+  "evolutionNote": {
+    "en": "Natural course without reperfusion: hyperacute T (minutes) → convex 'tombstone' STE (tens of minutes) → pathologic Q + R loss + early T inversion (hours) → ST returns, T inverted, Q (days) → Q persists = old MI (weeks).",
+    "src": [
+      "AB p.14",
+      "AB p.15",
+      "HS p.58"
+    ]
+  },
+  "flashcards": [
+    {
+      "he": "אוטם דופן תחתונה",
+      "en": "Inferior wall MI",
+      "src": [
+        "AB p.13",
+        "AB p.17"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "עליית ST",
+      "en": "ST elevation",
+      "src": [
+        "AB p.11"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "ירידה הדדית (מראה)",
+      "en": "Reciprocal (mirror) ST depression",
+      "src": [
+        "AB p.15",
+        "AB p.16"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "חיבורים ימניים",
+      "en": "Right-sided leads (V4R)",
+      "src": [
+        "AB p.13",
+        "AB p.17"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "תלוי טעינה",
+      "en": "Preload-dependent (RV infarct)",
+      "src": [
+        "HS p.59",
+        "HS p.210"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "זרם פגיעה",
+      "en": "Injury current",
+      "src": [
+        "AB p.11"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "גל Q פתולוגי",
+      "en": "Pathologic Q wave (necrosis)",
+      "src": [
+        "AB p.15",
+        "HS p.58"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    }
+  ]
+}

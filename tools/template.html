@@ -1,0 +1,36 @@
+<title>ECG Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>/*CSS*/</style>
+<header class="top wrap">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h4l2-5 3 10 3-13 2 8h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>ECG Atlas</div>
+  <nav class="modes" aria-label="Mode"><button class="btn" data-mode="atlas">Atlas</button><button class="btn" data-mode="quiz">Quiz</button></nav>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Conditions"></div>
+  <div class="tools"><button class="btn" id="bLang" title="Hebrew / English content">עב</button><button class="btn" id="bTheme" title="Light / dark">◐</button></div>
+</header>
+<main class="atlas wrap" id="atlasView">
+  <section class="tracing" aria-label="12-lead tracing">
+    <div class="bar">
+      <button class="btn" id="bNew">New example<kbd>N</kbd></button>
+      <button class="btn" id="bSpot" aria-pressed="true">Spotlight<kbd>S</kbd></button>
+      <button class="btn" id="bOver" aria-pressed="false">Normal overlay</button>
+      <button class="btn" id="bCal" aria-pressed="false">Calipers<kbd>C</kbd></button>
+      <button class="btn" id="bLock" aria-pressed="false">Lock width<kbd>L</kbd></button>
+      <button class="btn" id="bRuler" aria-pressed="false">Rate ruler</button>
+      <button class="btn" id="bBlind" aria-pressed="false">Blind study<kbd>B</kbd></button>
+      <label for="noise">Realism <input type="range" id="noise" min="0" max="1" step="0.1" value="0"></label>
+      <span id="seedLbl"></span>
+    </div>
+    <div class="paperwrap" id="paperwrap"><canvas id="ecg"></canvas><canvas id="ov"></canvas></div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+    <div class="legend"><span><b class="k-aff">▲ red frame</b> affected leads</span><span><b class="k-rec">▼ blue frame</b> reciprocal</span><span><b class="k-ins">◎ amber</b> leads for the current checklist step</span><span><b class="k-nor">- - green dashed</b> normal overlay</span><span>25 mm/s · 10 mm/mV · Space reveals the next step · ←/→ condition</span></div>
+    <h2 class="sec">Extra leads: V4R · V7 · V8 · V9</h2>
+    <div class="paperwrap"><canvas id="extra"></canvas></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Condition"></aside>
+</main>
+<main class="wrap quiz" id="quizView" hidden>
+  <h1 style="font-family:var(--f-display)">Quiz</h1>
+  <p>The 3-tier quiz arrives in Phase 3. Its questions will link back into these Atlas pages.</p>
+</main>
+<script>/*DATA*/</script>
+<script>/*JS*/</script>

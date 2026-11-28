@@ -1,0 +1,485 @@
+{
+  "id": "af",
+  "category": "tachy",
+  "names": {
+    "en": "Atrial fibrillation",
+    "he": "פרפור עליות",
+    "aka": [
+      "AF",
+      "AFib",
+      "פרפור פרוזדורים",
+      "irregularly irregular"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "Covered in TA p.3, 9–10 (narrow-irregular DDx, AF vs flutter table, management) and HS p.84, 89 (algorithm, mechanism, the '>200 + wide → accessory pathway' warning)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Not immediately lethal, but stroke risk (LA-appendage clot). AF that is wide, irregular and >200/min = pre-excited AF: lethal if you give AV-node blockers.",
+    "he": "לא קטלני מיידית, אך סיכון לשבץ (קריש באוזנית). AF רחב, לא סדיר ומעל 200 = AF עם מסלול עוקף: קטלני אם נותנים חוסמי צומת.",
+    "src": [
+      "HS p.89",
+      "HS p.88"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "The atria lose organised activation: many chaotic micro re-entry wavelets fire at ~350–600/min, often triggered from the pulmonary veins.",
+      "he": "העליות מאבדות שפעול מאורגן: גלי מיקרו-חזרה כאוטיים רבים בקצב 350–600 לדקה, לרוב מטריגרים בוורידי הריאה.",
+      "src": [
+        "TA p.9",
+        "HS p.89"
+      ]
+    },
+    "vectorEffect": {
+      "en": "There is no single atrial vector, so there is no P wave. The AV node filters the bombardment randomly, so ventricular vectors (normal QRS) arrive at random times.",
+      "he": "אין וקטור עלייתי אחיד ולכן אין גל P. צומת ה-AV מסנן את ההפגזה באקראי, ולכן הוקטורים החדריים (QRS תקין) מגיעים בזמנים אקראיים.",
+      "src": [
+        "TA p.3",
+        "TA p.10"
+      ]
+    },
+    "onPaper": {
+      "en": "No P waves, a trembling baseline (f waves) and an irregularly irregular R–R. The QRS is narrow unless there is a BBB or an accessory pathway.",
+      "he": "אין גלי P, קו בסיס רועד (גלי f), ומרווחי R–R לא סדירים באופן לא סדיר. QRS צר אלא אם יש חסם צרור או מסלול עוקף.",
+      "src": [
+        "TA p.9",
+        "HS p.89"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Irregularly irregular R–R, no P waves, fibrillatory (f) baseline: the most common narrow irregular tachycardia.",
+      "he": "R–R לא סדיר לחלוטין, אין גלי P, קו בסיס פרפורי (f): הטכיקרדיה הצרה הלא-סדירה השכיחה ביותר.",
+      "src": [
+        "TA p.3",
+        "TA p.9"
+      ]
+    },
+    {
+      "en": "Treat on three axes: rate control (β-blocker, diltiazem/verapamil, digoxin; target <100–110 at rest), rhythm control, and anticoagulation by risk factors.",
+      "he": "טיפול בשלושה צירים: בקרת קצב (חוסמי β, דילטיאזם/ורפמיל, דיגוקסין; יעד <100–110 במנוחה), בקרת מקצב, ונוגדי קרישה לפי גורמי סיכון.",
+      "src": [
+        "TA p.10",
+        "HS p.89"
+      ]
+    },
+    {
+      "en": "Wide, irregular and >200/min = think accessory pathway (pre-excited AF): AV-node blockers are forbidden.",
+      "he": "רחב, לא סדיר ומעל 200 = לחשוב על מסלול עוקף (AF עם WPW): אסור לתת חוסמי צומת.",
+      "src": [
+        "HS p.88",
+        "HS p.89"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "AF is maintained by multiple wandering wavelets; each needs a circuit of tissue that is excitable again by the time the wave returns, so atrial stretch, fibrosis and shortened refractoriness (structural change, inflammation, age) make AF self-sustaining. About 85% of the triggers sit in the pulmonary-vein sleeves, which is why pulmonary-vein isolation works. The AV node receives 350–600 impulses/min; many arrive while it is refractory (concealed conduction), so only a random subset reaches the ventricles. The ventricular rate therefore depends on AV-node refractoriness, which is exactly what rate-control drugs prolong. The atrial appendage stops contracting, blood stagnates and a clot can form; this is the stroke risk and the reason cardioversion needs anticoagulation, onset <48 h or a TEE first.",
+    "he": "AF מתוחזק בידי גלים נודדים רבים; כל גל צריך מעגל של רקמה שחזרה להיות מעוררת כשהגל חוזר, ולכן מתיחת עליות, פיברוזיס וקיצור הרפרקטוריות הופכים את ה-AF למתמשך. כ-85% מהטריגרים בוורידי הריאה (ומכאן בידוד ורידי הריאה). צומת ה-AV מקבל 350–600 דחפים לדקה; רבים מגיעים כשהוא רפרקטורי, ולכן רק חלק אקראי מגיע לחדרים. האוזנית מפסיקה להתכווץ, הדם עומד ונוצר קריש — ומכאן סיכון השבץ.",
+    "src": [
+      "HS p.89",
+      "TA p.9",
+      "TA p.10"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Ventricular rate variable; often fast (uncontrolled AF >100). Count QRS in a 10 s strip ×6, because 300/big boxes fails when irregular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.42",
+        "HS p.50",
+        "TA p.10"
+      ]
+    },
+    "rhythm": {
+      "finding": "Irregularly irregular: no two R–R intervals alike and no repeating pattern.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.9",
+        "HS p.41",
+        "HS p.84"
+      ]
+    },
+    "pPr": {
+      "finding": "No P waves and therefore no PR. The baseline trembles with small irregular f waves, clearest in V1 and II.",
+      "leads": [
+        "V1",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.9",
+        "TA p.10"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow (<120 ms): conduction via the AV node and His–Purkinje. Wide = AF + BBB, or pre-excited AF if very fast (>200) and bizarre.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.4",
+        "HS p.89"
+      ]
+    },
+    "axis": {
+      "finding": "Unaffected (normal, −30° to +90°).",
+      "leads": [
+        "I",
+        "aVF",
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "No primary change. Rate-related ST depression can occur; T waves vary slightly beat to beat because f waves sit on them.",
+      "leads": [
+        "V5",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [],
+      "external": [
+        "Rate-related ST depression in fast AF [external]"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sinus_tach",
+      "af",
+      "flutter",
+      "mat",
+      "avnrt",
+      "avrt",
+      "at",
+      "vt"
+    ],
+    "afterRhythm": [
+      "af",
+      "mat",
+      "flutter",
+      "pre_excited_af"
+    ],
+    "afterPPr": [
+      "af",
+      "pre_excited_af"
+    ],
+    "afterQrs": [
+      "af"
+    ],
+    "rule": "Irregular + no P waves + f-wave baseline → AF. ≥3 different P morphologies → MAT. Sawtooth F waves at 300/min (with variable block) → flutter. Wide, bizarre and >200 → pre-excited AF."
+  },
+  "thresholds": [
+    {
+      "name": "Atrial rate",
+      "value": "350–600/min, chaotic (flutter ~300, regular)",
+      "src": [
+        "TA p.9",
+        "HS p.89"
+      ]
+    },
+    {
+      "name": "Ventricular rate",
+      "value": "irregular, up to ~200; >200 with wide QRS → accessory pathway",
+      "src": [
+        "HS p.89"
+      ]
+    },
+    {
+      "name": "Rate-control target",
+      "value": "<100–110 bpm at rest",
+      "src": [
+        "TA p.10"
+      ]
+    },
+    {
+      "name": "Rate when irregular",
+      "value": "QRS count in a 6 s strip ×10 (or a 10 s strip ×6)",
+      "src": [
+        "HS p.42",
+        "HS p.50"
+      ]
+    },
+    {
+      "name": "Cardioversion window",
+      "value": "onset <48 h, or anticoagulated, or TEE excluded LAA clot",
+      "src": [
+        "HS p.89"
+      ]
+    },
+    {
+      "name": "Stroke-risk score",
+      "value": "CHA₂DS₂-VASc (lectures only list HTN, diabetes, prior stroke)",
+      "src": [],
+      "external": true
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)",
+      "V1 (f waves clearest)"
+    ],
+    "affected": [
+      "V1",
+      "II"
+    ],
+    "reciprocal": [],
+    "artery": "n/a (atrial substrate)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Irregularly irregular + no P",
+      "en": "Random R–R with no P waves is AF until proven otherwise.",
+      "src": [
+        "TA p.9"
+      ]
+    },
+    {
+      "name": "f waves in V1",
+      "en": "A fine trembling baseline, best seen in V1, replaces the P waves.",
+      "src": [
+        "TA p.10"
+      ]
+    },
+    {
+      "name": "Irregular + wide + >200",
+      "en": "Think pre-excited AF (WPW): procainamide or DC shock, never AV-node blockers.",
+      "src": [
+        "HS p.88"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "AF = 'Anarchy of the Atria': no P, no pattern, no promise (of the next beat).",
+      "external": true
+    },
+    {
+      "text": "Treatment ABC: Anticoagulate, Beat (rate) control, Cardiovert/rhythm control.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Unstable → synchronized electrical cardioversion.",
+        "he": "לא יציב ← היפוך חשמלי מסונכרן.",
+        "src": [
+          "HS p.89"
+        ]
+      },
+      {
+        "en": "Stable → rate control with AV-node blockers: β-blocker, diltiazem/verapamil, digoxin (esp. HF or low activity).",
+        "he": "יציב ← בקרת קצב בחוסמי צומת: חוסמי β, דילטיאזם/ורפמיל, דיגוקסין (בעיקר באי-ספיקת לב או פעילות נמוכה).",
+        "src": [
+          "TA p.10",
+          "HS p.89"
+        ]
+      },
+      {
+        "en": "Anticoagulate according to risk factors (HTN, diabetes, prior stroke).",
+        "he": "נוגדי קרישה לפי גורמי סיכון (יל\"ד, סוכרת, שבץ קודם).",
+        "src": [
+          "TA p.10"
+        ]
+      },
+      {
+        "en": "Rhythm control: antiarrhythmics, DCC, or ablation (pulmonary-vein isolation) for chronic AF.",
+        "he": "בקרת מקצב: אנטי-אריתמיות, היפוך חשמלי, או אבלציה (בידוד ורידי ריאה).",
+        "src": [
+          "TA p.10",
+          "HS p.89"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Never cardiovert electively without anticoagulation, onset <48 h, or a TEE excluding LAA clot.",
+        "he": "לא לבצע היפוך אלקטיבי ללא נוגדי קרישה, הופעה <48 שעות, או TEE שולל קריש.",
+        "src": [
+          "HS p.89"
+        ]
+      },
+      {
+        "en": "Never give AV-node blockers (β-blocker, CCB, digoxin, adenosine) in wide irregular AF >200: risk of VF.",
+        "he": "אסור לתת חוסמי צומת ב-AF רחב ולא סדיר מעל 200: סכנת VF.",
+        "src": [
+          "HS p.88"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not a pacing indication itself. (Slow AF from drugs/conduction disease is a separate brady problem.)",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "AF-v1",
+      "he": "בן 72, יל\"ד וסוכרת, מתלונן על דפיקות לב מזה יום. ל\"ד 132/80. באק\"ג: קצב לא סדיר לחלוטין 130 לדקה, ללא גלי P, QRS צר.",
+      "en": "72-year-old man with hypertension and diabetes, palpitations for one day. BP 132/80. ECG: irregularly irregular rhythm at 130/min, no P waves, narrow QRS.",
+      "answer": "AF with a fast ventricular response, haemodynamically stable. Rate control (β-blocker or diltiazem), anticoagulation (HTN + DM are risk factors), and only then consider rhythm control (<48 h or TEE).",
+      "src": [
+        "TA p.10",
+        "HS p.89"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "flutter",
+      "tell": "Flutter has organised sawtooth F waves at ~300 in II/III/aVF and V1, and a mostly regular R–R (2:1 → 150). It is irregular only with variable block, and then still in a regular-ratio pattern."
+    },
+    {
+      "id": "mat",
+      "tell": "MAT is also irregular but has distinct P waves of ≥3 different shapes (COPD / lung disease)."
+    },
+    {
+      "id": "sinus_arrhythmia",
+      "tell": "Sinus arrhythmia varies with breathing but every QRS has the same sinus P before it."
+    },
+    {
+      "id": "pre_excited_af",
+      "tell": "Pre-excited AF is irregular too, but very fast (>200) with wide, bizarre and changing QRS."
+    }
+  ],
+  "interventions": {
+    "vagal_adenosine": "Slows the ventricular response transiently, revealing the f waves; does not terminate AF.",
+    "av_blockers": "β-blocker / CCB / digoxin lower the ventricular rate (rate control).",
+    "src": [
+      "HS p.90",
+      "TA p.10"
+    ]
+  },
+  "lecturerWords": {
+    "he": "פעילות עלייתית כאוטית ולא מאורגנת: לא סדיר באופן לא סדיר, אין גלי P ברורים, קו בסיס רועד (גלי f). אם AF עם QRS רחב וקצב מעל 200 — לחשוב על מסלול עוקף!",
+    "src": [
+      "TA p.9",
+      "HS p.89"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "af",
+        "rate": [
+          75,
+          140
+        ],
+        "atrialRate": [
+          350,
+          600
+        ],
+        "fAmp": [
+          0.03,
+          0.07
+        ]
+      }
+    },
+    "morph": {
+      "qrsDur": [
+        80,
+        100
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": "AV",
+      "chaoticA": true
+    }
+  },
+  "acceptance": [
+    "no consistent P wave: P detected in <80% of beats or PR SD ≥25 ms",
+    "R–R irregular: coefficient of variation ≥0.08 and ≤40% of consecutive R–R pairs equal within ±20 ms (a random R–R gives ~12%)",
+    "mean ventricular rate 60–160 bpm",
+    "QRS duration < 120 ms",
+    "f-wave baseline amplitude in V1 ≤ 0.1 mV between complexes",
+    "ladder: chaotic atrial impulses (> 2 per QRS), more than half blocked in the AV node (concealed conduction)",
+    "morph slider: sinus with fading P at < 0.3; f-wave amplitude and R–R irregularity grow with the slider"
+  ],
+  "flashcards": [
+    {
+      "he": "פרפור עליות",
+      "en": "Atrial fibrillation",
+      "src": [
+        "TA p.9"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "לא סדיר באופן לא סדיר",
+      "en": "Irregularly irregular",
+      "src": [
+        "TA p.9"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "קו בסיס רועד (גלי f)",
+      "en": "Trembling baseline (fibrillatory f waves)",
+      "src": [
+        "TA p.9",
+        "TA p.10"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "בקרת קצב",
+      "en": "Rate control",
+      "src": [
+        "TA p.10"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "בקרת מקצב",
+      "en": "Rhythm control",
+      "src": [
+        "TA p.10"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "נוגדי קרישה",
+      "en": "Anticoagulation",
+      "src": [
+        "TA p.10"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "מסלול עוקף",
+      "en": "Accessory pathway (wide AF >200)",
+      "src": [
+        "HS p.88",
+        "HS p.89"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    }
+  ]
+}

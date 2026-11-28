@@ -1,0 +1,573 @@
+{
+  "id": "lbbb",
+  "category": "cond",
+  "names": {
+    "en": "Left bundle branch block (complete & incomplete) + Sgarbossa",
+    "he": "חסם צרור שמאלי",
+    "aka": [
+      "LBBB",
+      "Left BBB",
+      "חסם ענף שמאלי",
+      "Sgarbossa"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.5–7 (mechanism, morphology, discordance, etiology) and HS p.68–69 (LITFL criteria + all three Sgarbossa criteria), plus the ACS pathway (HS p.131: new LBBB?). The gold Tier-3 question (T3-ISCH-007) is built on it."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Always pathologic (degenerative disease, cardiomyopathy, post-valve). NEW LBBB, or concordant ST changes, in chest pain = treat as STEMI.",
+    "he": "תמיד פתולוגי. LBBB חדש, או שינויי ST קונקורדנטיים, בכאב חזה = לטפל כ-STEMI.",
+    "src": [
+      "AB p.5",
+      "AB p.7",
+      "HS p.68",
+      "HS p.131"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "The left bundle does not conduct. The right bundle takes over: it activates the septum from right to left and the RV first, then the LV slowly, cell to cell.",
+      "he": "הצרור השמאלי אינו מוליך. הצרור הימני משתלט: משפעל את המחיצה מימין לשמאל ואת החדר הימני תחילה, ואז את החדר השמאלי באיטיות, מתא לתא.",
+      "src": [
+        "AB p.5",
+        "HS p.68"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The initial (septal) vector is reversed and points left and back, so the normal septal r in V1 and q in V5–V6 disappear. The large LV vector, slow and late, points left and posterior. Repolarization follows the abnormal depolarization, so ST/T point opposite to the QRS (secondary, discordant).",
+      "he": "הוקטור ההתחלתי (המחיצתי) הפוך ומכוון שמאלה ואחורה, ולכן נעלמים ה-r המחיצתי ב-V1 וה-q ב-V5–V6. וקטור החדר השמאלי, איטי ומאוחר, מכוון שמאלה ואחורה. הרה-פולריזציה עוקבת אחר הדה-פולריזציה החריגה ולכן ST/T הפוכים לכיוון ה-QRS (דיסקורדנטיים).",
+      "src": [
+        "AB p.5",
+        "AB p.6",
+        "HS p.68"
+      ]
+    },
+    "onPaper": {
+      "en": "QRS ≥120 ms; QS or rS in V1–V3; broad notched monophasic R in I, aVL, V5–V6 with no septal q; ST/T discordant to the QRS.",
+      "he": "QRS ≥120 מ\"ש; QS או rS ב-V1–V3; R רחב, מחורץ וחד-פאזי ב-I, aVL, V5–V6 ללא q מחיצתי; ST/T דיסקורדנטיים.",
+      "src": [
+        "AB p.5",
+        "AB p.6",
+        "HS p.68"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "QRS ≥120 ms (incomplete: 100–120) with a dominant S / QS in V1 and a broad, notched monophasic R in I, aVL, V5–V6 without a q.",
+      "he": "QRS ≥120 מ\"ש (חלקי: 100–120) עם S דומיננטי / QS ב-V1 ו-R רחב, מחורץ וחד-פאזי ב-I, aVL, V5–V6 ללא q.",
+      "src": [
+        "AB p.5",
+        "AB p.6",
+        "HS p.68"
+      ]
+    },
+    {
+      "en": "Discordant ST/T is EXPECTED (STE in V1–V3, STD and T inversion laterally), so the usual STEMI rules don't apply: use Sgarbossa.",
+      "he": "ST/T דיסקורדנטי הוא צפוי (עליית ST ב-V1–V3, ירידה והיפוך T לטרליים) — כללי STEMI הרגילים לא חלים: משתמשים בסגרבוסה.",
+      "src": [
+        "AB p.6",
+        "HS p.68",
+        "HS p.69"
+      ]
+    },
+    {
+      "en": "Always pathologic; NEW LBBB may mean a large MI; look for degenerative disease, cardiomyopathy, aortic/mitral valve intervention.",
+      "he": "תמיד פתולוגי; LBBB חדש עלול להעיד על אוטם נרחב; לחפש מחלה ניוונית, קרדיומיופתיה, התערבות במסתם אאורטלי/מיטרלי.",
+      "src": [
+        "AB p.5",
+        "AB p.6",
+        "AB p.7"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "With the left bundle blocked, depolarization enters only via the right bundle. The septum is activated right→left (reversed initial vector), the RV next, and then the impulse crosses the septum and spreads through the LV myocardium cell to cell, far slower than Purkinje conduction. Hence the wide QRS and a notch, which marks the wavefront moving from septum to the LV free wall. The R-peak time in V5–V6 exceeds 60 ms because the lateral wall is the last to depolarize. Repolarization is also out of sequence, so the ST/T vector swings opposite to the main QRS vector: secondary (discordant) change. A primary injury current adds to this: if the ST moves in the SAME direction as the QRS (concordant), or the discordant elevation is disproportionate (≥25% of the S depth), the change cannot be explained by the block → Sgarbossa. The lecture quotes ~90% specificity for MI. The same logic applies to RV pacing, which also produces an LBBB-like QRS.",
+    "he": "כשהצרור השמאלי חסום, הדה-פולריזציה נכנסת רק דרך הצרור הימני: המחיצה משופעלת מימין לשמאל, אחריה החדר הימני, ואז הדחף חוצה ומתפשט בשריר החדר השמאלי מתא לתא — הרבה יותר לאט. מכאן QRS רחב וחריץ. הרה-פולריזציה גם היא בסדר הפוך, ולכן ה-ST/T הפוך ל-QRS (שינוי משני). אם ה-ST באותו כיוון כמו ה-QRS (קונקורדנטי), או שעליית ST דיסקורדנטית גדולה מ-25% מעומק ה-S — זה לא מוסבר על ידי החסם ← סגרבוסה (ספציפיות ~90%).",
+    "src": [
+      "AB p.5",
+      "AB p.6",
+      "HS p.68",
+      "HS p.69"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Usually sinus at a normal rate; the block itself does not change the rate.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular; a P before every QRS with a constant PR (sinus with a conduction defect, not a ventricular rhythm).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal P and PR (120–200 ms).",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "QRS ≥120 ms. V1–V3: QS or rS (mostly negative). I, aVL, V5–V6: broad, notched, monophasic R; no septal q; R-peak time >60 ms.",
+      "leads": [
+        "V1",
+        "V2",
+        "V3",
+        "I",
+        "aVL",
+        "V5",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.5",
+        "AB p.6",
+        "HS p.68"
+      ]
+    },
+    "axis": {
+      "finding": "Normal or leftward; full LBBB doesn't change the axis much (a hemiblock does).",
+      "leads": [
+        "I",
+        "aVF",
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.5",
+        "AB p.7",
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Discordant ST/T: STE + upright T in V1–V3; STD + inverted T in I, aVL, V5–V6. Check Sgarbossa: any concordant STE ≥1 mm, concordant STD ≥1 mm in V1–V3, or discordant STE ≥25% of S.",
+      "leads": [
+        "V1",
+        "V2",
+        "V3",
+        "I",
+        "aVL",
+        "V5",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.6",
+        "HS p.68",
+        "HS p.69"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "lbbb",
+      "rbbb",
+      "ivcd",
+      "lahb",
+      "paced",
+      "lvh",
+      "vt",
+      "hyperk",
+      "wpw"
+    ],
+    "afterRhythm": [
+      "lbbb",
+      "rbbb",
+      "ivcd",
+      "lahb",
+      "paced",
+      "lvh",
+      "hyperk",
+      "wpw"
+    ],
+    "afterPPr": [
+      "lbbb",
+      "rbbb",
+      "ivcd",
+      "lahb",
+      "lvh",
+      "hyperk"
+    ],
+    "afterQrs": [
+      "lbbb"
+    ],
+    "afterStT": [
+      "lbbb"
+    ],
+    "rule": "Wide QRS with QS/rS in V1 and a broad R without q in V6 → LBBB. rSR′ in V1 and a slurred S in V6 → RBBB. Wide but neither pattern → IVCD. Pacing spikes → paced. Short PR + delta → WPW."
+  },
+  "thresholds": [
+    {
+      "name": "QRS, complete LBBB",
+      "value": "≥120 ms",
+      "src": [
+        "AB p.5",
+        "HS p.68"
+      ]
+    },
+    {
+      "name": "QRS, incomplete LBBB",
+      "value": "100–120 ms with LBBB morphology",
+      "src": [
+        "AB p.6",
+        "HS p.68"
+      ]
+    },
+    {
+      "name": "R-peak time V5–V6",
+      "value": ">60 ms",
+      "src": [
+        "HS p.68"
+      ]
+    },
+    {
+      "name": "Sgarbossa A (strongest)",
+      "value": "concordant STE ≥1 mm in leads with a positive QRS (5 points)",
+      "src": [
+        "HS p.68",
+        "HS p.69"
+      ]
+    },
+    {
+      "name": "Sgarbossa B",
+      "value": "concordant STD ≥1 mm in V1–V3 (3 points)",
+      "src": [
+        "HS p.69"
+      ]
+    },
+    {
+      "name": "Sgarbossa C",
+      "value": "discordant STE ≥25% of the preceding S depth (lecture, modified/Smith); original ≥5 mm (2 points)",
+      "src": [
+        "HS p.69"
+      ]
+    },
+    {
+      "name": "Specificity for MI",
+      "value": "~90% (as said in the lecture)",
+      "src": [
+        "HS p.68"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V6",
+      "I",
+      "aVL"
+    ],
+    "affected": [
+      "V1",
+      "V2",
+      "V3",
+      "I",
+      "aVL",
+      "V5",
+      "V6"
+    ],
+    "reciprocal": [],
+    "artery": "New LBBB in ACS: large anterior MI (LAD supplies the septum/bundles)",
+    "artery_src": [
+      "AB p.7",
+      "HS p.212"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "V1 down, V6 up, both wide",
+      "en": "Wide QS in V1 and a broad notched R in V6 with no q.",
+      "src": [
+        "AB p.5",
+        "AB p.7"
+      ]
+    },
+    {
+      "name": "Discordance everywhere",
+      "en": "Every ST/T points away from its QRS, in almost all leads (in RBBB mainly V1–V3).",
+      "src": [
+        "AB p.6"
+      ]
+    },
+    {
+      "name": "WiLLiaM",
+      "en": "W in V1 (QS/rS, notched), M in V6 = LBBB.",
+      "src": [],
+      "external": true
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "WiLLiaM MaRRoW: LBBB = W in V1, M in V6; RBBB = M in V1, W in V6.",
+      "external": true
+    },
+    {
+      "text": "Sgarbossa '5-3-2': concordant STE 5, concordant STD V1–V3 3, excessive discordant STE 2 (≥3 points = MI).",
+      "external": false
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Compare with a previous ECG: is the LBBB new?",
+        "he": "להשוות לאק\"ג קודם: האם ה-LBBB חדש?",
+        "src": [
+          "HS p.68"
+        ]
+      },
+      {
+        "en": "In chest pain, apply Sgarbossa; positive → manage as STEMI (cath lab).",
+        "he": "בכאב חזה — להפעיל קריטריוני סגרבוסה; חיובי ← לטפל כ-STEMI (צנתור).",
+        "src": [
+          "HS p.68",
+          "HS p.69",
+          "HS p.131"
+        ]
+      },
+      {
+        "en": "Workup for structural disease (echo): cardiomyopathy, degenerative conduction disease, post-valve intervention.",
+        "he": "בירור למחלה מבנית (אקו): קרדיומיופתיה, מחלת הולכה ניוונית, לאחר התערבות מסתמית.",
+        "src": [
+          "AB p.6",
+          "AB p.7"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Never read the expected discordant STE in V1–V3 as an anterior STEMI.",
+        "he": "לא לפרש עליית ST דיסקורדנטית צפויה ב-V1–V3 כ-STEMI קדמי.",
+        "src": [
+          "AB p.6"
+        ]
+      },
+      {
+        "en": "Never dismiss ST changes as 'just the block' without checking concordance.",
+        "he": "לא לבטל שינויי ST כ'רק החסם' בלי לבדוק קונקורדנטיות.",
+        "src": [
+          "HS p.69"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "LBBB alone is not a pacing indication. LBBB + other conduction disease (bi/trifascicular) is a different discussion.",
+      "src": [
+        "HS p.70"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "LBBB-v1",
+      "he": "בן 71, LBBB ידוע, לחץ בחזה כ-50 דקות עם הזעה. באק\"ג: QRS רחב ועליית ST של 2 מ\"מ ב-V5–V6, באותו כיוון כמו ה-R.",
+      "en": "71-year-old man with known LBBB, 50 min of chest pressure with sweating. ECG: wide QRS and 2 mm ST elevation in V5–V6, in the same direction as the R.",
+      "answer": "Concordant STE ≥1 mm = Sgarbossa A (the strongest criterion) → STEMI equivalent → primary PCI.",
+      "src": [
+        "HS p.68",
+        "HS p.69"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "rbbb",
+      "tell": "RBBB: rSR′ ('M') in V1–V3 and a wide slurred S in I/V6; the septal q is preserved."
+    },
+    {
+      "id": "paced",
+      "tell": "A ventricular paced rhythm is LBBB-like but every QRS follows a pacing spike."
+    },
+    {
+      "id": "lvh",
+      "tell": "LVH with strain: tall voltage and lateral STD/TWI, but QRS <120 ms and a septal q is present."
+    },
+    {
+      "id": "ivcd",
+      "tell": "Nonspecific IVCD: wide QRS that meets neither the LBBB nor the RBBB criteria."
+    },
+    {
+      "id": "lahb",
+      "tell": "LAHB: axis −45° to −90°, rS in II/III/aVF, QRS only ~100–120 ms."
+    }
+  ],
+  "interventions": {
+    "rate": "Rate-dependent LBBB can appear only at faster rates and vanish when the rate slows [external].",
+    "src": [],
+    "external": true
+  },
+  "lecturerWords": {
+    "he": "LBBB תמיד נחשב פתולוגי. ב-V1–V3: rS או QS; ב-V5–V6, I, aVL: R רחב חד-פאזי או מחורץ, ללא q. השינויים הדיסקורדנטיים צפויים ואינם איסכמיה — ולכן צריך קריטריונים מיוחדים (סגרבוסה); עליית ST קונקורדנטית היא הקריטריון החזק ביותר.",
+    "src": [
+      "AB p.5",
+      "AB p.6",
+      "HS p.68"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "qrsDur": [
+        130,
+        170
+      ],
+      "qShape": {
+        "ic": 0.16,
+        "is": 0.05,
+        "mc": 0.4,
+        "ms": 0.11,
+        "tc": 0.7,
+        "ts": 0.095
+      },
+      "vectors": {
+        "qi": [
+          0.3,
+          0.1,
+          -0.25
+        ],
+        "qm": [
+          0.8,
+          0.35,
+          -0.95
+        ],
+        "qt": [
+          1,
+          0.25,
+          -0.5
+        ],
+        "scale": [
+          0.9,
+          1.25
+        ],
+        "rotate": [
+          -25,
+          15
+        ]
+      },
+      "tDiscordant": [
+        0.25,
+        0.4
+      ],
+      "stDisc": [
+        0.07,
+        0.13
+      ]
+    },
+    "variants": {
+      "sgarbossa": {
+        "st": [
+          {
+            "dir": [
+              1,
+              -0.4,
+              0
+            ],
+            "mag": [
+              0.55,
+              0.75
+            ],
+            "limbOnly": true
+          }
+        ],
+        "stLead": {
+          "V5": [
+            0.4,
+            0.55
+          ],
+          "V6": [
+            0.4,
+            0.55
+          ]
+        }
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "QRS duration ≥120 ms",
+    "V1: QS or rS — net QRS negative, R ≤ 0.1 mV and |S| > 3 × R",
+    "I and V6: broad monophasic R — R ≥ 0.5 mV, no septal q (Q ≥ −0.05 mV), S ≥ −0.1 mV",
+    "R-peak time in V6 > 60 ms",
+    "discordant ST: V1 ST > 0 and I/V6 ST < 0; V1 STE < 25% of S depth (Sgarbossa C negative by default)",
+    "T discordant: T V1 > 0, T V6 < 0",
+    "variant sgarbossa: concordant STE ≥1 mm in ≥2 of I, aVL, V5, V6"
+  ],
+  "flashcards": [
+    {
+      "he": "חסם צרור שמאלי",
+      "en": "Left bundle branch block",
+      "src": [
+        "AB p.5"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "דיסקורדנטי",
+      "en": "Discordant: ST/T opposite to the QRS (expected)",
+      "src": [
+        "AB p.6"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "קונקורדנטי",
+      "en": "Concordant: ST in the same direction as the QRS (suspect MI)",
+      "src": [
+        "HS p.69"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "R רחב ומחורץ",
+      "en": "Broad notched R (I, aVL, V5–V6)",
+      "src": [
+        "AB p.5",
+        "AB p.6"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "שפעול המחיצה",
+      "en": "Septal activation (reversed, right → left)",
+      "src": [
+        "AB p.5"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "קריטריוני סגרבוסה",
+      "en": "Sgarbossa criteria",
+      "src": [
+        "HS p.68",
+        "HS p.69"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    }
+  ]
+}

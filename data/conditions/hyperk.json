@@ -1,0 +1,569 @@
+{
+  "id": "hyperk",
+  "category": "lytes",
+  "names": {
+    "en": "Hyperkalemia (mild / moderate / severe / sine wave)",
+    "he": "היפרקלמיה",
+    "aka": [
+      "High potassium",
+      "HyperK",
+      "עודף אשלגן",
+      "peaked T"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.24–26 (cellular mechanism, staged ECG, lead-II figure at ~7 / ~8 / >10 mEq/L, treatment order) and HS p.49–50, 65 (mechanism, 'sinoventricular' rhythm, treatment). Called 'the most dangerous electrolyte disturbance' (AB p.24)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "The most dangerous electrolyte disturbance: it can progress within minutes to a sine wave → VF/asystole. ECG changes = give calcium now.",
+    "he": "הפרעת האלקטרוליטים המסוכנת ביותר: עלולה להתקדם תוך דקות לגל סינוס ← VF/אסיסטולה. שינויים באק\"ג = לתת סידן מיד.",
+    "src": [
+      "AB p.24",
+      "AB p.26"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "High extracellular K⁺ makes the resting membrane potential less negative. Na⁺ channels inactivate (slower phase 0), and K⁺ channels (IKr, IK1) conduct faster, so repolarization speeds up (shorter, steeper phase 2/3).",
+      "he": "K⁺ חוץ-תאי גבוה הופך את פוטנציאל המנוחה לפחות שלילי: תעלות Na⁺ עוברות אינאקטיבציה (פאזה 0 איטית), ותעלות K⁺ (IKr, IK1) מוליכות מהר יותר ולכן הרה-פולריזציה מואצת (פאזות 2/3 קצרות ותלולות).",
+      "src": [
+        "AB p.24",
+        "AB p.25",
+        "HS p.49"
+      ]
+    },
+    "vectorEffect": {
+      "en": "A faster, more synchronous repolarization gives a tall, narrow T vector. Slower conduction in the atria (most sensitive), then the AV node and ventricles, gives a smaller and wider P, a longer PR and a wider QRS, until depolarization and repolarization merge.",
+      "he": "רה-פולריזציה מהירה ומסונכרנת ← וקטור T גבוה וצר. האטת הולכה בעליות (הרגישות ביותר), אחר כך בצומת ובחדרים ← P קטן ורחב, PR מתארך, QRS מתרחב, עד שהדה-פולריזציה והרה-פולריזציה מתמזגות.",
+      "src": [
+        "AB p.25",
+        "AB p.26"
+      ]
+    },
+    "onPaper": {
+      "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.",
+      "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.",
+      "src": [
+        "AB p.25",
+        "AB p.26",
+        "HS p.50"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "The earliest and classic sign is a tall, narrow-based, pointed, symmetric T, mainly in V2–V4, with a short QT.",
+      "he": "הסימן המוקדם והקלאסי: T גבוה, צר בבסיסו, מחודד וסימטרי, בעיקר ב-V2–V4, עם QT קצר.",
+      "src": [
+        "AB p.25"
+      ]
+    },
+    {
+      "en": "Then the atria fail first: the P widens, flattens and disappears (sinoventricular rhythm), the PR lengthens and the QRS widens; finally a sine wave, then VF/asystole.",
+      "he": "אחר כך העליות נכשלות ראשונות: P מתרחב, משתטח ונעלם (קצב סינו-ונטריקולרי), PR מתארך ו-QRS מתרחב; לבסוף גל סינוס ← VF/אסיסטולה.",
+      "src": [
+        "AB p.25",
+        "AB p.26",
+        "HS p.50"
+      ]
+    },
+    {
+      "en": "With ECG changes: (1) calcium gluconate to stabilize the membrane; (2) shift K⁺ into cells: insulin + glucose, β-agonist inhalation, bicarbonate; (3) remove K⁺.",
+      "he": "עם שינויים באק\"ג: (1) סידן גלוקונט לייצוב הממברנה; (2) הכנסת K⁺ לתאים: אינסולין + גלוקוז, אינהלציות β-אגוניסט, ביקרבונט; (3) הוצאת K⁺.",
+      "src": [
+        "AB p.26",
+        "HS p.65"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Resting potential follows the K⁺ gradient (Nernst), so raising extracellular K⁺ depolarizes the resting cell. At first this brings it closer to threshold (mild ↑ excitability); with sustained depolarization the Na⁺ channels' inactivation gates close and stay closed, so fewer channels are available: slower, smaller phase 0 and slower conduction everywhere. Paradoxically K⁺ conductance rises (IKr/IK1 are sensitive to extracellular K⁺), so repolarization is faster and more synchronous: a tall, narrow T and a short QT. 'Post-repolarization refractoriness' means the cell is repolarized but not negative enough to reset its Na⁺ channels, so refractoriness outlasts the AP. Atrial myocytes are the most sensitive: the P vanishes while the SA node still fires and drives the ventricles through internodal tracts (sinoventricular rhythm). The ECG correlates only loosely with the K⁺ level, so treat the ECG, not the number. Calcium raises the threshold potential back away from the resting potential; it does not lower K⁺.",
+    "he": "פוטנציאל המנוחה נקבע על פי שיפוע ה-K⁺, ולכן עליית K⁺ חוץ-תאי מקרבת אותו לסף. דה-פולריזציה מתמשכת סוגרת את שערי האינאקטיבציה של תעלות Na⁺ ← פאזה 0 איטית והולכה איטית. במקביל מוליכות K⁺ עולה ← רה-פולריזציה מהירה: T גבוה וצר ו-QT קצר. העליות הכי רגישות: ה-P נעלם בזמן שצומת הסינוס עדיין יורה ומפעיל את החדרים (קצב סינו-ונטריקולרי). סידן מרחיק את סף הפעולה ממצב המנוחה — אינו מוריד אשלגן.",
+    "src": [
+      "AB p.24",
+      "AB p.25",
+      "AB p.26",
+      "HS p.49"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal in mild hyperK; bradycardia as conduction fails (severe).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.25",
+        "HS p.65"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular. In moderate–severe stages the 'sinus' rhythm may have no visible P (sinoventricular).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.25",
+        "HS p.50"
+      ]
+    },
+    "pPr": {
+      "finding": "Mild: normal P. Moderate: P wide and flat, PR prolonged (1st-degree or higher AVB). Severe: P gone.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.25"
+      ]
+    },
+    "qrs": {
+      "finding": "Widens from the moderate stage onward and loses its sharp shape; extreme widening in severe (may mimic an atypical BBB); R amplitude falls.",
+      "leads": [
+        "V1",
+        "V6",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.25",
+        "HS p.65"
+      ]
+    },
+    "axis": {
+      "finding": "Usually unchanged; with extreme widening the axis can become bizarre.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [],
+      "external": [
+        "Axis shifts in severe hyperK [external]"
+      ]
+    },
+    "stT": {
+      "finding": "Tall, narrow, peaked, symmetric T: the 'tented' T, most marked in V2–V4. QT short. In the sine stage the QRS merges into the T.",
+      "leads": [
+        "V2",
+        "V3",
+        "V4",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.25",
+        "AB p.26",
+        "HS p.45"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "hyperk",
+      "stemi_ant",
+      "ber",
+      "lvh",
+      "lbbb",
+      "ivcd",
+      "normal"
+    ],
+    "afterRhythm": [
+      "hyperk",
+      "stemi_ant",
+      "ber",
+      "lvh",
+      "lbbb",
+      "ivcd"
+    ],
+    "afterPPr": [
+      "hyperk"
+    ],
+    "afterStT": [
+      "hyperk"
+    ],
+    "rule": "Narrow, pointed, symmetric T with a short QT → hyperK. Broad hyperacute T + territorial STE → early STEMI. Tall asymmetric T with a J notch → early repolarization. Wide QRS + flat P + peaked T → hyperK until proven otherwise."
+  },
+  "thresholds": [
+    {
+      "name": "Normal K⁺",
+      "value": "3.5–5.0 (5.5) mEq/L",
+      "src": [
+        "AB p.20",
+        "AB p.26",
+        "HS p.49"
+      ]
+    },
+    {
+      "name": "Lead-II figure stages",
+      "value": "peaked T ~7.0 · wide QRS + loss of P ~8.0 (–9) · sine wave >10 mEq/L (figure level)",
+      "src": [
+        "AB p.26"
+      ]
+    },
+    {
+      "name": "T wave upper limit",
+      "value": "≤5 mm limb, ≤10 mm chest; symmetric tall peaked = hyperK / hyperacute",
+      "src": [
+        "HS p.45"
+      ]
+    },
+    {
+      "name": "QRS wide",
+      "value": "≥120 ms",
+      "src": [
+        "AB p.2",
+        "HS p.66"
+      ]
+    },
+    {
+      "name": "Hyperacute vs hyperK T",
+      "value": "if the T is narrow and pointy think hyperK (hyperacute T is broader)",
+      "src": [
+        "HS p.58"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V2",
+      "V3",
+      "V4",
+      "II (P, PR, QRS)"
+    ],
+    "affected": [
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "reciprocal": [],
+    "artery": "n/a (metabolic, diffuse)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Tented T",
+      "en": "A tall, narrow, pointed, symmetric T: you could prick your finger on it.",
+      "src": [
+        "AB p.25"
+      ]
+    },
+    {
+      "name": "P disappears, QRS widens, T still peaked",
+      "en": "This triad means moderate-to-severe: give calcium now.",
+      "src": [
+        "AB p.25",
+        "AB p.26"
+      ]
+    },
+    {
+      "name": "Sine wave",
+      "en": "A wide QRS fused with the T and no isoelectric segment = peri-arrest.",
+      "src": [
+        "AB p.26"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "'C BIG K DROP': Calcium, β-agonist, Insulin + Glucose, Kayexalate/binders, Diuretics/Dialysis.",
+      "external": true
+    },
+    {
+      "text": "Order of ECG death: T up → P down → QRS out → sine → VF.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "ECG changes → calcium gluconate IV immediately (membrane stabilization, does NOT lower K⁺).",
+        "he": "שינויים באק\"ג ← סידן גלוקונט לווריד מיד (ייצוב ממברנה, לא מוריד K⁺).",
+        "src": [
+          "AB p.26",
+          "HS p.65"
+        ]
+      },
+      {
+        "en": "Shift K⁺ into cells: insulin with glucose (glucose prevents hypoglycemia), β-agonist inhalations, bicarbonate.",
+        "he": "הכנסת K⁺ לתאים: אינסולין עם גלוקוז (למניעת היפוגליקמיה), אינהלציות β-אגוניסט, ביקרבונט.",
+        "src": [
+          "AB p.26",
+          "HS p.65"
+        ]
+      },
+      {
+        "en": "Remove K⁺: drugs that increase urinary/stool excretion (K binders), dialysis.",
+        "he": "הוצאת K⁺: תרופות להגברת הפרשה בשתן/בצואה (קושרי K), דיאליזה.",
+        "src": [
+          "AB p.26",
+          "HS p.65"
+        ]
+      },
+      {
+        "en": "Look for the cause: renal failure/dialysis, K-sparing drugs.",
+        "he": "לחפש את הגורם: אי-ספיקת כליות/דיאליזה, תרופות חוסכות אשלגן.",
+        "src": [
+          "AB p.24",
+          "HS p.49"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Never wait for the lab value when the ECG already shows changes.",
+        "he": "לא לחכות לערך המעבדה כשהאק\"ג כבר מראה שינויים.",
+        "src": [
+          "AB p.26"
+        ],
+        "external": true
+      },
+      {
+        "en": "Don't assume calcium has lowered K⁺: it only buys time; shift and removal must follow.",
+        "he": "לא להניח שסידן הוריד את ה-K⁺ — הוא רק קונה זמן.",
+        "src": [
+          "AB p.26"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Bradyarrhythmia from hyperK is treated by correcting K⁺ (calcium first), not primarily by pacing.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "HK-v1",
+      "he": "בן 47, מטופל בדיאליזה, החמיץ שני טיפולים. חולשה. באק\"ג: גלי T גבוהים ומחודדים ב-V2–V4, גלי P שטוחים ו-QRS של 140 מ\"ש.",
+      "en": "47-year-old man on dialysis who missed two sessions, presenting with weakness. ECG: tall peaked T in V2–V4, flat P waves and a QRS of 140 ms.",
+      "answer": "Moderate–severe hyperkalemia. Calcium gluconate IV now, then insulin + glucose and β-agonist, then urgent dialysis.",
+      "src": [
+        "AB p.24",
+        "AB p.26"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "stemi_ant",
+      "tell": "Hyperacute T of early MI is tall but BROAD and territorial, usually with STE and reciprocal change."
+    },
+    {
+      "id": "ber",
+      "tell": "Early repolarization: tall but asymmetric T, J-point notch, concave STE, normal QT."
+    },
+    {
+      "id": "lbbb",
+      "tell": "In severe hyperK the wide QRS can mimic a BBB, but the P is lost and the T is peaked and narrow."
+    },
+    {
+      "id": "hypok",
+      "tell": "The opposite picture: flat T, prominent U, ST sagging, long QU."
+    }
+  ],
+  "interventions": {
+    "calcium": "ECG normalizes within minutes (the membrane is stabilized) while K⁺ is unchanged.",
+    "insulin_glucose": "K⁺ falls within ~30 min; the T height decreases.",
+    "src": [
+      "AB p.26"
+    ],
+    "external": true
+  },
+  "lecturerWords": {
+    "he": "הפרעת האלקטרוליטים המסוכנת ביותר. קל: גלי T גבוהים, צרים ומחודדים (המוקדם והקלאסי), בעיקר V2–V4, וקיצור QT. בינוני: השטחה והיעלמות של גלי P, הארכת PR, QRS מתחיל להתרחב. קשה: הרחבה קיצונית של QRS ← דפוס גל סינוס ← VF או אסיסטולה.",
+    "src": [
+      "AB p.24",
+      "AB p.25",
+      "AB p.26"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "defaultStage": "moderate",
+    "stageOrder": [
+      "mild",
+      "moderate",
+      "severe",
+      "sine"
+    ],
+    "stages": {
+      "mild": {
+        "tMult": [
+          2.4,
+          3.2
+        ],
+        "tSym": true,
+        "tSigma": [
+          22,
+          28
+        ],
+        "qtc": [
+          340,
+          380
+        ]
+      },
+      "moderate": {
+        "tMult": [
+          2.2,
+          3
+        ],
+        "tSym": true,
+        "tSigma": [
+          24,
+          30
+        ],
+        "pAmp": [
+          0.15,
+          0.35
+        ],
+        "pDur": [
+          130,
+          160
+        ],
+        "prAdd": [
+          45,
+          90
+        ],
+        "qrsDur": [
+          118,
+          145
+        ],
+        "qtc": [
+          350,
+          390
+        ]
+      },
+      "severe": {
+        "tMult": [
+          2.2,
+          2.8
+        ],
+        "tSym": true,
+        "tSigma": [
+          26,
+          34
+        ],
+        "pAmp": 0,
+        "qrsDur": [
+          165,
+          210
+        ],
+        "rMult": [
+          0.55,
+          0.75
+        ],
+        "rate": [
+          50,
+          70
+        ]
+      },
+      "sine": {
+        "tMult": [
+          1.6,
+          2.2
+        ],
+        "tSym": true,
+        "tSigma": [
+          55,
+          75
+        ],
+        "pAmp": 0,
+        "qrsDur": [
+          230,
+          290
+        ],
+        "rMult": [
+          0.5,
+          0.7
+        ],
+        "rate": [
+          38,
+          55
+        ],
+        "sine": true
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "all stages: peaked T — max T in V2–V4 ≥ 6 mm, T FWHM ≤ 100 ms and ≤ 85% of the same seed's normal T FWHM",
+    "mild: P present in ≥80% of beats with a constant PR; QRS < 120 ms; QTc < 400 ms",
+    "moderate: P amplitude in II ≤ 40% of the same seed's normal (or absent); PR (engine) ≥ normal + 45 ms; QRS ≥ 110 ms",
+    "severe: no P wave detected; QRS (engine) ≥ 165 ms; R amplitude reduced vs normal",
+    "sine: no P; QRS ≥ 230 ms; T starts before QRS ends — no isoelectric ST segment"
+  ],
+  "flashcards": [
+    {
+      "he": "גלי T גבוהים ומחודדים",
+      "en": "Tall, peaked T waves",
+      "src": [
+        "AB p.25"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "השטחה והיעלמות של גלי P",
+      "en": "P-wave flattening and disappearance",
+      "src": [
+        "AB p.25"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "הרחבת QRS",
+      "en": "QRS widening",
+      "src": [
+        "AB p.25"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "דפוס גל סינוס",
+      "en": "Sine-wave pattern",
+      "src": [
+        "AB p.26"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "ייצוב ממברנה",
+      "en": "Membrane stabilization (calcium)",
+      "src": [
+        "AB p.26"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "סידן גלוקונט",
+      "en": "Calcium gluconate",
+      "src": [
+        "AB p.26"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    },
+    {
+      "he": "הכנסת אשלגן לתאים",
+      "en": "Shifting K⁺ into cells (insulin + glucose, β-agonist)",
+      "src": [
+        "AB p.26",
+        "HS p.65"
+      ],
+      "note": "Hebrew term as phrased in the lecture summary; English gloss added."
+    }
+  ]
+}

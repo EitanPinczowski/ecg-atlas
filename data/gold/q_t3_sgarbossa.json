@@ -1,0 +1,83 @@
+{
+  "id": "T3-ISCH-007",
+  "category": "isch",
+  "tier": 3,
+  "conditions": ["lbbb", "stemi_antlat"],
+  "multiStep": true,
+  "stem": {
+    "he": "גבר בן 71, ידוע כחולה LBBB (באק\"ג קודם מלפני שנה), מגיע עם לחץ בחזה שהחל לפני 50 דקות, מקרין ללסת, מלווה בהזעה. ל\"ד 128/80, דופק 84. מוצג אק\"ג 12 חיבורים.",
+    "en": "A 71-year-old man with known LBBB (on an ECG from a year ago) presents with chest pressure that started 50 minutes ago, radiates to the jaw, with sweating. BP 128/80, HR 84. A 12-lead ECG is shown."
+  },
+  "ecg": {
+    "presets": ["lbbb", { "overlay": "sgarbossa_concordant", "params": { "leads": ["I", "aVL", "V5", "V6"], "concordantSTE_mm": [1.5, 3.0] } }],
+    "rhythm": { "atrial": { "type": "sinus", "rate": [75, 92] } },
+    "notes": "Engine guarantees: QRS ≥140 ms; QS in V1–V3 with expected discordant STE (<25% of S depth); broad monophasic R in I, aVL, V5–V6 with CONCORDANT STE ≥1 mm in ≥2 of them; no STD V1–V3 (so only criterion A is positive, for one clean answer)."
+  },
+  "steps": [
+    {
+      "ask": { "en": "Step 1 — Rhythm?", "he": "שלב 1 — מה הקצב?" },
+      "options": [
+        { "id": "a", "text": "Sinus rhythm", "correct": true,  "why": "A P wave of normal sinus morphology (upright in II) before every QRS, constant PR, rate ~84.", "src": ["HS p.41"] },
+        { "id": "b", "text": "Accelerated idioventricular rhythm", "correct": false, "why": "The QRS is wide, but every QRS has a preceding P with a fixed PR. A ventricular rhythm would show AV dissociation or no P.", "src": ["HS p.47", "HS p.90"] },
+        { "id": "c", "text": "SVT with aberrancy", "correct": false, "why": "The rate is 84, not >100, so this is not a tachycardia.", "src": ["TA p.3"] },
+        { "id": "d", "text": "Ventricular paced rhythm", "correct": false, "why": "There are no pacing spikes before the QRS. Paced rhythm is LBBB-like but always spike-led.", "src": ["HS p.70"] }
+      ]
+    },
+    {
+      "ask": { "en": "Step 2 — Conduction?", "he": "שלב 2 — הפרעת הולכה?" },
+      "options": [
+        { "id": "a", "text": "Complete LBBB", "correct": true, "why": "QRS ≥120 ms; QS in V1; broad monophasic or notched R in I, aVL, V5–V6 without septal q.", "src": ["AB p.5", "AB p.6", "HS p.68"] },
+        { "id": "b", "text": "Complete RBBB", "correct": false, "why": "RBBB gives rSR′ in V1 and a wide slurred S in I/V6. Here V1 is QS and V6 is a broad R.", "src": ["AB p.3", "HS p.67"] },
+        { "id": "c", "text": "Nonspecific IVCD", "correct": false, "why": "IVCD is a wide QRS that does NOT meet the LBBB/RBBB criteria. This one meets all the LBBB criteria.", "src": ["AB p.2", "HS p.69"] },
+        { "id": "d", "text": "LAHB", "correct": false, "why": "A hemiblock widens the QRS only slightly (~110 ms) and mainly shifts the axis. This QRS is ≥140 ms with LBBB morphology.", "src": ["AB p.7", "HS p.69"] }
+      ]
+    },
+    {
+      "ask": { "en": "Step 3 — Diagnosis?", "he": "שלב 3 — מה האבחנה?" },
+      "options": [
+        { "id": "a", "text": "Acute MI hidden in LBBB: concordant ST elevation ≥1 mm in leads with a positive QRS (Sgarbossa A)", "correct": true,
+          "why": "In LBBB the ST should go opposite to the QRS. Here I, aVL, V5 and V6 have a positive QRS and ST elevation of about 2 mm in the same direction. That is concordant elevation, which the lecture calls the strongest Sgarbossa criterion. With the clinical story, treat this as a STEMI equivalent.",
+          "proofValues": ["QRS {measured.QRS} ms ≥120", "STE in V5 {measured.STE.V5} mm, concordant with an R of {measured.R.V5} mm", "STE in V6 {measured.STE.V6} mm, concordant"],
+          "src": ["HS p.68", "HS p.69"] },
+        { "id": "b", "text": "Expected secondary (discordant) ST-T changes of LBBB, with no ischemia", "correct": false,
+          "why": "This is the look-alike trap. Discordant STE in V1–V3, where the QRS is negative, IS expected in LBBB. But elevation in leads where the QRS is positive is concordant and is never part of LBBB.", "src": ["AB p.6", "HS p.69"] },
+        { "id": "c", "text": "Acute pericarditis", "correct": false,
+          "why": "Pericarditis gives diffuse concave STE with PR depression and STD only in aVR, with a narrow QRS. Here the QRS is wide LBBB, there is no PR depression, and the STE is in the lateral leads only.", "src": ["AB p.20", "HS p.64"] },
+        { "id": "d", "text": "LVH with strain", "correct": false,
+          "why": "Strain is discordant: downsloping STD with TWI in the tall-R leads (I, aVL, V5–V6). Here the lateral ST goes UP, in the same direction as the R.", "src": ["AB p.28", "HS p.72"] }
+      ]
+    },
+    {
+      "ask": { "en": "Step 4 — Next step?", "he": "שלב 4 — מה הצעד הבא?" },
+      "options": [
+        { "id": "a", "text": "Activate the cath lab for primary PCI; aspirin 300 mg chewed + P2Y12 inhibitor, heparin, high-dose statin", "correct": true,
+          "why": "Sgarbossa-positive LBBB with ischemic symptoms is managed like STEMI. Time is myocardium, and primary PCI is the preferred reperfusion.", "src": ["HS p.131", "HS p.132", "HS p.210"] },
+        { "id": "b", "text": "Reassure: the LBBB is old, so the ST changes are expected", "correct": false,
+          "why": "The LBBB is old, but CONCORDANT elevation is not explained by LBBB. The ECG must be compared with the prior one, and these changes are new.", "src": ["HS p.68", "HS p.69"] },
+        { "id": "c", "text": "Serial troponins and review again in 3 hours", "correct": false,
+          "why": "That is the NSTE-ACS pathway. A STEMI equivalent can't wait for troponin, because necrosis becomes irreversible within hours.", "src": ["HS p.131", "HS p.132"] },
+        { "id": "d", "text": "NSAIDs + colchicine", "correct": false,
+          "why": "That is the treatment for pericarditis, which is the wrong diagnosis (see step 3).", "src": ["HS p.165"] }
+      ]
+    }
+  ],
+  "hints": [
+    { "n": 1, "text": "Rate & rhythm look ordinary. The story is in the QRS and the ST.", "spotlight": ["II"] },
+    { "n": 2, "text": "Compare the direction of the QRS with the direction of the ST in the lateral leads.", "spotlight": ["I", "aVL", "V5", "V6"] },
+    { "n": 3, "text": "In LBBB the ST must be DISCORDANT. ST going the same way as the QRS (concordant) ≥1 mm = Sgarbossa's strongest criterion.", "spotlight": ["V5", "V6"] }
+  ],
+  "causalChain": {
+    "whatBreaks": "A coronary occlusion causes transmural ischemia of the lateral wall in a heart that already conducts through the right bundle first.",
+    "vectorEffect": "LBBB alone shifts the ST away from the QRS. The injury current pulls the ST toward the lateral leads anyway.",
+    "onPaper": "ST elevation in the SAME direction as the tall R in I/aVL/V5–V6 (concordant)."
+  },
+  "management": {
+    "do": ["Primary PCI / cath lab activation", "Aspirin 300 mg + P2Y12, heparin, statin", "Compare with the prior ECG"],
+    "neverDo": ["Never dismiss ST changes in LBBB as 'just the block' without checking concordance", "Never wait for troponin when the ECG is a STEMI equivalent"],
+    "src": ["HS p.68", "HS p.69", "HS p.131", "HS p.210"]
+  },
+  "atlasLink": "#atlas/lbbb?view=sgarbossa",
+  "sources": ["HS p.68", "HS p.69", "AB p.5–7", "HS p.131–132", "HS p.210"],
+  "external": ["Vignette details (age, timing, vitals) are invented for teaching", "Drug doses are taken from the HS p.210 case, not from a guideline"],
+  "selfCheck": { "singleCorrectPerStep": true, "onlySgarbossaAPositive": "Engine disables concordant STD in V1–V3 and keeps discordant STE <25% of S, so criteria B and C are negative" }
+}
