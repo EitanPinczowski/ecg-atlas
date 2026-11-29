@@ -4,12 +4,14 @@
 const cp = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..');
 const CORE = /(^|\/)src\/(quizcore|measure|scheduler|fsrs|sched\w*)\.js$/;
-const BROWSER_ONLY = /^(e2-engine|e2-presets|e4-|e5-|e6-|e7-|e8-|dist)/;
+const BROWSER_ONLY = /^(e2-engine|e2-presets|e4-|e5-|e6-|e7-|e8-|e10-|dist)/;
 
 const tests = fs.readdirSync(path.join(ROOT, 'test')).filter(f => f.endsWith('.test.js') && !BROWSER_ONLY.test(f)).map(f => 'test/' + f);
 const out = path.join(os.tmpdir(), `ecg-lcov-${process.pid}.info`);
 const r = cp.spawnSync(process.execPath, ['--test', '--experimental-test-coverage', '--test-coverage-include=src/**/*.js', '--test-coverage-exclude=src/ui/**',
-  '--test-reporter=dot', '--test-reporter-destination=stdout', '--test-reporter=lcov', `--test-reporter-destination=${out}`, ...tests], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1e8 });
+  '--test-reporter=dot', '--test-reporter-destination=stdout', '--test-reporter=lcov', `--test-reporter-destination=${out}`, ...tests],
+  // fewer seeds: line coverage does not need them, and the full sweep runs in the ordinary test step
+  { cwd: ROOT, encoding: 'utf8', maxBuffer: 1e8, env: Object.assign({ ECG_SEEDS: '5' }, process.env) });
 
 const files = [];
 for (const block of (fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '').split('end_of_record')) {
