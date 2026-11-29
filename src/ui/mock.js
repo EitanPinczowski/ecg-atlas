@@ -1,0 +1,234 @@
+/* Mock exam (#mock) modelled on the real one (HS p.213: ~10 ECG items, some with a vignette, some plain "what's on the ECG?")
+   and exam-eve mode (#mock-eve): a one-page high-yield sheet + only the cards that were ever answered "Again" / wrong.
+   Pure helpers are exported for Node tests; the screen registers itself through ECGUI. */
+(function () {
+  'use strict';
+  const DAY = 864e5, N_VIG = 4, N_PLAIN = 6, MINUTES = 15;
+
+  // ---------------- pure ----------------
+  function shuffle(a, r) { const o = a.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+  const lvl = c => (c.examYield && c.examYield.level) || c.yield || '';
+
+  // 3 wrong diagnoses: declared look-alikes first, then the same category, then anything
+  function distractors(c, byId, r) {
+    const la = (c.lookAlikes || []).map(x => x.id || x).filter(id => byId[id] && id !== c.id);
+    const cat = shuffle(Object.keys(byId).filter(id => byId[id].category === c.category), r);
+    const rest = shuffle(Object.keys(byId), r), out = [];
+    for (const id of [...shuffle(la, r), ...cat, ...rest]) { if (id !== c.id && !out.includes(id)) out.push(id); if (out.length === 3) break; }
+    return out;
+  }
+
+  /* data = {conditions, questions}. Returns 10 items, vignette and plain mixed.
+     vignette: {type:'vig', qid, seed, order:[optionId]} (first step of a tier 2/3 question)
+     plain:    {type:'plain', cond, seed, order:[conditionId]} */
+  function buildExam(data, r) {
+    const byId = Object.fromEntries(data.conditions.map(c => [c.id, c]));
+    const seed = () => 1 + Math.floor(r() * 999999);
+    const pool = shuffle((data.questions || []).filter(q => q.tier >= 2), r), vig = [], used = new Set(), cats = {};
+    for (const strict of [true, false]) for (const q of pool) {
+      if (vig.length >= N_VIG) break;
+      if (vig.some(v => v.qid === q.id) || (strict && (cats[q.category] || q.conditions.some(c => used.has(c))))) continue;
+      cats[q.category] = 1; q.conditions.forEach(c => used.add(c));
+      vig.push({ type: 'vig', qid: q.id, seed: seed(), order: shuffle(q.steps[0].options.map(o => o.id), r) });
+    }
+    const ok = c => c.id !== 'normal' && !used.has(c.id);
+    const cand = [...shuffle(data.conditions.filter(c => ok(c) && lvl(c) === 'High'), r), ...shuffle(data.conditions.filter(c => ok(c) && lvl(c) !== 'High'), r)];
+    const plain = cand.slice(0, N_PLAIN + 4 - vig.length).map(c => ({ type: 'plain', cond: c.id, seed: seed(), order: shuffle([c.id, ...distractors(c, byId, r)], r) }));
+    return shuffle([...vig, ...plain], r);
+  }
+
+  // exam eve = from 00:00 of the day before the exam, until the exam day ends
+  function isExamEve(examDate, now) { const d = new Date(examDate + 'T00:00:00').getTime(); return now >= d - DAY && now < d + DAY; }
+
+  // cards ever answered Again (review log grade 1, or lapses) and quiz questions ever answered wrong
+  function againIds(srs, quizDb) {
+    const out = new Set();
+    for (const e of (srs && srs.log) || []) if (e.g === 1) out.add(e.id);
+    for (const [id, c] of Object.entries((srs && srs.cards) || {})) if (c && c.lapses > 0) out.add(id);
+    for (const a of (quizDb && quizDb.attempts) || []) if (a.frac < 0.999) out.add('q:' + a.qid);
+    return [...out];
+  }
+
+  // one line per High-yield condition (its first lecture bullet, with source)
+  function sheet(conditions) {
+    return conditions.filter(c => lvl(c) === 'High' && c.id !== 'normal').map(c => {
+      const b = (c.defaultBullets || [])[0] || {};
+      return { id: c.id, cat: c.category, name: c.names || { en: c.id, he: c.id }, en: b.en || '', he: b.he || b.en || '', src: b.src || [] };
+    });
+  }
+  // course thresholds (lecture values win)
+  const RULES = [
+    { en: 'QTc long: > 440 ms (men), > 460 ms (women)', he: 'QTc ארוך: ‏> 440 ms (גברים), ‏> 460 ms (נשים)', src: ['HS p.37', 'HS p.43'] },
+    { en: 'STE: ≥ 1 mm in 2 contiguous leads; ≥ 2 mm in V2–V3', he: 'עליית ST: ‏≥ 1 מ"מ ב-2 לידים רציפים; ‏≥ 2 מ"מ ב-V2–V3', src: ['AB p.11'] },
+    { en: 'LVH Cornell: S V3 + R aVL > 24 mm (men), > 20 mm (women)', he: 'LVH לפי Cornell: ‏S ב-V3 + R ב-aVL ‏> 24 מ"מ (גברים), ‏> 20 מ"מ (נשים)', src: ['HS p.72'] },
+    { en: 'Sgarbossa C: discordant STE ≥ 25% of the S depth', he: 'Sgarbossa C: עליית ST דיסקורדנטית ‏≥ 25% מעומק ה-S', src: ['HS p.68', 'HS p.69'] }
+  ];
+
+  const api = { buildExam, distractors, isExamEve, againIds, sheet, RULES, N_ITEMS: N_VIG + N_PLAIN };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+
+  // ---------------- screen ----------------
+  const root = window.ECGMock = Object.assign(window.ECGMock || {}, api);
+  let A, SS = null, tick = null; // SS = {items, i, picks, deadline, done}
+  const $ = s => document.querySelector(s);
+  const he = () => A.S.lang === 'he';
+  const T = (en, hb) => (he() ? hb : en);
+  const esc = s => A.esc(String(s == null ? '' : s));
+  const data = () => window.ECG_DATA;
+  const qById = id => data().questions.find(q => q.id === id);
+  const cond = id => A.COND[id];
+  const cname = id => { const n = cond(id) && cond(id).names; return n ? (he() ? n.he : n.en) : id; };
+  const examDate = () => { const db = window.ECGQuiz && ECGQuiz._db(); return (db && db.examDate) || A.store.get('examDate', window.ECGQuizCore.EXAM_DEFAULT); };
+  const chips = src => (src && src.length ? A.srcChips(src) : '');
+  const wrap = html => `<section class="mk" data-noi18n dir="${he() ? 'rtl' : 'ltr'}" lang="${he() ? 'he' : 'en'}" style="max-width:1100px;margin:0 auto;padding:0 8px">${html}</section>`;
+  const paper = id => `<div class="paperwrap" dir="ltr"><canvas id="${id}"></canvas></div>`;
+
+  // an item as {prompt, stem, options:[{id,text,why,correct}], spec, link}
+  function view(it) {
+    if (it.type === 'vig') {
+      const q = qById(it.qid), st = q.steps[0];
+      return { stem: he() ? q.stem.he || q.stem.en : q.stem.en, prompt: he() ? st.ask.he || st.ask.en : st.ask.en, spec: st.ecg || q.ecg, link: q.atlas, src: [],
+        options: it.order.map(id => { const o = st.options.find(x => x.id === id); return { id, text: (he() && o.text_he) || o.text, why: (he() && o.why_he) || o.why, correct: !!o.correct, cond: o.cond, src: o.src }; }) };
+    }
+    const c = cond(it.cond), b = (c.defaultBullets || [])[0] || {};
+    return { stem: '', prompt: T("What's on the ECG?", 'מה רואים ב-ECG?'), spec: { c: [it.cond] }, link: it.cond, src: [],
+      options: it.order.map(id => ({ id, text: cname(id), why: id === it.cond ? (he() ? b.he || b.en : b.en) || '' : '', correct: id === it.cond, cond: id, src: id === it.cond ? b.src : [] })) };
+  }
+  function draw(cvId, v, seed, extraId) {
+    const cv = document.getElementById(cvId); if (!cv) return;
+    const e = ECGEngine.generate(Object.assign({ seed, conditions: v.spec.c }, v.spec.o || {}));
+    const maxW = Math.min(1080, cv.closest('.mk').clientWidth - 16);
+    A.sheet(cv, e, { maxW, ladder: false });
+    const x = extraId && document.getElementById(extraId); if (x) A.sheet(x, e, { extra: ECGEngine.EXTRA, maxW });
+  }
+  const score = () => SS.items.reduce((n, it, i) => { const o = view(it).options.find(x => x.id === SS.picks[i]); return n + (o && o.correct ? 1 : 0); }, 0);
+
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+  function timer() {
+    stopTimer();
+    const upd = () => {
+      if (!SS || SS.done) { stopTimer(); return; }
+      const left = Math.max(0, SS.deadline - Date.now()), t = $('#mkTimer');
+      if (t) t.textContent = `⏱ ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
+      if (!left) finish();
+    };
+    upd(); if (SS && !SS.done) tick = setInterval(upd, 500);
+  }
+  function start() { SS = { items: buildExam(data(), Math.random), i: 0, picks: [], deadline: Date.now() + MINUTES * 60e3, done: false }; if (location.hash === '#mock-run') A.route(); else location.hash = 'mock-run'; }
+
+  // tier-2 items are whole questions: feed them back into the quiz history and its spaced repetition
+  function record() {
+    const Q = window.ECGQuiz; if (!Q || !Q._db) return;
+    const db = Q._db(), now = Date.now(), QC = window.ECGQuizCore;
+    SS.items.forEach((it, i) => {
+      if (it.type !== 'vig') return;
+      const q = qById(it.qid); if (q.steps.length !== 1) return;
+      const st = q.steps[0], pick = st.options.find(o => o.id === SS.picks[i]), cor = st.options.find(o => o.correct), f = pick === cor ? 1 : 0;
+      db.attempts.push({ qid: q.id, t: now, mode: 'mock', steps: [{ ok: !!f, chosen: pick ? pick.id : null, chosenCond: (pick && pick.cond) || null, trueCond: cor.cond || null, kind: st.kind }], frac: f, hints: 0, tags: [], seed: it.seed });
+      db.sr[q.id] = QC.srUpdate(db.sr[q.id], f, now, QC.daysLeft(examDate(), now), { examAt: QC.examAt(examDate()) });
+    });
+    Q._setDb(db);
+  }
+  function finish() {
+    if (!SS || SS.done) return;
+    SS.done = true; stopTimer(); record();
+    const h = A.store.get('mock', []); h.push({ t: Date.now(), score: score(), n: SS.items.length }); A.store.set('mock', h.slice(-30));
+    if (A.S.view === 'mock') A.route();
+  }
+
+  function intro(el) {
+    const h = A.store.get('mock', []).slice(-5).reverse();
+    el.innerHTML = wrap(`<h1>${T('Mock exam', 'מבחן דמה')}</h1>
+      <p>${T(`10 ECG items like the real exam: some with a short case, some just "what's on the ECG?". ${MINUTES} minutes (practice pace), no feedback until the end.`, `10 שאלות ECG כמו במבחן: חלקן עם סיפור קצר וחלקן רק "מה רואים ב-ECG?". ‏${MINUTES} דקות (קצב לתרגול), בלי משוב עד הסוף.`)} ${chips(['HS p.213'])}</p>
+      <div class="seg"><button class="btn on" data-mk="start">${T('Start a mock exam', 'להתחיל מבחן דמה')}</button>${SS && !SS.done ? `<a class="btn" href="#mock-run">${T('Continue', 'להמשיך')}</a>` : ''}<a class="btn" href="#mock-eve">${T('Exam-eve page', 'דף ערב המבחן')}</a></div>
+      ${h.length ? `<h2 class="sec">${T('Last results', 'תוצאות אחרונות')}</h2><ul class="bul">${h.map(x => `<li><span dir="ltr">${new Date(x.t).toLocaleDateString('en-GB')} · ${x.score}/${x.n}</span></li>`).join('')}</ul>` : ''}`);
+  }
+  function runView(el) {
+    const it = SS.items[SS.i], v = view(it), n = SS.items.length, answered = SS.items.filter((_, i) => SS.picks[i]).length;
+    el.innerHTML = wrap(`<div class="qbar"><a class="linkbtn" href="#mock">${T('Mock exam', 'מבחן דמה')}</a><span dir="ltr">${SS.i + 1}/${n}</span><span id="mkTimer" class="qtimer" dir="ltr"></span></div>
+      ${v.stem ? `<p class="qstem">${esc(v.stem)}</p>` : ''}
+      ${paper('mkCv')}
+      <details class="mini"><summary>${T('Extra leads V4R · V7–V9', 'לידים נוספים V4R · V7–V9')}</summary>${paper('mkCvX')}</details>
+      <p class="qask"><b>${esc(v.prompt)}</b></p>
+      <div class="qopts">${v.options.map((o, k) => `<button class="qopt ${SS.picks[SS.i] === o.id ? 'on' : ''}" data-mk="pick" data-val="${esc(o.id)}" aria-pressed="${SS.picks[SS.i] === o.id}"><kbd>${k + 1}</kbd><span dir="auto">${esc(o.text)}</span></button>`).join('')}</div>
+      <div class="seg"><button class="btn" data-mk="prev" ${SS.i ? '' : 'disabled'}>${T('Back', 'הקודם')}</button><button class="btn on" data-mk="next" ${SS.i < n - 1 ? '' : 'disabled'}>${T('Next', 'הבא')}</button><button class="btn ${answered === n ? 'on' : ''}" data-mk="finish">${T('Finish', 'לסיים')} (${answered}/${n})</button></div>`);
+    draw('mkCv', v, it.seed, 'mkCvX'); timer();
+  }
+  function results(el) {
+    const s = score(), n = SS.items.length;
+    el.innerHTML = wrap(`<h1>${T('Mock exam: results', 'מבחן דמה: תוצאות')}</h1><p class="qbig" dir="ltr">${s}/${n}</p>
+      <div class="seg"><button class="btn on" data-mk="start">${T('New mock exam', 'מבחן דמה חדש')}</button><a class="btn" href="#mock-eve">${T('Exam-eve page', 'דף ערב המבחן')}</a></div>
+      ${SS.items.map((it, i) => {
+        const v = view(it), cor = v.options.find(o => o.correct), pick = v.options.find(o => o.id === SS.picks[i]), good = pick && pick.correct;
+        return `<details class="mini" data-mkrev="${i}"><summary>${good ? '✓' : '✗'} ${i + 1}. <span dir="auto">${esc(cor.text)}</span></summary>
+          ${v.stem ? `<p>${esc(v.stem)}</p>` : ''}${paper('mkR' + i)}
+          ${good ? '' : `<p><b>${T('Your answer', 'התשובה שלך')}:</b> <span dir="auto">${pick ? esc(pick.text) : T('none', 'אין')}</span>${pick && pick.why ? ' · ' + esc(pick.why) : ''}</p>`}
+          <p><b>${T('Correct', 'נכון')}:</b> <span dir="auto">${esc(cor.text)}</span>. ${esc(cor.why)} ${chips(cor.src)}</p>
+          <a class="btn" href="#atlas-${esc(v.link)}">${T('Open the Atlas page', 'לפתוח את דף האטלס')}</a></details>`;
+      }).join('')}`);
+    el.querySelectorAll('[data-mkrev]').forEach(d => d.addEventListener('toggle', () => { const i = +d.dataset.mkrev; if (d.open) draw('mkR' + i, view(SS.items[i]), SS.items[i].seed); }));
+  }
+
+  function againList() {
+    const srs = window.ECGReview && ECGReview.load ? ECGReview.load() : null, db = window.ECGQuiz && ECGQuiz._db ? ECGQuiz._db() : null;
+    const cards = window.ECGReview && ECGReview.allCards ? Object.fromEntries(ECGReview.allCards().map(c => [c.id, c])) : {};
+    const L = o => (o ? (he() ? o.he || o.en : o.en || o.he) || '' : '');
+    return againIds(srs, db).map(id => {
+      const q = id.startsWith('q:') ? qById(id.slice(2)) : null;
+      if (q) { const st = q.steps; return { front: L(q.stem), back: st.map(s => { const o = s.options.find(x => x.correct); return (he() && o.text_he) || o.text; }).join(' → '), link: q.atlas, ecg: true }; }
+      const c = cards[id]; if (!c) return null;
+      return { front: L(c.front), back: L(c.back), link: c.cond, ecg: c.type === 'ecg' || c.type === 'occl' };
+    }).filter(Boolean);
+  }
+  function eve(el) {
+    const rows = sheet(data().conditions), again = againList();
+    el.innerHTML = wrap(`<div class="qbar"><a class="linkbtn" href="#mock">${T('Mock exam', 'מבחן דמה')}</a></div>
+      <h1>${T('Exam eve', 'ערב המבחן')}</h1><p>${T('Read the sheet once, redo only what you once missed, and sleep.', 'לקרוא את הדף פעם אחת, לחזור רק על מה שטעית בו, ולישון.')}</p>
+      <h2 class="sec">${T('Numbers', 'מספרים')}</h2><ul class="bul">${RULES.map(r => `<li>${esc(he() ? r.he : r.en)} ${chips(r.src)}</li>`).join('')}</ul>
+      <h2 class="sec">${T('High-yield sheet', 'דף High-yield')}</h2>
+      <div style="columns:2 340px;column-gap:16px">${rows.map(r => `<p style="break-inside:avoid;margin:0 0 10px"><a href="#atlas-${esc(r.id)}"><b>${esc(he() ? r.name.he : r.name.en)}</b></a><br>${esc(he() ? r.he : r.en)} ${chips(r.src)}</p>`).join('')}</div>
+      <h2 class="sec">${T('Only what you answered "Again" or got wrong', 'רק מה שסימנת "שוב" או טעית בו')} <span dir="ltr">(${again.length})</span></h2>
+      ${again.length ? again.map(x => `<details class="mini"><summary dir="auto">${esc(x.front)}</summary><p dir="auto"><b>${esc(x.back)}</b></p>${x.link ? `<a class="btn" href="#atlas-${esc(x.link)}">${x.ecg ? T('See the tracing', 'לראות את הרישום') : T('Open the Atlas page', 'לפתוח את דף האטלס')}</a>` : ''}</details>`).join('') : `<p>${T('Nothing yet.', 'אין עדיין כלום.')}</p>`}`);
+  }
+
+  function render(el, sub) {
+    if (sub === 'eve') { eve(el); return; }
+    if (sub === 'run' && SS) { if (SS.done) results(el); else runView(el); return; }
+    intro(el);
+  }
+  function click(t, ds) {
+    if (!ds.mk) return false;
+    if (ds.mk === 'start') start();
+    else if (SS && !SS.done) {
+      if (ds.mk === 'pick') SS.picks[SS.i] = ds.val;
+      else if (ds.mk === 'prev') SS.i = Math.max(0, SS.i - 1);
+      else if (ds.mk === 'next') SS.i = Math.min(SS.items.length - 1, SS.i + 1);
+      else if (ds.mk === 'finish') {
+        const left = SS.items.length - SS.items.filter((_, i) => SS.picks[i]).length;
+        if (left && window.ECGUI.ask) window.ECGUI.ask(T(`${left} items are unanswered. Finish anyway?`, `${left} שאלות בלי תשובה. לסיים בכל זאת?`), T('Finish', 'לסיים'), finish); else finish();
+        return true;
+      }
+      A.route();
+    }
+    return true;
+  }
+  function key(e) {
+    if (!SS || SS.done || location.hash !== '#mock-run' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[1-4]$/.test(e.key)) { SS.picks[SS.i] = SS.items[SS.i].order[+e.key - 1]; A.route(); }
+    else if (e.key === 'Enter' && SS.i < SS.items.length - 1) { e.preventDefault(); SS.i++; A.route(); }
+  }
+  function homeCard() {
+    const eveNow = isExamEve(examDate(), Date.now());
+    return `<h3>${eveNow ? T('Exam eve', 'ערב המבחן') : T('Mock exam', 'מבחן דמה')}</h3><p>${eveNow ? T('One page + only what you missed.', 'דף אחד + רק מה שטעית בו.') : T('10 ECGs, like the real thing.', '10 רישומי ECG, כמו במבחן.')}</p>` +
+      (eveNow ? `<a class="btn primary" href="#mock-eve">${T('Open', 'לפתוח')}</a> ` : '') + `<a class="btn" href="#mock">${T('Mock exam', 'מבחן דמה')}</a>`;
+  }
+  root.init = function () {
+    A = window.ECGApp; const U = window.ECGUI; if (!A || !U || !U.registerRoute) return false;
+    U.registerRoute('mock', render, { click, key, label: 'Mock exam' });
+    if (U.registerI18n) U.registerI18n('he', { 'Mock exam': 'מבחן דמה' });
+    if (U.registerHomeCard) U.registerHomeCard('l4-mock', homeCard, 20);
+    return true;
+  };
+  root.start = () => start();
+  root.init();
+})();
