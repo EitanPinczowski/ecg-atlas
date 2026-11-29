@@ -142,5 +142,15 @@
    }
   ],
   "answer": 1
- }
+ },
+ "cloze": [
+  {
+   "he": "ברדיקרדיית סינוס: קצב מתחת ל-{{c1::60}} לדקה",
+   "en": "Sinus bradycardia: rate under {{c1::60}}/min",
+   "src": [
+    "BR p.2",
+    "HS p.41"
+   ]
+  }
+ ]
 }

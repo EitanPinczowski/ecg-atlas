@@ -43,6 +43,14 @@ function sourced(o, where) {
 
 test('explain files exist', () => assert.ok(files.length > 0));
 
+test('every condition has an explain file with cloze cards', () => {
+  for (const id of ids) {
+    const f = path.join(DIR, id + '.json');
+    assert.ok(fs.existsSync(f), 'missing ' + id);
+    assert.ok((JSON.parse(fs.readFileSync(f, 'utf8')).cloze || []).length, 'no cloze: ' + id);
+  }
+});
+
 for (const f of files) {
   test('explain ' + f, () => {
     const d = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));

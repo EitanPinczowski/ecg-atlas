@@ -146,5 +146,15 @@
    }
   ],
   "answer": 0
- }
+ },
+ "cloze": [
+  {
+   "he": "חסם AV מדרגה ראשונה: PR מעל {{c1::200}} מ\"ש",
+   "en": "First-degree AV block: PR over {{c1::200}} ms",
+   "src": [
+    "BR p.3",
+    "HS p.46"
+   ]
+  }
+ ]
 }

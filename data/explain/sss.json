@@ -151,5 +151,14 @@
    }
   ],
   "answer": 2
- }
+ },
+ "cloze": [
+  {
+   "he": "תסמונת tachy-brady: בסיום AF מהיר מופיעה הפוגה של כ-{{c1::3}} שניות",
+   "en": "Tachy-brady: when fast AF ends, a pause of about {{c1::3}} s follows",
+   "src": [
+    "BR p.6"
+   ]
+  }
+ ]
 }

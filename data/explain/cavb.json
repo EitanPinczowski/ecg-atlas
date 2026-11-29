@@ -155,5 +155,23 @@
    }
   ],
   "answer": 1
- }
+ },
+ "cloze": [
+  {
+   "he": "קצב מילוט צמתי: {{c1::40–60}} לדקה, QRS צר",
+   "en": "Junctional escape: {{c1::40–60}}/min, narrow QRS",
+   "src": [
+    "BR p.3",
+    "HS p.41"
+   ]
+  },
+  {
+   "he": "קצב מילוט חדרי: {{c1::20–40}} לדקה, QRS רחב",
+   "en": "Ventricular escape: {{c1::20–40}}/min, wide QRS",
+   "src": [
+    "BR p.3",
+    "HS p.41"
+   ]
+  }
+ ]
 }

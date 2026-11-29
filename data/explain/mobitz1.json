@@ -154,5 +154,14 @@
    }
   ],
   "answer": 1
- }
+ },
+ "cloze": [
+  {
+   "he": "Mobitz I: ה-PR {{c1::מתארך}} בהדרגה עד לפעימה שנופלת",
+   "en": "Mobitz I: the PR {{c1::lengthens}} progressively until a beat drops",
+   "src": [
+    "BR p.3"
+   ]
+  }
+ ]
 }

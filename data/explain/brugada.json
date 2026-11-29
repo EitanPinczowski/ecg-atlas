@@ -33,7 +33,8 @@
   "en": "A sodium-channel (SCN5A) mutation, autosomal dominant, expressed in the right ventricular outflow tract. Repolarisation there is uneven, so V1–V2 above it show coved elevation and T inversion. That unevenness can trigger VT/VF, especially in sleep or rest.",
   "src": [
    "HS p.173"
-  ]
+  ],
+  "external": true
  },
  "trap": {
   "he": "לראות אק\"ג תקין ולשלול. התבנית יכולה להופיע רק בחום, עם חוסמי נתרן, או כשמעלים את V1–V2 במרווח אחד או שניים.",

@@ -158,5 +158,23 @@
    }
   ],
   "answer": 0
- }
+ },
+ "cloze": [
+  {
+   "he": "Mobitz II: ה-PR {{c1::קבוע}} ופתאום נופל QRS",
+   "en": "Mobitz II: the PR is {{c1::constant}} and a QRS suddenly drops",
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  },
+  {
+   "he": "Mobitz II: טיפול ב{{c1::קוצב}} גם ללא תסמינים",
+   "en": "Mobitz II: {{c1::pacemaker}} even without symptoms",
+   "src": [
+    "BR p.3",
+    "HS p.80"
+   ]
+  }
+ ]
 }

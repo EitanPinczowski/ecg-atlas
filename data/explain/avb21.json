@@ -153,5 +153,15 @@
    }
   ],
   "answer": 2
- }
+ },
+ "cloze": [
+  {
+   "he": "חסם 2:1 עם QRS צר ו-PR ארוך מרמז על חסם ב{{c1::צומת ה-AV}}",
+   "en": "2:1 block with narrow QRS and long PR suggests block in the {{c1::AV node}}",
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  }
+ ]
 }
