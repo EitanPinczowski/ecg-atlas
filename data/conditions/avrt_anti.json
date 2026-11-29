@@ -1,0 +1,382 @@
+{
+  "id": "avrt_anti",
+  "category": "tachy",
+  "names": {
+    "en": "Antidromic AVRT",
+    "he": "AVRT אנטידרומי",
+    "aka": [
+      "Antidromic AVRT",
+      "pre-excited tachycardia"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "TA p.3, 8 and HS p.87: the wide regular tachycardia that mimics VT; key = old sinus ECG with delta."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Wide-complex tachycardia; treat as VT if unsure. Never AV-node blockers if any doubt about AF.",
+    "he": "טכיקרדיה רחבה; אם לא בטוחים — כמו VT.",
+    "src": [
+      "HS p.87",
+      "HS p.88"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Reverse circuit: down the accessory pathway, up the AV node.",
+      "he": "מעגל הפוך: למטה במסלול העוקף, למעלה בצומת.",
+      "src": [
+        "TA p.8",
+        "HS p.87"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Ventricles are activated entirely from the pathway insertion, cell to cell: a fully pre-excited, wide vector.",
+      "he": "החדרים מופעלים כולם ממקום החדרת המסלול, מתא לתא: וקטור רחב.",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "onPaper": {
+      "en": "Wide regular tachycardia, indistinguishable from VT on one tracing.",
+      "he": "טכיקרדיה רחבה וסדירה, לא ניתנת להבחנה מ-VT בטרייס אחד.",
+      "src": [
+        "HS p.87"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Wide regular tachycardia (~5% of AVRT): the DDx of VT.",
+      "he": "רחבה וסדירה (כ-5% מה-AVRT): אבחנה מבדלת של VT.",
+      "src": [
+        "TA p.8",
+        "HS p.87"
+      ]
+    },
+    {
+      "en": "Key: an old sinus ECG with a delta wave → accessory pathway → likely AVRT.",
+      "he": "מפתח: אק\"ג סינוס קודם עם גל דלתא ← מסלול עוקף.",
+      "src": [
+        "HS p.87"
+      ]
+    },
+    {
+      "en": "When unsure, treat as VT (cardioversion / procainamide).",
+      "he": "כשלא בטוחים — לטפל כמו ב-VT.",
+      "src": [],
+      "external": true
+    }
+  ],
+  "digDeeper": {
+    "en": "In antidromic AVRT the accessory pathway is the antegrade limb, so each QRS is maximal pre-excitation: the whole ventricle depolarises from one insertion point outside the conduction system, which looks exactly like a ventricular focus. The return limb is the AV node, so adenosine can terminate it, but giving AV-node blockers to an undiagnosed wide tachycardia is risky. The safest exam answer for a wide regular tachycardia is \"VT until proven otherwise\", with the old ECG (delta) as the clue.",
+    "src": [
+      "TA p.3",
+      "TA p.8",
+      "HS p.87",
+      "HS p.88"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "150–250.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "pPr": {
+      "finding": "Retrograde P (if seen) far from the QRS; no antegrade P.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.8"
+      ]
+    },
+    "qrs": {
+      "finding": "Wide (≥ 120), fully pre-excited.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.8",
+        "HS p.87"
+      ]
+    },
+    "axis": {
+      "finding": "Abnormal, depends on the pathway site.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary, discordant.",
+      "leads": [
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.44"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "vt_mono",
+      "avrt_anti",
+      "svt_aberr",
+      "af_wpw"
+    ],
+    "afterRhythm": [
+      "vt_mono",
+      "avrt_anti",
+      "svt_aberr"
+    ],
+    "afterQrs": [
+      "vt_mono",
+      "avrt_anti",
+      "svt_aberr"
+    ],
+    "rule": "Wide regular tachycardia → VT until proven otherwise. Typical BBB shape → SVT with aberrancy. Delta wave on a prior sinus ECG → antidromic AVRT."
+  },
+  "thresholds": [
+    {
+      "name": "Share of AVRT",
+      "value": "~5% antidromic",
+      "src": [
+        "HS p.87"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V6"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a (accessory pathway)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Wide regular + old delta wave",
+      "en": "Antidromic AVRT.",
+      "src": [
+        "HS p.87"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"ANTIdromic = ANTI the normal route\": down the pathway, wide.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Unstable → synchronized cardioversion.",
+        "he": "לא יציב ← היפוך מסונכרן.",
+        "src": [
+          "TA p.8"
+        ]
+      },
+      {
+        "en": "Stable → procainamide; definitive → ablation.",
+        "he": "יציב ← פרוקאינאמיד; סופי ← אבלציה.",
+        "src": [
+          "TA p.8",
+          "HS p.88"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not give verapamil/β-blocker to a wide tachycardia you have not diagnosed.",
+        "he": "לא לתת ורפמיל/חוסם β לטכיקרדיה רחבה לא מאובחנת.",
+        "src": [
+          "HS p.88"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "AVRT_ANTI-v1",
+      "he": "בן 22, דפיקות, ל\"ד תקין. טכיקרדיה רחבה וסדירה 190; באק\"ג ישן: PR קצר וגל דלתא.",
+      "en": "22-year-old, palpitations, normal BP. Wide regular tachycardia at 190; old ECG: short PR and delta wave.",
+      "answer": "Antidromic AVRT (WPW). Procainamide or cardioversion; ablation.",
+      "src": [
+        "HS p.87",
+        "TA p.8"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "vt_mono",
+      "tell": "VT: AV dissociation, no delta on prior ECG; same initial treatment."
+    },
+    {
+      "id": "svt_aberr",
+      "tell": "Typical RBBB/LBBB morphology."
+    },
+    {
+      "id": "af_wpw",
+      "tell": "Pre-excited AF is IRREGULAR and varying in width."
+    }
+  ],
+  "interventions": {
+    "adenosine": "May terminate it (AV node is the return limb) — but only with a certain diagnosis.",
+    "src": [
+      "HS p.87"
+    ]
+  },
+  "lecturerWords": {
+    "he": "אנטידרומי: למטה במסלול העוקף ולמעלה בצומת — QRS רחב, קשה מאוד להבדיל מ-VT; מסתכלים על אק\"ג סינוס קודם.",
+    "src": [
+      "HS p.87"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "svt",
+        "rate": [
+          150,
+          185
+        ],
+        "rp": [
+          130,
+          160
+        ]
+      }
+    },
+    "morph": {
+      "qrsDur": [
+        140,
+        160
+      ],
+      "delta": [
+        1,
+        1.3
+      ],
+      "vectors": {
+        "qi": [
+          0.3,
+          0.4,
+          0.4
+        ],
+        "qm": [
+          0.4,
+          1.1,
+          0.9
+        ],
+        "qt": [
+          0.1,
+          0.1,
+          -0.2
+        ]
+      },
+      "tDiscordant": [
+        0.3,
+        0.4
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "wide (≥ 120) regular tachycardia > 150 — the DDx of VT",
+    "adenosine terminates it"
+  ],
+  "flashcards": [
+    {
+      "he": "אנטידרומי",
+      "en": "Antidromic",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טכיקרדיה רחבת-קומפלקס",
+      "en": "Wide-complex tachycardia",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל דלתא",
+      "en": "Delta wave",
+      "src": [
+        "TA p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טרום-עירור",
+      "en": "Pre-excitation",
+      "src": [
+        "HS p.47"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "פרוקאינאמיד",
+      "en": "Procainamide",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אק\"ג קודם להשוואה",
+      "en": "Prior ECG for comparison",
+      "src": [
+        "HS p.87"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

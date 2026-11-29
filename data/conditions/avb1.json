@@ -1,0 +1,357 @@
+{
+  "id": "avb1",
+  "category": "brady",
+  "names": {
+    "en": "1st-degree AV block",
+    "he": "חסם AV מדרגה ראשונה",
+    "aka": [
+      "1st-degree AVB",
+      "חסם AV דרגה ראשונה"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "Part of every AV-block table and decision tree (BR p.3–5; HS p.46, 75)."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Usually benign (athletes, vagal, drugs). Not a pacing indication by itself.",
+    "he": "לרוב שפיר (ספורטאים, וגאלי, תרופות). כשלעצמו אינו התוויה לקוצב.",
+    "src": [
+      "BR p.3",
+      "BR p.5"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "AV-node (or His) conduction is slowed but never fails.",
+      "he": "ההולכה בצומת AV (או בהיס) איטית אך אף פעם לא נכשלת.",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Atrial and ventricular vectors are normal; only the delay between them is longer.",
+      "he": "הוקטורים העלייתיים והחדריים תקינים; רק העיכוב ביניהם ארוך.",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    "onPaper": {
+      "en": "PR > 200 ms, constant, every P conducted; narrow QRS.",
+      "he": "PR מעל 200, קבוע, כל P מולך; QRS צר.",
+      "src": [
+        "BR p.3",
+        "BR p.5"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "PR > 200 ms (> 1 big box), constant, every P → QRS.",
+      "he": "PR מעל 200 (יותר ממשבצת גדולה), קבוע, כל P ← QRS.",
+      "src": [
+        "BR p.3",
+        "HS p.46"
+      ]
+    },
+    {
+      "en": "Usually AV node, physiologic, drugs or disease; common in athletes.",
+      "he": "לרוב בצומת, פיזיולוגי, תרופות או מחלה; שכיח בספורטאים.",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    {
+      "en": "No pacemaker unless symptomatic.",
+      "he": "אין קוצב אלא אם תסמיני.",
+      "src": [
+        "BR p.5",
+        "BR p.7"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "1st-degree block is a delay, not a block: every impulse gets through. Because the delay is usually in the AV node, it shares the AV-node personality: vagal tone and AV-node drugs lengthen it, exercise and atropine shorten it. It becomes relevant when it is part of a bigger picture, e.g. RBBB + LAHB + long PR (trifascicular) where it signals distal conduction disease.",
+    "src": [
+      "BR p.3",
+      "BR p.5",
+      "AB p.9",
+      "HS p.75"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Usually 60–100.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular, every P conducts (1:1).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.4"
+      ]
+    },
+    "pPr": {
+      "finding": "PR > 200 ms and constant.",
+      "leads": [
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.3",
+        "HS p.46"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow (AV node).",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.5"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Normal.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.3"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "normal",
+      "avb1",
+      "sinus_brady",
+      "mobitz1",
+      "mobitz2",
+      "avb21"
+    ],
+    "afterRhythm": [
+      "avb1",
+      "normal"
+    ],
+    "afterPPr": [
+      "avb1"
+    ],
+    "rule": "1:1 conduction + PR > 200 → 1st-degree AVB (BR decision tree). Any dropped QRS → 2nd degree."
+  },
+  "thresholds": [
+    {
+      "name": "PR",
+      "value": "> 200 ms (> 5 small boxes)",
+      "src": [
+        "BR p.3",
+        "HS p.46"
+      ]
+    },
+    {
+      "name": "Conduction",
+      "value": "every P → QRS",
+      "src": [
+        "BR p.4"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "AV node; if ischaemic, inferior MI (RCA)",
+    "artery_src": [
+      "HS p.75"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Long, constant PR",
+      "en": "Same long PR in every beat, no drops.",
+      "src": [
+        "BR p.3"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"First degree = first delay\": all P conduct, just late.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Review drugs (β-blockers, CCB, digoxin).",
+        "he": "לבדוק תרופות (חוסמי β, CCB, דיגוקסין).",
+        "src": [
+          "HS p.75"
+        ]
+      },
+      {
+        "en": "Look for BBB/hemiblock: long PR + RBBB + LAHB = trifascicular.",
+        "he": "לחפש חסם צרור/המיבלוק: PR ארוך + RBBB + LAHB = טריפסיקולרי.",
+        "src": [
+          "AB p.9"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not pace isolated asymptomatic 1st-degree AVB.",
+        "he": "לא לקצב חסם דרגה ראשונה בודד ואסימפטומטי.",
+        "src": [
+          "BR p.5"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Usually no; only if symptomatic.",
+      "src": [
+        "BR p.5",
+        "BR p.7"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "AVB1-v1",
+      "he": "בן 24, רץ מרתון, בדיקה שגרתית. PR ‏260 קבוע, כל P מולך.",
+      "en": "24-year-old marathon runner, routine ECG. PR 260 ms constant, every P conducted.",
+      "answer": "1st-degree AV block, physiologic (vagal) in an athlete: no treatment.",
+      "src": [
+        "BR p.3",
+        "BR p.5"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "mobitz1",
+      "tell": "Mobitz I also has long PRs but they lengthen until a QRS drops."
+    },
+    {
+      "id": "avb21",
+      "tell": "In 2:1 with a long PR every second P is blocked; look for the P in the T."
+    },
+    {
+      "id": "trifasc",
+      "tell": "Long PR + RBBB + LAD = trifascicular."
+    }
+  ],
+  "interventions": {
+    "exercise_atropine": "PR shortens (AV node).",
+    "vagal": "PR lengthens.",
+    "src": [
+      "BR p.3",
+      "HS p.80"
+    ]
+  },
+  "lecturerWords": {
+    "he": "PR מעל 200 מ\"ש, כל P מולך ל-QRS; לרוב פיזיולוגי — לא התוויה לקוצב.",
+    "src": [
+      "BR p.3"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "pr": [
+        220,
+        290
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "measured PR > 200 ms in every beat",
+    "every P conducts (1:1)",
+    "QRS < 120 ms"
+  ],
+  "flashcards": [
+    {
+      "he": "חסם עלייתי-חדרי דרגה ראשונה",
+      "en": "1st-degree AV block",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מרווח PR מוארך",
+      "en": "Prolonged PR (> 200 ms)",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "צומת עלייתי-חדרי",
+      "en": "AV node",
+      "src": [
+        "BR p.2"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הולכה 1:1",
+      "en": "1:1 conduction",
+      "src": [
+        "BR p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "פיזיולוגי",
+      "en": "Physiologic (athletes)",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עיכוב בצומת",
+      "en": "AV-node delay",
+      "src": [
+        "BR p.2"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

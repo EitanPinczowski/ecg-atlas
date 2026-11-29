@@ -1,0 +1,573 @@
+{
+  "id": "stemi_antlat",
+  "category": "ischemia",
+  "names": {
+    "en": "Anterior / anterolateral STEMI",
+    "he": "אוטם קדמי / קדמי-לטרלי",
+    "aka": [
+      "Anterolateral MI",
+      "Anterior STEMI",
+      "אוטם קדמי-צדי"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.16 (anterior/anterolateral STE V2–V6, I, aVL with V1 spared) and HS p.59–60 (lateral territory, reciprocal changes)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Acute occlusion (mid LAD / diagonal or LCx): primary PCI.",
+    "he": "חסימה חריפה: צנתור ראשוני.",
+    "src": [
+      "HS p.132"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Occlusion of the mid LAD or a diagonal (sometimes LCx) injures the anterior and lateral LV wall.",
+      "he": "חסימת LAD אמצעי או ענף דיאגונלי (לעיתים LCx) פוגעת בדופן הקדמית והצדית.",
+      "src": [
+        "AB p.12",
+        "AB p.13"
+      ]
+    },
+    "vectorEffect": {
+      "en": "ST vector points anterior and LEFT-superior: toward V3–V6, I, aVL and away from III/aVF.",
+      "he": "וקטור ה-ST קדמי ושמאלי-עליון: לכיוון V3–V6, ‏I, ‏aVL ומרחק מ-III/aVF.",
+      "src": [
+        "AB p.16",
+        "HS p.60"
+      ]
+    },
+    "onPaper": {
+      "en": "STE in V3–V6, I, aVL; V1 spared; reciprocal STD in III and aVF.",
+      "he": "עליית ST ב-V3–V6, ‏I, ‏aVL; ‏V1 נחסך; ירידה מראה ב-III ו-aVF.",
+      "src": [
+        "AB p.16"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Like anteroseptal but V1 spared, extending to V5–V6 and I/aVL.",
+      "he": "כמו אנטרוספטלי אבל V1 נחסך, ומתפשט ל-V5–V6 ו-I/aVL.",
+      "src": [
+        "AB p.16"
+      ]
+    },
+    {
+      "en": "Reciprocal STD in II, III, aVF raises specificity.",
+      "he": "ירידה מראה ב-II, III, aVF מעלה ספציפיות.",
+      "src": [
+        "AB p.15",
+        "AB p.16",
+        "HS p.60"
+      ]
+    },
+    {
+      "en": "I/aVL = high lateral (LCx or diagonal); V5–V6 = low lateral.",
+      "he": "I/aVL = לטרלי גבוה; V5–V6 = לטרלי נמוך.",
+      "src": [
+        "AB p.13",
+        "HS p.61"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The lateral wall is seen by two groups: I and aVL from above (high lateral) and V5–V6 from the side (low lateral). Because I and aVL point up and left, the inferior leads (especially III, which is ~150° away from aVL) show the mirror image. Reciprocal depression is a specificity tool: its absence should make you doubt STEMI and think pericarditis or early repolarisation, but its presence does not tell you where the occlusion is.",
+    "src": [
+      "AB p.13",
+      "AB p.15",
+      "AB p.16",
+      "HS p.60",
+      "HS p.61"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal / sinus tachycardia.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.82"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "R preserved early; Q later in V4–V6, I, aVL.",
+      "leads": [
+        "V5",
+        "V6",
+        "aVL"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.15"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "STE V3–V6, I, aVL (V3 ≥ 2 mm); V1 < 1 mm; reciprocal STD III, aVF.",
+      "leads": [
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "I",
+        "aVL",
+        "III"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.16"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "stemi_antlat",
+      "stemi_ext_ant",
+      "stemi_antsep",
+      "pericarditis",
+      "ber"
+    ],
+    "rule": "STE V3–V6 + I/aVL with V1 spared and reciprocal III/aVF → anterolateral STEMI. Add V1–V2 → extensive anterior. Diffuse STE with no reciprocal and PR depression → pericarditis."
+  },
+  "thresholds": [
+    {
+      "name": "STE",
+      "value": "≥ 1 mm in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm",
+      "src": [
+        "AB p.11"
+      ]
+    },
+    {
+      "name": "Reciprocal STD",
+      "value": "> 0.5 mm in the opposite wall",
+      "src": [
+        "AB p.12",
+        "AB p.15"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "I",
+      "aVL"
+    ],
+    "affected": [
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "I",
+      "aVL"
+    ],
+    "reciprocal": [
+      "II",
+      "III",
+      "aVF"
+    ],
+    "artery": "LAD (mid) / diagonal, or LCx",
+    "artery_src": [
+      "AB p.13",
+      "HS p.59"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "V1 spared, lateral involved",
+      "en": "Anterolateral, not anteroseptal.",
+      "src": [
+        "AB p.16"
+      ]
+    },
+    {
+      "name": "Mirror in III/aVF",
+      "en": "Reciprocal = true STEMI more likely.",
+      "src": [
+        "AB p.15"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"I, aVL, V5, V6: the Lateral four.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Primary PCI; DAPT, heparin, statin.",
+        "he": "צנתור ראשוני; טיפול נוגד טסיות כפול, הפרין, סטטין.",
+        "src": [
+          "HS p.132",
+          "HS p.210"
+        ]
+      },
+      {
+        "en": "Repeat ECG every 5–10 min if uncertain.",
+        "he": "אק\"ג חוזר כל 5–10 דקות.",
+        "src": [
+          "AB p.14"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not ignore subtle STE in aVL: reciprocal III depression is the clue.",
+        "he": "לא להתעלם מעליית ST עדינה ב-aVL.",
+        "src": [
+          "AB p.15",
+          "AB p.16"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not usually required.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "STEMI_ANTLAT-v1",
+      "he": "בן 64, כאב חזה וזיעה. עליית ST ב-V3–V6, ‏I, ‏aVL, ‏V1 תקין, ירידה ב-III ו-aVF.",
+      "en": "64-year-old with chest pain and sweating. STE V3–V6, I, aVL, V1 normal, STD in III and aVF.",
+      "answer": "Anterolateral STEMI: primary PCI.",
+      "src": [
+        "AB p.16"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "stemi_ext_ant",
+      "tell": "Also V1–V2 elevated (proximal LAD)."
+    },
+    {
+      "id": "pericarditis",
+      "tell": "Diffuse STE, PR depression, no reciprocal except aVR."
+    },
+    {
+      "id": "ber",
+      "tell": "Concave STE V2–V5, no reciprocal, stable over time."
+    }
+  ],
+  "interventions": {
+    "note": "Serial ECG shows evolution (STE → Q → TWI).",
+    "src": [
+      "AB p.14"
+    ]
+  },
+  "lecturerWords": {
+    "he": "קדמי וקדמי-לטרלי: עליית ST ב-V2–V6 וב-I ו-aVL — \"כמו אנטרוספטלי אבל V1 נחסך\".",
+    "src": [
+      "AB p.16"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    },
+    "defaultStage": "acute",
+    "stageLabel": "Evolution",
+    "stageOrder": [
+      "hyperacute",
+      "acute",
+      "hours",
+      "days",
+      "weeks"
+    ],
+    "stageTimes": {
+      "hyperacute": "first minutes",
+      "acute": "tens of minutes",
+      "hours": "several hours",
+      "days": "days",
+      "weeks": "weeks (old MI)"
+    },
+    "stages": {
+      "hyperacute": {
+        "st": [
+          {
+            "dir": [
+              0.75,
+              -0.35,
+              0.5
+            ],
+            "mag": [
+              0.02,
+              0.05
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              0.75,
+              -0.35,
+              0.5
+            ],
+            "mag": [
+              0.45,
+              0.65
+            ]
+          }
+        ]
+      },
+      "acute": {
+        "st": [
+          {
+            "dir": [
+              0.75,
+              -0.35,
+              0.5
+            ],
+            "mag": [
+              0.26,
+              0.36
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              0.75,
+              -0.35,
+              0.5
+            ],
+            "mag": [
+              0.15,
+              0.3
+            ]
+          }
+        ],
+        "convex": [
+          0.4,
+          0.8
+        ]
+      },
+      "hours": {
+        "st": [
+          {
+            "dir": [
+              0.75,
+              -0.35,
+              0.5
+            ],
+            "mag": [
+              0.195,
+              0.27
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            0.7,
+            -0.3,
+            0.6
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.55,
+            0.75
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              0.75,
+              -0.35,
+              0.5
+            ],
+            "mag": [
+              -0.3,
+              -0.15
+            ]
+          }
+        ],
+        "convex": [
+          0.1,
+          0.3
+        ]
+      },
+      "days": {
+        "st": [
+          {
+            "dir": [
+              0.75,
+              -0.35,
+              0.5
+            ],
+            "mag": [
+              0,
+              0.03
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            0.7,
+            -0.3,
+            0.6
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.5,
+            0.7
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              0.75,
+              -0.35,
+              0.5
+            ],
+            "mag": [
+              -0.7,
+              -0.5
+            ]
+          }
+        ]
+      },
+      "weeks": {
+        "necrosis": {
+          "dir": [
+            0.7,
+            -0.3,
+            0.6
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.5,
+            0.7
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              0.75,
+              -0.35,
+              0.5
+            ],
+            "mag": [
+              -0.15,
+              -0.05
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "acceptance": [
+    "acute: STE ≥ 1 mm in V3–V6, I, aVL (V3 ≥ 2 mm); V1 spared (< 1 mm)",
+    "reciprocal STD in III (≤ −1 mm) and aVF"
+  ],
+  "flashcards": [
+    {
+      "he": "אוטם קדמי-צדי",
+      "en": "Anterolateral MI",
+      "src": [
+        "AB p.16"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "שינויים רציפרוקליים",
+      "en": "Reciprocal changes",
+      "src": [
+        "AB p.15"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דופן צדית",
+      "en": "Lateral wall",
+      "src": [
+        "AB p.13"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עורק מסובב",
+      "en": "Circumflex (LCx)",
+      "src": [
+        "AB p.12"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "ענף דיאגונלי",
+      "en": "Diagonal branch",
+      "src": [
+        "AB p.13"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "ירידת מראה",
+      "en": "Mirror depression",
+      "src": [
+        "AB p.15"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

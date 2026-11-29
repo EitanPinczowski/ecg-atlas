@@ -1,0 +1,364 @@
+{
+  "id": "sss",
+  "category": "brady",
+  "names": {
+    "en": "Sick sinus / tachy-brady",
+    "he": "תסמונת הסינוס החולה",
+    "aka": [
+      "SSS",
+      "Tachy-brady syndrome",
+      "תסמונת הסינוס החולה"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "BR p.5–7 (figure fast AF → 3-s pause → slow sinus, overdrive suppression, SNRT, permanent pacing indication); HS p.74–75."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Pauses → syncope. A permanent-pacing indication.",
+    "he": "הפוגות ← התעלפות. התוויה לקוצב קבוע.",
+    "src": [
+      "BR p.6",
+      "BR p.7"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "The SA node fails to generate impulses when needed; fast AF suppresses it further (overdrive suppression).",
+      "he": "הקוצב הסינוסי לא מייצר דחף כשצריך; AF מהיר מדכא אותו עוד יותר (overdrive suppression).",
+      "src": [
+        "BR p.5",
+        "BR p.6"
+      ]
+    },
+    "vectorEffect": {
+      "en": "When AF stops, no atrial or ventricular vector appears until the sick node recovers (long sinus-node recovery time).",
+      "he": "כשה-AF נעצר, אין וקטור עלייתי או חדרי עד שהקוצב החולה מתאושש (זמן התאוששות ארוך).",
+      "src": [
+        "BR p.6"
+      ]
+    },
+    "onPaper": {
+      "en": "Fast irregular AF → a long pause (~3 s) with a flat line → slow sinus beats.",
+      "he": "AF מהיר ולא סדיר ← הפוגה ארוכה (כ-3 שניות) עם קו שטוח ← פעימות סינוס איטיות.",
+      "src": [
+        "BR p.6"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Tachy-brady: fast AF, then a ~3-s pause on termination, then slow sinus.",
+      "he": "טכי-ברדי: AF מהיר, הפוגה של כ-3 שניות כשהוא נפסק, ואז סינוס איטי.",
+      "src": [
+        "BR p.5",
+        "BR p.6"
+      ]
+    },
+    {
+      "en": "Pause → no ventricular contraction → ↓cardiac output → ↓cerebral perfusion → syncope.",
+      "he": "הפוגה ← אין התכווצות ← ירידה בתפוקה ← ירידה בזרימה למוח ← התעלפות.",
+      "src": [
+        "BR p.6"
+      ]
+    },
+    {
+      "en": "Treatment: control the AF (drugs) and/or the brady (pacemaker); drugs for AF may need a pacemaker first.",
+      "he": "טיפול: לטפל ב-AF (תרופות) ו/או בברדי (קוצב).",
+      "src": [
+        "BR p.5",
+        "BR p.7"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Normally the SA node recovers almost instantly after a burst of faster activity. In SSS the node is intrinsically sick (often elderly, fibrosis), so after overdrive by fast AF the sinus-node recovery time (SNRT) is long. That gap is the pause that causes syncope. Rate-slowing drugs for the AF make the brady side worse, which is why many patients need a pacemaker so the tachy side can be treated safely.",
+    "src": [
+      "BR p.5",
+      "BR p.6",
+      "BR p.7",
+      "HS p.74"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Two rates: fast AF (> 100) and slow sinus (< 60).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.6"
+      ]
+    },
+    "rhythm": {
+      "finding": "Irregular AF, then a pause of ~3 s, then slow regular sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.6"
+      ]
+    },
+    "pPr": {
+      "finding": "No P during AF; normal P after the pause.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.6"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.6"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Normal.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.6"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sss",
+      "af",
+      "sinus_brady"
+    ],
+    "afterRhythm": [
+      "sss"
+    ],
+    "rule": "Fast AF that ends in a long pause and then slow sinus → sick sinus (tachy-brady). A pause that is an exact multiple of P–P → SA exit block."
+  },
+  "thresholds": [
+    {
+      "name": "Pause in the lecture figure",
+      "value": "≈ 3 s",
+      "src": [
+        "BR p.6"
+      ]
+    },
+    {
+      "name": "Slow sinus after the pause",
+      "value": "< 60 bpm",
+      "src": [
+        "BR p.6"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a (SA-node disease)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "AF → flat line → slow sinus",
+      "en": "The three-stage strip is SSS.",
+      "src": [
+        "BR p.6"
+      ]
+    },
+    {
+      "name": "Syncope after palpitations",
+      "en": "The pause after the tachycardia is the faint.",
+      "src": [
+        "BR p.6"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Fast, Flat, Slow\": AF, pause, sinus brady.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Permanent pacemaker for symptomatic SSS.",
+        "he": "קוצב קבוע ב-SSS תסמיני.",
+        "src": [
+          "BR p.7"
+        ]
+      },
+      {
+        "en": "Then treat the AF (rate/rhythm control, anticoagulation).",
+        "he": "ואז לטפל ב-AF.",
+        "src": [
+          "BR p.5"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not start AV-node/sinus-slowing drugs for the AF before the brady side is protected.",
+        "he": "לא להתחיל תרופות מאטות ל-AF לפני שהצד הברדי מוגן.",
+        "src": [
+          "BR p.5"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "YES: SSS is a permanent-pacing indication.",
+      "src": [
+        "BR p.7"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "SSS-v1",
+      "he": "בת 79, אירועי התעלפות. בהולטר: AF מהיר שנפסק, הפוגה של 3.2 שניות, ואז סינוס 45.",
+      "en": "79-year-old, syncope. Holter: fast AF stops, a 3.2-s pause, then sinus at 45.",
+      "answer": "Sick sinus syndrome (tachy-brady). Pacemaker, then treat the AF.",
+      "src": [
+        "BR p.6",
+        "BR p.7"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "af",
+      "tell": "Plain AF has no pause and no sinus segment."
+    },
+    {
+      "id": "sinus_brady",
+      "tell": "Sinus brady has no AF and no pauses."
+    }
+  ],
+  "interventions": {
+    "note": "Atropine may speed the sinus transiently; definitive treatment is pacing.",
+    "src": [
+      "BR p.7"
+    ]
+  },
+  "lecturerWords": {
+    "he": "AF מהיר, הפוגה של 3 שניות כשהוא נפסק, ואז סינוס איטי — overdrive suppression וזמן התאוששות ארוך של הקוצב.",
+    "src": [
+      "BR p.6"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sss",
+        "rate": [
+          125,
+          160
+        ],
+        "afEnd": [
+          3.2,
+          4.2
+        ],
+        "pause": [
+          2.7,
+          3.3
+        ],
+        "escRate": [
+          40,
+          52
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null,
+      "chaoticA": true
+    }
+  },
+  "acceptance": [
+    "fast irregular AF segment (> 100 bpm) at the start",
+    "pause ≥ 2.5 s when AF stops",
+    "slow sinus rhythm (< 60) with P waves after the pause"
+  ],
+  "flashcards": [
+    {
+      "he": "תסמונת הסינוס החולה",
+      "en": "Sick sinus syndrome",
+      "src": [
+        "BR p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הפוגה סינוסית",
+      "en": "Sinus pause",
+      "src": [
+        "BR p.6"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "זמן התאוששות של הקוצב הסינוסי",
+      "en": "Sinus-node recovery time (SNRT)",
+      "src": [
+        "BR p.6"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דיכוי על ידי קצב מהיר",
+      "en": "Overdrive suppression",
+      "src": [
+        "BR p.6"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "התעלפות",
+      "en": "Syncope",
+      "src": [
+        "BR p.6"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קוצב קבוע",
+      "en": "Permanent pacemaker",
+      "src": [
+        "BR p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

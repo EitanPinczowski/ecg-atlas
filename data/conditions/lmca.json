@@ -1,0 +1,406 @@
+{
+  "id": "lmca",
+  "category": "ischemia",
+  "names": {
+    "en": "Diffuse ischemia / LMCA (aVR)",
+    "he": "איסכמיה דיפוזית / גזע שמאלי",
+    "aka": [
+      "aVR syndrome",
+      "LMCA",
+      "Global subendocardial ischaemia",
+      "גזע שמאלי"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.18–19 (aVR STE + diffuse STD = global ischaemia; LM catastrophic) and HS p.63, 211 (three causes; CBL case 2 with new RBBB + LAHB)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "LM / 3-vessel disease or severe supply–demand mismatch: whole-LV ischaemia.",
+    "he": "גזע שמאלי / מחלת 3 כלים או חוסר התאמה קשה: איסכמיה של כל החדר.",
+    "src": [
+      "AB p.19",
+      "HS p.63"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "LM stenosis/occlusion, 3-vessel disease, or demand (anaemia, hypoxaemia, sepsis) makes the whole subendocardium ischaemic.",
+      "he": "היצרות/חסימת גזע שמאלי, מחלת 3 כלים, או דרישה (אנמיה, היפוקסמיה, ספסיס) גורמים לאיסכמיה של כל התת-אנדוקרד.",
+      "src": [
+        "AB p.18",
+        "AB p.19",
+        "HS p.63"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The summed ST vector points toward the cavity, i.e. toward the right shoulder: aVR \"looks from inside\".",
+      "he": "וקטור ה-ST הכולל מכוון לחלל, כלומר לכתף ימין: aVR \"מסתכל מבפנים\".",
+      "src": [
+        "HS p.63"
+      ]
+    },
+    "onPaper": {
+      "en": "STE in aVR (≥ 1 mm, ± V1) + diffuse STD in I, II, V3–V6.",
+      "he": "עליית ST ב-aVR (≥ 1 מ\"מ, ± V1) + שקיעה מפושטת ב-I, II, V3–V6.",
+      "src": [
+        "AB p.18"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "aVR STE > 1 mm + diffuse STD (not one territory) = global ischaemia.",
+      "he": "עליית ST ב-aVR מעל 1 מ\"מ + שקיעה מפושטת = איסכמיה גלובלית.",
+      "src": [
+        "AB p.18",
+        "HS p.63"
+      ]
+    },
+    {
+      "en": "Causes: LMCA occlusion (worst), 3-vessel disease, supply–demand (MI type 2).",
+      "he": "סיבות: חסימת גזע שמאלי, מחלת 3 כלים, אספקה–דרישה.",
+      "src": [
+        "AB p.19",
+        "HS p.63"
+      ]
+    },
+    {
+      "en": "New RBBB + LAHB with this pattern (case 2) = very high risk.",
+      "he": "RBBB + LAHB חדשים עם הדפוס = סיכון גבוה מאוד.",
+      "src": [
+        "HS p.211",
+        "HS p.212"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "aVR points at the right shoulder, i.e. into the LV cavity through the base. When the subendocardium is ischaemic everywhere, every lateral and inferior lead shows STD and aVR shows the mirror, STE. A true LM occlusion is rarely seen alive (sudden death, cardiogenic shock). More often the pattern comes from 3-vessel disease or from demand: Hb ~5, septic shock, hypoxaemia. Treat the cause; with ongoing pain, urgent angiography; 3-vessel disease → CABG vs multivessel PCI (heart team).",
+    "src": [
+      "AB p.18",
+      "AB p.19",
+      "HS p.63",
+      "HS p.211",
+      "HS p.212"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Often tachycardic (demand) .",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.19"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "Normal, or new RBBB + LAHB (variant).",
+      "leads": [
+        "V1",
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.211"
+      ]
+    },
+    "axis": {
+      "finding": "Normal (LAD with LAHB variant).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "STE aVR ≥ 1 mm; diffuse STD ≥ 0.5 mm in I, II, aVF, V3–V6.",
+      "leads": [
+        "aVR",
+        "V1",
+        "I",
+        "II",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.18"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "lmca",
+      "nstemi",
+      "hypok",
+      "pericarditis"
+    ],
+    "rule": "Diffuse STD + aVR STE → global ischaemia / LMCA. STD in one territory without aVR STE → NSTEMI. aVR ST DEPRESSION with diffuse STE → pericarditis (the opposite)."
+  },
+  "thresholds": [
+    {
+      "name": "aVR STE",
+      "value": "> 1 mm",
+      "src": [
+        "AB p.18"
+      ]
+    },
+    {
+      "name": "Diffuse STD",
+      "value": "> 0.5 mm, beyond one territory",
+      "src": [
+        "AB p.12",
+        "AB p.18"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "aVR",
+      "V1",
+      "I",
+      "II",
+      "V5",
+      "V6"
+    ],
+    "affected": [
+      "aVR",
+      "V1"
+    ],
+    "reciprocal": [
+      "I",
+      "II",
+      "aVF",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "artery": "LMCA, 3-vessel disease, or supply–demand",
+    "artery_src": [
+      "AB p.19",
+      "HS p.63"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "aVR up, everything else down",
+      "en": "Global subendocardial ischaemia.",
+      "src": [
+        "AB p.18"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"aVR is the window into the cavity: when it rises, the whole heart is drowning.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Urgent cardiology/angiography; treat demand causes (transfuse, oxygen, sepsis care).",
+        "he": "צנתור דחוף; לטפל בגורם הדרישה.",
+        "src": [
+          "AB p.19",
+          "HS p.63",
+          "HS p.212"
+        ]
+      },
+      {
+        "en": "Aspirin, heparin, statin; heart team for 3-vessel disease (CABG vs PCI).",
+        "he": "אספירין, הפרין, סטטין; צוות לב למחלת 3 כלים.",
+        "src": [
+          "HS p.212"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not dismiss diffuse STD as \"nonspecific\" when aVR is elevated.",
+        "he": "לא לפטור שקיעה מפושטת כ\"לא ספציפית\" כש-aVR מורם.",
+        "src": [
+          "AB p.18"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "If new bifascicular block progresses: pacing.",
+      "src": [
+        "HS p.70"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "LMCA-v1",
+      "he": "בת 77, כאב חזה 7/10 לסירוגין. אק\"ג שני: RBBB + LAHB חדשים, עליית ST ב-aVR ושקיעה מפושטת ב-II, aVF, V3–V6.",
+      "en": "77-year-old woman with on-and-off chest pain. Second ECG: new RBBB + LAHB, STE in aVR, diffuse STD in II, aVF, V3–V6.",
+      "answer": "Global ischaemia (LM / 3-vessel): urgent cath; cath showed 3-vessel disease → heart team (CABG vs PCI).",
+      "src": [
+        "HS p.211",
+        "HS p.212"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "nstemi",
+      "tell": "STD limited to one territory, aVR not elevated."
+    },
+    {
+      "id": "pericarditis",
+      "tell": "Mirror image: diffuse STE with aVR STD and PR elevation."
+    },
+    {
+      "id": "hypok",
+      "tell": "Diffuse sagging ST with U waves, aVR not elevated."
+    }
+  ],
+  "interventions": {
+    "note": "Correcting the demand (Hb, O₂, rate) resolves the pattern in type 2 MI.",
+    "src": [
+      "AB p.19",
+      "HS p.211"
+    ]
+  },
+  "lecturerWords": {
+    "he": "aVR: כשיש שקיעת ST מפושטת — לחפש עליית ST ב-aVR; עלייה ב-aVR + שקיעה מפושטת = סימן בולט לאיסכמיה גלובלית.",
+    "src": [
+      "AB p.18"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "st": [
+        {
+          "dir": [
+            -0.75,
+            -0.6,
+            -0.2
+          ],
+          "mag": [
+            0.15,
+            0.21
+          ]
+        }
+      ],
+      "tAdd": [
+        {
+          "dir": [
+            -0.75,
+            -0.5,
+            -0.2
+          ],
+          "mag": [
+            0.05,
+            0.15
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "rbbb_lahb": {
+        "include": [
+          "rbbb",
+          "lahb"
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "STE in aVR ≥ 1 mm",
+    "diffuse STD ≥ 0.5 mm in ≥ 5 of I, II, aVF, V3–V6",
+    "variant: new RBBB + LAHB (HS p.211 case)"
+  ],
+  "flashcards": [
+    {
+      "he": "גזע שמאלי",
+      "en": "Left main coronary artery",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "איסכמיה גלובלית",
+      "en": "Global ischaemia",
+      "src": [
+        "AB p.18"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מחלת שלושה כלים",
+      "en": "3-vessel disease",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אנמיה קשה",
+      "en": "Severe anaemia",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הלם ספטי",
+      "en": "Septic shock",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "שקיעה מפושטת",
+      "en": "Diffuse depression",
+      "src": [
+        "AB p.18"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

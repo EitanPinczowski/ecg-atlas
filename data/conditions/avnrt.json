@@ -1,0 +1,396 @@
+{
+  "id": "avnrt",
+  "category": "tachy",
+  "names": {
+    "en": "AVNRT",
+    "he": "AVNRT",
+    "aka": [
+      "AVNRT",
+      "SVT",
+      "טכיקרדיה ממעגל בצומת"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "TA p.2, 6–7 (mechanism, pseudo-r′/pseudo-S, adenosine table) and HS p.85–86, 90."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Not usually dangerous in a structurally normal heart; unstable → synchronized cardioversion.",
+    "he": "לרוב לא מסוכן בלב מבנית תקין; לא יציב ← היפוך מסונכרן.",
+    "src": [
+      "HS p.86"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "A micro re-entry circuit inside the AV node: slow and fast pathways (typical slow-down, fast-up).",
+      "he": "מעגל מיקרו-חזרה בתוך הצומת: מסלול איטי ומהיר.",
+      "src": [
+        "TA p.2",
+        "TA p.6",
+        "HS p.85"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Atria and ventricles are activated almost simultaneously: the retrograde P vector (superior) is hidden in or at the end of the QRS.",
+      "he": "העליות והחדרים מופעלים כמעט בו-זמנית: ה-P הרטרוגרדי (מלמטה למעלה) חבוי בתוך ה-QRS או בסופו.",
+      "src": [
+        "TA p.6",
+        "HS p.85"
+      ]
+    },
+    "onPaper": {
+      "en": "Narrow, perfectly regular 150–250 with no visible P, or a pseudo-r′ in V1 / pseudo-S in II.",
+      "he": "צר וסדיר לחלוטין 150–250 ללא P נראה, או pseudo-r′ ב-V1 / pseudo-S ב-II.",
+      "src": [
+        "TA p.6",
+        "HS p.85"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Narrow, perfectly regular 150–250; P hidden or at the very end of the QRS (pseudo-r′ V1, pseudo-S II).",
+      "he": "צר וסדיר 150–250; P חבוי או בסוף ה-QRS.",
+      "src": [
+        "TA p.6",
+        "HS p.85"
+      ]
+    },
+    {
+      "en": "Young healthy patients, more common in women; abrupt onset and offset.",
+      "he": "צעירים בריאים, שכיח יותר בנשים; התחלה וסיום פתאומיים.",
+      "src": [
+        "TA p.6"
+      ]
+    },
+    {
+      "en": "Vagal/adenosine terminate it (AV-node dependent); ablation of the slow pathway > 95% cure.",
+      "he": "וגאלי/אדנוזין עוצרים (תלוי צומת); אבלציה של המסלול האיטי מעל 95% ריפוי.",
+      "src": [
+        "TA p.6",
+        "TA p.7",
+        "HS p.86"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "A premature atrial beat finds the fast pathway refractory (it has the longer refractory period), so it goes down the slow pathway. By the time it reaches the bottom, the fast pathway has recovered and the impulse climbs back up it, re-entering the slow pathway: a circuit. Each turn sends an impulse down to the ventricles and up to the atria at the same moment, so the P coincides with the QRS. Compare V1 with a sinus ECG: a new small r′ at the end of the QRS is the retrograde P. Because the circuit includes the AV node, anything that blocks the node for a moment (vagal, adenosine) breaks it.",
+    "src": [
+      "TA p.1",
+      "TA p.2",
+      "TA p.6",
+      "HS p.81",
+      "HS p.85"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "150–250 (HS: 180–220).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.6",
+        "HS p.85"
+      ]
+    },
+    "rhythm": {
+      "finding": "Perfectly regular, abrupt onset.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.6"
+      ]
+    },
+    "pPr": {
+      "finding": "No P before QRS; retrograde P inside/at the end of the QRS.",
+      "leads": [
+        "V1",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.6",
+        "HS p.85"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.2"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Rate-related ST depression possible.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.57"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sinus_tach",
+      "avnrt",
+      "avrt_ortho",
+      "atrial_tach",
+      "flutter",
+      "af"
+    ],
+    "afterRhythm": [
+      "sinus_tach",
+      "avnrt",
+      "avrt_ortho",
+      "atrial_tach",
+      "flutter"
+    ],
+    "afterPPr": [
+      "avnrt",
+      "avrt_ortho"
+    ],
+    "rule": "No P visible → AVNRT. RP < PR with a P in the ST → AVRT (or AVNRT). RP > PR → atrial tachycardia. Adenosine stops AVNRT/AVRT; unmasks P in AT/flutter."
+  },
+  "thresholds": [
+    {
+      "name": "Rate",
+      "value": "150–250 (TA) / 180–220 (HS, author add)",
+      "src": [
+        "TA p.6",
+        "HS p.85"
+      ]
+    },
+    {
+      "name": "Ablation success",
+      "value": "> 95% (slow pathway)",
+      "src": [
+        "TA p.6"
+      ]
+    },
+    {
+      "name": "Adenosine half-life",
+      "value": "≈ 5–10 s",
+      "src": [
+        "HS p.86"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1 (pseudo-r′)",
+      "II (pseudo-S)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a (AV node)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Regular 180, no P",
+      "en": "Classic AVNRT.",
+      "src": [
+        "TA p.6"
+      ]
+    },
+    {
+      "name": "New r′ in V1 during tachy",
+      "en": "Retrograde P.",
+      "src": [
+        "HS p.85"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Node Nests the circuit\": No P (hidden), Narrow, Nodal-blockers stop it.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Vagal manoeuvres → IV adenosine (rapid).",
+        "he": "תמרון וגאלי ← אדנוזין בדחיפה מהירה.",
+        "src": [
+          "HS p.86",
+          "HS p.90"
+        ]
+      },
+      {
+        "en": "Unstable → synchronized cardioversion.",
+        "he": "לא יציב ← היפוך מסונכרן.",
+        "src": [
+          "HS p.86"
+        ]
+      },
+      {
+        "en": "Recurrent → slow-pathway ablation.",
+        "he": "חוזר ← אבלציה.",
+        "src": [
+          "TA p.6",
+          "HS p.86"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not give adenosine/AV blockers to an irregular wide tachycardia (could be pre-excited AF).",
+        "he": "לא לתת אדנוזין לטכיקרדיה רחבה ולא סדירה.",
+        "src": [
+          "HS p.88"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "AVNRT-v1",
+      "he": "בת 26, דפיקות לב שהתחילו פתאום. דופק 190 סדיר, ‏QRS צר, אין גלי P; ב-V1 ‏r′ קטן חדש.",
+      "en": "26-year-old woman, palpitations of sudden onset. HR 190 regular, narrow QRS, no P waves; new small r′ in V1.",
+      "answer": "AVNRT. Vagal manoeuvres, then IV adenosine; ablation if recurrent.",
+      "src": [
+        "TA p.6",
+        "HS p.85",
+        "HS p.86"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "avrt_ortho",
+      "tell": "Orthodromic AVRT: retrograde P separate from the QRS, in the ST (RP < PR)."
+    },
+    {
+      "id": "sinus_tach",
+      "tell": "Upright P before each QRS, gradual onset."
+    },
+    {
+      "id": "flutter",
+      "tell": "Flutter 2:1 at 150: F waves in II/III/aVF."
+    }
+  ],
+  "interventions": {
+    "adenosine": "Terminates it abruptly (circuit through the AV node) → brief pause → sinus.",
+    "vagal": "May terminate it.",
+    "src": [
+      "TA p.7",
+      "HS p.90"
+    ]
+  },
+  "lecturerWords": {
+    "he": "AVNRT: מעגל בתוך הצומת, ‏P חבוי ב-QRS או pseudo-r′ ב-V1; אדנוזין עוצר; אבלציה של המסלול האיטי.",
+    "src": [
+      "TA p.6"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "svt",
+        "rate": [
+          160,
+          220
+        ],
+        "rp": [
+          15,
+          35
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "narrow regular tachycardia 150–250 (R–R CV < 0.03)",
+    "no P before the QRS; retrograde P at the QRS end (pseudo-r′ in V1, pseudo-S in II)",
+    "adenosine terminates it (AV-node dependent) → pause → sinus"
+  ],
+  "flashcards": [
+    {
+      "he": "טכיקרדיה על-חדרית",
+      "en": "Supraventricular tachycardia",
+      "src": [
+        "TA p.6"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מסלול איטי ומסלול מהיר",
+      "en": "Slow and fast pathways",
+      "src": [
+        "TA p.2"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל P רטרוגרדי",
+      "en": "Retrograde P wave",
+      "src": [
+        "HS p.85"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אדנוזין",
+      "en": "Adenosine",
+      "src": [
+        "TA p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אבלציה",
+      "en": "Ablation",
+      "src": [
+        "TA p.6"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תמרון וגאלי",
+      "en": "Vagal manoeuvre",
+      "src": [
+        "HS p.90"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

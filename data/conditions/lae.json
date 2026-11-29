@@ -1,0 +1,364 @@
+{
+  "id": "lae",
+  "category": "chambers",
+  "names": {
+    "en": "Left atrial enlargement (P mitrale)",
+    "he": "הגדלת עלייה שמאלית",
+    "aka": [
+      "P mitrale",
+      "LAE",
+      "הגדלת עלייה שמאלית"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "AB p.27–29 (wide notched P, V1 deep terminal, LVH ↔ LAE) and HS p.43, 71."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Marker of left-sided pressure (mitral stenosis, LVH); AF risk.",
+    "he": "סמן ללחץ בצד שמאל; סיכון ל-AF.",
+    "src": [
+      "AB p.27",
+      "AB p.29"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Mitral stenosis or a stiff hypertrophied LV raises LA pressure and dilates the LA.",
+      "he": "היצרות מיטרלית או LV עבה ונוקשה מעלים לחץ בעלייה השמאלית.",
+      "src": [
+        "AB p.27",
+        "AB p.29",
+        "HS p.71"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The LA (second half of the P) takes longer and its vector points left and BACKWARD.",
+      "he": "העלייה השמאלית (החצי השני של P) מתארכת ווקטורה שמאלה ואחורה.",
+      "src": [
+        "AB p.27",
+        "AB p.28"
+      ]
+    },
+    "onPaper": {
+      "en": "P ≥ 120 ms, notched \"M\" in II; V1 biphasic with a deep wide terminal negative part.",
+      "he": "P ‏≥ 120 מ\"ש, עם חריץ \"M\" ב-II; ‏V1 דו-פאזי עם חלק סופי שלילי עמוק ורחב.",
+      "src": [
+        "AB p.27"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "P > 120 ms (3 small boxes), sometimes bifid \"M\" (notched).",
+      "he": "P מעל 120 מ\"ש, לעיתים עם שני דבשות.",
+      "src": [
+        "AB p.27",
+        "HS p.71"
+      ]
+    },
+    {
+      "en": "V1: deep, wide terminal negative phase.",
+      "he": "V1: חלק סופי שלילי עמוק ורחב.",
+      "src": [
+        "AB p.27",
+        "AB p.28"
+      ]
+    },
+    {
+      "en": "Causes: mitral stenosis, LVH (LVH + P mitrale strengthens left structural disease).",
+      "he": "סיבות: היצרות מיטרלית, ‏LVH.",
+      "src": [
+        "AB p.27",
+        "AB p.29",
+        "HS p.71"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The LA depolarises after the RA, so its enlargement delays the end of the P wave: the P becomes long and the two halves separate into two humps (the \"M\"). The LA lies posterior, so in V1 (anterior) its vector shows as a deep wide negative terminal deflection. A P-terminal force in V1 ≥ 1 mm × 40 ms (one small box deep and wide) is the classic quantitative criterion [external].",
+    "src": [
+      "AB p.27",
+      "AB p.28"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus (AF risk).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "P ≥ 120 ms, notched in II; deep terminal negative P in V1.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.27"
+      ]
+    },
+    "qrs": {
+      "finding": "Normal (LVH may coexist).",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.29"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Normal.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.57"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterPPr": [
+      "lae",
+      "biatrial"
+    ],
+    "rule": "Wide notched P (≥ 120) + deep terminal V1 → LAE. Also tall → biatrial."
+  },
+  "thresholds": [
+    {
+      "name": "P duration",
+      "value": "> 120 ms",
+      "src": [
+        "AB p.27",
+        "HS p.71"
+      ]
+    },
+    {
+      "name": "P-terminal force V1",
+      "value": "≥ 1 mm × 40 ms [external]",
+      "src": [],
+      "external": true
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "V1"
+    ],
+    "affected": [
+      "II",
+      "V1"
+    ],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "M-shaped P in II",
+      "en": "P mitrale.",
+      "src": [
+        "AB p.27",
+        "HS p.71"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Mitrale = M-shaped, McDonald's P.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Echo for mitral valve and LV; anticoagulation decision if AF appears.",
+        "he": "אקו למסתם המיטרלי.",
+        "src": [
+          "HS p.71",
+          "TA p.6"
+        ]
+      },
+      {
+        "en": "Look for LVH voltage.",
+        "he": "לחפש מתח LVH.",
+        "src": [
+          "AB p.29"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not confuse the notched P with two P waves (2:1 block).",
+        "he": "לא לבלבל עם שני גלי P.",
+        "src": [
+          "AB p.27"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "LAE-v1",
+      "he": "בת 45, היצרות מיטרלית ראומטית. ‏P רחב 140 מ\"ש עם שתי דבשות ב-II, ‏V1 עם חלק סופי שלילי עמוק.",
+      "en": "45-year-old with rheumatic mitral stenosis. 140 ms bifid P in II, deep terminal negative P in V1.",
+      "answer": "Left atrial enlargement (P mitrale).",
+      "src": [
+        "AB p.27",
+        "HS p.71"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "rae",
+      "tell": "Tall pointed, not wide."
+    },
+    {
+      "id": "biatrial",
+      "tell": "Both tall and wide."
+    },
+    {
+      "id": "avb21",
+      "tell": "Two separate P waves per QRS, not one notched P."
+    }
+  ],
+  "interventions": {
+    "note": "None (structural).",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "הגדלת עלייה שמאלית (P mitrale): ‏P רחב (מעל 120 מ\"ש), לעיתים עם חריץ בצורת \"M\"; ב-V1 ‏P דו-פאזי עם חלק סופי שלילי עמוק ורחב.",
+    "src": [
+      "AB p.27"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "pDur": [
+        125,
+        145
+      ],
+      "pSep": [
+        0.12,
+        0.18
+      ],
+      "vectors": {
+        "pLA": [
+          [
+            0.09,
+            0.12
+          ],
+          [
+            0.05,
+            0.08
+          ],
+          [
+            -0.2,
+            -0.14
+          ]
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "P ≥ 120 ms, notched (two humps) in II",
+    "deep terminal negative P in V1 (≤ −0.08 mV)"
+  ],
+  "flashcards": [
+    {
+      "he": "הגדלת עלייה שמאלית",
+      "en": "Left atrial enlargement",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "P בצורת M",
+      "en": "M-shaped (bifid) P",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "היצרות מיטרלית",
+      "en": "Mitral stenosis",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חלק סופי שלילי",
+      "en": "Terminal negative component",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "לחץ אחורי",
+      "en": "Back pressure",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "P רחב",
+      "en": "Wide P wave",
+      "src": [
+        "HS p.71"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "id": "vf",
+  "category": "tachy",
+  "names": {
+    "en": "Ventricular fibrillation (added)",
+    "he": "פרפור חדרים",
+    "aka": [
+      "VF",
+      "Ventricular fibrillation",
+      "פרפור חדרים"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "HS p.91 and AB p.24, 26 (final stage of hypo/hyperK) — the arrest rhythm."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Cardiac arrest: no output. Immediate defibrillation + CPR.",
+    "he": "דום לב: אין תפוקה. דפיברילציה מיידית + החייאה.",
+    "src": [
+      "HS p.91"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Many ventricular foci fire simultaneously and chaotically.",
+      "he": "מוקדים חדריים רבים יורים בו-זמנית ובכאוס.",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    "vectorEffect": {
+      "en": "No organised ventricular vector at all.",
+      "he": "אין וקטור חדרי מאורגן.",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    "onPaper": {
+      "en": "Chaotic undulating baseline, no QRS, no T.",
+      "he": "קו בסיס גלי וכאוטי, אין QRS ואין T.",
+      "src": [
+        "HS p.91"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Chaotic, non-synchronised activity: no QRS — cardiac arrest.",
+      "he": "פעילות כאוטית: אין QRS — דום לב.",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    {
+      "en": "Immediate unsynchronised shock (defibrillation) + full CPR.",
+      "he": "שוק לא מסונכרן מיידי + החייאה.",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    {
+      "en": "End stage of VT, TdP, pre-excited AF, severe hyper/hypoK, ischaemia.",
+      "he": "סוף הדרך של VT, ‏TdP, ‏AF עם טרום-עירור, הפרעות אשלגן, איסכמיה.",
+      "src": [
+        "AB p.24",
+        "AB p.26",
+        "TA p.8"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Without organised depolarisation there is no contraction and no pulse. Synchronisation is impossible (no R wave to sync to), which is why VF gets an unsynchronised shock, whereas VT or AF with a pulse gets a synchronised one. Every minute without CPR and defibrillation lowers survival [external]. Check for artefact (loose lead, tremor) before calling VF in a talking patient.",
+    "src": [
+      "HS p.45",
+      "HS p.91"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "No measurable rate.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    "rhythm": {
+      "finding": "Chaotic.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    "pPr": {
+      "finding": "No P.",
+      "leads": [
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    "qrs": {
+      "finding": "No QRS complexes.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    "axis": {
+      "finding": "None.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    "stT": {
+      "finding": "None.",
+      "leads": [
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.91"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "vf",
+      "tdp",
+      "vt_mono"
+    ],
+    "afterRhythm": [
+      "vf",
+      "tdp"
+    ],
+    "afterQrs": [
+      "vf"
+    ],
+    "rule": "No identifiable QRS + chaotic undulation → VF (exclude artefact: patient conscious?)."
+  },
+  "thresholds": [
+    {
+      "name": "Shock",
+      "value": "unsynchronised defibrillation",
+      "src": [
+        "HS p.91"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "No QRS anywhere",
+      "en": "VF (or artefact).",
+      "src": [
+        "HS p.91"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"VF: Very Fatal — shock First.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Unsynchronised defibrillation immediately + CPR, ventilation.",
+        "he": "דפיברילציה לא מסונכרנת מיד + החייאה.",
+        "src": [
+          "HS p.91"
+        ]
+      },
+      {
+        "en": "Look for causes: ischaemia, K⁺, long QT.",
+        "he": "לחפש סיבות.",
+        "src": [
+          "AB p.24"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not synchronise the shock (no R wave).",
+        "he": "לא לסנכרן את השוק.",
+        "src": [
+          "HS p.91"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "ICD for survivors (secondary prevention) [external].",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "VF-v1",
+      "he": "בן 59 התמוטט ברחוב, ללא דופק. במוניטור: קו גלי כאוטי ללא QRS.",
+      "en": "59-year-old collapsed in the street, pulseless. Monitor: chaotic undulating line, no QRS.",
+      "answer": "Ventricular fibrillation: immediate unsynchronised defibrillation + CPR.",
+      "src": [
+        "HS p.91"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "tdp",
+      "tell": "TdP has identifiable twisting complexes."
+    },
+    {
+      "id": "vt_mono",
+      "tell": "VT has regular wide complexes."
+    }
+  ],
+  "interventions": {
+    "note": "Drugs are secondary to defibrillation.",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "פרפור חדרים: מוקדים רבים בכאוס ← דום לב! שוק לא מסונכרן מיידי + החייאה מלאה.",
+    "src": [
+      "HS p.91"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "vf",
+        "rate": 300
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "no organised QRS / no beats",
+    "chaotic undulation 3–9 Hz, no isoelectric segment > 300 ms"
+  ],
+  "flashcards": [
+    {
+      "he": "פרפור חדרים",
+      "en": "Ventricular fibrillation",
+      "src": [
+        "HS p.91"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דום לב",
+      "en": "Cardiac arrest",
+      "src": [
+        "HS p.91"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דפיברילציה",
+      "en": "Defibrillation",
+      "src": [
+        "HS p.91"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "שוק לא מסונכרן",
+      "en": "Unsynchronised shock",
+      "src": [
+        "HS p.91"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "החייאה",
+      "en": "CPR",
+      "src": [
+        "HS p.91"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "ממצא מלאכותי",
+      "en": "Artefact",
+      "src": [
+        "HS p.45"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "id": "nstemi",
+  "category": "ischemia",
+  "names": {
+    "en": "Subendocardial ischemia / NSTEMI",
+    "he": "איסכמיה סאב-אנדוקרדיאלית / NSTEMI",
+    "aka": [
+      "NSTEMI",
+      "NSTE-ACS",
+      "Subendocardial ischaemia",
+      "איסכמיה תת-אנדוקרדיאלית"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.10–12 (why the subendocardium suffers first, ST-depression criteria) and HS p.52–57, 130–131, 211 (NSTEMI vs UA, a normal ECG does not exclude ACS, case 2)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Partial occlusion or supply–demand mismatch: troponin series, antithrombotics, cath if ongoing pain or unstable.",
+    "he": "חסימה חלקית או חוסר התאמה בין אספקה לדרישה: סדרת טרופונין, טיפול אנטי-טרומבוטי, צנתור אם הכאב נמשך.",
+    "src": [
+      "HS p.131",
+      "HS p.212"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Partial occlusion (or demand ischaemia) starves the subendocardium first: it is furthest from the epicardial coronaries and is squeezed by cavity pressure.",
+      "he": "חסימה חלקית (או איסכמיה מדרישה) פוגעת קודם בתת-אנדוקרד: הוא הרחוק ביותר מהעורקים האפיקרדיאליים ונלחץ על ידי לחץ החלל.",
+      "src": [
+        "AB p.10",
+        "HS p.52"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Injured inner layer rests at −70 mV: at rest the injury current flows toward the overlying electrode and pushes the TP baseline UP; during the plateau everything is ≈0, so the ST looks depressed.",
+      "he": "השכבה הפנימית הפגועה נחה ב-70− מ\"ו: במנוחה זרם הפגיעה זורם לכיוון האלקטרודה ומרים את קו ה-TP; בפלטו הכל בערך 0, ולכן ה-ST נראה שקוע.",
+      "src": [
+        "AB p.11",
+        "HS p.52"
+      ]
+    },
+    "onPaper": {
+      "en": "Horizontal or downsloping STD > 0.5 mm in ≥ 2 contiguous leads, often with T flattening/inversion; no territorial STE.",
+      "he": "שקיעת ST אופקית או יורדת מעל 0.5 מ\"מ בשני חיבורים סמוכים לפחות, לעיתים עם T שטוח/הפוך; אין עליית ST טריטוריאלית.",
+      "src": [
+        "AB p.12",
+        "HS p.57"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "STD > 0.5 mm in ≥ 2 contiguous leads; horizontal/downsloping = ischaemic, upsloping = nonspecific (tachycardia).",
+      "he": "שקיעת ST מעל 0.5 מ\"מ ב-2 חיבורים סמוכים; אופקית/יורדת = איסכמית, עולה = לא ספציפית.",
+      "src": [
+        "AB p.12",
+        "HS p.57"
+      ]
+    },
+    {
+      "en": "STD does not localise the artery: look for subtle STE elsewhere and take posterior leads if V1–V3 are depressed.",
+      "he": "שקיעת ST לא ממקמת את העורק: לחפש עליית ST עדינה ולבצע חיבורים אחוריים אם V1–V3 שקועים.",
+      "src": [
+        "AB p.15",
+        "AB p.18",
+        "HS p.59"
+      ]
+    },
+    {
+      "en": "Troponin positive = NSTEMI, negative = unstable angina. A normal ECG does NOT exclude ACS.",
+      "he": "טרופונין חיובי = NSTEMI, שלילי = אנגינה לא יציבה. אק\"ג תקין לא שולל ACS.",
+      "src": [
+        "HS p.130",
+        "HS p.131"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The ST shift is really a baseline shift. The ECG compares the ST segment with the TP segment, and only the TP is affected by the resting injury current. When only the inner layer is injured, the current at rest flows from the healthy outer layer toward the electrode, lifting TP; in the plateau all cells are depolarised and the injury current disappears, so ST sits \"below\" TP. Because the subendocardium is a ring around the whole cavity, the depression shows in many leads and does not point to one artery, unlike STE. Demand ischaemia (anaemia, sepsis, tachyarrhythmia) gives the same picture: MI type 2. Deep symmetric T inversion can be the only change.",
+    "src": [
+      "AB p.10",
+      "AB p.11",
+      "AB p.12",
+      "HS p.52",
+      "HS p.58",
+      "HS p.211"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Often normal; tachycardia can provoke demand ischaemia.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.211"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "Normal; no pathologic Q.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.58"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Horizontal/downsloping STD ≥ 0.5 mm in V4–V6 (and I, II), T flattening or inversion; no STE criteria met.",
+      "leads": [
+        "V4",
+        "V5",
+        "V6",
+        "I"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.12",
+        "HS p.57"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "nstemi",
+      "lmca",
+      "hypok",
+      "lvh",
+      "stemi_post"
+    ],
+    "rule": "Territorial horizontal STD without STE → subendocardial ischaemia. Add STE in aVR → diffuse/LMCA. STD V1–V3 with tall R → posterior STEMI. Diffuse sagging ST + U waves → hypoK. Tall voltage + lateral STD → LVH strain."
+  },
+  "thresholds": [
+    {
+      "name": "ST depression",
+      "value": "> 0.5 mm in ≥ 2 contiguous leads (same territory)",
+      "src": [
+        "AB p.12"
+      ]
+    },
+    {
+      "name": "Morphology",
+      "value": "horizontal / downsloping = ischaemic; upsloping = nonspecific",
+      "src": [
+        "AB p.12",
+        "HS p.57"
+      ]
+    },
+    {
+      "name": "Reference",
+      "value": "TP segment, not PR",
+      "src": [
+        "AB p.10"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V4",
+      "V5",
+      "V6",
+      "I",
+      "II"
+    ],
+    "affected": [
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "reciprocal": [],
+    "artery": "Any (often multivessel); STD does not localise",
+    "artery_src": [
+      "AB p.15"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Horizontal STD, no STE",
+      "en": "Subendocardial ischaemia: send troponin, repeat ECG every 5–10 min.",
+      "src": [
+        "AB p.12",
+        "AB p.14"
+      ]
+    },
+    {
+      "name": "STD V1–V3",
+      "en": "Think posterior STEMI before calling it NSTEMI: posterior leads.",
+      "src": [
+        "AB p.15",
+        "AB p.18"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Depression is diffuse, elevation has an address.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Serial ECGs every 5–10 min and serial troponin; compare with an old ECG.",
+        "he": "אק\"ג חוזר כל 5–10 דקות וטרופונין סדרתי; להשוות לאק\"ג קודם.",
+        "src": [
+          "AB p.14",
+          "HS p.131"
+        ]
+      },
+      {
+        "en": "Aspirin, heparin, statin, nitrates for pain; urgent cath if ongoing pain or instability.",
+        "he": "אספירין, הפרין, סטטין, ניטרטים לכאב; צנתור דחוף אם הכאב נמשך או לא יציב.",
+        "src": [
+          "HS p.212"
+        ]
+      },
+      {
+        "en": "Take posterior leads (V7–V9) if V1–V3 are depressed.",
+        "he": "לבצע חיבורים אחוריים אם V1–V3 שקועים.",
+        "src": [
+          "AB p.18",
+          "HS p.59"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not discharge because the ECG is normal.",
+        "he": "לא לשחרר בגלל אק\"ג תקין.",
+        "src": [
+          "HS p.130"
+        ]
+      },
+      {
+        "en": "Do not use PR as the ST reference.",
+        "he": "לא להשתמש ב-PR כקו ייחוס.",
+        "src": [
+          "AB p.10"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "NSTEMI-v1",
+      "he": "בת 77, סוכרתית, כאב חזה 7/10 לסירוגין בהליכה עם הקרנה לזרוע ימין. T הפוך ב-I, aVL, V5–V6, ללא עליית ST.",
+      "en": "77-year-old diabetic woman, on-and-off chest pain 7/10 on walking, radiating to the right arm. T inversion in I, aVL, V5–V6, no STE.",
+      "answer": "NSTE-ACS: troponin series, aspirin/heparin/statin, cath if ongoing pain. Right-arm radiation is more specific for AMI.",
+      "src": [
+        "HS p.129",
+        "HS p.211"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "stemi_post",
+      "tell": "STD V1–V3 with tall R and upright T = posterior STEMI (posterior leads show STE)."
+    },
+    {
+      "id": "lmca",
+      "tell": "Diffuse STD + STE in aVR."
+    },
+    {
+      "id": "hypok",
+      "tell": "Diffuse sagging ST with prominent U and flat T."
+    },
+    {
+      "id": "lvh",
+      "tell": "Strain follows tall voltage, asymmetric TWI in I, aVL, V5–V6."
+    }
+  ],
+  "interventions": {
+    "note": "Serial ECG: evolving STD/TWI confirms active ischaemia; relief with nitrates supports it.",
+    "src": [
+      "AB p.14"
+    ]
+  },
+  "lecturerWords": {
+    "he": "שקיעת ST מעל 0.5 מ\"מ בשני חיבורים לפחות באותה טריטוריה; אופקית ויורדת = קשר גבוה לאיסכמיה, עולה = לא ספציפית.",
+    "src": [
+      "AB p.12"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "st": [
+        {
+          "dir": [
+            -0.5,
+            -0.3,
+            -0.8
+          ],
+          "mag": [
+            0.09,
+            0.14
+          ]
+        }
+      ],
+      "tAdd": [
+        {
+          "dir": [
+            -0.5,
+            -0.3,
+            -0.8
+          ],
+          "mag": [
+            0.42,
+            0.58
+          ]
+        }
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "ST depression ≥ 0.5 mm in ≥ 2 contiguous chest leads (V2–V6)",
+    "no STE criteria met",
+    "T flattening / inversion in the same leads"
+  ],
+  "flashcards": [
+    {
+      "he": "שקיעת ST",
+      "en": "ST depression",
+      "src": [
+        "AB p.12"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תת-אנדוקרד",
+      "en": "Subendocardium",
+      "src": [
+        "AB p.10"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אנגינה לא יציבה",
+      "en": "Unstable angina",
+      "src": [
+        "HS p.131"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טרופונין",
+      "en": "Troponin",
+      "src": [
+        "HS p.129"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אוטם מסוג 2",
+      "en": "Type 2 MI (supply–demand)",
+      "src": [
+        "HS p.211"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "שקיעה אופקית",
+      "en": "Horizontal depression",
+      "src": [
+        "AB p.12"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

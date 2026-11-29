@@ -1,0 +1,359 @@
+{
+  "id": "rae",
+  "category": "chambers",
+  "names": {
+    "en": "Right atrial enlargement (P pulmonale)",
+    "he": "הגדלת עלייה ימנית",
+    "aka": [
+      "P pulmonale",
+      "RAE",
+      "הגדלת עלייה ימנית"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "AB p.27–28 (P > 2.5 mm, peaked, II/III/aVF; tall initial V1) and HS p.43, 71 (causes)."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "A marker of right-heart load: look for the lung / pulmonary-hypertension cause.",
+    "he": "סמן לעומס על הלב הימני: לחפש את הגורם.",
+    "src": [
+      "HS p.71"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Right-heart pressure load (lung disease, pulmonary HTN, TR, RV failure) dilates the RA.",
+      "he": "עומס לחץ על הלב הימני (מחלת ריאות, יל\"ר ריאתי, TR) מרחיב את העלייה הימנית.",
+      "src": [
+        "AB p.27",
+        "HS p.71"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The RA (first part of the P) produces a larger vector pointing down and forward.",
+      "he": "העלייה הימנית (החלק הראשון של P) יוצרת וקטור גדול כלפי מטה וקדימה.",
+      "src": [
+        "AB p.28"
+      ]
+    },
+    "onPaper": {
+      "en": "P > 2.5 mm, tall and peaked in II, III, aVF; tall initial positive P in V1; duration normal.",
+      "he": "P מעל 2.5 מ\"מ, גבוה וחד ב-II, III, aVF; חלק ראשוני גבוה ב-V1; משך תקין.",
+      "src": [
+        "AB p.27",
+        "AB p.28"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "P height > 2.5 mm (tall, peaked), II, III, aVF.",
+      "he": "גובה P מעל 2.5 מ\"מ, חד, ב-II, III, aVF.",
+      "src": [
+        "AB p.27"
+      ]
+    },
+    {
+      "en": "V1: tall initial component.",
+      "he": "V1: חלק ראשוני גבוה.",
+      "src": [
+        "AB p.28",
+        "HS p.43"
+      ]
+    },
+    {
+      "en": "Causes: lung disease, pulmonary HTN, TR, RV failure; often with RVH.",
+      "he": "סיבות: מחלת ריאות, יל\"ר ריאתי, TR, אי-ספיקת RV.",
+      "src": [
+        "HS p.71",
+        "AB p.29"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The sinus node sits in the RA, so the RA depolarises first and forms the first half of the P wave, the LA the second half. Enlarging the RA increases the first-half amplitude without lengthening the P (the RA still finishes before the LA). That is why RAE makes the P tall and pointed but not wide, and in V1 (which faces the RA anteriorly) the initial positive deflection grows.",
+    "src": [
+      "AB p.27",
+      "AB p.28",
+      "HS p.43"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "P > 2.5 mm, peaked in II/III/aVF, duration ≤ 120 ms; tall initial V1 P.",
+      "leads": [
+        "II",
+        "III",
+        "aVF",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.27",
+        "AB p.28"
+      ]
+    },
+    "qrs": {
+      "finding": "Normal (RVH may coexist).",
+      "leads": [
+        "V1"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.29"
+      ]
+    },
+    "axis": {
+      "finding": "Normal (RAD with RVH).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Normal.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.57"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterPPr": [
+      "rae",
+      "biatrial"
+    ],
+    "rule": "Tall (> 2.5 mm) but not wide P → RAE. Tall AND wide → biatrial. Wide notched → LAE."
+  },
+  "thresholds": [
+    {
+      "name": "P height",
+      "value": "> 2.5 mm (0.25 mV)",
+      "src": [
+        "AB p.27",
+        "HS p.71"
+      ]
+    },
+    {
+      "name": "P duration",
+      "value": "≤ 120 ms (normal)",
+      "src": [
+        "AB p.27"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "III",
+      "aVF",
+      "V1"
+    ],
+    "affected": [
+      "II",
+      "III",
+      "aVF"
+    ],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Tall pointed P in II",
+      "en": "P pulmonale.",
+      "src": [
+        "AB p.27"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Pulmonale = Pointed; Mitrale = M-shaped.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Look for lung disease / pulmonary HTN; echo.",
+        "he": "לחפש מחלת ריאות / יל\"ר ריאתי; אקו.",
+        "src": [
+          "HS p.71"
+        ]
+      },
+      {
+        "en": "Check for RVH criteria (RAD, tall R V1).",
+        "he": "לבדוק קריטריוני RVH.",
+        "src": [
+          "AB p.29"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not measure P height in V1 for RAE.",
+        "he": "לא למדוד גובה P ב-V1 לצורך RAE.",
+        "src": [
+          "AB p.27"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "RAE-v1",
+      "he": "בן 66, COPD קשה. ‏P חדים 3 מ\"מ ב-II, III, aVF.",
+      "en": "66-year-old with severe COPD. Peaked 3 mm P waves in II, III, aVF.",
+      "answer": "Right atrial enlargement (P pulmonale) from chronic lung disease.",
+      "src": [
+        "AB p.27",
+        "HS p.71"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "lae",
+      "tell": "Wide notched P, deep terminal V1."
+    },
+    {
+      "id": "biatrial",
+      "tell": "Tall and wide."
+    },
+    {
+      "id": "hyperk",
+      "tell": "Peaked T (not P); P flattens."
+    }
+  ],
+  "interventions": {
+    "note": "None (structural).",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "הגדלת עלייה ימנית (P pulmonale): גובה P מעל 2.5 מ\"מ, לרוב גבוה ומחודד, בעיקר II, III, aVF; עומס על הלב הימני, לרוב מחלת ריאות.",
+    "src": [
+      "AB p.27"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "vectors": {
+        "pRA": [
+          [
+            0.02,
+            0.05
+          ],
+          [
+            0.28,
+            0.34
+          ],
+          [
+            0.2,
+            0.26
+          ]
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "P in II > 2.5 mm (0.25 mV), peaked",
+    "P duration ≤ 120 ms",
+    "tall initial P component in V1"
+  ],
+  "flashcards": [
+    {
+      "he": "הגדלת עלייה ימנית",
+      "en": "Right atrial enlargement",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "P מחודד",
+      "en": "Peaked P wave",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "יתר לחץ דם ריאתי",
+      "en": "Pulmonary hypertension",
+      "src": [
+        "HS p.71"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מחלת ריאות",
+      "en": "Lung disease",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אי-ספיקת מסתם תלת-פסיגי",
+      "en": "Tricuspid regurgitation",
+      "src": [
+        "HS p.71"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עומס לב ימני",
+      "en": "Right-heart load",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

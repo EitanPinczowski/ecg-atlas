@@ -1,0 +1,377 @@
+{
+  "id": "avrt_ortho",
+  "category": "tachy",
+  "names": {
+    "en": "Orthodromic AVRT",
+    "he": "AVRT אורתודרומי",
+    "aka": [
+      "Orthodromic AVRT",
+      "ORT",
+      "AVRT"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "TA p.2–3, 7 and HS p.86–87 (~95% of AVRT, the commonest WPW arrhythmia; RP < PR figure)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Usually tolerated; unstable → cardioversion. The accessory pathway can also allow pre-excited AF.",
+    "he": "לרוב נסבל; לא יציב ← היפוך. המסלול העוקף עלול לאפשר AF מסוכן.",
+    "src": [
+      "HS p.87",
+      "HS p.88"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "A macro-circuit: down the AV node, up an accessory pathway (needs both).",
+      "he": "מעגל גדול: למטה בצומת, למעלה במסלול עוקף.",
+      "src": [
+        "TA p.3",
+        "TA p.7",
+        "HS p.87"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Ventricles are activated through His–Purkinje (normal narrow QRS); the atria are activated retrogradely after the ventricles.",
+      "he": "החדרים מופעלים במערכת ההולכה (QRS צר); העליות מופעלות רטרוגרדית אחרי החדרים.",
+      "src": [
+        "HS p.87"
+      ]
+    },
+    "onPaper": {
+      "en": "Narrow regular tachycardia with a retrograde P in the ST segment (RP < PR).",
+      "he": "טכיקרדיה צרה וסדירה עם P רטרוגרדי במקטע ST.",
+      "src": [
+        "TA p.6",
+        "HS p.90"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Narrow regular tachycardia; retrograde P after the QRS, in the ST (RP < PR).",
+      "he": "צרה וסדירה; P רטרוגרדי אחרי ה-QRS, ב-ST.",
+      "src": [
+        "TA p.6",
+        "HS p.90"
+      ]
+    },
+    {
+      "en": "~95% of AVRT; commonest arrhythmia in WPW (delta disappears during the tachycardia).",
+      "he": "כ-95% מה-AVRT; השכיחה ב-WPW (הדלתא נעלמת בזמן הטכיקרדיה).",
+      "src": [
+        "HS p.87"
+      ]
+    },
+    {
+      "en": "Adenosine/vagal terminate it; ablate the pathway.",
+      "he": "אדנוזין/וגאלי עוצרים; אבלציה של המסלול.",
+      "src": [
+        "TA p.7",
+        "HS p.87"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The circuit is large: atrium → AV node → His–Purkinje → ventricle → accessory pathway → atrium. Because the ventricles are activated normally the QRS is narrow, and the delta wave seen in sinus rhythm disappears. The atria are reached only after the impulse crosses the ventricle and the pathway, so the retrograde P appears clearly after the QRS, typically in the ST segment [external: RP > 70 ms]. A concealed pathway (conducting only retrograde) causes the same tachycardia without a WPW pattern in sinus.",
+    "src": [
+      "TA p.3",
+      "TA p.7",
+      "HS p.86",
+      "HS p.87",
+      "HS p.88"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "150–250.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.6"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular, abrupt onset.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.6"
+      ]
+    },
+    "pPr": {
+      "finding": "Retrograde P in the ST segment, RP < PR.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.6",
+        "HS p.90"
+      ],
+      "external": [
+        "RP > 70 ms [external]"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow (down the AV node).",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.3",
+        "HS p.87"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "ST deformed by the retrograde P.",
+      "leads": [
+        "II",
+        "III",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.6"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sinus_tach",
+      "avnrt",
+      "avrt_ortho",
+      "atrial_tach",
+      "flutter",
+      "af"
+    ],
+    "afterRhythm": [
+      "sinus_tach",
+      "avnrt",
+      "avrt_ortho",
+      "atrial_tach",
+      "flutter"
+    ],
+    "afterPPr": [
+      "avrt_ortho",
+      "avnrt"
+    ],
+    "rule": "P in the ST (RP < PR) → orthodromic AVRT (or atypical AVNRT). Sinus ECG with delta → accessory pathway confirmed."
+  },
+  "thresholds": [
+    {
+      "name": "Share of AVRT",
+      "value": "~95% orthodromic",
+      "src": [
+        "HS p.87"
+      ]
+    },
+    {
+      "name": "RP",
+      "value": "< PR",
+      "src": [
+        "TA p.6",
+        "HS p.90"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "V1"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a (accessory pathway)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Narrow + P in the ST",
+      "en": "Retrograde atrial activation after the ventricles.",
+      "src": [
+        "TA p.6"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"ORTHOdromic = ORTHOdox route down the node\" (narrow).",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Vagal → adenosine; unstable → synchronized DCC.",
+        "he": "וגאלי ← אדנוזין; לא יציב ← היפוך.",
+        "src": [
+          "HS p.86",
+          "HS p.90"
+        ]
+      },
+      {
+        "en": "Ablation of the pathway (definitive).",
+        "he": "אבלציה של המסלול.",
+        "src": [
+          "TA p.8"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Never give AV-node blockers if the rhythm becomes irregular and wide (pre-excited AF).",
+        "he": "אסור חוסמי צומת אם הקצב הופך רחב ולא סדיר.",
+        "src": [
+          "TA p.8",
+          "HS p.88"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "AVRT_ORTHO-v1",
+      "he": "בן 19 עם WPW ידוע, דפיקות. דופק 200 סדיר, ‏QRS צר, P הפוך ב-II בתוך מקטע ה-ST.",
+      "en": "19-year-old with known WPW, palpitations. HR 200 regular, narrow QRS, inverted P in II inside the ST segment.",
+      "answer": "Orthodromic AVRT. Vagal manoeuvres → adenosine; then ablation of the accessory pathway.",
+      "src": [
+        "HS p.87",
+        "TA p.7"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "avnrt",
+      "tell": "AVNRT: the P is inside or at the end of the QRS."
+    },
+    {
+      "id": "atrial_tach",
+      "tell": "AT: long RP (P closer to the next QRS); adenosine does not stop it."
+    },
+    {
+      "id": "avrt_anti",
+      "tell": "Antidromic: wide QRS."
+    }
+  ],
+  "interventions": {
+    "adenosine": "Terminates it (AV node is part of the circuit).",
+    "src": [
+      "TA p.7",
+      "HS p.90"
+    ]
+  },
+  "lecturerWords": {
+    "he": "אורתודרומי: למטה בצומת, למעלה במסלול העוקף — QRS צר; כ-95% מה-AVRT.",
+    "src": [
+      "HS p.87"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "svt",
+        "rate": [
+          150,
+          200
+        ],
+        "rp": [
+          110,
+          140
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "narrow regular tachycardia",
+    "retrograde P in the ST segment, RP < PR",
+    "adenosine terminates it"
+  ],
+  "flashcards": [
+    {
+      "he": "מסלול עוקף",
+      "en": "Accessory pathway",
+      "src": [
+        "TA p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אורתודרומי",
+      "en": "Orthodromic",
+      "src": [
+        "TA p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מעגל חזרה",
+      "en": "Re-entry circuit",
+      "src": [
+        "TA p.1"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מסלול עוקף סמוי",
+      "en": "Concealed accessory pathway",
+      "src": [
+        "HS p.88"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "RP קצר מ-PR",
+      "en": "Short RP (RP < PR)",
+      "src": [
+        "TA p.6"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אבלציה של המסלול",
+      "en": "Pathway ablation",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

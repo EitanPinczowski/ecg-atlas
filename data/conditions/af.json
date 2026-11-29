@@ -166,19 +166,19 @@
       "flutter",
       "mat",
       "avnrt",
-      "avrt",
-      "at",
-      "vt"
+      "avrt_ortho",
+      "atrial_tach",
+      "vt_mono"
     ],
     "afterRhythm": [
       "af",
       "mat",
       "flutter",
-      "pre_excited_af"
+      "af_wpw"
     ],
     "afterPPr": [
       "af",
-      "pre_excited_af"
+      "af_wpw"
     ],
     "afterQrs": [
       "af"
@@ -354,11 +354,11 @@
       "tell": "MAT is also irregular but has distinct P waves of ≥3 different shapes (COPD / lung disease)."
     },
     {
-      "id": "sinus_arrhythmia",
+      "id": "normal",
       "tell": "Sinus arrhythmia varies with breathing but every QRS has the same sinus P before it."
     },
     {
-      "id": "pre_excited_af",
+      "id": "af_wpw",
       "tell": "Pre-excited AF is irregular too, but very fast (>200) with wide, bizarre and changing QRS."
     }
   ],

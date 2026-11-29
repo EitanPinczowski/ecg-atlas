@@ -1,0 +1,446 @@
+{
+  "id": "vpaced",
+  "category": "conduction",
+  "names": {
+    "en": "Ventricular paced rhythm",
+    "he": "קצב מקוצב חדרי",
+    "aka": [
+      "Paced rhythm",
+      "Pacemaker ECG",
+      "קצב מקוצב"
+    ]
+  },
+  "examYield": {
+    "level": "Low",
+    "why": "HS p.70 and p.80 (RV pacing → LBBB-like; atrial vs ventricular vs dual-chamber spikes)."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Expected pattern with a pacemaker; ischaemia is hard to read (Sgarbossa-type criteria apply [external]).",
+    "he": "דפוס צפוי עם קוצב.",
+    "src": [
+      "HS p.70"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "A pacing electrode (usually RV apex) starts depolarisation.",
+      "he": "אלקטרודת קיצוב (לרוב בחוד ה-RV) מתחילה את הדה-פולריזציה.",
+      "src": [
+        "HS p.70"
+      ]
+    },
+    "vectorEffect": {
+      "en": "RV first, then slow spread to the LV → an LBBB-like vector.",
+      "he": "RV קודם ואז התפשטות איטית ל-LV ← וקטור דמוי LBBB.",
+      "src": [
+        "HS p.70",
+        "HS p.80"
+      ]
+    },
+    "onPaper": {
+      "en": "Narrow vertical spike → wide LBBB-like QRS; atrial pacing: spike → P → normal QRS; dual: spikes before P and QRS.",
+      "he": "חוד צר ← QRS רחב דמוי LBBB; קיצוב עלייתי: חוד ← P; כפול: חודים לפני P ו-QRS.",
+      "src": [
+        "HS p.80"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Ventricular pacing: spike + wide LBBB-like QRS (RV lead).",
+      "he": "קיצוב חדרי: חוד + QRS רחב דמוי LBBB.",
+      "src": [
+        "HS p.70",
+        "HS p.80"
+      ]
+    },
+    {
+      "en": "Atrial pacing: spike before the P, normal PR and narrow QRS.",
+      "he": "קיצוב עלייתי: חוד לפני P, ‏QRS צר.",
+      "src": [
+        "HS p.80"
+      ]
+    },
+    {
+      "en": "Dual-chamber: spike before P and before QRS (wide).",
+      "he": "דו-חדרי: חוד לפני P ולפני QRS.",
+      "src": [
+        "HS p.80"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The spike is the pacemaker output, a very short high-frequency pulse, so it appears as a thin vertical line. With an RV apical lead the RV depolarises first and the LV last, exactly as in LBBB, so discordant ST-T changes are expected and the usual STEMI rules do not apply; Sgarbossa-type concordance criteria are used [external]. The lead sits in the RV to avoid systemic emboli (footnote HS p.70).",
+    "src": [
+      "HS p.70",
+      "HS p.80"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Programmed rate (e.g. 60–70).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.70"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular (paced).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.70"
+      ]
+    },
+    "pPr": {
+      "finding": "Atrial spike before P (AAI/DDD); AV delay programmed.",
+      "leads": [
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.80"
+      ]
+    },
+    "qrs": {
+      "finding": "Ventricular spike → wide LBBB-like QRS (V1 negative).",
+      "leads": [
+        "V1",
+        "V6",
+        "V3"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.70"
+      ]
+    },
+    "axis": {
+      "finding": "Usually LAD (RV apex).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Discordant ST-T (secondary).",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.70"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterQrs": [
+      "vpaced",
+      "lbbb",
+      "ivcd"
+    ],
+    "rule": "Spikes before wide LBBB-like QRS → ventricular paced; spikes before P with narrow QRS → atrial paced."
+  },
+  "thresholds": [
+    {
+      "name": "Morphology",
+      "value": "LBBB-like with RV pacing",
+      "src": [
+        "HS p.70"
+      ]
+    },
+    {
+      "name": "STEMI in paced rhythm",
+      "value": "Sgarbossa-type criteria [external]",
+      "src": [],
+      "external": true
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V3",
+      "II"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Spike + LBBB pattern",
+      "en": "RV pacing.",
+      "src": [
+        "HS p.70"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Spike then Wide = Ventricle; Spike then P = Atrium.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Check capture (every spike followed by a complex) and sensing.",
+        "he": "לבדוק לכידה וחישה.",
+        "src": [],
+        "external": true
+      },
+      {
+        "en": "Interpret ischaemia with concordance criteria, compare with prior ECGs.",
+        "he": "לפרש איסכמיה עם קריטריוני קונקורדנטיות.",
+        "src": [
+          "HS p.68"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not diagnose LBBB/STEMI on paced complexes by the usual rules.",
+        "he": "לא לאבחן לפי הכללים הרגילים.",
+        "src": [
+          "HS p.68"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "This IS the pacemaker.",
+      "src": [
+        "HS p.70"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "VPACED-v1",
+      "he": "בת 82 עם קוצב DDD. חוד לפני כל P וחוד לפני כל QRS רחב דמוי LBBB.",
+      "en": "82-year-old with a DDD pacemaker. Spike before each P and spike before each wide LBBB-like QRS.",
+      "answer": "Dual-chamber paced rhythm, normal function.",
+      "src": [
+        "HS p.80"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "lbbb",
+      "tell": "Same shape but no spikes."
+    },
+    {
+      "id": "vt_mono",
+      "tell": "Fast, no spikes."
+    }
+  ],
+  "interventions": {
+    "magnet": "A magnet switches to asynchronous pacing [external].",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "קיצוב חדרי: אלקטרודה ב-RV ← QRS רחב \"דמוי LBBB\" עם חוד קיצוב לפניו.",
+    "src": [
+      "HS p.70"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "defaultStage": "ddd",
+    "stageLabel": "Pacing mode",
+    "stageOrder": [
+      "vvi",
+      "aai",
+      "ddd"
+    ],
+    "stageTimes": {
+      "vvi": "RV lead",
+      "aai": "atrial lead",
+      "ddd": "dual chamber"
+    },
+    "stages": {
+      "vvi": {
+        "qrsDur": [
+          140,
+          170
+        ],
+        "vectors": {
+          "qi": [
+            0.3,
+            0.1,
+            -0.25
+          ],
+          "qm": [
+            0.8,
+            0.35,
+            -0.95
+          ],
+          "qt": [
+            1,
+            0.25,
+            -0.5
+          ],
+          "scale": [
+            0.9,
+            1.2
+          ]
+        },
+        "tDiscordant": [
+          0.25,
+          0.4
+        ],
+        "stDisc": [
+          0.06,
+          0.1
+        ],
+        "rhythm": {
+          "pace": {
+            "mode": "V",
+            "rate": [
+              60,
+              70
+            ]
+          }
+        }
+      },
+      "aai": {
+        "rhythm": {
+          "pace": {
+            "mode": "A",
+            "rate": [
+              60,
+              70
+            ]
+          },
+          "av": {
+            "mode": "normal"
+          }
+        }
+      },
+      "ddd": {
+        "qrsDur": [
+          140,
+          170
+        ],
+        "vectors": {
+          "qi": [
+            0.3,
+            0.1,
+            -0.25
+          ],
+          "qm": [
+            0.8,
+            0.35,
+            -0.95
+          ],
+          "qt": [
+            1,
+            0.25,
+            -0.5
+          ],
+          "scale": [
+            0.9,
+            1.2
+          ]
+        },
+        "tDiscordant": [
+          0.25,
+          0.4
+        ],
+        "stDisc": [
+          0.06,
+          0.1
+        ],
+        "rhythm": {
+          "pace": {
+            "mode": "D",
+            "rate": [
+              60,
+              70
+            ],
+            "av": [
+              140,
+              170
+            ]
+          }
+        }
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "pacing spikes detected (one per paced chamber per beat)",
+    "ventricular paced: wide (≥ 120) LBBB-like QRS (V1 negative)",
+    "atrial paced: spike before P, narrow QRS"
+  ],
+  "flashcards": [
+    {
+      "he": "קוצב לב",
+      "en": "Pacemaker",
+      "src": [
+        "HS p.70"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חוד קיצוב",
+      "en": "Pacing spike",
+      "src": [
+        "HS p.70"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קיצוב חדרי",
+      "en": "Ventricular pacing",
+      "src": [
+        "HS p.80"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קיצוב עלייתי",
+      "en": "Atrial pacing",
+      "src": [
+        "HS p.80"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קוצב דו-חדרי",
+      "en": "Dual-chamber pacemaker",
+      "src": [
+        "HS p.80"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דמוי LBBB",
+      "en": "LBBB-like morphology",
+      "src": [
+        "HS p.70"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

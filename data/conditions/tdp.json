@@ -1,0 +1,393 @@
+{
+  "id": "tdp",
+  "category": "tachy",
+  "names": {
+    "en": "Polymorphic VT / Torsades de pointes",
+    "he": "טורסד דה פואנט",
+    "aka": [
+      "Torsades de pointes",
+      "TdP",
+      "Polymorphic VT"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "TA p.1, 4 (EADs on long QT), AB p.23 (hypoK → TdP), HS p.43, 91, 172 (IV magnesium, short-long-short)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Can degenerate into VF. IV magnesium; defibrillate if pulseless.",
+    "he": "עלול להידרדר ל-VF. מגנזיום IV; דפיברילציה אם אין דופק.",
+    "src": [
+      "HS p.91",
+      "TA p.4"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Long QT → early afterdepolarisations (EADs) in phase 2–3 → triggered beats (R-on-T).",
+      "he": "QT ארוך ← EAD בשלב 2–3 ← פעימות מוצתות (R על T).",
+      "src": [
+        "TA p.1",
+        "HS p.81"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Competing foci rotate around the axis: the QRS vector twists, amplitude waxes and wanes.",
+      "he": "מוקדים מתחרים מסתובבים סביב הציר: הווקטור מתפתל.",
+      "src": [
+        "TA p.4",
+        "HS p.91"
+      ]
+    },
+    "onPaper": {
+      "en": "Long QT, then a PVC on the T (short-long-short) starting wide complexes whose height and direction twist.",
+      "he": "QT ארוך, ואז PVC על ה-T שמתחיל קומפלקסים רחבים המתפתלים.",
+      "src": [
+        "HS p.172"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Polymorphic VT on a background of long QT: complexes change height and direction (\"twisting of the points\").",
+      "he": "VT רב-צורתי על רקע QT ארוך: גובה וכיוון משתנים.",
+      "src": [
+        "TA p.4",
+        "HS p.91"
+      ]
+    },
+    {
+      "en": "Initiation: short-long-short (PVC → pause → sinus with longer QT → PVC on T).",
+      "he": "התחלה: קצר-ארוך-קצר.",
+      "src": [
+        "HS p.172"
+      ]
+    },
+    {
+      "en": "IV magnesium; correct K; stop QT-prolonging drugs; unstable → defibrillation.",
+      "he": "מגנזיום IV; תיקון אשלגן; הפסקת תרופות מאריכות QT.",
+      "src": [
+        "HS p.91",
+        "HS p.43"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "A long QT means a long phase 2–3 plateau, during which L-type Ca channels can reopen and produce an early afterdepolarisation; if it reaches threshold it fires a premature beat during the T (R-on-T). The pause after a PVC lengthens the next QT further (repolarisation depends on the preceding cycle), so the next EAD is even more likely: short-long-short. Causes of long QT: congenital LQTS, class IA/III antiarrhythmics, antibiotics, antipsychotics, tricyclics, hypoK/hypoMg/hypoCa, CNS events, ischaemia. Magnesium suppresses EADs even when Mg is normal.",
+    "src": [
+      "TA p.1",
+      "HS p.43",
+      "HS p.81",
+      "HS p.91",
+      "HS p.172"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Run at 200–250.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    "rhythm": {
+      "finding": "Irregular polymorphic run starting after an R-on-T beat.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.172"
+      ]
+    },
+    "pPr": {
+      "finding": "Sinus P in the beats before the run.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.172"
+      ]
+    },
+    "qrs": {
+      "finding": "Wide, changing amplitude and direction (twisting).",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4",
+        "HS p.91"
+      ]
+    },
+    "axis": {
+      "finding": "Rotates beat to beat.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "stT": {
+      "finding": "Long QTc in the sinus beats (> 470 here).",
+      "leads": [
+        "II",
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.43"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "tdp",
+      "vt_mono",
+      "vf",
+      "af_wpw"
+    ],
+    "afterRhythm": [
+      "tdp",
+      "af_wpw",
+      "af_bbb",
+      "vf"
+    ],
+    "afterQrs": [
+      "tdp"
+    ],
+    "rule": "Polymorphic wide run with twisting amplitude after a long QT → torsades. No organised QRS at all → VF."
+  },
+  "thresholds": [
+    {
+      "name": "QTc (LQTS)",
+      "value": "> 440 men / > 450–460 women",
+      "src": [
+        "HS p.43",
+        "HS p.172"
+      ]
+    },
+    {
+      "name": "Treatment",
+      "value": "IV magnesium",
+      "src": [
+        "HS p.91"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Twisting amplitude + long QT",
+      "en": "TdP.",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    {
+      "name": "Short-long-short start",
+      "en": "EAD-triggered.",
+      "src": [
+        "HS p.172"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Torsades = Twist; treat with Mg (the Magic twist-fixer).\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "IV magnesium sulphate.",
+        "he": "מגנזיום סולפט IV.",
+        "src": [
+          "HS p.91"
+        ]
+      },
+      {
+        "en": "Correct K/Mg; stop QT-prolonging drugs.",
+        "he": "תיקון אשלגן/מגנזיום; הפסקת תרופות.",
+        "src": [
+          "HS p.43",
+          "AB p.26"
+        ]
+      },
+      {
+        "en": "Pulseless/unstable → defibrillation.",
+        "he": "ללא דופק ← דפיברילציה.",
+        "src": [
+          "HS p.91"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not give amiodarone or other QT-prolonging drugs.",
+        "he": "לא לתת אמיודרון או תרופות מאריכות QT.",
+        "src": [
+          "HS p.43"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Overdrive pacing / isoproterenol for pause-dependent TdP [external]; ICD for congenital LQTS.",
+      "src": [
+        "HS p.172"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "TDP-v1",
+      "he": "בת 58 מטופלת בהלופרידול ובאריתרומיצין, K ‏2.9, התעלפות. QTc ‏560, ואז ריצה של קומפלקסים רחבים המשנים גובה.",
+      "en": "58-year-old on haloperidol + erythromycin, K 2.9, syncope. QTc 560, then a run of wide complexes changing in height.",
+      "answer": "Torsades de pointes (acquired long QT). IV magnesium, replace K, stop the drugs; defibrillate if pulseless.",
+      "src": [
+        "HS p.43",
+        "HS p.91",
+        "AB p.23"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "vt_mono",
+      "tell": "Monomorphic: same shape every beat."
+    },
+    {
+      "id": "vf",
+      "tell": "VF: no organised complexes."
+    },
+    {
+      "id": "af_wpw",
+      "tell": "Pre-excited AF: irregular but no twisting, short PR on sinus ECG."
+    }
+  ],
+  "interventions": {
+    "magnesium": "Suppresses EADs, terminates/prevents recurrence.",
+    "src": [
+      "HS p.91"
+    ]
+  },
+  "lecturerWords": {
+    "he": "Torsade de Pointes: ‏VT רב-צורתי על רקע QT ארוך, קומפלקסים רחבים בגובה משתנה; מגנזיום IV.",
+    "src": [
+      "HS p.91"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "tdp",
+        "rate": [
+          62,
+          80
+        ],
+        "runAt": [
+          3,
+          3.8
+        ],
+        "runLen": [
+          3.5,
+          4.5
+        ],
+        "escRate": [
+          200,
+          250
+        ]
+      }
+    },
+    "morph": {
+      "qtc": [
+        530,
+        600
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "long QTc (> 470 measured on the sinus beats)",
+    "run of ≥ 8 wide complexes > 180/min after an R-on-T beat",
+    "QRS amplitude waxes and wanes (max/min ≥ 2) — twisting of the points"
+  ],
+  "flashcards": [
+    {
+      "he": "טורסאד דה פואנט",
+      "en": "Torsades de pointes",
+      "src": [
+        "HS p.91"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תסמונת QT ארוך",
+      "en": "Long QT syndrome",
+      "src": [
+        "HS p.172"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דה-פולריזציה מאוחרת מוקדמת",
+      "en": "Early afterdepolarisation (EAD)",
+      "src": [
+        "TA p.1"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מגנזיום תוך-ורידי",
+      "en": "IV magnesium",
+      "src": [
+        "HS p.91"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קצר-ארוך-קצר",
+      "en": "Short-long-short sequence",
+      "src": [
+        "HS p.172"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טכיקרדיה חדרית רב-צורתית",
+      "en": "Polymorphic VT",
+      "src": [
+        "HS p.91"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

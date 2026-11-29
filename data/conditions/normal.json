@@ -1,0 +1,392 @@
+{
+  "id": "normal",
+  "category": "ref",
+  "names": {
+    "en": "Normal sinus rhythm",
+    "he": "קצב סינוס תקין",
+    "aka": [
+      "NSR",
+      "סינוס תקין",
+      "normal ECG"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "The reference every other page is measured against: numbers to know (BR p.2), normal intervals and the 9-step reading (HS p.37, 41–42, 51)."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Normal. Use it as your template: every abnormal finding is a deviation from this page.",
+    "he": "תקין. זו התבנית: כל ממצא חריג הוא סטייה מהעמוד הזה.",
+    "src": [
+      "BR p.2",
+      "HS p.41"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Nothing breaks: SA node fires 60–100/min, impulse crosses the atria, is delayed in the AV node, then spreads fast through His–Purkinje.",
+      "he": "שום דבר לא נשבר: הקוצב הסינוסי יורה 60–100 לדקה, הדחף עובר בעליות, מתעכב בצומת AV ומתפשט מהר במערכת היס-פורקינייה.",
+      "src": [
+        "BR p.2",
+        "HS p.36"
+      ]
+    },
+    "vectorEffect": {
+      "en": "P axis ≈ +60 (upright in I and II); septum depolarises left→right (small r V1, small q V6), then the dominant LV vector points left-inferior (axis −30..+90).",
+      "he": "ציר P בערך 60+ (חיובי ב-I ו-II); המחיצה מתפשטת משמאל לימין (r קטן ב-V1, q קטן ב-V6), ואז הוקטור השולט של חדר שמאל פונה שמאלה-מטה (ציר 30-‏ עד 90+).",
+      "src": [
+        "HS p.38",
+        "HS p.39",
+        "AB p.1"
+      ]
+    },
+    "onPaper": {
+      "en": "Upright P before every QRS, PR 120–200 ms, QRS < 120 (mostly < 100), QTc ≤ 440 M / 460 F, R progression V1→V5, ST isoelectric, T concordant.",
+      "he": "P חיובי לפני כל QRS, ‏PR ‏120–200, ‏QRS מתחת ל-120 (לרוב מתחת ל-100), QTc עד 440 בגברים / 460 בנשים, התקדמות R מ-V1 ל-V5, ST איזואלקטרי, T באותו כיוון.",
+      "src": [
+        "BR p.2",
+        "HS p.37",
+        "HS p.43",
+        "HS p.44"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Numbers to know: PR 120–200 ms (3–5 small boxes), QRS < 120 ms (< 3 small boxes), QTc ≤ 440 men / 460 women.",
+      "he": "מספרים לזכור: PR ‏120–200 (3–5 משבצות קטנות), QRS מתחת ל-120 (פחות מ-3 משבצות), QTc עד 440 בגברים / 460 בנשים.",
+      "src": [
+        "BR p.2",
+        "HS p.37",
+        "HS p.43"
+      ]
+    },
+    {
+      "en": "Rate = 300 ÷ big boxes between R waves (300-150-100-75-60-50); irregular → QRS count in 10 s × 6.",
+      "he": "דופק = 300 חלקי מספר המשבצות הגדולות בין גלי R; קצב לא סדיר ← ספירת QRS ב-10 שניות כפול 6.",
+      "src": [
+        "HS p.42",
+        "HS p.51"
+      ]
+    },
+    {
+      "en": "Sinus = P before every QRS, QRS after every P, P upright in I and II.",
+      "he": "סינוס = P לפני כל QRS, ‏QRS אחרי כל P, ‏P חיובי ב-I ו-II.",
+      "src": [
+        "HS p.41"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Each interval is a piece of anatomy: the PR is mostly the AV-node delay (atrial–ventricular synchrony), the QRS is the His–Purkinje spread (fast, so < 120 ms), and the QT is the ventricular action potential, so it shortens as the rate rises; that is why it is corrected (Bazett QT/√RR). The septum fires first, left to right, giving the small septal r in V1 and q in V6. The LV then dominates and hides the RV, so V1 is mostly negative and V6 mostly positive, and the transition (R = S) falls at V3–V4.",
+    "src": [
+      "HS p.36",
+      "HS p.37",
+      "HS p.42",
+      "HS p.44",
+      "AB p.1",
+      "AB p.2"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "60–100 bpm (300 ÷ big boxes).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41",
+        "HS p.42"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular sinus: constant P–P and R–R, 1:1.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Upright P in I/II, ≤ 120 ms and ≤ 2.5 mm; PR 120–200 ms.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37",
+        "HS p.71"
+      ]
+    },
+    "qrs": {
+      "finding": "< 120 ms (mostly < 100); small septal q in I, aVL, V5–V6 only.",
+      "leads": [
+        "V1",
+        "V6",
+        "I"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.2",
+        "HS p.42"
+      ]
+    },
+    "axis": {
+      "finding": "−30° to +90°: I and aVF positive (or I and II positive).",
+      "leads": [
+        "I",
+        "aVF",
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39",
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "ST isoelectric vs TP; T concordant with QRS (inverted only in aVR, V1, sometimes III).",
+      "leads": [
+        "V2",
+        "V5",
+        "aVR"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.10",
+        "HS p.57"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "normal",
+      "sinus_brady",
+      "sinus_tach"
+    ],
+    "afterRhythm": [
+      "normal"
+    ],
+    "rule": "Every step NORMAL → normal sinus rhythm. Any single abnormal step sends you to that family."
+  },
+  "thresholds": [
+    {
+      "name": "PR",
+      "value": "120–200 ms",
+      "src": [
+        "BR p.2",
+        "HS p.37"
+      ]
+    },
+    {
+      "name": "QRS",
+      "value": "< 120 ms (most < 100–110)",
+      "src": [
+        "AB p.2",
+        "HS p.37"
+      ]
+    },
+    {
+      "name": "QTc",
+      "value": "≤ 440 ms men / ≤ 460 ms women (BR p.2 and HS p.51 use 450 for men)",
+      "src": [
+        "HS p.37",
+        "HS p.43"
+      ]
+    },
+    {
+      "name": "P wave",
+      "value": "≤ 120 ms and ≤ 2.5 mm",
+      "src": [
+        "AB p.27",
+        "HS p.71"
+      ]
+    },
+    {
+      "name": "Axis",
+      "value": "−30° to +90°",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    {
+      "name": "T amplitude",
+      "value": "≤ 5 mm limb, ≤ 10 mm chest",
+      "src": [
+        "HS p.45"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)",
+      "V1",
+      "V6"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "P–QRS–T 1:1",
+      "en": "Every P is followed by a QRS and every QRS has a P: sinus.",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    {
+      "name": "Lead I ≈ V6",
+      "en": "Lead I should resemble V6; if lead I is negative, think lead reversal first.",
+      "src": [
+        "HS p.41",
+        "HS p.45"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"3-5-3\": PR 3–5 small boxes, QRS < 3 small boxes.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Read in a fixed order: rate, rhythm, intervals, axis, P, QRS, ST, T, U.",
+        "he": "לקרוא בסדר קבוע: דופק, קצב, מרווחים, ציר, P, ‏QRS, ‏ST, ‏T, ‏U.",
+        "src": [
+          "HS p.41",
+          "HS p.51"
+        ]
+      },
+      {
+        "en": "Check calibration (10 mm/mV, 25 mm/s) first.",
+        "he": "לבדוק כיול (10 מ\"מ/מ\"ו, 25 מ\"מ/שנ') קודם.",
+        "src": [
+          "HS p.41",
+          "HS p.51"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not call \"normal\" before comparing with a previous ECG when there is chest pain: a normal ECG does not exclude ACS.",
+        "he": "לא לקבוע \"תקין\" בכאב חזה בלי השוואה: אק\"ג תקין לא שולל ACS.",
+        "src": [
+          "HS p.130"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "NORMAL-v1",
+      "he": "בן 25, בדיקה תקופתית. דופק 72, ‏PR ‏160, ‏QRS ‏80, ציר 60+.",
+      "en": "25-year-old, routine check. HR 72, PR 160 ms, QRS 80 ms, axis +60°.",
+      "answer": "Normal sinus rhythm; all intervals within the numbers to know.",
+      "src": [
+        "BR p.2"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "ber",
+      "tell": "Early repolarisation adds concave STE with a J notch in a young man; otherwise normal."
+    },
+    {
+      "id": "sinus_brady",
+      "tell": "Same morphology, rate < 60."
+    }
+  ],
+  "interventions": {
+    "note": "Exercise speeds the sinus rate and shortens QT; vagal manoeuvres slow it.",
+    "src": [
+      "HS p.82"
+    ]
+  },
+  "lecturerWords": {
+    "he": "P לפני כל QRS, ‏QRS אחרי כל P, ‏P חיובי ב-II ‏ו-I — זה סינוס.",
+    "src": [
+      "HS p.41"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "HR 60–100, PR 120–200, QRS < 120, QTc ≤ 440, axis −30..+90, P present before every QRS, no STE"
+  ],
+  "flashcards": [
+    {
+      "he": "קצב סינוס",
+      "en": "Sinus rhythm",
+      "src": [
+        "HS p.41"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מרווח PR",
+      "en": "PR interval (120–200 ms)",
+      "src": [
+        "HS p.37"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "משבצת גדולה",
+      "en": "Big box = 200 ms, 0.5 mV",
+      "src": [
+        "HS p.41"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "ציר חשמלי",
+      "en": "Electrical axis (−30 to +90)",
+      "src": [
+        "HS p.39"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "התקדמות גלי R",
+      "en": "R-wave progression",
+      "src": [
+        "HS p.43"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קו איזואלקטרי",
+      "en": "Isoelectric line (TP reference)",
+      "src": [
+        "AB p.10"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

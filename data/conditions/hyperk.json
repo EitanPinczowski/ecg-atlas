@@ -1,6 +1,6 @@
 {
   "id": "hyperk",
-  "category": "lytes",
+  "category": "electrolytes",
   "names": {
     "en": "Hyperkalemia (mild / moderate / severe / sine wave)",
     "he": "היפרקלמיה",
@@ -166,7 +166,7 @@
   "differentialNarrowing": {
     "afterRate": [
       "hyperk",
-      "stemi_ant",
+      "stemi_antlat",
       "ber",
       "lvh",
       "lbbb",
@@ -175,7 +175,7 @@
     ],
     "afterRhythm": [
       "hyperk",
-      "stemi_ant",
+      "stemi_antlat",
       "ber",
       "lvh",
       "lbbb",
@@ -352,7 +352,7 @@
   ],
   "lookAlikes": [
     {
-      "id": "stemi_ant",
+      "id": "stemi_antlat",
       "tell": "Hyperacute T of early MI is tall but BROAD and territorial, usually with STE and reciprocal change."
     },
     {

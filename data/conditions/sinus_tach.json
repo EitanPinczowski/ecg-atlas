@@ -1,0 +1,356 @@
+{
+  "id": "sinus_tach",
+  "category": "tachy",
+  "names": {
+    "en": "Sinus tachycardia",
+    "he": "טכיקרדיה סינוסית",
+    "aka": [
+      "Sinus tach",
+      "טכיקרדיה סינוסית"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "HS p.45 and p.82: \"the lecturer said it appears in the exam\" (causes); TA p.2."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "The rhythm is benign; the cause may not be (sepsis, PE, bleeding, hyperthyroid).",
+    "he": "הקצב שפיר; הסיבה אולי לא (ספסיס, תסחיף ריאתי, דימום, יתר-פעילות התריס).",
+    "src": [
+      "HS p.82"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "The SA node fires > 100/min in response to a stimulus (fever, pain, fear, exertion, hypovolaemia).",
+      "he": "הקוצב הסינוסי יורה מעל 100 בתגובה לגירוי (חום, כאב, פחד, מאמץ, היפווולמיה).",
+      "src": [
+        "TA p.2",
+        "HS p.82"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Normal P and QRS vectors; the cycle shortens and the QT shortens with it.",
+      "he": "וקטורי P ו-QRS תקינים; המחזור מתקצר וה-QT איתו.",
+      "src": [
+        "HS p.42"
+      ]
+    },
+    "onPaper": {
+      "en": "P before every QRS at > 100; at high rates the P merges with the preceding T.",
+      "he": "P לפני כל QRS מעל 100; בקצב גבוה ה-P מתמזג ב-T הקודם.",
+      "src": [
+        "HS p.82"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Sinus P before every QRS, rate > 100, gradual onset and offset.",
+      "he": "P סינוסי לפני כל QRS, מעל 100, התחלה וסיום הדרגתיים.",
+      "src": [
+        "HS p.82"
+      ]
+    },
+    {
+      "en": "Causes (exam!): fever, pain, anaemia, PE, hypovolaemia/shock, hyperthyroidism, exertion.",
+      "he": "סיבות (למבחן!): חום, כאב, אנמיה, תסחיף, היפווולמיה, יתר-פעילות התריס, מאמץ.",
+      "src": [
+        "HS p.45",
+        "HS p.82"
+      ]
+    },
+    {
+      "en": "Treat the cause, not the rhythm.",
+      "he": "מטפלים בסיבה, לא בקצב.",
+      "src": [
+        "HS p.82"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Sinus tachycardia is an appropriate response, so the question is always \"why?\". It warms up and cools down gradually (enhanced automaticity), unlike re-entry SVT which starts and stops abruptly and does not vary. Vagal manoeuvres slow it only transiently; adenosine causes a brief slowing with persisting P waves and does not terminate it.",
+    "src": [
+      "HS p.81",
+      "HS p.82",
+      "HS p.90"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "> 100 (usually < 150 at rest).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.41",
+        "HS p.82"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular, 1:1.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.82"
+      ]
+    },
+    "pPr": {
+      "finding": "Upright sinus P in II before each QRS (may sit on the T).",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.82"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.2"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Rate-related upsloping ST depression is nonspecific.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.57"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sinus_tach",
+      "avnrt",
+      "avrt_ortho",
+      "atrial_tach",
+      "flutter",
+      "af",
+      "mat",
+      "vt_mono"
+    ],
+    "afterRhythm": [
+      "sinus_tach",
+      "avnrt",
+      "avrt_ortho",
+      "atrial_tach",
+      "flutter"
+    ],
+    "afterPPr": [
+      "sinus_tach",
+      "atrial_tach"
+    ],
+    "rule": "Narrow regular tachy with a normal upright P before each QRS and gradual onset → sinus tachycardia. Abnormal P axis → atrial tach. No visible P → AVNRT."
+  },
+  "thresholds": [
+    {
+      "name": "Rate",
+      "value": "> 100",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    {
+      "name": "Typical max",
+      "value": "≈ 220 − age (not in lecture)",
+      "src": [],
+      "external": true
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Normal P, fast",
+      "en": "Looks like a fast normal ECG.",
+      "src": [
+        "HS p.82"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"FAST PHE\": Fever, Anaemia, Stress/pain, Thyrotoxicosis, PE, Hypovolaemia, Exertion.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Find and treat the cause (fluids, antipyretics, analgesia, PE work-up).",
+        "he": "לאתר ולטפל בסיבה.",
+        "src": [
+          "HS p.82"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not cardiovert or \"rate-control\" a compensatory sinus tachycardia.",
+        "he": "לא לבצע היפוך או בקרת קצב לטכיקרדיה סינוסית מפצה.",
+        "src": [
+          "HS p.82"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "SINUS_TACH-v1",
+      "he": "בת 32, שבוע אחרי ניתוח, קוצר נשימה פתאומי. דופק 118 סדיר, P חיובי לפני כל QRS.",
+      "en": "32-year-old one week after surgery, sudden dyspnoea. HR 118 regular, upright P before each QRS.",
+      "answer": "Sinus tachycardia; think PE (a listed cause). Treat the cause.",
+      "src": [
+        "HS p.82"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "atrial_tach",
+      "tell": "Atrial tachycardia: P of a different (often negative) axis, abrupt onset."
+    },
+    {
+      "id": "avnrt",
+      "tell": "No visible P, abrupt start, 150–250 fixed."
+    },
+    {
+      "id": "flutter",
+      "tell": "2:1 flutter at exactly ~150: look for a second F wave."
+    }
+  ],
+  "interventions": {
+    "vagal_adenosine": "Transient slowing; P waves persist; does not terminate.",
+    "src": [
+      "HS p.90"
+    ]
+  },
+  "lecturerWords": {
+    "he": "טכיקרדיה סינוסית — המרצה אמר שמופיע במבחן: חום, כאב, אנמיה, תסחיף ריאתי, היפווולמיה, יתר-פעילות התריס.",
+    "src": [
+      "HS p.82"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          105,
+          125
+        ]
+      },
+      "av": {
+        "mode": "normal"
+      }
+    },
+    "morph": {
+      "pr": [
+        130,
+        165
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "measured HR > 100",
+    "P before every QRS (P scan / buried-P search)",
+    "QRS < 120 ms"
+  ],
+  "flashcards": [
+    {
+      "he": "טכיקרדיה סינוסית",
+      "en": "Sinus tachycardia",
+      "src": [
+        "HS p.82"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חום",
+      "en": "Fever",
+      "src": [
+        "HS p.82"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תסחיף ריאתי",
+      "en": "Pulmonary embolism",
+      "src": [
+        "HS p.82"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "היפווולמיה",
+      "en": "Hypovolaemia",
+      "src": [
+        "HS p.82"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "יתר-פעילות של בלוטת התריס",
+      "en": "Hyperthyroidism",
+      "src": [
+        "HS p.82"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אנמיה",
+      "en": "Anaemia",
+      "src": [
+        "HS p.82"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

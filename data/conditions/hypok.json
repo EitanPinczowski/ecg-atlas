@@ -1,0 +1,451 @@
+{
+  "id": "hypok",
+  "category": "electrolytes",
+  "names": {
+    "en": "Hypokalemia",
+    "he": "היפוקלמיה",
+    "aka": [
+      "Hypokalaemia",
+      "Low K⁺",
+      "היפוקלמיה"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.20–24, 26 (mechanism phase by phase, ECG signs, arrhythmias, slow replacement) and HS p.49, 65."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Arrhythmogenic (PVCs, TdP, VT, VF), especially with long QT drugs or digoxin.",
+    "he": "מעורר הפרעות קצב (PVC, TdP, VT, VF).",
+    "src": [
+      "AB p.23",
+      "AB p.24"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Low extracellular K⁺ (vomiting, diarrhoea, diuretics, \"tea & toast\" diet) hyperpolarises the RMP (−90 → −100 mV) and reduces IKr conductance.",
+      "he": "אשלגן חוץ-תאי נמוך (הקאות, שלשולים, משתנים, תזונה דלה) גורם להיפרפולריזציה ומוריד את מוליכות IKr.",
+      "src": [
+        "AB p.21",
+        "AB p.22",
+        "AB p.23"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Phase 3 is markedly prolonged and non-uniform (M cells, Purkinje repolarise late): small broad T vector, a separate late U vector, ST sags.",
+      "he": "שלב 3 מתארך מאוד ובאופן לא אחיד: וקטור T קטן ורחב, וקטור U מאוחר, ‏ST שוקע.",
+      "src": [
+        "AB p.22",
+        "AB p.23"
+      ]
+    },
+    "onPaper": {
+      "en": "Broad flat T, prominent U (U > T), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
+      "he": "T שטוח ורחב, ‏U בולט, שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
+      "src": [
+        "AB p.23",
+        "HS p.65"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Flat broad T + prominent U + STD (V4–V6, also V2–V3) + long QT (really QU).",
+      "he": "T שטוח + ‏U בולט + שקיעת ST + ‏QT (QU) ארוך.",
+      "src": [
+        "AB p.23",
+        "HS p.65"
+      ]
+    },
+    {
+      "en": "STD is diffuse with U waves (ischaemia is territorial).",
+      "he": "השקיעה מפושטת עם U (איסכמיה טריטוריאלית).",
+      "src": [
+        "AB p.23"
+      ]
+    },
+    {
+      "en": "Replace K (± Mg) slowly per protocol; rapid K is lethal.",
+      "he": "לתקן אשלגן (± מגנזיום) לאט לפי פרוטוקול.",
+      "src": [
+        "AB p.26",
+        "HS p.65"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Low K⁺ paradoxically reduces the conductance of the delayed-rectifier IKr, so the AP takes longer to repolarise; phase 3 stretches out, the T wave flattens and widens, and late-repolarising M cells and Purkinje fibres show as a separate U wave. As K falls (figure: 3.0 → 2.0 → 1.0 mEq/L) the U grows and fuses with the T, so the measured \"QT\" is really a QU. The relative refractory period lengthens a lot while the ERP shortens: EADs give PVCs, and non-uniform repolarisation sets up TdP. Steeper phase 4 (less IK1) increases ectopic automaticity.",
+    "src": [
+      "AB p.21",
+      "AB p.22",
+      "AB p.23",
+      "AB p.24"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal (PVCs common).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.24"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus; ectopy.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.24"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal (P may grow slightly [external]).",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "Normal; widens when severe.",
+      "leads": [
+        "V2",
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.23"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Broad flat T, U > T, STD ≥ 0.5 mm V4–V6, QU prolonged.",
+      "leads": [
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.23",
+        "HS p.49"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "hypok",
+      "nstemi",
+      "lvh",
+      "tdp"
+    ],
+    "rule": "Diffuse sagging ST + flat T + big U → hypoK. Territorial STD without U → ischaemia. Tall voltage + lateral strain → LVH."
+  },
+  "thresholds": [
+    {
+      "name": "Normal K⁺",
+      "value": "3.5–5.5 mEq/L",
+      "src": [
+        "AB p.20",
+        "HS p.49"
+      ]
+    },
+    {
+      "name": "Stages (lead II figure)",
+      "value": "~3.0 flat T, ~2.0 U > T + STD, ~1.0 severe",
+      "src": [
+        "AB p.24"
+      ]
+    },
+    {
+      "name": "ST depression",
+      "value": "> 0.5 mm, concave or horizontal, diffuse",
+      "src": [
+        "AB p.23"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "II"
+    ],
+    "affected": [
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "U wave bigger than T",
+      "en": "HypoK.",
+      "src": [
+        "AB p.23"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Low K: no pot (flat T), but a U-boat follows.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Replace K slowly (oral or slow IV per protocol), also Mg.",
+        "he": "לתקן אשלגן לאט, גם מגנזיום.",
+        "src": [
+          "AB p.26",
+          "HS p.65"
+        ]
+      },
+      {
+        "en": "Stop or reduce offending diuretics; treat vomiting/diarrhoea.",
+        "he": "להפסיק משתנים; לטפל בהקאות/שלשולים.",
+        "src": [
+          "AB p.23"
+        ]
+      },
+      {
+        "en": "Monitor for PVCs/TdP; avoid QT-prolonging drugs.",
+        "he": "ניטור ל-PVC/TdP.",
+        "src": [
+          "AB p.24",
+          "HS p.43"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Never give a rapid K⁺ bolus (\"execution-like\" risk).",
+        "he": "אסור לתת אשלגן בבולוס מהיר.",
+        "src": [
+          "AB p.26"
+        ]
+      },
+      {
+        "en": "Do not call it ischaemia without looking for U waves.",
+        "he": "לא לאבחן איסכמיה בלי לחפש U.",
+        "src": [
+          "AB p.23"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "HYPOK-v1",
+      "he": "בת 80, \"תה וטוסט\", מטופלת בפורוסמיד. ‏T שטוחים, ‏U בולטים, שקיעת ST ב-V4–V6. אשלגן 2.4.",
+      "en": "80-year-old on furosemide with a \"tea and toast\" diet. Flat T waves, prominent U waves, STD V4–V6. K⁺ 2.4.",
+      "answer": "Hypokalaemia: slow K + Mg replacement, review the diuretic, monitor for TdP.",
+      "src": [
+        "AB p.23",
+        "AB p.26"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "nstemi",
+      "tell": "Territorial STD, no U wave."
+    },
+    {
+      "id": "hyperk",
+      "tell": "Opposite: tall narrow T, short QT."
+    },
+    {
+      "id": "tdp",
+      "tell": "The arrhythmia hypoK can trigger (long QU)."
+    }
+  ],
+  "interventions": {
+    "note": "K⁺ slider: drag the morph slider from normal (3.5–5.0) to ~1.0 and watch the U wave overtake the T.",
+    "src": [
+      "AB p.24"
+    ]
+  },
+  "lecturerWords": {
+    "he": "היפוקלמיה: T שטוח ורחב, גל U בולט מיד אחרי ה-T, שקיעת ST (בעיקר V4–V6), הארכת QT (בעצם QU), ‏QRS רחב בחסר קשה.",
+    "src": [
+      "AB p.23"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "defaultStage": "moderate",
+    "stageLabel": "K⁺",
+    "stageOrder": [
+      "mild",
+      "moderate",
+      "severe"
+    ],
+    "stageTimes": {
+      "mild": "≈3.0",
+      "moderate": "≈2.5",
+      "severe": "≤2.0"
+    },
+    "stages": {
+      "mild": {
+        "tMult": [
+          0.55,
+          0.7
+        ],
+        "u": [
+          0.35,
+          0.5
+        ]
+      },
+      "moderate": {
+        "tMult": [
+          0.3,
+          0.45
+        ],
+        "u": [
+          0.6,
+          0.85
+        ],
+        "st": [
+          {
+            "dir": [
+              -0.7,
+              -0.2,
+              -0.5
+            ],
+            "mag": [
+              0.04,
+              0.07
+            ]
+          }
+        ]
+      },
+      "severe": {
+        "tMult": [
+          0.15,
+          0.3
+        ],
+        "u": [
+          0.9,
+          1.2
+        ],
+        "st": [
+          {
+            "dir": [
+              -0.7,
+              -0.2,
+              -0.5
+            ],
+            "mag": [
+              0.07,
+              0.11
+            ]
+          }
+        ],
+        "qrsDur": [
+          108,
+          122
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "T flattens (V2–V4 T < normal) and U wave > T (moderate/severe)",
+    "ST depression V4–V6 ≥ 0.5 mm (severe)",
+    "QRS widens in severe"
+  ],
+  "flashcards": [
+    {
+      "he": "היפוקלמיה",
+      "en": "Hypokalaemia",
+      "src": [
+        "AB p.20"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל U",
+      "en": "U wave",
+      "src": [
+        "AB p.23"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "משתנים",
+      "en": "Diuretics",
+      "src": [
+        "AB p.23"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הקאות ושלשולים",
+      "en": "Vomiting and diarrhoea",
+      "src": [
+        "AB p.23"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הארכת QT",
+      "en": "QT prolongation",
+      "src": [
+        "AB p.23"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תיקון איטי",
+      "en": "Slow replacement",
+      "src": [
+        "AB p.26"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

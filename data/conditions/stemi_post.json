@@ -1,0 +1,470 @@
+{
+  "id": "stemi_post",
+  "category": "ischemia",
+  "names": {
+    "en": "Posterior STEMI (V7–V9)",
+    "he": "אוטם אחורי",
+    "aka": [
+      "Posterior MI",
+      "Posterior STEMI",
+      "אוטם אחורי"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.13, 16, 18 (blind spot, mirror in V1–V3, confirm with V7–V9) and HS p.59–62, 209 (\"deceptive\" STD V1–V3 with tall R and upright T; case 1)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "An occlusion MI hiding as \"ST depression\": confirm with V7–V9 and treat as STEMI.",
+    "he": "אוטם חסימתי שמתחפש לשקיעת ST: לאשר ב-V7–V9 ולטפל כ-STEMI.",
+    "src": [
+      "AB p.18",
+      "HS p.62"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "LCx (or RCA) occlusion injures the posterior LV wall, which no standard lead faces.",
+      "he": "חסימת LCx (או RCA) פוגעת בדופן האחורית, שאף חיבור סטנדרטי לא מסתכל עליה.",
+      "src": [
+        "AB p.13",
+        "AB p.18"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The posterior ST vector points backward: V1–V3 see its mirror (STD); necrosis removes posterior forces, so anterior R grows.",
+      "he": "וקטור ה-ST האחורי מכוון אחורה: V1–V3 רואים את המראה (שקיעה); הנמק מבטל כוחות אחוריים ולכן R קדמי גדל.",
+      "src": [
+        "AB p.18",
+        "HS p.60"
+      ]
+    },
+    "onPaper": {
+      "en": "Horizontal STD V1–V3 + tall R (R/S > 1) V1–V2 + upright T; STE in V7–V9.",
+      "he": "שקיעת ST אופקית ב-V1–V3 + R גבוה ב-V1–V2 + T חיובי; עליית ST ב-V7–V9.",
+      "src": [
+        "AB p.18",
+        "HS p.62"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Mirror image: horizontal STD V1–V3, tall R, upright T in V1–V2.",
+      "he": "תמונת מראה: שקיעה אופקית V1–V3, ‏R גבוה, ‏T חיובי.",
+      "src": [
+        "AB p.18",
+        "HS p.60",
+        "HS p.62"
+      ]
+    },
+    {
+      "en": "Confirm with V7–V9 (under the left scapula): direct STE = acute occlusion → urgent reperfusion.",
+      "he": "לאשר ב-V7–V9 (מתחת לשכמה): עליית ST ישירה = חסימה חריפה.",
+      "src": [
+        "AB p.13",
+        "AB p.18"
+      ]
+    },
+    {
+      "en": "Often with inferior STEMI (posterior extension); usually LCx.",
+      "he": "לעיתים קרובות עם אוטם תחתון; לרוב LCx.",
+      "src": [
+        "AB p.18",
+        "HS p.59"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Turn the ECG upside down and look at V1–V3 from behind: the STD becomes STE, the tall R becomes a Q and the upright T becomes an inverted T, the full picture of an MI. STD alone is not localising, but STD maximal in V1–V3 with a tall R is the posterior \"mirror\". The posterior leads V7–V9 sit on the same horizontal line as V5–V6; the extra-leads panel shows them. Threshold in V7–V9 is lower (≥ 0.5 mm) because the electrodes are far from the heart [external].",
+    "src": [
+      "AB p.13",
+      "AB p.18",
+      "HS p.60",
+      "HS p.62"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal (brady if RCA + AV-node).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.208"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "Tall R in V1–V2 (R/S ≥ 1) = mirror of posterior Q.",
+      "leads": [
+        "V1",
+        "V2"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.18"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Horizontal STD V1–V3 with upright T; STE ≥ 0.5 mm in V7–V9.",
+      "leads": [
+        "V1",
+        "V2",
+        "V3",
+        "V7",
+        "V8",
+        "V9"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.18",
+        "HS p.62"
+      ],
+      "external": [
+        "V7–V9 ≥ 0.5 mm threshold [external]"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterQrs": [
+      "stemi_post",
+      "rvh",
+      "rbbb",
+      "wpw"
+    ],
+    "afterStT": [
+      "stemi_post",
+      "nstemi"
+    ],
+    "rule": "Tall R V1–V2 + horizontal STD V1–V3 + upright T → posterior STEMI (check V7–V9). Tall R + RAD + strain TWI → RVH. Tall R′ with wide QRS → RBBB."
+  },
+  "thresholds": [
+    {
+      "name": "V1–V3",
+      "value": "horizontal STD + R/S > 1 in V1–V2 + upright T",
+      "src": [
+        "AB p.18"
+      ]
+    },
+    {
+      "name": "V7–V9 STE",
+      "value": "≥ 0.5 mm [external]",
+      "src": [],
+      "external": true
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V2",
+      "V3",
+      "V7",
+      "V8",
+      "V9"
+    ],
+    "affected": [
+      "V7",
+      "V8",
+      "V9"
+    ],
+    "reciprocal": [
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "artery": "LCx (or RCA)",
+    "artery_src": [
+      "AB p.13",
+      "AB p.18",
+      "HS p.59"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "STD V1–V3 + tall R + upright T",
+      "en": "Posterior STEMI until V7–V9 say otherwise.",
+      "src": [
+        "AB p.18",
+        "HS p.62"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Flip V1–V3 upside down: posterior MI appears.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Record V7–V9 whenever V1–V3 are depressed or there is an inferior MI.",
+        "he": "לבצע V7–V9 כשיש שקיעה ב-V1–V3 או אוטם תחתון.",
+        "src": [
+          "AB p.13",
+          "HS p.59"
+        ]
+      },
+      {
+        "en": "Treat as STEMI: primary PCI.",
+        "he": "לטפל כ-STEMI: צנתור ראשוני.",
+        "src": [
+          "AB p.18"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not label isolated V1–V3 STD as NSTEMI without posterior leads.",
+        "he": "לא לסווג כ-NSTEMI ללא חיבורים אחוריים.",
+        "src": [
+          "AB p.15",
+          "AB p.18"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Only if an associated RCA/AV-node block (inferior-posterior).",
+      "src": [
+        "HS p.208"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "STEMI_POST-v1",
+      "he": "בת 67, כאב חזה לילי, לחץ דם 85/55. עליית ST ב-II, III, aVF; ב-V1–V3 שקיעה אופקית עם R גבוה ו-T חיובי.",
+      "en": "67-year-old woman, chest pain at night, BP 85/55. STE II, III, aVF; horizontal STD V1–V3 with tall R and upright T.",
+      "answer": "Inferior STEMI with posterior extension (and possibly RV): V4R + V7–V9, fluids, no nitrates, primary PCI.",
+      "src": [
+        "HS p.208",
+        "HS p.209",
+        "HS p.210"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "nstemi",
+      "tell": "STD with no tall R and no STE in V7–V9."
+    },
+    {
+      "id": "rvh",
+      "tell": "Tall R V1 with RAD and TWI (strain) in V1–V2."
+    },
+    {
+      "id": "rbbb",
+      "tell": "Tall R′ with wide QRS and discordant T."
+    }
+  ],
+  "interventions": {
+    "note": "Posterior leads V7–V9 convert the mirror into direct STE (see the extra-leads panel).",
+    "src": [
+      "AB p.13",
+      "AB p.18"
+    ]
+  },
+  "lecturerWords": {
+    "he": "אוטם אחורי (לרוב LCx): שקיעת ST ב-V1–V3 כמראה, ‏R גבוה ב-V1–V2; לאשר ב-V7–V9 — עליית ST.",
+    "src": [
+      "AB p.18"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "defaultStage": "acute",
+    "stageLabel": "Evolution",
+    "stageOrder": [
+      "acute",
+      "weeks"
+    ],
+    "stageTimes": {
+      "acute": "acute",
+      "weeks": "weeks (old MI)"
+    },
+    "stages": {
+      "acute": {
+        "st": [
+          {
+            "dir": [
+              0.1,
+              0,
+              -1
+            ],
+            "mag": [
+              0.16,
+              0.22
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "q": [
+            0.5,
+            0.65
+          ],
+          "rLoss": [
+            0.7,
+            0.9
+          ]
+        },
+        "tAdd": [
+          {
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "mag": [
+              0.32,
+              0.42
+            ]
+          }
+        ]
+      },
+      "weeks": {
+        "necrosis": {
+          "dir": [
+            0,
+            0,
+            -1
+          ],
+          "q": [
+            0.5,
+            0.65
+          ],
+          "rLoss": [
+            0.7,
+            0.9
+          ]
+        },
+        "tAdd": [
+          {
+            "dir": [
+              0,
+              0,
+              1
+            ],
+            "mag": [
+              0.15,
+              0.25
+            ]
+          }
+        ]
+      }
+    },
+    "variants": {
+      "inferior": {
+        "include": [
+          {
+            "id": "stemi_inf_rv",
+            "stage": "acute"
+          }
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "horizontal STD V1–V3 (≤ −1 mm in V2)",
+    "tall R V1–V2 (R/S ≥ 1 in V1 or V2) + upright T",
+    "V7–V9: STE ≥ 0.5 mm (posterior leads) [external threshold]",
+    "variant + inferior STEMI: inferior STE added (combined preset)"
+  ],
+  "flashcards": [
+    {
+      "he": "אוטם אחורי",
+      "en": "Posterior MI",
+      "src": [
+        "AB p.18"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חיבורים אחוריים",
+      "en": "Posterior leads (V7–V9)",
+      "src": [
+        "AB p.13"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מתחת לשכמה",
+      "en": "Under the scapula",
+      "src": [
+        "AB p.13"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תמונת מראה",
+      "en": "Mirror image",
+      "src": [
+        "AB p.18"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל R דומיננטי",
+      "en": "Dominant R wave",
+      "src": [
+        "AB p.18"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "נקודה עיוורת",
+      "en": "Blind spot",
+      "src": [
+        "AB p.13"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

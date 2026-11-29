@@ -1,0 +1,450 @@
+{
+  "id": "rbbb",
+  "category": "conduction",
+  "names": {
+    "en": "RBBB (complete & incomplete)",
+    "he": "חסם צרור ימני",
+    "aka": [
+      "RBBB",
+      "Right bundle-branch block",
+      "חסם צרור ימני"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.3–4 (mechanism, rSR′, causes) and HS p.66–67 (LITFL criteria, incomplete 100–120)."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Often benign (incomplete in the young), but new RBBB may mean PE, RV strain or proximal LAD ischaemia.",
+    "he": "לרוב שפיר, אך RBBB חדש עלול לסמן תסחיף, עומס על RV או איסכמיה של LAD פרוקסימלי.",
+    "src": [
+      "AB p.4",
+      "HS p.212"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "The right bundle is blocked; the RV is activated late, cell to cell from the LV.",
+      "he": "הצרור הימני חסום; ה-RV מופעל באיחור מתא לתא.",
+      "src": [
+        "AB p.3"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Septal (L→R) and LV vectors are normal; a late slow rightward-anterior vector (RV) is added at the end.",
+      "he": "וקטורי המחיצה וה-LV תקינים; מתווסף וקטור איטי ומאוחר ימינה-קדימה.",
+      "src": [
+        "AB p.3",
+        "HS p.67"
+      ]
+    },
+    "onPaper": {
+      "en": "QRS ≥ 120 with rSR′ (\"M\") in V1–V3 and a wide slurred S in I, aVL, V5–V6; T inverted in V1–V3.",
+      "he": "QRS ‏≥120 עם rSR′ ב-V1–V3 ו-S רחב ומרוח ב-I, ‏aVL, ‏V5–V6; ‏T הפוך ב-V1–V3.",
+      "src": [
+        "AB p.3",
+        "HS p.67"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "QRS ≥ 120 (incomplete 110–119 / 100–120); rSR′ \"M\" in V1–V3.",
+      "he": "QRS ‏≥120 (חלקי 100–120); ‏rSR′ ב-V1–V3.",
+      "src": [
+        "AB p.3",
+        "AB p.4",
+        "HS p.67"
+      ]
+    },
+    {
+      "en": "Wide slurred S in I, aVL, V5–V6; secondary discordant T in V1–V3.",
+      "he": "S רחב ומרוח ב-I, ‏aVL, ‏V5–V6; ‏T מנוגד ב-V1–V3.",
+      "src": [
+        "AB p.3",
+        "HS p.67"
+      ]
+    },
+    {
+      "en": "Causes: PE, pulmonary HTN, ASD, ischaemia (septal MI), degenerative, after TAVI; incomplete can be normal in the young.",
+      "he": "סיבות: תסחיף, יתר לחץ ריאתי, ASD, איסכמיה, ניווני; חלקי יכול להיות תקין בצעירים.",
+      "src": [
+        "AB p.4",
+        "HS p.67"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "In RBBB the left bundle is intact, so the first part of the QRS is completely normal: the septal r in V1 and q in V6, then the LV (S in V1, R in V6). Only the RV, now activated late and slowly, adds the terminal R′ in V1 and the slurred S in the lateral leads. Because the early QRS is preserved, ischaemia and Q waves can still be read in RBBB (unlike LBBB). Discordant T waves in V1–V3 are expected; concordant ST changes are not.",
+    "src": [
+      "AB p.3",
+      "AB p.4",
+      "HS p.44",
+      "HS p.67"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Underlying rhythm.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.3"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.3"
+      ]
+    },
+    "qrs": {
+      "finding": "QRS ≥ 120; rSR′ in V1 (R′ > r); wide slurred S in I and V6.",
+      "leads": [
+        "V1",
+        "V2",
+        "I",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.3",
+        "HS p.67"
+      ],
+      "external": [
+        "R-peak time V1 > 50 ms [footnote]"
+      ]
+    },
+    "axis": {
+      "finding": "Usually normal (RAD in some).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary T inversion (discordant) in V1–V3.",
+      "leads": [
+        "V1",
+        "V2",
+        "V3"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.3",
+        "HS p.67"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "rbbb",
+      "lbbb",
+      "ivcd",
+      "wpw",
+      "vpaced"
+    ],
+    "afterQrs": [
+      "rbbb",
+      "bifasc",
+      "trifasc"
+    ],
+    "afterAxis": [
+      "rbbb"
+    ],
+    "rule": "rSR′ in V1 + slurred S in V6 → RBBB. Add LAD → RBBB + LAHB (bifascicular); + long PR → trifascicular."
+  },
+  "thresholds": [
+    {
+      "name": "Complete",
+      "value": "QRS ≥ 120 ms",
+      "src": [
+        "AB p.4",
+        "HS p.67"
+      ]
+    },
+    {
+      "name": "Incomplete",
+      "value": "110–119 (AB) / 100–120 (HS)",
+      "src": [
+        "AB p.4",
+        "HS p.67"
+      ]
+    },
+    {
+      "name": "R-peak time V1",
+      "value": "> 50 ms (footnote)",
+      "src": [
+        "HS p.67"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V2",
+      "I",
+      "V6"
+    ],
+    "affected": [
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "reciprocal": [],
+    "artery": "If new with ischaemia: proximal LAD (septal branch supplies the RBB)",
+    "artery_src": [
+      "HS p.212"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "\"M\" in V1, \"W\" in V6",
+      "en": "rSR′ and wide S.",
+      "src": [
+        "AB p.3"
+      ]
+    },
+    {
+      "name": "Slurred S in I",
+      "en": "Late RV activation.",
+      "src": [
+        "HS p.67"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"MaRRoW\": RBBB = M in V1, W in V6.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Look for the cause if new: PE, RV strain, ischaemia.",
+        "he": "חדש ← לחפש סיבה: תסחיף, עומס RV, איסכמיה.",
+        "src": [
+          "AB p.4",
+          "HS p.212"
+        ]
+      },
+      {
+        "en": "Check the axis: LAD → bifascicular.",
+        "he": "לבדוק ציר: LAD ← ביפסיקולרי.",
+        "src": [
+          "AB p.9"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not call discordant T inversion in V1–V3 ischaemia.",
+        "he": "לא לקרוא ל-T הפוך ב-V1–V3 איסכמיה.",
+        "src": [
+          "AB p.3"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not by itself.",
+      "src": [
+        "AB p.4"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "RBBB-v1",
+      "he": "בת 18, בדיקה שגרתית. QRS ‏126, ‏rSR′ ב-V1, ‏S רחב ב-I ו-V6. ללא תסמינים.",
+      "en": "18-year-old woman, routine ECG. QRS 126 ms, rSR′ in V1, wide S in I and V6. Asymptomatic.",
+      "answer": "Complete RBBB; in an asymptomatic young person usually benign; consider echo (ASD) [external].",
+      "src": [
+        "AB p.4"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "lbbb",
+      "tell": "LBBB: QS/rS in V1 and a broad notched R in V6 without q."
+    },
+    {
+      "id": "ivcd",
+      "tell": "IVCD: wide but no rSR′."
+    },
+    {
+      "id": "brugada",
+      "tell": "Brugada: coved STE in V1–V2 (RBBB-like)."
+    },
+    {
+      "id": "wpw",
+      "tell": "WPW: short PR + delta."
+    }
+  ],
+  "interventions": {
+    "note": "Rate-dependent RBBB may appear only at fast rates (aberrancy).",
+    "src": [
+      "HS p.47"
+    ]
+  },
+  "lecturerWords": {
+    "he": "RBBB: ‏rSR′ ב-V1 (‏R′ רחב), ‏S רחב ומרוח ב-V6 ו-I; ‏T הפוך משני ב-V1–V3.",
+    "src": [
+      "AB p.3"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "qShape": {
+        "ic": 0.13,
+        "is": 0.05,
+        "mc": 0.38,
+        "ms": 0.1,
+        "tc": 0.78,
+        "ts": 0.11
+      },
+      "vectors": {
+        "qt": [
+          [
+            -0.6,
+            -0.45
+          ],
+          [
+            0.05,
+            0.15
+          ],
+          [
+            0.75,
+            0.95
+          ]
+        ]
+      },
+      "tAdd": [
+        {
+          "dir": [
+            0.5,
+            0,
+            -0.85
+          ],
+          "mag": [
+            0.25,
+            0.35
+          ]
+        }
+      ]
+    },
+    "defaultStage": "complete",
+    "stageLabel": "Form",
+    "stageOrder": [
+      "complete",
+      "incomplete"
+    ],
+    "stageTimes": {
+      "complete": "QRS ≥ 120",
+      "incomplete": "QRS 110–119"
+    },
+    "stages": {
+      "complete": {
+        "qrsDur": [
+          125,
+          150
+        ]
+      },
+      "incomplete": {
+        "qrsDur": [
+          98,
+          108
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "QRS ≥ 120 (complete) / 100–119 (incomplete)",
+    "V1 rSR′ (terminal R′ > initial r)",
+    "wide slurred S in I and V6",
+    "T discordant (negative) in V1"
+  ],
+  "flashcards": [
+    {
+      "he": "חסם צרור ימני",
+      "en": "Right bundle-branch block",
+      "src": [
+        "AB p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "rSR′ בצורת M",
+      "en": "rSR′ (\"M\" shape) in V1",
+      "src": [
+        "AB p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל S רחב ומרוח",
+      "en": "Wide slurred S wave",
+      "src": [
+        "AB p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חסם חלקי",
+      "en": "Incomplete block (110–119)",
+      "src": [
+        "AB p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תסחיף ריאתי",
+      "en": "Pulmonary embolism",
+      "src": [
+        "AB p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "שינויי T משניים",
+      "en": "Secondary T changes",
+      "src": [
+        "AB p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

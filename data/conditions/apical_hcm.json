@@ -1,0 +1,367 @@
+{
+  "id": "apical_hcm",
+  "category": "chambers",
+  "names": {
+    "en": "Apical HCM (giant TWI)",
+    "he": "HCM אפיקלית",
+    "aka": [
+      "Apical HCM",
+      "Yamaguchi",
+      "Giant T-wave inversion",
+      "HCM אפיקלית"
+    ]
+  },
+  "examYield": {
+    "level": "Low",
+    "why": "HS p.73 only (\"not mentioned in lecture, but important\"): giant TWI V2–V6, max V4, with LVH voltage."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Cardiomyopathy: echo/MRI, family screening; not an ACS, but rule ACS out first.",
+    "he": "קרדיומיופתיה: אקו/MRI, סקר משפחתי; לשלול ACS קודם.",
+    "src": [
+      "HS p.73"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Genetic HCM confined to the apex (Japanese variant, Yamaguchi).",
+      "he": "HCM גנטית המוגבלת לחוד (וריאנט יפני).",
+      "src": [
+        "HS p.73"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Thick apex: large QRS vector toward V4–V5; the apical subendocardium repolarises last → T vector points away from the apex.",
+      "he": "חוד עבה: וקטור QRS גדול לכיוון V4–V5; רה-פולריזציה מאוחרת ← וקטור T מתרחק מהחוד.",
+      "src": [
+        "HS p.73"
+      ]
+    },
+    "onPaper": {
+      "en": "Giant symmetric TWI in V2–V6, deepest at V4 (> 10 mm [external]), with LVH voltage.",
+      "he": "היפוך T ענק וסימטרי ב-V2–V6, עמוק ביותר ב-V4, עם מתח LVH.",
+      "src": [
+        "HS p.73"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Giant TWI in the precordial leads, deepest around V4.",
+      "he": "היפוך T ענק בחיבורי החזה, עמוק ביותר ב-V4.",
+      "src": [
+        "HS p.73"
+      ]
+    },
+    {
+      "en": "LVH voltage is usually present.",
+      "he": "בדרך כלל מתח LVH.",
+      "src": [
+        "HS p.71",
+        "HS p.73"
+      ]
+    },
+    {
+      "en": "Stable over time, no chest-pain story (vs Wellens).",
+      "he": "יציב לאורך זמן, ללא סיפור כאב (לעומת וולנס).",
+      "src": [
+        "HS p.64",
+        "HS p.73"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "In apical HCM the hypertrophy is in the apex, which V3–V5 overlie, so the QRS voltage peaks there and the abnormal repolarisation (from relative subendocardial ischaemia of the thick apex, like LV strain but more symmetric and deeper) produces \"giant\" negative T waves. Echo can miss it; cardiac MRI shows the spade-shaped LV cavity [external].",
+    "src": [
+      "HS p.71",
+      "HS p.73"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal (LAE possible).",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.71"
+      ]
+    },
+    "qrs": {
+      "finding": "LVH voltage (Sokolow > 35 mm).",
+      "leads": [
+        "V1",
+        "V4",
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.72",
+        "HS p.73"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Giant symmetric TWI V2–V6 (deepest V3–V5, V4 ≤ −10 mm), I, aVL.",
+      "leads": [
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.73"
+      ],
+      "external": [
+        "giant = > 10 mm [external]"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "apical_hcm",
+      "wellens",
+      "lvh",
+      "nstemi"
+    ],
+    "rule": "Giant TWI max V4 + LVH voltage, stable → apical HCM. TWI in V2–V3 after chest pain → Wellens. Asymmetric lateral TWI with STD → LVH strain."
+  },
+  "thresholds": [
+    {
+      "name": "Giant TWI",
+      "value": "> 10 mm [external]",
+      "src": [],
+      "external": true
+    },
+    {
+      "name": "Max depth",
+      "value": "around V4",
+      "src": [
+        "HS p.73"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "affected": [
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Deepest TWI at V4 + huge voltage",
+      "en": "Apical HCM.",
+      "src": [
+        "HS p.73"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Spade-shaped heart, giant upside-down T.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Echo / cardiac MRI; screen relatives.",
+        "he": "אקו / MRI; סקר משפחתי.",
+        "src": [
+          "HS p.73"
+        ]
+      },
+      {
+        "en": "Rule out ACS (troponin, clinic) first.",
+        "he": "לשלול ACS קודם.",
+        "src": [
+          "HS p.130"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not repeatedly send a stable pattern to the cath lab once characterised.",
+        "he": "לא לשלוח שוב ושוב לצנתור.",
+        "src": [
+          "HS p.73"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "APICAL_HCM-v1",
+      "he": "בן 50, ללא כאב, אק\"ג שגרתי: T הפוכים ענקיים ב-V2–V6 (עמוק ביותר ב-V4, ‏12 מ\"מ), סוקולוב 42, ללא שינוי מלפני שנתיים.",
+      "en": "50-year-old without chest pain, routine ECG: giant TWI V2–V6 (deepest V4, 12 mm), Sokolow 42, unchanged from 2 years ago.",
+      "answer": "Apical HCM (giant T-wave inversion): echo/MRI.",
+      "src": [
+        "HS p.73"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "wellens",
+      "tell": "V2–V3 TWI after chest pain, no LVH voltage."
+    },
+    {
+      "id": "lvh",
+      "tell": "Lateral asymmetric strain TWI, not maximal at V4."
+    },
+    {
+      "id": "nstemi",
+      "tell": "Dynamic, with symptoms and troponin."
+    }
+  ],
+  "interventions": {
+    "note": "None.",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "היפרטרופיה אפיקלית: תת-סוג של HCM; \"היפוך T ענק\" בחיבורי החזה (V2–V6, מקסימום ב-V4) — \"לא הוזכר בהרצאה, אבל חשוב\".",
+    "src": [
+      "HS p.73"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "rMult": [
+        2.2,
+        2.5
+      ],
+      "tAdd": [
+        {
+          "dir": [
+            -0.6,
+            -0.17,
+            -0.78
+          ],
+          "mag": [
+            1.15,
+            1.4
+          ]
+        }
+      ],
+      "tSym": true,
+      "tSigma": [
+        45,
+        55
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "giant T inversion in the precordial leads, deepest in V3–V5 (V4 ≤ −1.0 mV = 10 mm [external])",
+    "LVH voltage (Sokolow > 35)"
+  ],
+  "flashcards": [
+    {
+      "he": "קרדיומיופתיה היפרטרופית",
+      "en": "Hypertrophic cardiomyopathy",
+      "src": [
+        "HS p.71"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חוד הלב",
+      "en": "Apex",
+      "src": [
+        "HS p.73"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "היפוך T ענק",
+      "en": "Giant T-wave inversion",
+      "src": [
+        "HS p.73"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "וריאנט יפני",
+      "en": "Japanese (Yamaguchi) variant",
+      "src": [
+        "HS p.73"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עיבוי",
+      "en": "Thickening",
+      "src": [
+        "HS p.73"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גנטי",
+      "en": "Genetic",
+      "src": [
+        "HS p.71"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

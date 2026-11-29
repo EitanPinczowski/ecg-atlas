@@ -1,0 +1,447 @@
+{
+  "id": "vt_mono",
+  "category": "tachy",
+  "names": {
+    "en": "Monomorphic VT",
+    "he": "טכיקרדיה חדרית מונומורפית",
+    "aka": [
+      "VT",
+      "Monomorphic VT",
+      "טכיקרדיה חדרית"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "TA p.3 (\"VT until proven otherwise\") and HS p.90 (sustained vs non-sustained, LBBB-like vs RBBB-like origin)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Can degenerate to VF; pulseless VT = cardiac arrest.",
+    "he": "עלול להידרדר ל-VF; VT ללא דופק = דום לב.",
+    "src": [
+      "TA p.3",
+      "HS p.90"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "A ventricular focus or scar re-entry circuit fires > 100/min.",
+      "he": "מוקד חדרי או מעגל סביב צלקת יורה מעל 100.",
+      "src": [
+        "TA p.1",
+        "TA p.3"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Activation spreads cell to cell from the origin: a wide abnormal vector; atria keep their own sinus rate (AV dissociation).",
+      "he": "ההפעלה מתפשטת מתא לתא: וקטור רחב וחריג; העליות בקצב משלהן (דיסוציאציה).",
+      "src": [
+        "TA p.3",
+        "HS p.90"
+      ]
+    },
+    "onPaper": {
+      "en": "Wide regular tachycardia; P waves (if visible) unrelated; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.",
+      "he": "טכיקרדיה רחבה וסדירה; LBBB-like ‏= RV/מחיצה, RBBB-like ‏= LV.",
+      "src": [
+        "HS p.90"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Wide regular tachycardia > 100: \"VT until proven otherwise\".",
+      "he": "רחבה וסדירה מעל 100: \"VT עד שיוכח אחרת\".",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    {
+      "en": "Sustained > 30 s or unstable; monomorphic vs polymorphic.",
+      "he": "ממושך מעל 30 שניות או לא יציב.",
+      "src": [
+        "HS p.90"
+      ]
+    },
+    {
+      "en": "Origin: LBBB-like → RV/septum; RBBB-like → LV.",
+      "he": "מקור: LBBB-like ← RV; ‏RBBB-like ← LV.",
+      "src": [
+        "HS p.90"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Most monomorphic VT is scar-related re-entry (old MI) [external]. The morphology tells where it starts: a focus in the RV activates the RV first and the LV late, like RV pacing or LBBB (deep S in V1); a focus in the LV gives an RBBB-like pattern. Classic VT clues not in the lectures: AV dissociation, capture and fusion beats, precordial concordance [external]. Treatment depends on stability: pulseless → defibrillation; unstable with pulse → synchronized cardioversion; stable → antiarrhythmic (amiodarone/procainamide) [external].",
+    "src": [
+      "TA p.3",
+      "HS p.90"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "> 100 (here 130–220).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "pPr": {
+      "finding": "P waves dissociated (march through at their own rate) or not visible.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.90"
+      ],
+      "external": [
+        "AV dissociation [external]"
+      ]
+    },
+    "qrs": {
+      "finding": "Wide (≥ 120), bizarre; LBBB-like or RBBB-like.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.3",
+        "HS p.90"
+      ]
+    },
+    "axis": {
+      "finding": "Often extreme (VT is a cause of \"northwest\" axis).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Discordant, secondary.",
+      "leads": [
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.44"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "vt_mono",
+      "svt_aberr",
+      "avrt_anti",
+      "af_wpw",
+      "tdp"
+    ],
+    "afterRhythm": [
+      "vt_mono",
+      "svt_aberr",
+      "avrt_anti"
+    ],
+    "afterQrs": [
+      "vt_mono",
+      "svt_aberr",
+      "avrt_anti"
+    ],
+    "rule": "Wide + regular → VT until proven otherwise; typical BBB with a known BBB / prior ECG → SVT with aberrancy; prior delta → antidromic AVRT."
+  },
+  "thresholds": [
+    {
+      "name": "Rate",
+      "value": "> 100",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    {
+      "name": "Sustained",
+      "value": "> 30 s or haemodynamic compromise",
+      "src": [
+        "HS p.90"
+      ]
+    },
+    {
+      "name": "QRS",
+      "value": "≥ 120",
+      "src": [
+        "TA p.3"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1 (LBBB vs RBBB-like)",
+      "II (rhythm strip)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "Scar: old MI territory [external]",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Wide + regular + fast",
+      "en": "VT until proven otherwise.",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    {
+      "name": "Extreme axis",
+      "en": "Ventricular origin.",
+      "src": [
+        "HS p.40"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Wide and regular? Ventricular, regardless.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Pulseless → defibrillation + CPR; unstable → synchronized cardioversion.",
+        "he": "ללא דופק ← דפיברילציה; לא יציב ← היפוך מסונכרן.",
+        "src": [],
+        "external": true
+      },
+      {
+        "en": "Stable → amiodarone/procainamide; correct K/Mg.",
+        "he": "יציב ← אמיודרון/פרוקאינאמיד.",
+        "src": [],
+        "external": true
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not give verapamil to a wide-complex tachycardia.",
+        "he": "לא לתת ורפמיל לטכיקרדיה רחבה.",
+        "src": [],
+        "external": true
+      }
+    ],
+    "pacing": {
+      "rule": "ICD for secondary prevention [external].",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "VT_MONO-v1",
+      "he": "בן 66 אחרי אוטם קדמי לפני שנה, דפיקות, ל\"ד 100/60. טכיקרדיה רחבה וסדירה 170, ציר קיצוני.",
+      "en": "66-year-old with an anterior MI a year ago, palpitations, BP 100/60. Wide regular tachycardia at 170, extreme axis.",
+      "answer": "Monomorphic VT (scar). If stable: antiarrhythmic; if unstable: synchronized cardioversion.",
+      "src": [
+        "TA p.3",
+        "HS p.90"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "svt_aberr",
+      "tell": "Aberrancy has a typical BBB shape."
+    },
+    {
+      "id": "avrt_anti",
+      "tell": "Prior sinus ECG with a delta wave."
+    },
+    {
+      "id": "af_wpw",
+      "tell": "Irregular and varying."
+    },
+    {
+      "id": "tdp",
+      "tell": "Polymorphic, twisting, long QT."
+    }
+  ],
+  "interventions": {
+    "adenosine": "No effect on VT (not AV-node dependent); avoid as a \"test\" unless sure.",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "טכיקרדיה רחבה וסדירה מעל 100 — VT עד שיוכח אחרת; ‏LBBB-like ‏= מקור RV, ‏RBBB-like ‏= מקור LV.",
+    "src": [
+      "TA p.3"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          65,
+          90
+        ]
+      },
+      "av": {
+        "mode": "dissociation",
+        "escRate": [
+          140,
+          200
+        ],
+        "escWide": false
+      }
+    },
+    "morph": {
+      "qrsDur": [
+        145,
+        180
+      ],
+      "tDiscordant": [
+        0.3,
+        0.45
+      ]
+    },
+    "defaultStage": "lbbb_like",
+    "stageLabel": "Origin",
+    "stageOrder": [
+      "lbbb_like",
+      "rbbb_like"
+    ],
+    "stageTimes": {
+      "lbbb_like": "RV / septum",
+      "rbbb_like": "LV"
+    },
+    "stages": {
+      "lbbb_like": {
+        "vectors": {
+          "qi": [
+            0.2,
+            0.3,
+            -0.3
+          ],
+          "qm": [
+            0.4,
+            1.1,
+            -1.2
+          ],
+          "qt": [
+            0.5,
+            0.3,
+            -0.4
+          ],
+          "scale": [
+            1,
+            1.3
+          ]
+        }
+      },
+      "rbbb_like": {
+        "vectors": {
+          "qi": [
+            -0.2,
+            -0.3,
+            0.3
+          ],
+          "qm": [
+            -0.9,
+            -0.5,
+            1
+          ],
+          "qt": [
+            -0.4,
+            0.2,
+            0.5
+          ],
+          "scale": [
+            1,
+            1.3
+          ]
+        }
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": "AV"
+    }
+  },
+  "acceptance": [
+    "wide (≥ 120) regular (CV < 0.04) tachycardia 130–220",
+    "P waves dissociated (not consistently before QRS)",
+    "LBBB-like (V1 negative) → RV origin; RBBB-like (V1 positive) → LV origin"
+  ],
+  "flashcards": [
+    {
+      "he": "טכיקרדיה חדרית",
+      "en": "Ventricular tachycardia",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "ממושכת",
+      "en": "Sustained (> 30 s)",
+      "src": [
+        "HS p.90"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חד-צורתית",
+      "en": "Monomorphic",
+      "src": [
+        "HS p.90"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דיסוציאציה עלייתית-חדרית",
+      "en": "AV dissociation",
+      "src": [
+        "HS p.90"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "ציר קיצוני",
+      "en": "Extreme axis",
+      "src": [
+        "HS p.40"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "צלקת אחרי אוטם",
+      "en": "Post-MI scar",
+      "src": [
+        "TA p.1"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

@@ -4,9 +4,16 @@
 <header class="top wrap">
   <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h4l2-5 3 10 3-13 2 8h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>ECG Atlas</div>
   <nav class="modes" aria-label="Mode"><button class="btn" data-mode="atlas">Atlas</button><button class="btn" data-mode="quiz">Quiz</button></nav>
-  <div class="tabs" id="tabs" role="tablist" aria-label="Conditions"></div>
-  <div class="tools"><button class="btn" id="bLang" title="Hebrew / English content">עב</button><button class="btn" id="bTheme" title="Light / dark">◐</button></div>
+  <nav class="views" id="views" aria-label="Atlas sections">
+    <button class="vtab" data-view="atlas">Conditions</button><button class="vtab" data-view="traps">Look-alike traps</button><button class="vtab" data-view="trees">Decision trees</button><button class="vtab" data-view="sandbox">Break the Heart</button><button class="vtab" data-view="ref">Reference</button><button class="vtab" data-view="terms">Hebrew terms</button>
+  </nav>
+  <div class="tools"><span id="countdown" class="chip"></span><button class="btn" id="bLang" title="Hebrew / English content">עב</button><button class="btn" id="bTheme" title="Light / dark">◐</button></div>
 </header>
+<div class="wrap browser" id="browser">
+  <input type="search" id="search" placeholder="Search / חיפוש: name, Hebrew term, alias…" aria-label="Search conditions in English or Hebrew" autocomplete="off">
+  <div class="cats" id="cats" role="tablist" aria-label="Categories"></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Conditions"></div>
+</div>
 <main class="atlas wrap" id="atlasView">
   <section class="tracing" aria-label="12-lead tracing">
     <div class="bar">
@@ -16,21 +23,22 @@
       <button class="btn" id="bCal" aria-pressed="false">Calipers<kbd>C</kbd></button>
       <button class="btn" id="bLock" aria-pressed="false">Lock width<kbd>L</kbd></button>
       <button class="btn" id="bRuler" aria-pressed="false">Rate ruler</button>
+      <button class="btn" id="bCols" aria-pressed="false" title="Each 2.5 s column was recorded at the same moment">2.5 s columns</button>
       <button class="btn" id="bBlind" aria-pressed="false">Blind study<kbd>B</kbd></button>
       <label for="noise">Realism <input type="range" id="noise" min="0" max="1" step="0.1" value="0"></label>
       <span id="seedLbl"></span>
     </div>
     <div class="paperwrap" id="paperwrap"><canvas id="ecg"></canvas><canvas id="ov"></canvas></div>
     <div class="readout" id="readout" aria-live="polite"></div>
-    <div class="legend"><span><b class="k-aff">▲ red frame</b> affected leads</span><span><b class="k-rec">▼ blue frame</b> reciprocal</span><span><b class="k-ins">◎ amber</b> leads for the current checklist step</span><span><b class="k-nor">- - green dashed</b> normal overlay</span><span>25 mm/s · 10 mm/mV · Space reveals the next step · ←/→ condition</span></div>
-    <h2 class="sec">Extra leads: V4R · V7 · V8 · V9</h2>
+    <div class="legend"><span><b class="k-aff">▲ red frame</b> affected leads</span><span><b class="k-rec">▼ blue frame</b> reciprocal</span><span><b class="k-ins">◎ amber</b> leads for the current checklist step</span><span><b class="k-nor">- - green dashed</b> normal overlay</span><span>Click a lead to zoom · 25 mm/s · 10 mm/mV · Space reveals the next step · ←/→ condition</span></div>
+    <div id="zoom" class="zoom" hidden></div>
+    <h2 class="sec">Extra leads: V4R · V7 · V8 · V9 (right-sided and posterior)</h2>
     <div class="paperwrap"><canvas id="extra"></canvas></div>
+    <details id="diffBox"><summary>Lead-by-lead diff table (this tracing vs the same patient's normal)</summary><div id="diff"></div></details>
   </section>
   <aside class="panel" id="panel" aria-label="Condition"></aside>
 </main>
-<main class="wrap quiz" id="quizView" hidden>
-  <h1 style="font-family:var(--f-display)">Quiz</h1>
-  <p>The 3-tier quiz arrives in Phase 3. Its questions will link back into these Atlas pages.</p>
-</main>
+<main class="wrap page" id="pageView" hidden></main>
+<main class="wrap quizwrap" id="quizView" hidden></main>
 <script>/*DATA*/</script>
 <script>/*JS*/</script>

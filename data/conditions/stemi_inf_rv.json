@@ -1,6 +1,6 @@
 {
   "id": "stemi_inf_rv",
-  "category": "isch",
+  "category": "ischemia",
   "names": {
     "en": "Inferior STEMI with right-ventricular involvement (V4R)",
     "he": "אוטם תחתון עם מעורבות חדר ימין",
@@ -178,33 +178,33 @@
   "differentialNarrowing": {
     "afterRate": [
       "stemi_inf_rv",
-      "stemi_ant",
+      "stemi_antlat",
       "stemi_post",
       "pericarditis",
       "ber",
       "lbbb",
       "lvh",
       "brugada",
-      "lv_aneurysm"
+      "old_mi"
     ],
     "afterRhythm": [
       "stemi_inf_rv",
-      "stemi_ant",
+      "stemi_antlat",
       "stemi_post",
       "pericarditis",
       "ber",
       "lbbb",
       "lvh",
       "brugada",
-      "lv_aneurysm"
+      "old_mi"
     ],
     "afterQrs": [
       "stemi_inf_rv",
-      "stemi_ant",
+      "stemi_antlat",
       "pericarditis",
       "ber",
       "brugada",
-      "lv_aneurysm"
+      "old_mi"
     ],
     "afterStT": [
       "stemi_inf_rv"

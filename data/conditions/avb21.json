@@ -1,0 +1,542 @@
+{
+  "id": "avb21",
+  "category": "brady",
+  "names": {
+    "en": "2:1 AV block",
+    "he": "חסם 2:1",
+    "aka": [
+      "2:1 block",
+      "חסם 2:1",
+      "Mobitz I or II?"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "BR p.3–5 and HS p.78 give three clues (QRS width, PR of conducted beats, exercise/atropine vs vagal) and HS p.209 has it in the ACS case."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Danger depends on the level: AV-node (narrow, long PR) is usually benign; infra-Hisian (wide, normal PR) behaves like Mobitz II.",
+    "he": "הסכנה תלויה ברמה: בצומת (צר, PR ארוך) לרוב שפיר; מתחת להיס (רחב, PR תקין) כמו מוביץ 2.",
+    "src": [
+      "BR p.3",
+      "BR p.5"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Every second atrial impulse is blocked: either a sick AV node or diseased His–Purkinje tissue.",
+      "he": "כל דחף עלייתי שני נחסם: צומת AV חולה או היס-פורקינייה חולה.",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    "vectorEffect": {
+      "en": "With only one conducted beat per cycle there is no PR sequence to watch, so Mobitz I and II look identical.",
+      "he": "עם פעימה מולכת אחת בכל מחזור אין רצף PR, ולכן מוביץ 1 ו-2 נראים זהים.",
+      "src": [
+        "BR p.4",
+        "HS p.78"
+      ]
+    },
+    "onPaper": {
+      "en": "Two P waves per QRS (one often hidden in the T); ventricular rate = half the atrial rate.",
+      "he": "שני גלי P לכל QRS (אחד לעתים חבוי ב-T); קצב חדרי = חצי מהעלייתי.",
+      "src": [
+        "BR p.3"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Every 2nd P is blocked; you cannot classify it from the pattern alone.",
+      "he": "כל P שני נחסם; אי אפשר לסווג מהתבנית לבד.",
+      "src": [
+        "BR p.3",
+        "BR p.4"
+      ]
+    },
+    {
+      "en": "Clues: narrow QRS + long PR → AV node (type I); wide QRS + normal PR → infra-Hisian (type II).",
+      "he": "רמזים: QRS צר + PR ארוך ← צומת; ‏QRS רחב + PR תקין ← מתחת להיס.",
+      "src": [
+        "BR p.3",
+        "HS p.78"
+      ]
+    },
+    {
+      "en": "Exercise/atropine: type I → 1:1, type II → 3:1. Vagal: type I → 3:1 and longer PR, type II → 1:1.",
+      "he": "מאמץ/אטרופין: סוג 1 ← 1:1, סוג 2 ← 3:1. וגאלי: סוג 1 ← 3:1, סוג 2 ← 1:1.",
+      "src": [
+        "BR p.3",
+        "HS p.78"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The manoeuvres work because only the AV node is autonomically innervated. Sympathetic drive or atropine speeds the sinus AND improves AV-node conduction, so a nodal block improves (1:1), while an infranodal block simply receives more impulses and drops more (3:1). Vagal stimulation (carotid massage) does the opposite: it slows the sinus so the infranodal tissue has time to recover (1:1), but worsens a nodal block. Carotid massage needs auscultation for a bruit first and is avoided over age 65. Finding the hidden P: march the P–P interval from two visible P waves; the second P sits at exactly half the R–R.",
+    "src": [
+      "BR p.3",
+      "HS p.78",
+      "HS p.80"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Ventricular rate exactly half the atrial (e.g. atrial 80, ventricular 40).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "R–R regular (every second P conducts).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.4"
+      ]
+    },
+    "pPr": {
+      "finding": "Two P per QRS; the blocked P is often on the T. Conducted PR constant: long (> 200) in type I, normal in type II.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.3",
+        "HS p.78"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow → probably nodal; wide → probably infra-Hisian.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.5",
+        "HS p.78"
+      ]
+    },
+    "axis": {
+      "finding": "Normal (or fascicular deviation with infra-Hisian disease).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.78"
+      ]
+    },
+    "stT": {
+      "finding": "T looks peaked/notched where the hidden P sits on it.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.3"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sinus_brady",
+      "avb21",
+      "cavb",
+      "mobitz1",
+      "mobitz2"
+    ],
+    "afterRhythm": [
+      "sinus_brady",
+      "avb21",
+      "cavb"
+    ],
+    "afterPPr": [
+      "avb21"
+    ],
+    "afterQrs": [
+      "avb21"
+    ],
+    "rule": "Exactly two P per QRS with a constant conducted PR → 2:1 block. Then: narrow + long PR → nodal; wide + normal PR → infranodal; confirm with exercise/atropine vs vagal."
+  },
+  "thresholds": [
+    {
+      "name": "A:V ratio",
+      "value": "2:1",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    {
+      "name": "Type I clue",
+      "value": "PR > 200 ms, narrow QRS",
+      "src": [
+        "BR p.3",
+        "HS p.78"
+      ]
+    },
+    {
+      "name": "Type II clue",
+      "value": "normal PR, wide QRS",
+      "src": [
+        "BR p.3",
+        "HS p.78"
+      ]
+    },
+    {
+      "name": "Carotid massage",
+      "value": "auscultate for bruit first; avoid if > 65",
+      "src": [
+        "BR p.3"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)",
+      "V1 (P waves)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "Inferior MI (RCA, nodal) vs anterior MI (septal, infranodal)",
+    "artery_src": [
+      "HS p.78",
+      "HS p.209"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "A P in every T",
+      "en": "P–P exactly half the R–R.",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    {
+      "name": "Ask the QRS",
+      "en": "Narrow + long PR = node; wide + normal PR = below.",
+      "src": [
+        "BR p.3",
+        "BR p.7"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Run the 2:1\": Running (exercise) Repairs type 1, Ruins type 2.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Classify by QRS width + conducted PR, then by the response to exercise/atropine vs vagal.",
+        "he": "לסווג לפי רוחב QRS ו-PR, ואז לפי התגובה למאמץ/אטרופין מול וגאלי.",
+        "src": [
+          "BR p.3",
+          "HS p.78"
+        ]
+      },
+      {
+        "en": "Treat as Mobitz II (pacing) if wide/infranodal.",
+        "he": "רחב/מתחת לצומת ← כמו מוביץ 2 (קוצב).",
+        "src": [
+          "BR p.5"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "No carotid massage without listening for a bruit, and not above 65.",
+        "he": "לא לעסות קרוטיד בלי האזנה לאוושה, ולא מעל גיל 65.",
+        "src": [
+          "BR p.3"
+        ]
+      },
+      {
+        "en": "Atropine: \"first do no harm\" — it can worsen an infranodal 2:1.",
+        "he": "אטרופין: \"קודם כל לא להזיק\" — עלול להחמיר.",
+        "src": [
+          "BR p.3",
+          "HS p.80"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Per the level: infranodal (type II-like) → pacemaker; nodal → only if symptomatic.",
+      "src": [
+        "BR p.5"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "AVB21-v1",
+      "he": "בת 67, כאב חזה, אוטם תחתון. ברצועה ארוכה: כל P שני מולך, ‏PR ‏280, ‏QRS צר.",
+      "en": "67-year-old woman with inferior MI. Long strip: every second P conducted, PR 280 ms, narrow QRS.",
+      "answer": "2:1 AV block, probably nodal (narrow QRS, long PR; inferior MI/RCA). Expect improvement with atropine; pace if unstable.",
+      "src": [
+        "HS p.209",
+        "BR p.3"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "sinus_brady",
+      "tell": "Slow sinus has one P per QRS; in 2:1 look inside the T for the second P."
+    },
+    {
+      "id": "mobitz1",
+      "tell": "A longer strip may reveal 3:2 cycles with lengthening PR."
+    },
+    {
+      "id": "mobitz2",
+      "tell": "A longer strip may show 3:2 with constant PR."
+    },
+    {
+      "id": "cavb",
+      "tell": "In CAVB the PR varies; in 2:1 the conducted PR is constant."
+    }
+  ],
+  "interventions": {
+    "exercise_atropine": "Type I (nodal) → 1:1 conduction; type II (infranodal) → worse, 3:1.",
+    "vagal": "Type I → 3:1 with longer PR; type II → better, 1:1.",
+    "src": [
+      "BR p.3",
+      "HS p.78"
+    ]
+  },
+  "lecturerWords": {
+    "he": "ב-2:1 אי אפשר למדוד התארכות PR — מסתכלים על ה-QRS: צר ו-PR ארוך = מוביץ 1; רחב ו-PR תקין = מוביץ 2.",
+    "src": [
+      "BR p.3"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          66,
+          86
+        ]
+      },
+      "av": {
+        "mode": "mobitz2",
+        "ratio": "2:1",
+        "pr": [
+          160,
+          190
+        ]
+      }
+    },
+    "defaultStage": "type1",
+    "stageLabel": "Level of block",
+    "stageOrder": [
+      "type1",
+      "type2"
+    ],
+    "stageTimes": {
+      "type1": "AV node (Mobitz I-like)",
+      "type2": "infra-Hisian (Mobitz II-like)"
+    },
+    "interventions": {
+      "exercise": {
+        "type1": "type1_exercise",
+        "type2": "type2_exercise"
+      },
+      "vagal": {
+        "type1": "type1_vagal",
+        "type2": "type2_vagal"
+      }
+    },
+    "stages": {
+      "type1": {
+        "rhythm": {
+          "av": {
+            "mode": "mobitz2",
+            "ratio": "2:1",
+            "pr": [
+              230,
+              300
+            ]
+          }
+        }
+      },
+      "type2": {
+        "include": [
+          "rbbb"
+        ],
+        "rhythm": {
+          "av": {
+            "mode": "mobitz2",
+            "ratio": "2:1",
+            "pr": [
+              150,
+              185
+            ]
+          }
+        }
+      },
+      "type1_exercise": {
+        "pr": [
+          210,
+          250
+        ],
+        "rhythm": {
+          "atrial": {
+            "type": "sinus",
+            "rate": [
+              105,
+              120
+            ]
+          },
+          "av": {
+            "mode": "normal"
+          }
+        }
+      },
+      "type1_vagal": {
+        "rhythm": {
+          "atrial": {
+            "type": "sinus",
+            "rate": [
+              58,
+              66
+            ]
+          },
+          "av": {
+            "mode": "mobitz2",
+            "ratio": "3:1",
+            "pr": [
+              290,
+              340
+            ]
+          }
+        }
+      },
+      "type2_exercise": {
+        "include": [
+          "rbbb"
+        ],
+        "rhythm": {
+          "atrial": {
+            "type": "sinus",
+            "rate": [
+              105,
+              120
+            ]
+          },
+          "av": {
+            "mode": "mobitz2",
+            "ratio": "3:1",
+            "pr": [
+              150,
+              185
+            ]
+          }
+        }
+      },
+      "type2_vagal": {
+        "include": [
+          "rbbb"
+        ],
+        "pr": [
+          150,
+          185
+        ],
+        "rhythm": {
+          "atrial": {
+            "type": "sinus",
+            "rate": [
+              58,
+              66
+            ]
+          },
+          "av": {
+            "mode": "normal"
+          }
+        }
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": "AV"
+    }
+  },
+  "acceptance": [
+    "measured atrial rate ≈ 2 × ventricular rate (whole-record P scan finds the non-conducted P waves)",
+    "conducted PR constant",
+    "type 1: PR > 200, QRS < 120; type 2: PR ≤ 200, QRS ≥ 120",
+    "exercise/atropine: type 1 → 1:1, type 2 → 3:1; vagal: type 1 → 3:1, type 2 → 1:1"
+  ],
+  "flashcards": [
+    {
+      "he": "חסם 2:1",
+      "en": "2:1 AV block",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל P חבוי ב-T",
+      "en": "P hidden in the T wave",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עיסוי סינוס קרוטיד",
+      "en": "Carotid sinus massage",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תמרון וגאלי",
+      "en": "Vagal manoeuvre",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מאמץ משפר הולכה בצומת",
+      "en": "Exercise improves nodal conduction",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קודם כל לא להזיק",
+      "en": "First do no harm (no atropine)",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

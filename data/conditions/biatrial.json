@@ -1,0 +1,339 @@
+{
+  "id": "biatrial",
+  "category": "chambers",
+  "names": {
+    "en": "Biatrial enlargement",
+    "he": "הגדלת שתי העליות",
+    "aka": [
+      "Biatrial enlargement",
+      "BAE",
+      "הגדלת שתי העליות"
+    ]
+  },
+  "examYield": {
+    "level": "Low",
+    "why": "AB p.27 (II tall + wide; V1 tall initial + deep terminal) and HS p.43."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Marker of advanced structural or valvular disease.",
+    "he": "סמן למחלה מבנית מתקדמת.",
+    "src": [
+      "AB p.27"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Both atria are dilated (e.g. mitral + tricuspid disease, cardiomyopathy).",
+      "he": "שתי העליות מורחבות.",
+      "src": [
+        "AB p.27"
+      ]
+    },
+    "vectorEffect": {
+      "en": "First half (RA) taller and second half (LA) later and more posterior.",
+      "he": "החצי הראשון (RA) גבוה יותר והשני (LA) מאוחר ואחורי.",
+      "src": [
+        "AB p.27",
+        "AB p.28"
+      ]
+    },
+    "onPaper": {
+      "en": "II: P > 2.5 mm AND ≥ 120 ms; V1: tall initial (≥ 1.5 mm) + deep terminal part.",
+      "he": "II: ‏P מעל 2.5 מ\"מ וגם ≥ 120 מ\"ש; ‏V1: חלק ראשוני גבוה + חלק סופי עמוק.",
+      "src": [
+        "AB p.27"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "P both tall (> 2.5 mm) and wide (≥ 120 ms).",
+      "he": "P גם גבוה וגם רחב.",
+      "src": [
+        "AB p.27",
+        "HS p.43"
+      ]
+    },
+    {
+      "en": "V1: tall initial ≥ 1.5 mm and deep terminal negative part.",
+      "he": "V1: ראשוני ≥ 1.5 מ\"מ וסופי עמוק.",
+      "src": [
+        "AB p.27"
+      ]
+    },
+    {
+      "en": "Criteria may appear in different leads.",
+      "he": "הקריטריונים עשויים להופיע בחיבורים שונים.",
+      "src": [
+        "AB p.27"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Biatrial enlargement is simply RAE + LAE added on the same P wave: the RA part grows (tall) and the LA part is delayed and posterior (wide, deep terminal V1). The criteria do not need to meet in the same lead.",
+    "src": [
+      "AB p.27",
+      "AB p.28"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "II: P > 2.5 mm and ≥ 120 ms; V1: tall initial + deep terminal P.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.27"
+      ]
+    },
+    "qrs": {
+      "finding": "Normal.",
+      "leads": [
+        "V1"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.29"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Normal.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.57"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterPPr": [
+      "biatrial"
+    ],
+    "rule": "Tall and wide P → biatrial enlargement."
+  },
+  "thresholds": [
+    {
+      "name": "II",
+      "value": "P > 2.5 mm and ≥ 120 ms",
+      "src": [
+        "AB p.27"
+      ]
+    },
+    {
+      "name": "V1",
+      "value": "initial ≥ 1.5 mm + deep terminal negative",
+      "src": [
+        "AB p.27"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "V1"
+    ],
+    "affected": [
+      "II",
+      "V1"
+    ],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Tall AND wide P",
+      "en": "Biatrial enlargement.",
+      "src": [
+        "AB p.27"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Pulmonale + Mitrale = both.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Echo; look for valvular disease.",
+        "he": "אקו; לחפש מחלה מסתמית.",
+        "src": [
+          "AB p.27"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not stop at RAE when the P is also wide.",
+        "he": "לא לעצור ב-RAE כשה-P גם רחב.",
+        "src": [
+          "AB p.27"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "BIATRIAL-v1",
+      "he": "בן 60, מחלה מסתמית ראומטית מיטרלית ותלת-פסיגית. ‏P ‏3 מ\"מ ו-130 מ\"ש ב-II.",
+      "en": "60-year-old with rheumatic mitral and tricuspid disease. P 3 mm and 130 ms in II.",
+      "answer": "Biatrial enlargement.",
+      "src": [
+        "AB p.27"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "rae",
+      "tell": "Tall but not wide."
+    },
+    {
+      "id": "lae",
+      "tell": "Wide but not tall."
+    }
+  ],
+  "interventions": {
+    "note": "None (structural).",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "הגדלה של שתי העליות: ‏P גבוה וגם רחב; הקריטריונים יכולים להופיע בחיבורים שונים.",
+    "src": [
+      "AB p.27"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "include": [
+      "rae",
+      "lae"
+    ],
+    "morph": {
+      "vectors": {
+        "pRA": [
+          [
+            0.02,
+            0.05
+          ],
+          [
+            0.28,
+            0.34
+          ],
+          [
+            0.3,
+            0.36
+          ]
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "II: P > 2.5 mm and ≥ 120 ms",
+    "V1: tall initial (≥ 0.15 mV) and deep terminal (≤ −0.08 mV) P"
+  ],
+  "flashcards": [
+    {
+      "he": "הגדלת שתי העליות",
+      "en": "Biatrial enlargement",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "P גבוה ורחב",
+      "en": "Tall and wide P",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חלק ראשוני",
+      "en": "Initial component",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חלק סופי",
+      "en": "Terminal component",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מחלה מסתמית",
+      "en": "Valvular disease",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הרחבה",
+      "en": "Dilation",
+      "src": [
+        "AB p.27"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

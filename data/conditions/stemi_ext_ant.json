@@ -1,0 +1,572 @@
+{
+  "id": "stemi_ext_ant",
+  "category": "ischemia",
+  "names": {
+    "en": "Extensive anterior STEMI",
+    "he": "אוטם קדמי נרחב",
+    "aka": [
+      "Extensive anterior MI",
+      "Proximal LAD STEMI",
+      "אוטם קדמי נרחב"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.17 (proximal LAD before D1: STE V1–V6, I, aVL, reciprocal II/III/aVF) and HS p.59, 61 (V1–V6 = LM or proximal LAD)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Proximal LAD (or LM) occlusion: the largest territory; shock and VF risk.",
+    "he": "חסימת LAD פרוקסימלי: השטח הגדול ביותר; סכנת שוק ו-VF.",
+    "src": [
+      "AB p.17",
+      "HS p.59"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Proximal LAD occlusion before the first diagonal (D1): septum, anterior and lateral walls all ischaemic.",
+      "he": "חסימת LAD פרוקסימלית לפני D1: המחיצה, הדופן הקדמית והצדית באיסכמיה.",
+      "src": [
+        "AB p.17"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Large anterior-leftward ST vector: all chest leads + I/aVL elevated, inferior leads mirrored.",
+      "he": "וקטור ST גדול קדמי ושמאלי: כל חיבורי החזה ו-I/aVL מורמים, החיבורים התחתונים במראה.",
+      "src": [
+        "AB p.17",
+        "HS p.61"
+      ]
+    },
+    "onPaper": {
+      "en": "STE V1–V6 + I + aVL; reciprocal STD II, III, aVF.",
+      "he": "עליית ST ב-V1–V6 + I + aVL; ירידה מראה ב-II, III, aVF.",
+      "src": [
+        "AB p.17"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "STE V1–V6, I, aVL with reciprocal II, III, aVF.",
+      "he": "עליית ST ב-V1–V6, ‏I, ‏aVL עם ירידה ב-II, III, aVF.",
+      "src": [
+        "AB p.17"
+      ]
+    },
+    {
+      "en": "Culprit: proximal LAD (or left main).",
+      "he": "עורק אשם: LAD פרוקסימלי (או גזע שמאלי).",
+      "src": [
+        "AB p.17",
+        "HS p.59"
+      ]
+    },
+    {
+      "en": "New RBBB during anterior MI = proximal LAD red flag.",
+      "he": "RBBB חדש באוטם קדמי = דגל אדום ל-LAD פרוקסימלי.",
+      "src": [
+        "HS p.212"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The first diagonal supplies the high lateral wall, so an occlusion above it adds I and aVL to the anterior leads. The septal perforators supply the right bundle and part of the left anterior fascicle: a new RBBB or bifascicular block in this setting means a very proximal lesion and a large infarct. These patients are at risk of cardiogenic shock and ventricular arrhythmias; reperfusion is the treatment.",
+    "src": [
+      "AB p.17",
+      "HS p.59",
+      "HS p.212"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Often sinus tachycardia (pump failure).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.82"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus; VT/VF possible.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.91"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "Hours: Q and R loss across V1–V5; new RBBB possible.",
+      "leads": [
+        "V1",
+        "V3",
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.15",
+        "AB p.17",
+        "HS p.212"
+      ]
+    },
+    "axis": {
+      "finding": "Normal (LAD if LAHB develops).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "STE V1–V6 + I + aVL (≥ 1 mm; V2–V3 ≥ 2 mm); reciprocal STD II, III, aVF.",
+      "leads": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "I",
+        "aVL",
+        "III"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.17"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "stemi_ext_ant",
+      "stemi_antsep",
+      "stemi_antlat",
+      "pericarditis",
+      "lmca"
+    ],
+    "rule": "STE in all chest leads + I/aVL with inferior mirror → extensive anterior (proximal LAD). Diffuse STE without reciprocal → pericarditis. Diffuse STD + aVR STE → LMCA/global."
+  },
+  "thresholds": [
+    {
+      "name": "STE",
+      "value": "≥ 1 mm, V2–V3 ≥ 2 mm",
+      "src": [
+        "AB p.11"
+      ]
+    },
+    {
+      "name": "Territory",
+      "value": "V1–V6 = LM or proximal LAD",
+      "src": [
+        "HS p.59"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "I",
+      "aVL"
+    ],
+    "affected": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "I",
+      "aVL"
+    ],
+    "reciprocal": [
+      "II",
+      "III",
+      "aVF"
+    ],
+    "artery": "Proximal LAD (before D1) or LM",
+    "artery_src": [
+      "AB p.17",
+      "HS p.59"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Tombstones V1–V6 + aVL",
+      "en": "Proximal LAD.",
+      "src": [
+        "AB p.17",
+        "AB p.20"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"All of the front, plus the high side = proximal LAD.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Primary PCI immediately; DAPT, heparin, statin.",
+        "he": "צנתור ראשוני מיד.",
+        "src": [
+          "HS p.132",
+          "HS p.210"
+        ]
+      },
+      {
+        "en": "Monitor for VF, shock and new conduction blocks.",
+        "he": "ניטור ל-VF, שוק וחסמי הולכה חדשים.",
+        "src": [
+          "HS p.212"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not delay reperfusion for imaging if the ECG is diagnostic.",
+        "he": "לא לדחות רה-פרפוזיה.",
+        "src": [
+          "HS p.131",
+          "HS p.132"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "New Mobitz II / CAVB from septal ischaemia → pacing.",
+      "src": [
+        "HS p.78"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "STEMI_EXT_ANT-v1",
+      "he": "בן 52, קריסה בבית. עליית ST ב-V1–V6, ‏I, ‏aVL וירידה ב-II, III, aVF, ‏RBBB חדש.",
+      "en": "52-year-old collapsed at home. STE V1–V6, I, aVL, STD II, III, aVF, new RBBB.",
+      "answer": "Extensive anterior STEMI from a proximal LAD occlusion: cath lab now.",
+      "src": [
+        "AB p.17",
+        "HS p.212"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "stemi_antsep",
+      "tell": "Limited to V1–V4."
+    },
+    {
+      "id": "stemi_antlat",
+      "tell": "V1 spared."
+    },
+    {
+      "id": "pericarditis",
+      "tell": "No reciprocal STD; PR depression."
+    }
+  ],
+  "interventions": {
+    "note": "Reperfusion: ST resolution, T inversion, Q may appear.",
+    "src": [
+      "HS p.210"
+    ]
+  },
+  "lecturerWords": {
+    "he": "קדמי נרחב — LAD פרוקסימלי לפני D1: עליית ST ב-V1–V4 + I, aVL, V5–V6; ירידה מראה ב-II, III, aVF.",
+    "src": [
+      "AB p.17"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    },
+    "defaultStage": "acute",
+    "stageLabel": "Evolution",
+    "stageOrder": [
+      "hyperacute",
+      "acute",
+      "hours",
+      "days",
+      "weeks"
+    ],
+    "stageTimes": {
+      "hyperacute": "first minutes",
+      "acute": "tens of minutes",
+      "hours": "several hours",
+      "days": "days",
+      "weeks": "weeks (old MI)"
+    },
+    "stages": {
+      "hyperacute": {
+        "st": [
+          {
+            "dir": [
+              0.55,
+              -0.3,
+              0.85
+            ],
+            "mag": [
+              0.02,
+              0.05
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              0.55,
+              -0.3,
+              0.85
+            ],
+            "mag": [
+              0.45,
+              0.65
+            ]
+          }
+        ]
+      },
+      "acute": {
+        "st": [
+          {
+            "dir": [
+              0.55,
+              -0.3,
+              0.85
+            ],
+            "mag": [
+              0.32,
+              0.42
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              0.55,
+              -0.3,
+              0.85
+            ],
+            "mag": [
+              0.15,
+              0.3
+            ]
+          }
+        ],
+        "convex": [
+          0.4,
+          0.8
+        ]
+      },
+      "hours": {
+        "st": [
+          {
+            "dir": [
+              0.55,
+              -0.3,
+              0.85
+            ],
+            "mag": [
+              0.24,
+              0.315
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            0.4,
+            -0.2,
+            0.9
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.55,
+            0.75
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              0.55,
+              -0.3,
+              0.85
+            ],
+            "mag": [
+              -0.3,
+              -0.15
+            ]
+          }
+        ],
+        "convex": [
+          0.1,
+          0.3
+        ]
+      },
+      "days": {
+        "st": [
+          {
+            "dir": [
+              0.55,
+              -0.3,
+              0.85
+            ],
+            "mag": [
+              0,
+              0.03
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            0.4,
+            -0.2,
+            0.9
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.5,
+            0.7
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              0.55,
+              -0.3,
+              0.85
+            ],
+            "mag": [
+              -0.7,
+              -0.5
+            ]
+          }
+        ]
+      },
+      "weeks": {
+        "necrosis": {
+          "dir": [
+            0.4,
+            -0.2,
+            0.9
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.5,
+            0.7
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              0.55,
+              -0.3,
+              0.85
+            ],
+            "mag": [
+              -0.15,
+              -0.05
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "acceptance": [
+    "acute: STE V1–V6 + I + aVL (≥ 1 mm; V2–V3 ≥ 2 mm)",
+    "reciprocal STD II/III/aVF (III ≤ −1 mm)"
+  ],
+  "flashcards": [
+    {
+      "he": "אוטם קדמי נרחב",
+      "en": "Extensive anterior MI",
+      "src": [
+        "AB p.17"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "פרוקסימלי",
+      "en": "Proximal",
+      "src": [
+        "AB p.17"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גזע שמאלי",
+      "en": "Left main",
+      "src": [
+        "HS p.59"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הלם קרדיוגני",
+      "en": "Cardiogenic shock",
+      "src": [
+        "HS p.210"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חסם הולכה חדש",
+      "en": "New conduction block",
+      "src": [
+        "HS p.212"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "ענף דיאגונלי ראשון",
+      "en": "First diagonal (D1)",
+      "src": [
+        "AB p.17"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

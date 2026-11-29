@@ -1,0 +1,352 @@
+{
+  "id": "svt_aberr",
+  "category": "tachy",
+  "names": {
+    "en": "SVT with aberrancy",
+    "he": "SVT עם הולכה אברנטית",
+    "aka": [
+      "SVT with aberrancy",
+      "aberrant conduction",
+      "rate-dependent BBB"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "TA p.3 and HS p.47, 83 (rate-dependent BBB); the main DDx of VT."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "As for the SVT; the risk is misdiagnosing VT as SVT.",
+    "he": "כמו ה-SVT; הסכנה — לפספס VT.",
+    "src": [
+      "TA p.3"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "A regular SVT (e.g. AVNRT) reaches a bundle that has not recovered (rate-dependent block).",
+      "he": "SVT סדיר מגיע לצרור שעוד לא התאושש.",
+      "src": [
+        "TA p.3",
+        "HS p.47"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Ventricles are activated as in RBBB or LBBB: a typical bundle-branch vector.",
+      "he": "החדרים מופעלים כמו ב-RBBB או LBBB.",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "onPaper": {
+      "en": "Wide regular tachycardia with a TYPICAL BBB morphology (rSR′ V1 + slurred S V6 here).",
+      "he": "רחבה וסדירה עם צורת BBB טיפוסית.",
+      "src": [
+        "TA p.3"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Regular SVT conducted through a blocked bundle → typical RBBB/LBBB shape.",
+      "he": "SVT סדיר דרך צרור חסום ← צורת BBB טיפוסית.",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    {
+      "en": "Rate-dependent: Na channels/bundle not yet recovered at fast rates.",
+      "he": "תלוי קצב: תעלות Na לא התאוששו.",
+      "src": [
+        "HS p.47"
+      ]
+    },
+    {
+      "en": "If AV-node dependent (AVNRT), adenosine terminates it.",
+      "he": "אם תלוי צומת, אדנוזין עוצר.",
+      "src": [
+        "TA p.7"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Aberrancy needs a refractory bundle, which happens at fast rates or after a long–short sequence (Ashman). The right bundle has the longest refractory period, so RBBB aberrancy is the commonest [external]. The QRS looks like a textbook bundle-branch block because the rest of the conduction system is normal. If the patient has a known baseline BBB with the same morphology, SVT is likely; otherwise a wide regular tachycardia is treated as VT.",
+    "src": [
+      "TA p.3",
+      "HS p.47",
+      "HS p.83"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "> 150 (the SVT rate).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "pPr": {
+      "finding": "P hidden (AVNRT) or retrograde.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.6"
+      ]
+    },
+    "qrs": {
+      "finding": "Wide with typical RBBB (rSR′ V1, wide S V6) or LBBB morphology.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.3",
+        "AB p.3"
+      ]
+    },
+    "axis": {
+      "finding": "Usually normal for the BBB.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary to the BBB.",
+      "leads": [
+        "V1",
+        "V2"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.44"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "vt_mono",
+      "svt_aberr",
+      "avrt_anti"
+    ],
+    "afterRhythm": [
+      "vt_mono",
+      "svt_aberr",
+      "avrt_anti"
+    ],
+    "afterQrs": [
+      "svt_aberr",
+      "vt_mono"
+    ],
+    "rule": "Wide regular + textbook BBB pattern + same as baseline ECG → SVT with aberrancy; bizarre/atypical → VT."
+  },
+  "thresholds": [
+    {
+      "name": "QRS",
+      "value": "≥ 120 (BBB morphology)",
+      "src": [
+        "TA p.3",
+        "HS p.47"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V6"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Textbook RBBB at 160",
+      "en": "Aberrant SVT likely.",
+      "src": [
+        "TA p.3"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Aberrancy looks like a Book (textbook BBB); VT looks Bizarre.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Vagal/adenosine only when SVT is certain; otherwise treat as VT.",
+        "he": "אדנוזין רק כשבטוחים ב-SVT.",
+        "src": [
+          "TA p.7"
+        ]
+      },
+      {
+        "en": "Compare with a baseline ECG.",
+        "he": "השוואה לאק\"ג בסיסי.",
+        "src": [
+          "HS p.87"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not assume aberrancy in a patient with old MI and a wide tachycardia.",
+        "he": "לא להניח הולכה סוטה במטופל אחרי אוטם.",
+        "src": [],
+        "external": true
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "SVT_ABERR-v1",
+      "he": "בת 30 עם RBBB ידוע, דפיקות פתאומיות. טכיקרדיה סדירה 165 עם RBBB זהה לאק\"ג הבסיסי.",
+      "en": "30-year-old with a known RBBB, sudden palpitations. Regular tachycardia at 165 with an RBBB identical to her baseline.",
+      "answer": "SVT (AVNRT) with aberrant (RBBB) conduction: vagal → adenosine.",
+      "src": [
+        "TA p.3",
+        "TA p.7"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "vt_mono",
+      "tell": "VT: atypical/bizarre, AV dissociation, old MI."
+    },
+    {
+      "id": "avrt_anti",
+      "tell": "Pre-excited QRS, delta on the old ECG."
+    },
+    {
+      "id": "af_bbb",
+      "tell": "AF + BBB is irregular."
+    }
+  ],
+  "interventions": {
+    "adenosine": "Terminates it if the SVT is AV-node dependent (AVNRT/AVRT).",
+    "src": [
+      "TA p.7"
+    ]
+  },
+  "lecturerWords": {
+    "he": "SVT עם הולכה סוטה: SVT סדיר דרך צרור חסום — צורת RBBB/LBBB טיפוסית.",
+    "src": [
+      "TA p.3"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "include": [
+      "avnrt",
+      "rbbb"
+    ],
+    "rhythm": {
+      "atrial": {
+        "type": "svt",
+        "rate": [
+          150,
+          175
+        ],
+        "rp": [
+          15,
+          35
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "regular tachycardia > 150 with typical RBBB morphology (rSR′ V1, slurred S V6), QRS ≥ 120",
+    "adenosine terminates it (AV-node dependent)"
+  ],
+  "flashcards": [
+    {
+      "he": "הולכה סוטה",
+      "en": "Aberrant conduction",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חסם צרור תלוי קצב",
+      "en": "Rate-dependent BBB",
+      "src": [
+        "HS p.47"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "צורה טיפוסית",
+      "en": "Typical BBB morphology",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טכיקרדיה רחבה",
+      "en": "Wide-complex tachycardia",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טכיקרדיה סדירה רחבה",
+      "en": "Regular wide tachycardia",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אק\"ג בסיסי",
+      "en": "Baseline ECG",
+      "src": [
+        "HS p.87"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

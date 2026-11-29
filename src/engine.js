@@ -393,6 +393,25 @@
     }
   }
 
+  /* Autonomic interventions (BR p.3, HS p.78–80): exercise / atropine speed the sinus and improve AV-NODE conduction
+     but WORSEN infra-nodal block (more impulses reach refractory His–Purkinje); vagal manoeuvres do the opposite. */
+  function autonomic(rh, kind) {
+    const up = kind === 'exercise' || kind === 'atropine', av = rh.av;
+    rh.atrial.rate = up ? Math.min(135, Math.max(100, rh.atrial.rate * 1.45)) : Math.max(42, rh.atrial.rate * 0.75);
+    const infra = av.site === 'his-purkinje';
+    const ratio = r => { const [a, b] = String(r).split(':').map(Number); return { a, b: b || a - 1 }; };
+    if (av.mode === 'wenckebach') {
+      if (up) rh.av = { mode: 'normal', pr: Math.max(140, (av.pr0 || 180) * 0.9), site: av.site };
+      else { av.ratio = '3:2'; av.inc = (av.inc || [80]).map(x => x * 1.4); av.pr0 = (av.pr0 || 180) * 1.1; }
+    } else if (av.mode === 'mobitz2') {
+      const { a, b } = ratio(av.ratio);
+      if (infra) {
+        if (up) av.ratio = a === 2 ? '3:1' : '2:1'; else rh.av = { mode: 'normal', pr: av.pr, site: av.site };
+      } else if (up) rh.av = { mode: 'normal', pr: Math.max(150, av.pr * 0.85), site: av.site };
+      else av.ratio = a === 2 ? '3:1' : '2:1';
+    } else if (av.mode === 'normal' && av.pr) av.pr = up ? Math.max(110, av.pr * 0.85) : av.pr * 1.1;
+  }
+
   /* generate({conditions:[id|{id,stage,variant}], seed, dur, morph(0..1), noise(0..1), normalMorph, beats, segs}) */
   function generate(o) {
     o = o || {};
@@ -430,6 +449,7 @@
     if (o.normalMorph) rh.fAmp = 0;
     if (rh.av.mode === 'normal') rh.av.pr = p.pr + p.prAdd;
     if (!rhythmSet && rh.atrial.type === 'sinus') rh.atrial.rate = p.rate;
+    if (o.autonomic && rh.atrial.type === 'sinus') autonomic(rh, o.autonomic);
     if (o.rate) { rh.atrial.rate = o.rate; if (rh.pace) rh.pace.rate = o.rate; }
     const sch = o.beats ? { beats: o.beats, segs: o.segs || [] } : schedule(rh, rng(seed * 7 + 3), dur);
     const leads = synth(p, sch.beats, rh, dur, fs, rng(seed * 13 + 5));

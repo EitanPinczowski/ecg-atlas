@@ -1,0 +1,458 @@
+{
+  "id": "rvh",
+  "category": "chambers",
+  "names": {
+    "en": "RVH (+ strain)",
+    "he": "היפרטרופיה של חדר ימין",
+    "aka": [
+      "RVH",
+      "RVH with strain",
+      "היפרטרופיה של חדר ימין"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "AB p.29 (tall R V1, RAD, RV strain, P pulmonale) and HS p.72–73 (criteria: R V1 ≥ 7 mm or R/S > 1, deep S V5–V6)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Marker of pulmonary hypertension / chronic lung or congenital disease; acute RV strain suggests PE [external].",
+    "he": "סמן ליל\"ר ריאתי / מחלת ריאות או מולדת.",
+    "src": [
+      "AB p.29",
+      "HS p.72"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Pressure load (pulmonary disease, pulmonary HTN) or volume/congenital (TOF) thickens the RV.",
+      "he": "עומס לחץ (מחלת ריאות, יל\"ר ריאתי) או מולד (TOF) מעבה את ה-RV.",
+      "src": [
+        "HS p.72"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The RV must thicken a lot to outweigh the LV: the net QRS vector swings right and anterior.",
+      "he": "ה-RV צריך להתעבות מאוד כדי לגבור על ה-LV: וקטור ה-QRS נע ימינה וקדימה.",
+      "src": [
+        "AB p.29"
+      ]
+    },
+    "onPaper": {
+      "en": "RAD > 90°, dominant R in V1 (≥ 7 mm or R/S > 1), deep S in V5–V6; strain STD/TWI in V1–V2; often P pulmonale.",
+      "he": "ציר ימני, ‏R דומיננטי ב-V1, ‏S עמוק ב-V5–V6; ‏strain ב-V1–V2; לעיתים P pulmonale.",
+      "src": [
+        "AB p.29",
+        "HS p.72"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Tall R V1 (≥ 7 mm or R/S > 1) + RAD.",
+      "he": "R גבוה ב-V1 + ציר ימני.",
+      "src": [
+        "AB p.29",
+        "HS p.72"
+      ]
+    },
+    {
+      "en": "Deep S in V5–V6 (≥ 7 mm or R/S < 1); QRS mildly wide (≤ 120).",
+      "he": "S עמוק ב-V5–V6; ‏QRS מעט רחב.",
+      "src": [
+        "HS p.72"
+      ]
+    },
+    {
+      "en": "RV strain: STD + TWI in V1–V2; RA dilates → P pulmonale.",
+      "he": "Strain ימני: שקיעה + היפוך T ב-V1–V2; ‏P pulmonale.",
+      "src": [
+        "AB p.29"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Normally the LV dominates and the RV is nearly electrically transparent, so V1 shows a small r and a deep S. Only a markedly thickened RV can shift the balance: V1 gets a dominant R, V6 a deep S, and the frontal axis moves right. The stiff RV then raises RA pressure (P pulmonale). The strain pattern in V1–V2 is the right-sided mirror of LV strain. Tall R in V1 has a short DDx: RVH, posterior MI, RBBB, WPW (type A) [external for WPW].",
+    "src": [
+      "AB p.29",
+      "HS p.40",
+      "HS p.72"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Often P pulmonale (tall peaked P).",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.29"
+      ]
+    },
+    "qrs": {
+      "finding": "Dominant R in V1 (≥ 7 mm or R/S > 1); deep S V5–V6; QRS ≤ 120.",
+      "leads": [
+        "V1",
+        "V5",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.29",
+        "HS p.72"
+      ]
+    },
+    "axis": {
+      "finding": "Right axis deviation (> +90°).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.29",
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Strain: STD + TWI in V1–V2.",
+      "leads": [
+        "V1",
+        "V2"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.29",
+        "HS p.72"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterQrs": [
+      "rvh",
+      "stemi_post",
+      "rbbb"
+    ],
+    "afterAxis": [
+      "rvh",
+      "lphb",
+      "stemi_antlat"
+    ],
+    "rule": "RAD + dominant R V1 + strain V1–V2 → RVH. RAD alone with qR inferior and normal V1 → LPHB (exclude RVH first). Tall R V1 + horizontal STD V1–V3 + upright T → posterior MI."
+  },
+  "thresholds": [
+    {
+      "name": "R in V1",
+      "value": "≥ 7 mm or R/S > 1",
+      "src": [
+        "HS p.72"
+      ]
+    },
+    {
+      "name": "S in V5–V6",
+      "value": "≥ 7 mm or R/S < 1",
+      "src": [
+        "HS p.72"
+      ]
+    },
+    {
+      "name": "Axis",
+      "value": "> +90°",
+      "src": [
+        "HS p.72"
+      ]
+    },
+    {
+      "name": "QRS",
+      "value": "mildly wide, ≤ 120 ms",
+      "src": [
+        "HS p.72"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V2",
+      "V5",
+      "V6",
+      "I",
+      "aVF"
+    ],
+    "affected": [
+      "V1",
+      "V2"
+    ],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Tall R V1 + RAD + TWI V1–V2",
+      "en": "RVH with strain.",
+      "src": [
+        "AB p.29"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Right axis, Right chest leads tall: RVH.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Echo: pulmonary pressure, RV size; look for lung disease, PE, congenital disease.",
+        "he": "אקו: לחץ ריאתי, גודל RV.",
+        "src": [
+          "HS p.72"
+        ]
+      },
+      {
+        "en": "Check for RAE.",
+        "he": "לבדוק RAE.",
+        "src": [
+          "AB p.29"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not call tall R V1 RVH without RAD/strain: think posterior MI and RBBB.",
+        "he": "לא לאבחן RVH על R גבוה ב-V1 בלבד.",
+        "src": [
+          "AB p.18",
+          "HS p.72"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "RVH-v1",
+      "he": "בת 35 עם יל\"ר ריאתי. ציר 120+, ‏R ‏9 מ\"מ ב-V1 עם T הפוך ב-V1–V2, ‏S עמוק ב-V6.",
+      "en": "35-year-old with pulmonary hypertension. Axis +120°, R 9 mm in V1 with TWI in V1–V2, deep S in V6.",
+      "answer": "RVH with strain.",
+      "src": [
+        "AB p.29",
+        "HS p.72"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "stemi_post",
+      "tell": "Tall R V1 + horizontal STD V1–V3 with UPRIGHT T; normal axis."
+    },
+    {
+      "id": "rbbb",
+      "tell": "Wide QRS with rSR′."
+    },
+    {
+      "id": "lphb",
+      "tell": "RAD without tall R V1 or strain."
+    }
+  ],
+  "interventions": {
+    "note": "Stage buttons: voltage only vs with strain.",
+    "src": [
+      "AB p.29"
+    ]
+  },
+  "lecturerWords": {
+    "he": "RVH: חיבורים ימניים V1–V2 — בדרך כלל R קטן ב-V1; ב-RVH ‏R גבוה ודומיננטי; תומך: ציר ימני. Strain: שקיעת ST והיפוך T ב-V1–V2.",
+    "src": [
+      "AB p.29"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "qrsDur": [
+        95,
+        112
+      ],
+      "vectors": {
+        "qm": [
+          [
+            -0.5,
+            -0.3
+          ],
+          [
+            0.8,
+            1
+          ],
+          [
+            0.9,
+            1.1
+          ]
+        ],
+        "qt": [
+          [
+            -0.6,
+            -0.45
+          ],
+          [
+            -0.1,
+            0
+          ],
+          [
+            0.15,
+            0.25
+          ]
+        ],
+        "pRA": [
+          [
+            0.02,
+            0.05
+          ],
+          [
+            0.24,
+            0.3
+          ],
+          [
+            0.14,
+            0.2
+          ]
+        ]
+      }
+    },
+    "defaultStage": "strain",
+    "stageLabel": "Pattern",
+    "stageOrder": [
+      "voltage",
+      "strain"
+    ],
+    "stageTimes": {
+      "voltage": "voltage only",
+      "strain": "with strain"
+    },
+    "stages": {
+      "voltage": {},
+      "strain": {
+        "st": [
+          {
+            "dir": [
+              0.2,
+              0,
+              -0.9
+            ],
+            "mag": [
+              0.06,
+              0.1
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              0.3,
+              0,
+              -0.95
+            ],
+            "mag": [
+              0.35,
+              0.5
+            ]
+          }
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "RAD > +90",
+    "dominant R in V1 (≥ 7 mm or R/S > 1)",
+    "deep S in V6 (≥ 7 mm or R/S < 1)",
+    "strain: STD/TWI in V1–V2"
+  ],
+  "flashcards": [
+    {
+      "he": "היפרטרופיה של חדר ימין",
+      "en": "Right ventricular hypertrophy",
+      "src": [
+        "AB p.29"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "סטיית ציר ימנית",
+      "en": "Right axis deviation",
+      "src": [
+        "AB p.29"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "יתר לחץ דם ריאתי",
+      "en": "Pulmonary hypertension",
+      "src": [
+        "HS p.72"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טטרלוגיה של פאלו",
+      "en": "Tetralogy of Fallot",
+      "src": [
+        "HS p.72"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "R דומיננטי ב-V1",
+      "en": "Dominant R in V1",
+      "src": [
+        "AB p.29"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "strain ימני",
+      "en": "RV strain",
+      "src": [
+        "AB p.29"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

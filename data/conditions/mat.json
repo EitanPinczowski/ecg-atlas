@@ -1,0 +1,359 @@
+{
+  "id": "mat",
+  "category": "tachy",
+  "names": {
+    "en": "Multifocal atrial tachycardia",
+    "he": "טכיקרדיה עלייתית רב-מוקדית (MAT)",
+    "aka": [
+      "MAT",
+      "Multifocal atrial tachycardia",
+      "wandering pacemaker (< 100)"
+    ]
+  },
+  "examYield": {
+    "level": "Low",
+    "why": "TA p.3 and HS p.47, 84 (≥3 P morphologies, COPD) — the narrow irregular DDx next to AF."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "The rhythm is a marker of severe lung disease/hypoxaemia; treat the lungs.",
+    "he": "הקצב מסמן מחלת ריאות קשה / היפוקסמיה; לטפל בריאות.",
+    "src": [
+      "TA p.3",
+      "HS p.84"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Abnormal automaticity in ≥3 atrial foci (atrial stretch, hypoxaemia, COPD).",
+      "he": "אוטומטיות חריגה ב-3 מוקדים עלייתיים או יותר (מתיחה, היפוקסמיה, COPD).",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Each focus has its own P vector and its own rate.",
+      "he": "לכל מוקד וקטור P וקצב משלו.",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "onPaper": {
+      "en": "Irregular rhythm > 100 with ≥3 different P shapes and varying PR.",
+      "he": "קצב לא סדיר מעל 100 עם 3 צורות P שונות לפחות ו-PR משתנה.",
+      "src": [
+        "TA p.3",
+        "HS p.84"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "≥3 P morphologies, irregular, rate > 100.",
+      "he": "3 צורות P לפחות, לא סדיר, מעל 100.",
+      "src": [
+        "TA p.3",
+        "HS p.84"
+      ]
+    },
+    {
+      "en": "Typical patient: COPD / chronic lung disease, hypoxaemia.",
+      "he": "מטופל טיפוסי: COPD, מחלת ריאות כרונית.",
+      "src": [
+        "TA p.3",
+        "HS p.84"
+      ]
+    },
+    {
+      "en": "Same picture < 100 = wandering atrial pacemaker.",
+      "he": "אותה תמונה מתחת ל-100 = קוצב נודד.",
+      "src": [
+        "HS p.47"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "MAT is irregular because several foci compete, each firing at its own rate; whichever fires next captures the atria with its own P shape and its own PR. Unlike AF there is an isoelectric baseline and a P before every QRS. Treatment is the underlying lung disease and hypoxaemia; cardioversion does not work because it is automaticity, not re-entry [external].",
+    "src": [
+      "TA p.1",
+      "TA p.3",
+      "HS p.47",
+      "HS p.84"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "> 100.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "Irregularly irregular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "pPr": {
+      "finding": "≥3 different P shapes; PR varies.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.3",
+        "HS p.84"
+      ],
+      "external": [
+        "varying PR [external]"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "axis": {
+      "finding": "Normal (RAD possible with lung disease).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Normal.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sinus_tach",
+      "af",
+      "flutter",
+      "mat",
+      "atrial_tach"
+    ],
+    "afterRhythm": [
+      "af",
+      "mat",
+      "flutter"
+    ],
+    "afterPPr": [
+      "mat"
+    ],
+    "rule": "Irregular + distinct P waves of ≥3 shapes → MAT. Irregular + no P → AF."
+  },
+  "thresholds": [
+    {
+      "name": "P morphologies",
+      "value": "≥ 3",
+      "src": [
+        "TA p.3",
+        "HS p.84"
+      ]
+    },
+    {
+      "name": "Rate",
+      "value": "> 100 (< 100 = wandering pacemaker)",
+      "src": [
+        "HS p.47"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "V1"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Irregular with many different P waves",
+      "en": "MAT.",
+      "src": [
+        "TA p.3"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"MAT = Many Atrial Teams\" (≥3 P shapes).",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Treat the lung disease and hypoxaemia; correct K/Mg.",
+        "he": "לטפל במחלת הריאות ובהיפוקסמיה.",
+        "src": [
+          "TA p.3"
+        ]
+      },
+      {
+        "en": "Rate control (CCB) if needed.",
+        "he": "בקרת קצב לפי צורך.",
+        "src": [],
+        "external": true
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not cardiovert MAT (automaticity).",
+        "he": "לא לבצע היפוך ב-MAT.",
+        "src": [],
+        "external": true
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "MAT-v1",
+      "he": "בן 72 עם COPD בהחמרה, ריווי 86%. קצב לא סדיר 120 עם גלי P בשלוש צורות שונות.",
+      "en": "72-year-old with a COPD exacerbation, SpO₂ 86%. Irregular rhythm at 120 with P waves of three shapes.",
+      "answer": "Multifocal atrial tachycardia: treat hypoxaemia and the COPD.",
+      "src": [
+        "TA p.3",
+        "HS p.84"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "af",
+      "tell": "AF has no distinct P waves."
+    },
+    {
+      "id": "pac",
+      "tell": "Frequent PACs: one dominant sinus P with occasional early beats."
+    }
+  ],
+  "interventions": {
+    "note": "Adenosine does not terminate it.",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "MAT: אוטומטיות חריגה ב-3 מוקדים לפחות — מחלת ריאות, COPD; גלי P בצורות שונות, לא סדיר.",
+    "src": [
+      "TA p.3"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "mat",
+        "rate": [
+          105,
+          130
+        ],
+        "foci": [
+          3,
+          4
+        ]
+      },
+      "av": {
+        "mode": "normal"
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "≥ 3 different P morphologies",
+    "irregular R–R (CV ≥ 0.08), rate > 100",
+    "P before most QRS; PR varies"
+  ],
+  "flashcards": [
+    {
+      "he": "טכיקרדיה עלייתית רב-מוקדית",
+      "en": "Multifocal atrial tachycardia",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קוצב נודד",
+      "en": "Wandering atrial pacemaker",
+      "src": [
+        "HS p.47"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מחלת ריאות חסימתית כרונית",
+      "en": "COPD",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "היפוקסמיה",
+      "en": "Hypoxaemia",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "צורות P שונות",
+      "en": "Different P morphologies",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מתיחת עליות",
+      "en": "Atrial stretch",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

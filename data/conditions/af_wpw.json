@@ -1,0 +1,407 @@
+{
+  "id": "af_wpw",
+  "category": "tachy",
+  "names": {
+    "en": "Pre-excited AF (AF + WPW)",
+    "he": "פרפור עליות עם WPW",
+    "aka": [
+      "Pre-excited AF",
+      "AF + WPW",
+      "FBI (fast, broad, irregular)"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "TA p.4, 8 (\"said it is for the exam\": the AV-node-blocker ban) and HS p.87–88 (\"VERY IMPORTANT\")."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Can degenerate into VF. AV-node blockers are forbidden.",
+    "he": "עלול להידרדר ל-VF. חוסמי צומת אסורים.",
+    "src": [
+      "TA p.8",
+      "HS p.88"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "AF bombards the atria at 350–600; the accessory pathway, unlike the AV node, does not filter.",
+      "he": "ה-AF מפגיז ב-350–600; המסלול העוקף, בניגוד לצומת, לא מסנן.",
+      "src": [
+        "TA p.8",
+        "HS p.87"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Ventricles are activated directly from the pathway with varying fusion → each QRS a different width.",
+      "he": "החדרים מופעלים ישירות מהמסלול עם היתוך משתנה ← כל QRS ברוחב שונה.",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "onPaper": {
+      "en": "Irregular, very fast (> 200, up to 300+), wide and varying complexes.",
+      "he": "לא סדיר, מהיר מאוד (מעל 200), רחב ומשתנה.",
+      "src": [
+        "TA p.8",
+        "HS p.88"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Irregular + very fast (> 200) + wide and changing QRS = pre-excited AF.",
+      "he": "לא סדיר + מהיר מאוד + QRS רחב ומשתנה = AF עם טרום-עירור.",
+      "src": [
+        "HS p.88"
+      ]
+    },
+    {
+      "en": "FORBIDDEN: adenosine, β-blockers, verapamil/diltiazem, digoxin → faster conduction via the pathway → VF.",
+      "he": "אסור: אדנוזין, חוסמי β, ורפמיל/דילטיאזם, דיגוקסין ← VF.",
+      "src": [
+        "TA p.8",
+        "HS p.88"
+      ]
+    },
+    {
+      "en": "Stable → procainamide; unstable → electrical cardioversion; ablation 90–95%.",
+      "he": "יציב ← פרוקאינאמיד; לא יציב ← היפוך חשמלי; אבלציה 90–95%.",
+      "src": [
+        "TA p.8",
+        "HS p.88"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "In ordinary AF the AV node protects the ventricles through decremental conduction and concealed conduction. An accessory pathway conducts in an all-or-none fashion with a short refractory period, so impulses pass at 250–300+/min. Blocking the AV node removes the competing normally conducted beats and the concealed conduction into the pathway, so even more impulses go down the pathway: ventricular rate rises → VF. Procainamide slows conduction in the pathway itself. Because the degree of fusion changes beat to beat, the QRS width and shape vary, which separates it from AF with a fixed BBB.",
+    "src": [
+      "TA p.8",
+      "HS p.87",
+      "HS p.88"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Very fast: > 200 (up to 300–400).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.8",
+        "HS p.88"
+      ]
+    },
+    "rhythm": {
+      "finding": "Irregularly irregular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "pPr": {
+      "finding": "No P waves (AF).",
+      "leads": [
+        "V1",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "qrs": {
+      "finding": "Wide, bizarre, varying width/shape beat to beat.",
+      "leads": [
+        "V1",
+        "V6",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4",
+        "TA p.8"
+      ]
+    },
+    "axis": {
+      "finding": "Variable.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.8"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary, variable.",
+      "leads": [
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.8"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "af_wpw",
+      "af",
+      "vt_mono",
+      "tdp",
+      "af_bbb"
+    ],
+    "afterRhythm": [
+      "af_wpw",
+      "af_bbb",
+      "tdp",
+      "af"
+    ],
+    "afterQrs": [
+      "af_wpw",
+      "af_bbb",
+      "tdp"
+    ],
+    "rule": "Irregular + wide: varying width and > 200 → pre-excited AF; fixed BBB shape and slower → AF + BBB; twisting amplitude with long QT → TdP."
+  },
+  "thresholds": [
+    {
+      "name": "Ventricular rate",
+      "value": "> 200 (up to 300–400)",
+      "src": [
+        "TA p.8",
+        "HS p.88"
+      ]
+    },
+    {
+      "name": "Ablation success",
+      "value": "90–95%",
+      "src": [
+        "TA p.8"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)",
+      "V1",
+      "V6"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a (accessory pathway)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Fast, broad, irregular",
+      "en": "Think pathway.",
+      "src": [
+        "HS p.88"
+      ]
+    },
+    {
+      "name": "Varying QRS width",
+      "en": "Changing fusion.",
+      "src": [
+        "TA p.8"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"FBI\" = Fast, Broad, Irregular → Forbid AV-node blockers.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Unstable → synchronized cardioversion.",
+        "he": "לא יציב ← היפוך חשמלי.",
+        "src": [
+          "TA p.8",
+          "HS p.88"
+        ]
+      },
+      {
+        "en": "Stable → procainamide (acts on the pathway).",
+        "he": "יציב ← פרוקאינאמיד.",
+        "src": [
+          "TA p.8",
+          "HS p.88"
+        ]
+      },
+      {
+        "en": "Definitive → ablation of the pathway.",
+        "he": "סופי ← אבלציה.",
+        "src": [
+          "TA p.8"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "NEVER adenosine, β-blockers, verapamil/diltiazem or digoxin.",
+        "he": "לעולם לא אדנוזין, חוסמי β, ורפמיל/דילטיאזם או דיגוקסין.",
+        "src": [
+          "TA p.8",
+          "HS p.88"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "AF_WPW-v1",
+      "he": "בן 24, דפיקות וחולשה, ל\"ד 110/70. טכיקרדיה לא סדירה 260 עם QRS רחב ומשתנה.",
+      "en": "24-year-old, palpitations and weakness, BP 110/70. Irregular tachycardia at 260 with wide, varying QRS.",
+      "answer": "Pre-excited AF. Stable → IV procainamide (or cardioversion); never AV-node blockers; then ablation.",
+      "src": [
+        "TA p.8",
+        "HS p.88"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "af",
+      "tell": "Ordinary AF: narrow, usually < 200."
+    },
+    {
+      "id": "af_bbb",
+      "tell": "AF + BBB: every QRS the SAME wide shape; slower."
+    },
+    {
+      "id": "vt_mono",
+      "tell": "Monomorphic VT is regular."
+    },
+    {
+      "id": "tdp",
+      "tell": "TdP: twisting amplitude after long QT."
+    }
+  ],
+  "interventions": {
+    "adenosine_av_blockers": "Dangerous: more impulses via the pathway → faster → VF.",
+    "procainamide": "Slows pathway conduction.",
+    "src": [
+      "TA p.8",
+      "HS p.88"
+    ]
+  },
+  "lecturerWords": {
+    "he": "AF ב-WPW: לא סדיר, מהיר מאוד, רחב ומשתנה — אסור לתת חוסמי צומת! (אמר שלמבחן)",
+    "src": [
+      "TA p.8"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "af",
+        "rate": [
+          215,
+          270
+        ],
+        "atrialRate": [
+          350,
+          550
+        ],
+        "fAmp": [
+          0.03,
+          0.05
+        ],
+        "minRR": 0.19
+      },
+      "preex": true
+    },
+    "morph": {
+      "qrsDur": [
+        85,
+        100
+      ],
+      "delta": [
+        0.9,
+        1.2
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null,
+      "chaoticA": true
+    }
+  },
+  "acceptance": [
+    "very fast (mean > 180, peaks > 200) and irregular (CV ≥ 0.08)",
+    "wide and varying QRS (per-beat SD ≥ 15 ms, max ≥ 120)",
+    "no P waves"
+  ],
+  "flashcards": [
+    {
+      "he": "פרפור עליות עם טרום-עירור",
+      "en": "Pre-excited AF",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חוסמי צומת אסורים",
+      "en": "AV-node blockers forbidden",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "פרוקאינאמיד",
+      "en": "Procainamide",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "היפוך חשמלי",
+      "en": "Electrical cardioversion",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "פרפור חדרים",
+      "en": "Ventricular fibrillation",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "QRS ברוחב משתנה",
+      "en": "Varying QRS width",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

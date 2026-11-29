@@ -1,0 +1,372 @@
+{
+  "id": "lphb",
+  "category": "conduction",
+  "names": {
+    "en": "Left posterior hemiblock (LPFB)",
+    "he": "חסם המיסיב אחורי שמאלי",
+    "aka": [
+      "LPHB",
+      "LPFB",
+      "Left posterior fascicular block"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "AB p.8 and HS p.40, 70: rare and almost always pathologic; RAD after excluding RVH/cor pulmonale/lateral MI."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Rare, almost always pathologic (diffuse disease or severe ischaemia).",
+    "he": "נדיר, כמעט תמיד פתולוגי.",
+    "src": [
+      "AB p.8",
+      "HS p.70"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "The thick posterior-inferior fascicle is blocked (it needs extensive disease).",
+      "he": "הסיב האחורי-תחתון העבה חסום (דורש מחלה נרחבת).",
+      "src": [
+        "AB p.8"
+      ]
+    },
+    "vectorEffect": {
+      "en": "LV activation starts superior-left via the anterior fascicle (small r in I), then swings inferior-right.",
+      "he": "ההפעלה מתחילה למעלה-שמאלה, ואז פונה למטה-ימינה.",
+      "src": [
+        "AB p.8",
+        "HS p.70"
+      ]
+    },
+    "onPaper": {
+      "en": "RAD +90 to 180; rS in I and aVL; qR in II, III, aVF with R III > R II.",
+      "he": "RAD ‏90+ עד 180; ‏rS ב-I ו-aVL; ‏qR ב-II, ‏III, ‏aVF.",
+      "src": [
+        "AB p.8",
+        "HS p.70"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Right axis (+90 to 180): lead I negative, aVF positive.",
+      "he": "ציר ימני: ‏I שלילי, ‏aVF חיובי.",
+      "src": [
+        "AB p.8",
+        "HS p.70"
+      ]
+    },
+    {
+      "en": "rS in I/aVL, qR in II/III/aVF (R III > R II); QRS ≤ 120.",
+      "he": "rS ב-I/aVL, ‏qR ב-II/III/aVF.",
+      "src": [
+        "HS p.70"
+      ]
+    },
+    {
+      "en": "Diagnosis of exclusion: rule out RVH, cor pulmonale, lateral MI, thin habitus.",
+      "he": "אבחנה של שלילה: RVH, ‏cor pulmonale, אוטם צידי.",
+      "src": [
+        "HS p.40",
+        "HS p.70"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The posterior fascicle is short, thick and has a double blood supply near the protected septum, so blocking it implies serious, diffuse disease. Because many things shift the axis to the right (RV overload, lateral MI, young/thin people), LPHB is called only after excluding them. With RBBB, an RAD suggests LPHB (bifascicular) once RVH is excluded.",
+    "src": [
+      "AB p.8",
+      "HS p.40",
+      "HS p.70"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Underlying rhythm.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.8"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.8"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.8"
+      ]
+    },
+    "qrs": {
+      "finding": "rS in I/aVL, qR in II/III/aVF (R III > R II); QRS ≤ 120.",
+      "leads": [
+        "I",
+        "aVL",
+        "II",
+        "III",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.8",
+        "HS p.70"
+      ]
+    },
+    "axis": {
+      "finding": "RAD +90° to 180°.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.70"
+      ]
+    },
+    "stT": {
+      "finding": "Normal.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.8"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterAxis": [
+      "lphb",
+      "rvh",
+      "old_mi",
+      "normal"
+    ],
+    "rule": "RAD with rS in I + qR inferiorly, no RVH/lung disease/lateral MI → LPHB."
+  },
+  "thresholds": [
+    {
+      "name": "Axis",
+      "value": "+90° to 180°",
+      "src": [
+        "HS p.70"
+      ]
+    },
+    {
+      "name": "QRS",
+      "value": "≤ 120 (unless RBBB too)",
+      "src": [
+        "HS p.70"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "I",
+      "aVL",
+      "II",
+      "III",
+      "aVF"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "RAD + qR inferiorly + no RVH",
+      "en": "LPHB.",
+      "src": [
+        "HS p.70"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"LPHB: Lead I Points Heavenward? No — I is negative, Pointing Right.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Exclude RVH, PE/cor pulmonale, lateral MI first; look for RBBB.",
+        "he": "לשלול RVH, תסחיף, אוטם צידי; לחפש RBBB.",
+        "src": [
+          "HS p.70"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not call LPHB in a thin young person with an isolated RAD.",
+        "he": "לא לאבחן LPHB בצעיר רזה עם RAD בודד.",
+        "src": [
+          "HS p.40"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "No (isolated); with RBBB and syncope → evaluate for pacing.",
+      "src": [
+        "AB p.9"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "LPHB-v1",
+      "he": "בן 70 עם מחלת לב איסכמית. ציר 120+, ‏rS ב-I, ‏qR ב-III, אקו ללא RVH.",
+      "en": "70-year-old with ischaemic heart disease. Axis +120°, rS in I, qR in III; echo shows no RVH.",
+      "answer": "Left posterior hemiblock (after excluding RVH) — marker of significant conduction disease.",
+      "src": [
+        "AB p.8",
+        "HS p.70"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "rvh",
+      "tell": "RVH: tall R in V1, deep S V6, RAE."
+    },
+    {
+      "id": "lahb",
+      "tell": "LAHB: LAD."
+    },
+    {
+      "id": "old_mi",
+      "tell": "Lateral MI: Q in I/aVL."
+    }
+  ],
+  "interventions": {
+    "note": "No intervention changes it.",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "LPHB: נדיר — כמעט תמיד פתולוגי! ‏RAD לאחר שלילת RVH, ‏cor pulmonale ואוטם צידי.",
+    "src": [
+      "HS p.70"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "qrsDur": [
+        95,
+        112
+      ],
+      "vectors": {
+        "qi": [
+          [
+            0.25,
+            0.32
+          ],
+          [
+            -0.3,
+            -0.22
+          ],
+          [
+            0.1,
+            0.15
+          ]
+        ],
+        "qm": [
+          [
+            -0.7,
+            -0.35
+          ],
+          [
+            1.1,
+            1.35
+          ],
+          [
+            -0.6,
+            -0.4
+          ]
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "axis +90 to 180",
+    "rS in I and aVL",
+    "qR in II, III, aVF with R III > R II",
+    "QRS < 120"
+  ],
+  "flashcards": [
+    {
+      "he": "חסם הסיב האחורי השמאלי",
+      "en": "Left posterior fascicular block",
+      "src": [
+        "AB p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "סטיית ציר ימינה",
+      "en": "Right axis deviation",
+      "src": [
+        "AB p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אבחנה של שלילה",
+      "en": "Diagnosis of exclusion",
+      "src": [
+        "HS p.70"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "לב ריאתי",
+      "en": "Cor pulmonale",
+      "src": [
+        "HS p.70"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "qR בלידים תחתונים",
+      "en": "qR in inferior leads",
+      "src": [
+        "HS p.70"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "נדיר ופתולוגי",
+      "en": "Rare and pathologic",
+      "src": [
+        "HS p.70"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

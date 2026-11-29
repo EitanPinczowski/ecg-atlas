@@ -1,0 +1,370 @@
+{
+  "id": "pac",
+  "category": "tachy",
+  "names": {
+    "en": "Premature atrial contraction",
+    "he": "פעימה עלייתית מוקדמת (PAC)",
+    "aka": [
+      "PAC",
+      "APB",
+      "פעימה עלייתית מוקדמת"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "TA p.4–5 (PAC vs PVC table: SA reset, non-compensatory pause) and HS p.82–83."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Benign. Frequent PACs can trigger AF/SVT.",
+    "he": "שפיר. PAC תכופים יכולים להצית AF או SVT.",
+    "src": [
+      "TA p.4",
+      "HS p.82"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "An ectopic atrial focus fires before the next sinus beat.",
+      "he": "מוקד עלייתי חוץ-רחמי יורה לפני פעימת הסינוס הבאה.",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The P vector comes from a different place (different P shape); the impulse spreads 360° and resets the SA node.",
+      "he": "וקטור ה-P מגיע ממקום אחר (צורת P שונה); הדחף מתפשט לכל הכיוונים ומאפס את הקוצב.",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "onPaper": {
+      "en": "Early P of different shape → narrow QRS → pause shorter than 2 R–R (non-compensatory).",
+      "he": "P מוקדם בצורה שונה ← QRS צר ← הפוגה קצרה מ-2 מחזורים (לא מפצה).",
+      "src": [
+        "TA p.4",
+        "TA p.5",
+        "HS p.82"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Early P of different shape (sometimes buried in the previous T), usually narrow QRS.",
+      "he": "P מוקדם בצורה שונה (לעתים בתוך ה-T הקודם), QRS לרוב צר.",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    {
+      "en": "SA node reset → non-compensatory pause (< 2 × P–P around it).",
+      "he": "איפוס הקוצב ← הפוגה לא מפצה (פחות מ-2 מחזורים).",
+      "src": [
+        "TA p.4",
+        "TA p.5",
+        "HS p.82"
+      ]
+    },
+    {
+      "en": "Aberrant PAC = wide QRS, but an early P precedes it.",
+      "he": "PAC עם הולכה סוטה = QRS רחב, אך יש לפניו P מוקדם.",
+      "src": [
+        "TA p.4",
+        "HS p.83"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The key physiology is the SA-node reset. An atrial ectopic impulse invades the sinus node and discharges it early, so the next sinus cycle starts from the PAC, not from the original schedule. The beat after the PAC therefore comes one normal cycle after the PAC, and the total interval is less than two cycles. A PVC usually cannot get back through the AV node, so the sinus keeps its schedule (compensatory pause). An early PAC that meets a refractory bundle conducts with aberrancy (wide), and a very early one may not conduct at all (blocked PAC, a pause with a P in the T).",
+    "src": [
+      "TA p.4",
+      "TA p.5",
+      "HS p.82",
+      "HS p.83"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Underlying sinus rate.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "rhythm": {
+      "finding": "Irregular from an early beat followed by a short (non-compensatory) pause.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4",
+        "TA p.5"
+      ]
+    },
+    "pPr": {
+      "finding": "Early P with a different shape (low/inverted in II here); PR may differ.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4",
+        "HS p.82"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow (wide only if aberrant).",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Normal; an early P can deform the preceding T.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.4"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "pac",
+      "pvc",
+      "normal"
+    ],
+    "afterRhythm": [
+      "pac",
+      "pvc",
+      "mobitz1",
+      "af"
+    ],
+    "afterPPr": [
+      "pac"
+    ],
+    "rule": "Early beat with an early P and a non-compensatory pause → PAC. No P, wide, compensatory → PVC."
+  },
+  "thresholds": [
+    {
+      "name": "Pause",
+      "value": "< 2 × normal R–R (non-compensatory)",
+      "src": [
+        "TA p.4",
+        "TA p.5"
+      ]
+    },
+    {
+      "name": "QRS",
+      "value": "narrow unless aberrant",
+      "src": [
+        "TA p.4"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)",
+      "V1"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Early, different P",
+      "en": "The P arrives early and looks different.",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    {
+      "name": "Pause < 2 cycles",
+      "en": "SA reset.",
+      "src": [
+        "TA p.5"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Atrial = Around 2 but less\" (non-compensatory); \"Ventricular = exactly 2\".",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Reassure; reduce triggers (caffeine, alcohol, stimulants).",
+        "he": "הרגעה; הפחתת טריגרים (קפאין, אלכוהול).",
+        "src": [],
+        "external": true
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not call a wide early beat a PVC before looking for an early P (aberrant PAC).",
+        "he": "לא לקרוא לפעימה רחבה מוקדמת PVC לפני חיפוש P מוקדם.",
+        "src": [
+          "HS p.83"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "PAC-v1",
+      "he": "בת 30, תחושת \"דילוג\" בלב. באק\"ג: פעימה מוקדמת עם P שונה ו-QRS צר, הפוגה קצרה מכפליים.",
+      "en": "30-year-old, \"skipped beats\". Early beat with a different P and narrow QRS, pause shorter than double.",
+      "answer": "Premature atrial contraction; benign, reassure and reduce triggers.",
+      "src": [
+        "TA p.4",
+        "TA p.5"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "pvc",
+      "tell": "PVC: wide bizarre, no P, discordant T, compensatory pause."
+    },
+    {
+      "id": "mobitz2",
+      "tell": "A blocked PAC mimics a dropped beat, but its P comes early."
+    },
+    {
+      "id": "mat",
+      "tell": "MAT has ≥3 P shapes continuously, not single early beats."
+    }
+  ],
+  "interventions": {
+    "note": "Vagal manoeuvres do not affect the ectopic focus much.",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "PAC מאפס את הקוצב הסינוסי ולכן ההפוגה לא מפצה — פחות מפעמיים מחזור.",
+    "src": [
+      "TA p.4"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          62,
+          85
+        ]
+      },
+      "av": {
+        "mode": "normal"
+      },
+      "ectopy": {
+        "type": "pac",
+        "every": [
+          3,
+          4
+        ],
+        "coupling": [
+          0.6,
+          0.72
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "early beat with a P wave of different shape (low-amplitude / inverted in II)",
+    "narrow QRS",
+    "non-compensatory pause: R–R around the PAC < 2 × normal R–R"
+  ],
+  "flashcards": [
+    {
+      "he": "פעימה עלייתית מוקדמת",
+      "en": "Premature atrial contraction",
+      "src": [
+        "TA p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מוקד חוץ-רחמי",
+      "en": "Ectopic focus",
+      "src": [
+        "TA p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הפוגה לא מפצה",
+      "en": "Non-compensatory pause",
+      "src": [
+        "TA p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "איפוס הקוצב הסינוסי",
+      "en": "SA-node reset",
+      "src": [
+        "TA p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הולכה סוטה",
+      "en": "Aberrant conduction",
+      "src": [
+        "TA p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל P מוקדם",
+      "en": "Early P wave",
+      "src": [
+        "TA p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

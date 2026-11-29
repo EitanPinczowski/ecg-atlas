@@ -1,0 +1,399 @@
+{
+  "id": "brugada",
+  "category": "ischemia",
+  "names": {
+    "en": "Brugada pattern",
+    "he": "תסמונת ברוגדה",
+    "aka": [
+      "Brugada",
+      "Brugada type 1",
+      "תסמונת ברוגדה"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "HS p.64, 173, 208 (Na-channel SCN5A, coved STE V1–V2, high leads, fever unmasks, ICD)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Sudden cardiac death in young adults (sleep/rest): refer for ICD evaluation.",
+    "he": "מוות לבבי פתאומי בצעירים (שינה/מנוחה): הפניה להערכת ICD.",
+    "src": [
+      "HS p.64",
+      "HS p.173"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Loss-of-function SCN5A (Na channel) mutation, autosomal dominant, expressed in the RV outflow tract.",
+      "he": "מוטציית אובדן תפקוד ב-SCN5A (תעלת נתרן), תורשה אוטוזומלית דומיננטית, בדרכי היציאה של חדר ימין.",
+      "src": [
+        "HS p.173"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The RVOT epicardium repolarises early and unevenly: an abnormal ST/T vector right under V1–V2.",
+      "he": "האפיקרד ב-RVOT מבצע רה-פולריזציה מוקדמת ולא אחידה: וקטור ST/T חריג מתחת ל-V1–V2.",
+      "src": [
+        "HS p.64",
+        "HS p.173"
+      ]
+    },
+    "onPaper": {
+      "en": "Type 1: coved STE ≥ 2 mm descending into an inverted T in V1–V2 (or in leads placed 1–2 ICS higher).",
+      "he": "סוג 1: עליית ST \"מקומרת\" ≥ 2 מ\"מ היורדת ל-T הפוך ב-V1–V2 (או בחיבורים גבוהים).",
+      "src": [
+        "HS p.173"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Coved STE ≥ 2 mm + TWI in V1–V2 = type 1 (diagnostic); type 2 = saddleback.",
+      "he": "עליית ST מקומרת ≥ 2 מ\"מ + ‏T הפוך ב-V1–V2 = סוג 1; סוג 2 = אוכף.",
+      "src": [
+        "HS p.173"
+      ]
+    },
+    {
+      "en": "Unmasked by fever, Na-channel blockers (procainamide/flecainide challenge), cocaine; place V1–V2 1–2 ICS higher.",
+      "he": "נחשף בחום, חוסמי נתרן, קוקאין; להזיז את V1–V2 1–2 מרווחים למעלה.",
+      "src": [
+        "HS p.64",
+        "HS p.173"
+      ]
+    },
+    {
+      "en": "Young men (8:1), South-East Asia; SCD during sleep/rest, after a heavy meal or alcohol; ICD.",
+      "he": "גברים צעירים, דרום-מזרח אסיה; מוות פתאומי בשינה; ‏ICD.",
+      "src": [
+        "HS p.64",
+        "HS p.173"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Less inward Na current in the RVOT epicardium leaves the transient outward current (Ito) unopposed, so the epicardial AP loses its dome while the endocardium keeps it [external]. The voltage gradient between them during the plateau gives the coved STE; when the dome is lost in some cells and not others, phase-2 re-entry can trigger polymorphic VT/VF [external]. Because the abnormal tissue is high in the RVOT, moving V1–V2 up 1–2 intercostal spaces increases sensitivity. Fever reduces Na-channel function further, so treat fever aggressively.",
+    "src": [
+      "HS p.64",
+      "HS p.173"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal (PR can be slightly long).",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ],
+      "external": [
+        "mild PR prolongation [external]"
+      ]
+    },
+    "qrs": {
+      "finding": "RBBB-like terminal positivity in V1–V2 (no wide S in I/V6).",
+      "leads": [
+        "V1",
+        "V2"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.173"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Coved STE ≥ 2 mm at J+20, downsloping into inverted T, in V1–V2.",
+      "leads": [
+        "V1",
+        "V2",
+        "V3"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.173"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "brugada",
+      "rbbb",
+      "stemi_antsep",
+      "ber"
+    ],
+    "rule": "Coved STE ≥ 2 mm with TWI in V1–V2 only → Brugada type 1. rSR′ with wide QRS and wide S in I/V6 → RBBB. STE V1–V4 with evolution and R loss → anteroseptal STEMI."
+  },
+  "thresholds": [
+    {
+      "name": "Type 1",
+      "value": "coved STE ≥ 2 mm + TWI in V1–V2 (or high leads)",
+      "src": [
+        "HS p.173"
+      ]
+    },
+    {
+      "name": "Type 2",
+      "value": "saddleback STE, positive/biphasic T [external detail]",
+      "src": [
+        "HS p.173"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "affected": [
+      "V1",
+      "V2"
+    ],
+    "reciprocal": [],
+    "artery": "n/a (channelopathy)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Coved V1–V2 in a young man with syncope at night",
+      "en": "Brugada: ICD evaluation.",
+      "src": [
+        "HS p.64",
+        "HS p.173"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Brugada: a Coved roof over V1–V2.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Treat fever promptly; refer to electrophysiology; ICD for survivors of SCD.",
+        "he": "לטפל בחום מיד; הפניה לאלקטרופיזיולוגיה; ‏ICD לשורדי דום לב.",
+        "src": [
+          "HS p.64",
+          "HS p.173"
+        ]
+      },
+      {
+        "en": "Quinidine / RVOT epicardial ablation in selected patients.",
+        "he": "קינידין / אבלציה אפיקרדיאלית.",
+        "src": [
+          "HS p.173"
+        ]
+      },
+      {
+        "en": "Screen first-degree relatives (AD).",
+        "he": "סקר קרובי משפחה מדרגה ראשונה.",
+        "src": [
+          "HS p.173"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Avoid Na-channel blockers, cocaine, heavy alcohol.",
+        "he": "להימנע מחוסמי נתרן, קוקאין ואלכוהול.",
+        "src": [
+          "HS p.173"
+        ]
+      },
+      {
+        "en": "Do not call it RBBB just because V1 has a terminal R.",
+        "he": "לא לקרוא לזה RBBB רק בגלל R סופי ב-V1.",
+        "src": [
+          "HS p.173"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "ICD (not a pacemaker) for SCD prevention.",
+      "src": [
+        "HS p.173"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "BRUGADA-v1",
+      "he": "בן 34, ממוצא תאילנדי, התעלפות בלילה. בחום 39°: עליית ST מקומרת 3 מ\"מ עם T הפוך ב-V1–V2.",
+      "en": "34-year-old man of Thai origin, syncope at night. With a fever of 39 °C: coved 3 mm STE with TWI in V1–V2.",
+      "answer": "Brugada type 1 unmasked by fever: antipyretics, EP referral, ICD.",
+      "src": [
+        "HS p.64",
+        "HS p.173"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "rbbb",
+      "tell": "Wide QRS, slurred S in I/V6, no coved STE."
+    },
+    {
+      "id": "stemi_antsep",
+      "tell": "STE V1–V4 with R loss and evolution."
+    },
+    {
+      "id": "ber",
+      "tell": "Concave STE V2–V5 with upright T."
+    }
+  ],
+  "interventions": {
+    "note": "Ajmaline/procainamide/flecainide challenge unmasks type 1; fever does too.",
+    "src": [
+      "HS p.173"
+    ]
+  },
+  "lecturerWords": {
+    "he": "ברוגדה: מחלה גנטית נדירה של תעלת נתרן; עליית ST \"מקומרת\" יורדת ב-V1–V2; לעיתים צריך להזיז אלקטרודות 1–2 מרווחים למעלה; חום חושף.",
+    "src": [
+      "HS p.64"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "coved": {
+        "V1": [
+          0.3,
+          0.4
+        ],
+        "V2": [
+          0.35,
+          0.45
+        ]
+      },
+      "tPlus": {
+        "V1": [
+          -0.55,
+          -0.4
+        ],
+        "V2": [
+          -0.65,
+          -0.5
+        ]
+      }
+    },
+    "variants": {
+      "high": {
+        "coved": {
+          "V1": [
+            0.1,
+            0.15
+          ],
+          "V2": [
+            0.1,
+            0.15
+          ],
+          "V3": [
+            0.15,
+            0.22
+          ]
+        }
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "type 1: coved STE ≥ 2 mm at J+20 in V1–V2, downsloping",
+    "T inverted in V1–V2"
+  ],
+  "flashcards": [
+    {
+      "he": "תסמונת ברוגדה",
+      "en": "Brugada syndrome",
+      "src": [
+        "HS p.173"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תעלת נתרן",
+      "en": "Sodium channel (SCN5A)",
+      "src": [
+        "HS p.173"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מוות לבבי פתאומי",
+      "en": "Sudden cardiac death",
+      "src": [
+        "HS p.173"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עלייה מקומרת",
+      "en": "Coved elevation",
+      "src": [
+        "HS p.173"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דרכי יציאה של חדר ימין",
+      "en": "RV outflow tract",
+      "src": [
+        "HS p.64"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דפיברילטור מושתל",
+      "en": "ICD",
+      "src": [
+        "HS p.173"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

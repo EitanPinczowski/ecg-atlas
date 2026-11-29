@@ -1,0 +1,597 @@
+{
+  "id": "stemi_antsep",
+  "category": "ischemia",
+  "names": {
+    "en": "Anteroseptal STEMI",
+    "he": "אוטם קדמי-ספטלי",
+    "aka": [
+      "Anteroseptal MI",
+      "LAD STEMI",
+      "אוטם קדמי-מחיצתי"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.12–13, 16 (territory table, anteroseptal STE V1–V4 + R loss) and HS p.59, 61 (LAD, PRWP)."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "LAD occlusion: time is myocardium; primary PCI.",
+    "he": "חסימת LAD: זמן הוא שריר; צנתור ראשוני.",
+    "src": [
+      "HS p.132"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "LAD occlusion: transmural ischaemia of the septum and anterior LV wall.",
+      "he": "חסימת LAD: איסכמיה טרנסמורלית של המחיצה והדופן הקדמית.",
+      "src": [
+        "AB p.12",
+        "AB p.13"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Injury current pulls TP down under V1–V4: the ST vector points anterior; later the necrotic window removes the anterior R vector.",
+      "he": "זרם הפגיעה מוריד את קו ה-TP מתחת ל-V1–V4: וקטור ה-ST קדמי; בהמשך \"החלון\" הנמקי מבטל את וקטור ה-R הקדמי.",
+      "src": [
+        "AB p.11",
+        "AB p.15"
+      ]
+    },
+    "onPaper": {
+      "en": "STE V1–V4 (≥ 2 mm in V2–V3), then Q/QS and loss of R progression in V1–V3.",
+      "he": "עליית ST ב-V1–V4 (≥ 2 מ\"מ ב-V2–V3), ואחר כך Q/QS ואובדן התקדמות R ב-V1–V3.",
+      "src": [
+        "AB p.16",
+        "HS p.61"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "STE V1–V4 with loss of R waves; culprit LAD.",
+      "he": "עליית ST ב-V1–V4 עם אובדן גלי R; עורק LAD.",
+      "src": [
+        "AB p.16"
+      ]
+    },
+    {
+      "en": "V2–V3 need ≥ 2 mm (1–1.5 mm is common in healthy people); other leads ≥ 1 mm.",
+      "he": "ב-V2–V3 נדרש ≥ 2 מ\"מ; בשאר ≥ 1 מ\"מ.",
+      "src": [
+        "AB p.11"
+      ]
+    },
+    {
+      "en": "Natural course: hyperacute T → STE → Q → TWI → Q persists (use the Evolution buttons).",
+      "he": "מהלך טבעי: T היפראקוטי ← עליית ST ← Q ← היפוך T ← Q נשאר.",
+      "src": [
+        "AB p.14"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "V1–V2 face the septum and V3–V4 the anterior wall. With the injury current the ST vector points toward the injured anterior wall, so those leads show STE while the inferior leads may show a small mirror depression. Necrosis is an electrical window: the electrode \"sees through\" the dead wall to the cavity, so the R wave falls and a Q/QS appears: poor R-wave progression. Convex \"tombstone\" STE that swallows the R is a strong warning sign. New RBBB in an anterior MI points to a proximal LAD lesion (septal branches supply the RBB).",
+    "src": [
+      "AB p.13",
+      "AB p.15",
+      "AB p.16",
+      "AB p.20",
+      "HS p.61",
+      "HS p.212"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Often normal or sinus tachycardia.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.82"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "Hours: Q/QS and R loss in V1–V3 (poor R progression).",
+      "leads": [
+        "V1",
+        "V2",
+        "V3"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.15",
+        "AB p.16",
+        "HS p.43"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "STE V1–V4 (V2–V3 ≥ 2 mm, V1/V4 ≥ 1 mm); V5–V6 spared.",
+      "leads": [
+        "V1",
+        "V2",
+        "V3",
+        "V4"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.11",
+        "AB p.16"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "stemi_antsep",
+      "stemi_ext_ant",
+      "stemi_antlat",
+      "ber",
+      "brugada",
+      "lbbb",
+      "old_mi"
+    ],
+    "rule": "Territorial STE V1–V4 (± R loss) → anteroseptal STEMI. Extends to I/aVL/V5–V6 → extensive anterior. Coved STE V1–V2 + TWI only → Brugada. Persistent STE + Q weeks later → aneurysm."
+  },
+  "thresholds": [
+    {
+      "name": "STE",
+      "value": "≥ 1 mm at J in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm",
+      "src": [
+        "AB p.11"
+      ]
+    },
+    {
+      "name": "4th UDMI nuance",
+      "value": "V2–V3: ≥ 2 mm men ≥ 40, ≥ 2.5 mm men < 40, ≥ 1.5 mm women [external]",
+      "src": [],
+      "external": true
+    },
+    {
+      "name": "Pathologic Q",
+      "value": "> 40 ms or > 1 mm deep / > 25% of R",
+      "src": [
+        "AB p.15",
+        "HS p.58"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "affected": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "reciprocal": [
+      "II",
+      "III",
+      "aVF"
+    ],
+    "artery": "LAD",
+    "artery_src": [
+      "AB p.13",
+      "HS p.59"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "STE V1–V4 + lost R",
+      "en": "Anteroseptal STEMI (LAD).",
+      "src": [
+        "AB p.16"
+      ]
+    },
+    {
+      "name": "Tombstone",
+      "en": "Convex STE merging with R: acute MI.",
+      "src": [
+        "AB p.14",
+        "AB p.20"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"V1–V2 Septum, V3–V4 Anterior: LAD owns both.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Primary PCI (preferred) or fibrinolysis: time is myocardium.",
+        "he": "צנתור ראשוני (מועדף) או תרומבוליזה.",
+        "src": [
+          "HS p.132"
+        ]
+      },
+      {
+        "en": "Aspirin 300 mg chewed, P2Y12, heparin, statin.",
+        "he": "אספירין 300 מ\"ג ללעיסה, P2Y12, הפרין, סטטין.",
+        "src": [
+          "HS p.210"
+        ]
+      },
+      {
+        "en": "ECG within 10 min of arrival; repeat every 5–10 min.",
+        "he": "אק\"ג תוך 10 דקות; לחזור כל 5–10 דקות.",
+        "src": [
+          "HS p.131",
+          "AB p.14"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not wait for troponin when the ECG shows STEMI.",
+        "he": "לא לחכות לטרופונין כשיש STEMI באק\"ג.",
+        "src": [
+          "HS p.131"
+        ]
+      },
+      {
+        "en": "Do not call 1.5 mm in V2 a STEMI by itself.",
+        "he": "לא לאבחן STEMI על 1.5 מ\"מ ב-V2 בלבד.",
+        "src": [
+          "AB p.11"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Watch for new RBBB / Mobitz II (septal ischaemia): pacing may be needed.",
+      "src": [
+        "HS p.78",
+        "HS p.212"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "STEMI_ANTSEP-v1",
+      "he": "בן 58, מעשן, כאב לוחץ 40 דקות. עליית ST קמורה ב-V1–V4, ‏3 מ\"מ ב-V2.",
+      "en": "58-year-old smoker, 40 min of crushing chest pain. Convex STE in V1–V4, 3 mm in V2.",
+      "answer": "Anteroseptal STEMI (LAD): cath lab now.",
+      "src": [
+        "AB p.16",
+        "HS p.132"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "ber",
+      "tell": "Concave STE with a J notch, R preserved, no evolution."
+    },
+    {
+      "id": "brugada",
+      "tell": "Coved STE V1–V2 with TWI, no territorial evolution."
+    },
+    {
+      "id": "lbbb",
+      "tell": "Wide QRS with discordant STE V1–V3 (secondary)."
+    },
+    {
+      "id": "old_mi",
+      "tell": "Q/QS with ST back to baseline (or stable STE = aneurysm)."
+    }
+  ],
+  "interventions": {
+    "note": "After reperfusion: ST resolution, T inversion, Q may appear (signs PCI succeeded).",
+    "src": [
+      "HS p.210"
+    ]
+  },
+  "lecturerWords": {
+    "he": "אנטרוספטלי: עליית ST ב-V1–V4 ואובדן גלי R; העורק האשם LAD.",
+    "src": [
+      "AB p.16"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    },
+    "defaultStage": "acute",
+    "stageLabel": "Evolution",
+    "stageOrder": [
+      "hyperacute",
+      "acute",
+      "hours",
+      "days",
+      "weeks"
+    ],
+    "stageTimes": {
+      "hyperacute": "first minutes",
+      "acute": "tens of minutes",
+      "hours": "several hours",
+      "days": "days",
+      "weeks": "weeks (old MI)"
+    },
+    "stages": {
+      "hyperacute": {
+        "st": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              0.02,
+              0.05
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              0.45,
+              0.65
+            ]
+          }
+        ]
+      },
+      "acute": {
+        "st": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              0.24,
+              0.36
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              0.15,
+              0.3
+            ]
+          }
+        ],
+        "convex": [
+          0.4,
+          0.8
+        ]
+      },
+      "hours": {
+        "st": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              0.18,
+              0.27
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            -0.25,
+            0,
+            1
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.55,
+            0.75
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              -0.3,
+              -0.15
+            ]
+          }
+        ],
+        "convex": [
+          0.1,
+          0.3
+        ]
+      },
+      "days": {
+        "st": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              0,
+              0.03
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            -0.25,
+            0,
+            1
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.5,
+            0.7
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              -0.7,
+              -0.5
+            ]
+          }
+        ]
+      },
+      "weeks": {
+        "necrosis": {
+          "dir": [
+            -0.25,
+            0,
+            1
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.5,
+            0.7
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              -0.15,
+              -0.05
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "acceptance": [
+    "acute: STE V1–V4 (≥ 2 mm in V2–V3, ≥ 1 mm in V1/V4), criteria met; V6 < 1 mm",
+    "hours: Q waves / R loss in V1–V3"
+  ],
+  "flashcards": [
+    {
+      "he": "אוטם קדמי-מחיצתי",
+      "en": "Anteroseptal MI",
+      "src": [
+        "AB p.16"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עליית ST",
+      "en": "ST elevation",
+      "src": [
+        "AB p.11"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אובדן גלי R",
+      "en": "Loss of R waves",
+      "src": [
+        "AB p.16"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עורק יורד קדמי שמאלי",
+      "en": "LAD",
+      "src": [
+        "AB p.12"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל Q פתולוגי",
+      "en": "Pathologic Q wave",
+      "src": [
+        "AB p.15"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "זמן הוא שריר",
+      "en": "Time is myocardium",
+      "src": [
+        "HS p.132"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

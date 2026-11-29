@@ -1,0 +1,338 @@
+{
+  "id": "ivcd",
+  "category": "conduction",
+  "names": {
+    "en": "Nonspecific IVCD",
+    "he": "הפרעת הולכה תוך-חדרית לא ספציפית",
+    "aka": [
+      "IVCD",
+      "Nonspecific intraventricular conduction delay"
+    ]
+  },
+  "examYield": {
+    "level": "Low",
+    "why": "AB p.2 and HS p.66, 69: wide QRS that meets neither RBBB nor LBBB criteria."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Marker of myocardial disease, drugs (Na-channel blockers) or hyperK.",
+    "he": "סמן למחלת שריר, תרופות או היפרקלמיה.",
+    "src": [
+      "HS p.69"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Diffuse slowing of ventricular conduction (muscle disease, Na-channel block, hyperK).",
+      "he": "האטה מפושטת בהולכה החדרית.",
+      "src": [
+        "AB p.2",
+        "HS p.69"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The normal activation sequence is kept but everything is slower.",
+      "he": "סדר ההפעלה נשמר אך הכל איטי.",
+      "src": [
+        "AB p.2"
+      ]
+    },
+    "onPaper": {
+      "en": "QRS ≥ 120 without the RBBB (no rSR′) or LBBB (septal q preserved) pattern.",
+      "he": "QRS ‏≥120 ללא דפוס RBBB או LBBB.",
+      "src": [
+        "HS p.69"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "QRS ≥ 120 that does not meet RBBB or LBBB criteria.",
+      "he": "QRS ‏≥120 שאינו עונה על RBBB או LBBB.",
+      "src": [
+        "HS p.69"
+      ]
+    },
+    {
+      "en": "Causes: LVH, MI, Na-channel blockers (TCA, class IC), hyperkalaemia.",
+      "he": "סיבות: LVH, אוטם, חוסמי תעלות Na, היפרקלמיה.",
+      "src": [
+        "AB p.2",
+        "HS p.69"
+      ]
+    },
+    {
+      "en": "Check K⁺ and drugs in any new wide QRS.",
+      "he": "בכל QRS רחב חדש — אשלגן ותרופות.",
+      "src": [
+        "AB p.25"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "IVCD is a description, not a diagnosis. Na-channel blockade (tricyclic overdose, flecainide) and hyperkalaemia slow phase 0 in every myocyte, widening the whole QRS without a bundle pattern; cardiomyopathy and scar do the same structurally. A rapidly widening QRS with peaked T waves is hyperkalaemia until proven otherwise.",
+    "src": [
+      "AB p.2",
+      "AB p.25",
+      "HS p.69"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Underlying rhythm.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.2"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.2"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.2"
+      ]
+    },
+    "qrs": {
+      "finding": "QRS ≥ 120; V1 rS without R′; septal q in V6 preserved.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.69"
+      ]
+    },
+    "axis": {
+      "finding": "Variable.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Possibly secondary changes.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.44"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterQrs": [
+      "ivcd",
+      "rbbb",
+      "lbbb",
+      "hyperk",
+      "wpw"
+    ],
+    "rule": "Wide without RBBB/LBBB features → IVCD; then ask: hyperK? drugs? cardiomyopathy?"
+  },
+  "thresholds": [
+    {
+      "name": "QRS",
+      "value": "≥ 120 ms",
+      "src": [
+        "AB p.2",
+        "HS p.69"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V6"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Wide but neither pattern",
+      "en": "IVCD.",
+      "src": [
+        "HS p.69"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"IVCD = I Very Can't Decide (neither RBBB nor LBBB).\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Check K⁺, drug list (TCA, Na-channel blockers), echo.",
+        "he": "אשלגן, תרופות, אקו.",
+        "src": [
+          "AB p.2",
+          "HS p.69"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not ignore a new wide QRS: rule out hyperK and toxins.",
+        "he": "לא להתעלם מ-QRS רחב חדש.",
+        "src": [
+          "AB p.25"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not by itself.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "IVCD-v1",
+      "he": "בן 58 עם קרדיומיופתיה מורחבת. QRS ‏134 ללא rSR′, עם q ב-V6.",
+      "en": "58-year-old with dilated cardiomyopathy. QRS 134 ms, no rSR′, q in V6 preserved.",
+      "answer": "Nonspecific IVCD (cardiomyopathy).",
+      "src": [
+        "HS p.69"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "rbbb",
+      "tell": "rSR′ in V1."
+    },
+    {
+      "id": "lbbb",
+      "tell": "No septal q, broad notched R in V6."
+    },
+    {
+      "id": "hyperk",
+      "tell": "Peaked T + P loss + widening QRS."
+    }
+  ],
+  "interventions": {
+    "note": "Hypertonic bicarbonate narrows a Na-channel-blocker QRS [external].",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "IVCD: הרחבת QRS שאינה עונה על קריטריוני RBBB או LBBB — ‏LVH, אוטם, חוסמי Na, היפרקלמיה.",
+    "src": [
+      "HS p.69"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "qrsDur": [
+        125,
+        150
+      ],
+      "qShape": {
+        "ic": 0.12,
+        "is": 0.05,
+        "mc": 0.5,
+        "ms": 0.15,
+        "tc": 0.8,
+        "ts": 0.09
+      },
+      "vectors": {
+        "qi": [
+          -0.24,
+          0.06,
+          0.3
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "QRS ≥ 120",
+    "neither RBBB (no V1 R′) nor LBBB (septal q in V6 preserved)"
+  ],
+  "flashcards": [
+    {
+      "he": "הפרעת הולכה תוך-חדרית לא ספציפית",
+      "en": "Nonspecific IVCD",
+      "src": [
+        "HS p.69"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "QRS רחב",
+      "en": "Wide QRS (≥ 120)",
+      "src": [
+        "AB p.2"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חוסמי תעלות נתרן",
+      "en": "Na-channel blockers",
+      "src": [
+        "AB p.2"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קרדיומיופתיה",
+      "en": "Cardiomyopathy",
+      "src": [
+        "AB p.6"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "היפרקלמיה",
+      "en": "Hyperkalaemia",
+      "src": [
+        "AB p.2"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מחלת שריר הלב",
+      "en": "Myocardial disease",
+      "src": [
+        "HS p.69"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

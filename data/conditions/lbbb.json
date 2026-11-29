@@ -1,6 +1,6 @@
 {
   "id": "lbbb",
-  "category": "cond",
+  "category": "conduction",
   "names": {
     "en": "Left bundle branch block (complete & incomplete) + Sgarbossa",
     "he": "חסם צרור שמאלי",
@@ -182,9 +182,9 @@
       "rbbb",
       "ivcd",
       "lahb",
-      "paced",
+      "vpaced",
       "lvh",
-      "vt",
+      "vt_mono",
       "hyperk",
       "wpw"
     ],
@@ -193,7 +193,7 @@
       "rbbb",
       "ivcd",
       "lahb",
-      "paced",
+      "vpaced",
       "lvh",
       "hyperk",
       "wpw"
@@ -393,7 +393,7 @@
       "tell": "RBBB: rSR′ ('M') in V1–V3 and a wide slurred S in I/V6; the septal q is preserved."
     },
     {
-      "id": "paced",
+      "id": "vpaced",
       "tell": "A ventricular paced rhythm is LBBB-like but every QRS follows a pacing spike."
     },
     {

@@ -1,0 +1,447 @@
+{
+  "id": "flutter",
+  "category": "tachy",
+  "names": {
+    "en": "Atrial flutter (2:1 & variable)",
+    "he": "רפרוף עליות",
+    "aka": [
+      "Flutter",
+      "AFL",
+      "רפרוף עליות"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "TA p.3, 8–10 (sawtooth 300/150, AF vs flutter table, CTI ablation) and HS p.84, 88–89 (ratios 2:1/3:1/4:1)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Stroke risk like AF; 1:1 conduction (rare) can be dangerous.",
+    "he": "סיכון לשבץ כמו AF.",
+    "src": [
+      "HS p.89"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "A macro re-entry circuit around the tricuspid valve in the right atrium at ~300/min.",
+      "he": "מעגל מאקרו-חזרה סביב המסתם התלת-צני בעלייה הימנית בקצב כ-300.",
+      "src": [
+        "TA p.8",
+        "HS p.88"
+      ]
+    },
+    "vectorEffect": {
+      "en": "A continuously rotating atrial vector → F waves with no isoelectric baseline; the AV node passes every 2nd (or 3rd, 4th) wave.",
+      "he": "וקטור עלייתי מסתובב ברציפות ← גלי F ללא קו בסיס; הצומת מעביר כל גל שני.",
+      "src": [
+        "TA p.9"
+      ]
+    },
+    "onPaper": {
+      "en": "Sawtooth F waves in II, III, aVF and V1 at 300; regular QRS at 150 (2:1), 100 (3:1), 75 (4:1) or irregular (variable).",
+      "he": "גלי F בצורת מסור ב-II, ‏III, ‏aVF ו-V1 ב-300; ‏QRS סדיר ב-150 (2:1) או לא סדיר (משתנה).",
+      "src": [
+        "TA p.9",
+        "HS p.84"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Sawtooth F waves at ~300 in II, III, aVF and V1; ventricles at 150 (2:1), 100 (3:1), 75 (4:1).",
+      "he": "גלי מסור ב-300; חדרים ב-150, ‏100 או 75.",
+      "src": [
+        "TA p.9",
+        "HS p.84",
+        "HS p.88"
+      ]
+    },
+    {
+      "en": "A narrow regular tachycardia at exactly ~150 = flutter 2:1 until proven otherwise; variable block → irregular.",
+      "he": "צרה וסדירה בדיוק כ-150 = רפרוף 2:1 עד שיוכח אחרת.",
+      "src": [
+        "TA p.10",
+        "HS p.84"
+      ]
+    },
+    {
+      "en": "Treat like AF (rate control, anticoagulation); CTI ablation has a high success rate.",
+      "he": "טיפול כמו AF; אבלציה של ה-CTI בהצלחה גבוהה.",
+      "src": [
+        "TA p.10",
+        "HS p.89"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Flutter is organised: one circuit, one loop per F wave, so the F–F interval is constant (one big box = 300/min) and the QRS falls at a fixed F-to-R interval. The AV node usually cannot pass 300/min, giving physiologic 2:1 block; every R–R is an exact multiple of the F–F interval even when the block varies, which separates variable-block flutter from AF. Half the F waves hide in the QRS and T, so in 2:1 look in V1 and the inferior leads for the second F. Adenosine or vagal manoeuvres increase the block and unmask the sawtooth but do not stop it. The circuit uses the cavo-tricuspid isthmus, hence CTI ablation.",
+    "src": [
+      "TA p.8",
+      "TA p.9",
+      "TA p.10",
+      "HS p.84",
+      "HS p.88",
+      "HS p.89"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Atrial ~300; ventricular 150 (2:1), 100 (3:1), 75 (4:1).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.9",
+        "HS p.84"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular with a fixed ratio; regularly irregular with variable block (R–R = multiples of F–F).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.10",
+        "HS p.84"
+      ]
+    },
+    "pPr": {
+      "finding": "No P; sawtooth F waves, negative in II/III/aVF, positive in V1.",
+      "leads": [
+        "II",
+        "III",
+        "aVF",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.9",
+        "TA p.10"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow (usually).",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.89"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "T waves deformed (\"swallowed\") by F waves.",
+      "leads": [
+        "II",
+        "III",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.9"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sinus_tach",
+      "avnrt",
+      "avrt_ortho",
+      "atrial_tach",
+      "flutter",
+      "af"
+    ],
+    "afterRhythm": [
+      "flutter",
+      "af",
+      "mat",
+      "avnrt",
+      "atrial_tach"
+    ],
+    "afterPPr": [
+      "flutter"
+    ],
+    "rule": "Sawtooth at 300 with a fixed (or multiple) ratio → flutter. Chaotic fine f waves and random R–R → AF. Distinct P with isoelectric baseline → AT."
+  },
+  "thresholds": [
+    {
+      "name": "Atrial rate",
+      "value": "~300 (one big box between F waves)",
+      "src": [
+        "TA p.8",
+        "HS p.89"
+      ]
+    },
+    {
+      "name": "2:1 / 3:1 / 4:1",
+      "value": "150 / 100 / 75",
+      "src": [
+        "HS p.84",
+        "HS p.88"
+      ]
+    },
+    {
+      "name": "Leads",
+      "value": "II, III, aVF and V1",
+      "src": [
+        "TA p.9",
+        "TA p.10"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "III",
+      "aVF",
+      "V1"
+    ],
+    "affected": [
+      "II",
+      "III",
+      "aVF",
+      "V1"
+    ],
+    "reciprocal": [],
+    "artery": "n/a (right-atrial circuit, CTI)",
+    "artery_src": [
+      "TA p.8"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Exactly 150, narrow, regular",
+      "en": "Look for flutter waves.",
+      "src": [
+        "HS p.84"
+      ]
+    },
+    {
+      "name": "Sawtooth with no flat baseline",
+      "en": "Flutter.",
+      "src": [
+        "TA p.9"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"300 / 150 / 100 / 75\" — same ladder as the rate ruler.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Rate control (β-blocker, CCB, digoxin) and anticoagulation as for AF.",
+        "he": "בקרת קצב ונוגדי קרישה כמו ב-AF.",
+        "src": [
+          "TA p.10",
+          "HS p.89"
+        ]
+      },
+      {
+        "en": "Rhythm control: DCC (very effective) or CTI ablation.",
+        "he": "בקרת מקצב: היפוך או אבלציה של ה-CTI.",
+        "src": [
+          "TA p.10"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not cardiovert electively without anticoagulation / TEE (same clot risk as AF).",
+        "he": "לא לבצע היפוך ללא נוגדי קרישה / TEE.",
+        "src": [
+          "HS p.89"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "FLUTTER-v1",
+      "he": "בן 66, קוצר נשימה. טכיקרדיה צרה וסדירה 150; ב-II ‏III ‏aVF גלים בצורת מסור.",
+      "en": "66-year-old, dyspnoea. Narrow regular tachycardia at 150; sawtooth waves in II, III, aVF.",
+      "answer": "Atrial flutter with 2:1 block. Rate control, anticoagulation, then DCC or CTI ablation.",
+      "src": [
+        "TA p.9",
+        "TA p.10",
+        "HS p.89"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "af",
+      "tell": "AF: chaotic fine f waves and random R–R."
+    },
+    {
+      "id": "sinus_tach",
+      "tell": "Sinus tach at 150 has a flat TP baseline and a single upright P."
+    },
+    {
+      "id": "atrial_tach",
+      "tell": "AT: discrete P with an isoelectric baseline."
+    }
+  ],
+  "interventions": {
+    "adenosine_vagal": "Increases AV block → sawtooth F waves unmasked; flutter continues.",
+    "src": [
+      "HS p.90",
+      "TA p.7"
+    ]
+  },
+  "lecturerWords": {
+    "he": "רפרוף: מסור ב-300, חדרים ב-150 — גלי F ב-II, ‏III, ‏aVF ו-V1; אבלציה של ה-CTI.",
+    "src": [
+      "TA p.9"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "defaultStage": "2:1",
+    "stageLabel": "AV conduction",
+    "stageOrder": [
+      "2:1",
+      "4:1",
+      "variable"
+    ],
+    "stageTimes": {
+      "2:1": "≈150 regular",
+      "4:1": "≈75",
+      "variable": "irregular"
+    },
+    "stages": {
+      "2:1": {
+        "rhythm": {
+          "atrial": {
+            "type": "flutter",
+            "rate": 150,
+            "atrialRate": [
+              285,
+              315
+            ],
+            "ratio": "2:1",
+            "fAmp": [
+              0.09,
+              0.13
+            ]
+          }
+        }
+      },
+      "4:1": {
+        "rhythm": {
+          "atrial": {
+            "type": "flutter",
+            "rate": 75,
+            "atrialRate": [
+              285,
+              315
+            ],
+            "ratio": "4:1"
+          }
+        }
+      },
+      "variable": {
+        "rhythm": {
+          "atrial": {
+            "type": "flutter",
+            "rate": 100,
+            "atrialRate": [
+              285,
+              315
+            ],
+            "ratio": "variable"
+          }
+        }
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": "AV",
+      "chaoticA": true
+    }
+  },
+  "acceptance": [
+    "atrial (F) rate 280–320, sawtooth F waves in II (≥ 0.1 mV p–p, negative) and V1 (positive)",
+    "2:1 → regular ≈150; 4:1 → ≈75; variable → irregular with R–R at multiples of the F–F interval",
+    "narrow QRS"
+  ],
+  "flashcards": [
+    {
+      "he": "רפרוף עליות",
+      "en": "Atrial flutter",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גלי מסור",
+      "en": "Sawtooth (F) waves",
+      "src": [
+        "TA p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חסם 2:1 פיזיולוגי",
+      "en": "Physiologic 2:1 block",
+      "src": [
+        "TA p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מאקרו-חזרה",
+      "en": "Macro re-entry",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "המסתם התלת-צני",
+      "en": "Tricuspid valve (CTI circuit)",
+      "src": [
+        "TA p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חסם משתנה",
+      "en": "Variable block",
+      "src": [
+        "TA p.10"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "id": "wpw",
+  "category": "tachy",
+  "names": {
+    "en": "WPW pattern in sinus",
+    "he": "WPW בקצב סינוס",
+    "aka": [
+      "WPW",
+      "pre-excitation",
+      "Wolff–Parkinson–White"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "TA p.7 (the triad) and HS p.47, 86 (Kent bundle, delta reason); WPW is the substrate for three exam arrhythmias."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Asymptomatic pattern is often benign, but the pathway can conduct AF 1:1 → VF.",
+    "he": "דפוס אסימפטומטי לרוב שפיר, אך המסלול יכול להוליך AF 1:1 ← VF.",
+    "src": [
+      "HS p.47",
+      "TA p.8"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "An accessory pathway (bundle of Kent) bypasses the AV-node delay.",
+      "he": "מסלול עוקף (צרור קנט) עוקף את העיכוב בצומת.",
+      "src": [
+        "TA p.7",
+        "HS p.47"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Part of the ventricle is activated early from the pathway insertion, cell to cell (slow) → delta; the rest via His–Purkinje → fusion.",
+      "he": "חלק מהחדר מופעל מוקדם ממקום החדרת המסלול, מתא לתא ← דלתא; השאר במערכת ההולכה ← היתוך.",
+      "src": [
+        "TA p.7",
+        "HS p.86"
+      ]
+    },
+    "onPaper": {
+      "en": "Short PR < 120 ms, slurred upstroke (delta), wide QRS.",
+      "he": "PR קצר מ-120, עלייה מרוחה (דלתא), QRS רחב.",
+      "src": [
+        "TA p.7"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Triad: PR < 120 ms + delta wave + wide QRS (fusion).",
+      "he": "שלישייה: PR קצר מ-120 + דלתא + QRS רחב (היתוך).",
+      "src": [
+        "TA p.7"
+      ]
+    },
+    {
+      "en": "WPW pattern (ECG only) vs WPW syndrome (with arrhythmia).",
+      "he": "דפוס WPW (אק\"ג בלבד) מול תסמונת WPW (עם הפרעת קצב).",
+      "src": [
+        "HS p.86"
+      ]
+    },
+    {
+      "en": "Substrate for orthodromic AVRT, antidromic AVRT and pre-excited AF.",
+      "he": "מצע ל-AVRT אורתודרומי, אנטידרומי ו-AF עם טרום-עירור.",
+      "src": [
+        "HS p.87"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The QRS in WPW is a fusion beat. Through the pathway, the impulse arrives early but enters ordinary myocardium, so it spreads slowly (delta). Meanwhile the impulse delayed in the AV node arrives via His–Purkinje and activates the rest quickly. The more the pathway contributes (left-sided pathway, slow AV node), the bigger the delta. Secondary ST-T changes and pseudo-infarct Q waves can occur [external]. A pathway with a short refractory period is what makes AF lethal.",
+    "src": [
+      "TA p.7",
+      "HS p.86",
+      "HS p.87"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Sinus rate.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.7"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.7"
+      ]
+    },
+    "pPr": {
+      "finding": "PR < 120 ms (no AV-node delay).",
+      "leads": [
+        "II",
+        "I"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.7",
+        "HS p.42"
+      ]
+    },
+    "qrs": {
+      "finding": "Delta wave + QRS widened (≥ 110–120).",
+      "leads": [
+        "I",
+        "V4",
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.7"
+      ]
+    },
+    "axis": {
+      "finding": "May be deviated (some WPW cause LAD or RAD).",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary ST-T changes possible.",
+      "leads": [
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [],
+      "external": [
+        "secondary ST-T, pseudo-Q [external]"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "normal",
+      "wpw",
+      "lbbb",
+      "rbbb",
+      "ivcd"
+    ],
+    "afterPPr": [
+      "wpw"
+    ],
+    "afterQrs": [
+      "wpw"
+    ],
+    "rule": "Short PR + slurred QRS upstroke → WPW. Short PR without delta → low atrial rhythm / enhanced AV conduction. Wide QRS with normal PR → BBB/IVCD."
+  },
+  "thresholds": [
+    {
+      "name": "PR",
+      "value": "< 120 ms (< 3 small boxes)",
+      "src": [
+        "TA p.7",
+        "HS p.42"
+      ]
+    },
+    {
+      "name": "QRS",
+      "value": "widened by the delta (> 110–120)",
+      "src": [
+        "TA p.7"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "I",
+      "II",
+      "V4–V6 (delta)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a (accessory pathway)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Short PR + slurred upstroke",
+      "en": "Delta wave.",
+      "src": [
+        "TA p.7"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"WPW: Wave (delta), PR short, Wide.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Symptomatic → EP study and ablation.",
+        "he": "תסמיני ← מחקר אלקטרופיזיולוגי ואבלציה.",
+        "src": [
+          "TA p.8"
+        ]
+      },
+      {
+        "en": "Teach the patient: AV-node blockers are dangerous if AF occurs.",
+        "he": "להסביר: חוסמי צומת מסוכנים אם יופיע AF.",
+        "src": [
+          "HS p.88"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Never AV-node blockers in pre-excited AF.",
+        "he": "אסור חוסמי צומת ב-AF עם טרום-עירור.",
+        "src": [
+          "TA p.8",
+          "HS p.88"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "WPW-v1",
+      "he": "בן 17, אק\"ג טרום-ספורט. PR ‏100, ‏QRS ‏130 עם עלייה מרוחה.",
+      "en": "17-year-old, pre-sports ECG. PR 100 ms, QRS 130 ms with a slurred upstroke.",
+      "answer": "WPW pattern (asymptomatic). Refer to EP; explain the warning symptoms.",
+      "src": [
+        "TA p.7",
+        "HS p.86"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "lbbb",
+      "tell": "LBBB is wide too but the PR is normal and there is no early slur."
+    },
+    {
+      "id": "old_mi",
+      "tell": "Negative delta waves can mimic Q waves (pseudo-infarct)."
+    },
+    {
+      "id": "ivcd",
+      "tell": "IVCD: wide QRS, normal PR."
+    }
+  ],
+  "interventions": {
+    "note": "Adenosine increases pre-excitation (all conduction goes via the pathway).",
+    "src": [
+      "HS p.88"
+    ]
+  },
+  "lecturerWords": {
+    "he": "WPW: ‏PR קצר מ-120, גל דלתא — עלייה מרוחה בתחילת ה-QRS — ו-QRS רחב בגלל היתוך.",
+    "src": [
+      "TA p.7"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "pr": [
+        100,
+        130
+      ],
+      "delta": [
+        0.9,
+        1.2
+      ],
+      "qrsDur": [
+        95,
+        112
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "measured PR < 120 ms",
+    "delta wave (slurred upstroke) widens the QRS ≥ 110 ms",
+    "sinus P before every QRS"
+  ],
+  "flashcards": [
+    {
+      "he": "גל דלתא",
+      "en": "Delta wave",
+      "src": [
+        "TA p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טרום-עירור",
+      "en": "Pre-excitation",
+      "src": [
+        "HS p.47"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "צרור קנט",
+      "en": "Bundle of Kent",
+      "src": [
+        "HS p.47"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "PR קצר",
+      "en": "Short PR (< 120 ms)",
+      "src": [
+        "TA p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "פעימת היתוך",
+      "en": "Fusion beat",
+      "src": [
+        "TA p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דפוס מול תסמונת",
+      "en": "WPW pattern vs syndrome",
+      "src": [
+        "HS p.86"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

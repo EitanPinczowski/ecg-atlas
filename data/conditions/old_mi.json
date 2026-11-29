@@ -1,0 +1,510 @@
+{
+  "id": "old_mi",
+  "category": "ischemia",
+  "names": {
+    "en": "Old MI / LV aneurysm",
+    "he": "אוטם ישן / מפרצת חדר שמאל",
+    "aka": [
+      "Old MI",
+      "Prior infarct",
+      "LV aneurysm",
+      "אוטם ישן"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "AB p.14–15 (Q persists = electrical scar; persistent STE = aneurysm; physiologic vs pathologic Q) and HS p.42, 58, 208."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "A scar, not an emergency, unless it is new compared with the last ECG or the STE is mistaken for acute MI.",
+    "he": "צלקת ולא מצב חירום, אלא אם חדש לעומת אק\"ג קודם.",
+    "src": [
+      "AB p.14"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Transmural necrosis heals into scar that cannot depolarise.",
+      "he": "נמק טרנסמורלי מחלים לצלקת שלא עוברת דה-פולריזציה.",
+      "src": [
+        "AB p.14",
+        "HS p.58"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The scar is an electrical window: the electrode sees the opposite wall moving away → initial negative deflection; the wall's own R vector is lost.",
+      "he": "הצלקת היא \"חלון חשמלי\": האלקטרודה רואה את הדופן הנגדית מתרחקת ← סטייה שלילית ראשונית; וקטור ה-R של הדופן אבד.",
+      "src": [
+        "AB p.14",
+        "HS p.58"
+      ]
+    },
+    "onPaper": {
+      "en": "Pathologic Q (> 40 ms, > 1 mm or > 25% of R) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.",
+      "he": "Q פתולוגי בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.",
+      "src": [
+        "AB p.15"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Pathologic Q: > 40 ms (1 small box) or > 1 mm deep / > 25% of R, in leads where q is not expected.",
+      "he": "Q פתולוגי: מעל 40 מ\"ש או מעל 1 מ\"מ / מעל 25% מ-R, בחיבורים שבהם לא צפוי q.",
+      "src": [
+        "AB p.15",
+        "HS p.42",
+        "HS p.58"
+      ]
+    },
+    {
+      "en": "Physiologic septal q in I, aVL, V5–V6 is < 40 ms and < 25% of R.",
+      "he": "q ספטלי פיזיולוגי ב-I, aVL, V5–V6: מתחת ל-40 מ\"ש ומתחת ל-25% מ-R.",
+      "src": [
+        "AB p.15"
+      ]
+    },
+    {
+      "en": "STE persisting weeks after an MI = LV aneurysm.",
+      "he": "עליית ST שנשארת שבועות אחרי אוטם = מפרצת חדר שמאל.",
+      "src": [
+        "AB p.15",
+        "HS p.208"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "A Q wave is the R of the opposite wall seen backwards through a hole. That is why Q waves localise the old infarct by territory: inferior (II, III, aVF), anterior (V1–V4: QS and poor R progression), lateral (I, aVL, V5–V6). The T may stay inverted or normalise; the Q persists. If the ST never comes back down, the scar has thinned and bulges (dyskinetic aneurysm). A small inferior Q only in III can be normal; LAHB also gives small q in I/aVL and rS in the inferior leads, so check its width.",
+    "src": [
+      "AB p.8",
+      "AB p.14",
+      "AB p.15",
+      "HS p.42",
+      "HS p.43",
+      "HS p.58"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "Pathologic Q ≥ 40 ms in ≥ 2 contiguous leads of one territory (e.g. II, III, aVF); R loss.",
+      "leads": [
+        "II",
+        "III",
+        "aVF",
+        "V1",
+        "V2",
+        "V3"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.15",
+        "HS p.58"
+      ]
+    },
+    "axis": {
+      "finding": "Inferior MI can shift the axis left.",
+      "leads": [
+        "I",
+        "aVF",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "ST at baseline (persistent STE ≥ 1 mm in aneurysm); T inverted or normal.",
+      "leads": [
+        "V2",
+        "V3",
+        "III"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.14",
+        "AB p.15"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterQrs": [
+      "old_mi",
+      "lahb",
+      "wpw",
+      "lbbb"
+    ],
+    "afterStT": [
+      "old_mi",
+      "stemi_antsep",
+      "ber"
+    ],
+    "rule": "Wide/deep Q in a territory with flat ST → old MI. Persistent STE weeks later → aneurysm. Small narrow q in I/aVL with rS inferior + LAD → LAHB (not inferior MI)."
+  },
+  "thresholds": [
+    {
+      "name": "Pathologic Q",
+      "value": "> 40 ms or > 1 mm deep, or > 25% of R (Q/R < 15% V4–V6 as written HS p.58)",
+      "src": [
+        "AB p.15",
+        "HS p.58"
+      ]
+    },
+    {
+      "name": "Aneurysm",
+      "value": "STE persisting weeks after MI",
+      "src": [
+        "AB p.15"
+      ]
+    },
+    {
+      "name": "Aneurysm T/QRS ratio rule [external]",
+      "value": "T/QRS < 0.36 favours aneurysm over acute STEMI",
+      "src": [],
+      "external": true
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "III",
+      "aVF",
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "affected": [
+      "II",
+      "III",
+      "aVF"
+    ],
+    "reciprocal": [],
+    "artery": "Territory of the old infarct",
+    "artery_src": [
+      "AB p.13"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Q + flat ST",
+      "en": "Old (completed) MI.",
+      "src": [
+        "AB p.14"
+      ]
+    },
+    {
+      "name": "Q + STE that never resolves",
+      "en": "LV aneurysm.",
+      "src": [
+        "AB p.15"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Q is forever, ST is temporary, T is moody.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Compare with old ECGs: new Q = recent MI.",
+        "he": "להשוות לאק\"ג קודם: ‏Q חדש = אוטם חדש.",
+        "src": [
+          "AB p.14",
+          "HS p.130"
+        ]
+      },
+      {
+        "en": "Secondary prevention; echo for EF and aneurysm.",
+        "he": "מניעה שניונית; אקו ל-EF ולמפרצת.",
+        "src": [
+          "HS p.212"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not activate the cath lab for stable aneurysmal STE with old Q waves if unchanged.",
+        "he": "לא להפעיל צנתור על עליית ST יציבה של מפרצת.",
+        "src": [
+          "AB p.15",
+          "HS p.208"
+        ]
+      },
+      {
+        "en": "Do not call a narrow < 40 ms septal q pathologic.",
+        "he": "לא לקרוא ל-q ספטלי צר פתולוגי.",
+        "src": [
+          "AB p.15"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "OLD_MI-v1",
+      "he": "בן 70, אוטם תחתון לפני 5 שנים, בדיקה שגרתית. Q רחבים ב-II, III, aVF, ‏ST איזואלקטרי.",
+      "en": "70-year-old, inferior MI 5 years ago, routine visit. Wide Q waves in II, III, aVF, ST isoelectric.",
+      "answer": "Old inferior MI (scar). No acute changes.",
+      "src": [
+        "AB p.14",
+        "AB p.15"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "lahb",
+      "tell": "Narrow q in I/aVL, rS (not QS) inferior, axis < −45."
+    },
+    {
+      "id": "stemi_antsep",
+      "tell": "Acute: STE with evolution and symptoms."
+    },
+    {
+      "id": "wpw",
+      "tell": "Negative delta wave can mimic Q; short PR."
+    }
+  ],
+  "interventions": {
+    "note": "Serial ECGs are unchanged (that is the point).",
+    "src": [
+      "AB p.14"
+    ]
+  },
+  "lecturerWords": {
+    "he": "ימים–שבועות: ST חוזר לבסיס + היפוך T + Q; ‏T עשוי להתנרמל; ‏Q נשאר = צלקת חשמלית, אוטם ישן.",
+    "src": [
+      "AB p.14"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "defaultStage": "inferior",
+    "stageLabel": "Territory",
+    "stageOrder": [
+      "inferior",
+      "anterior",
+      "aneurysm"
+    ],
+    "stageTimes": {
+      "inferior": "Q in II, III, aVF",
+      "anterior": "QS V1–V3",
+      "aneurysm": "Q + persistent STE"
+    },
+    "stages": {
+      "inferior": {
+        "necrosis": {
+          "dir": [
+            -0.2,
+            1,
+            0
+          ],
+          "q": [
+            0.45,
+            0.6
+          ],
+          "rLoss": [
+            0.8,
+            0.95
+          ],
+          "w": 0.22,
+          "c": 0.35
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.3,
+              1,
+              0
+            ],
+            "mag": [
+              -0.12,
+              -0.04
+            ]
+          }
+        ]
+      },
+      "anterior": {
+        "necrosis": {
+          "dir": [
+            -0.25,
+            0,
+            1
+          ],
+          "q": [
+            0.45,
+            0.6
+          ],
+          "rLoss": [
+            0.6,
+            0.8
+          ],
+          "w": 0.22,
+          "c": 0.35
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              -0.12,
+              -0.04
+            ]
+          }
+        ]
+      },
+      "aneurysm": {
+        "necrosis": {
+          "dir": [
+            -0.25,
+            0,
+            1
+          ],
+          "q": [
+            0.45,
+            0.6
+          ],
+          "rLoss": [
+            0.6,
+            0.8
+          ],
+          "w": 0.22,
+          "c": 0.35
+        },
+        "st": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              0.12,
+              0.18
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              -0.15,
+              -0.05
+            ]
+          }
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "inferior: pathologic Q (≥ 40 ms, ≤ −0.1 mV) in ≥ 2 of II, III, aVF; ST < 0.5 mm",
+    "anterior: Q/QS in V1–V3",
+    "aneurysm: Q + persistent STE ≥ 1 mm in V2–V3"
+  ],
+  "flashcards": [
+    {
+      "he": "אוטם ישן",
+      "en": "Old myocardial infarction",
+      "src": [
+        "AB p.14"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "צלקת חשמלית",
+      "en": "Electrical scar",
+      "src": [
+        "AB p.14"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מפרצת חדר שמאל",
+      "en": "LV aneurysm",
+      "src": [
+        "AB p.15"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל Q פתולוגי",
+      "en": "Pathologic Q wave",
+      "src": [
+        "AB p.15"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חלון חשמלי",
+      "en": "Electrical window",
+      "src": [
+        "AB p.14"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "q ספטלי פיזיולוגי",
+      "en": "Physiologic septal q",
+      "src": [
+        "AB p.15"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

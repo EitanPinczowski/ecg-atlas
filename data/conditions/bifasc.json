@@ -1,0 +1,378 @@
+{
+  "id": "bifasc",
+  "category": "conduction",
+  "names": {
+    "en": "Bifascicular block (RBBB+LAHB / RBBB+LPHB)",
+    "he": "חסם דו-פסיקולרי",
+    "aka": [
+      "Bifascicular block",
+      "RBBB + LAHB",
+      "RBBB + LPHB"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "AB p.9 and HS p.70, 211–212 (new RBBB + LAHB during ischaemia = red flag in the CBL case)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Distal conduction disease; risk of progression to CAVB (higher if syncope or new during ischaemia).",
+    "he": "מחלת הולכה דיסטלית; סיכון להתקדמות לחסם מלא.",
+    "src": [
+      "AB p.9",
+      "HS p.212"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "The right bundle plus one fascicle of the left bundle are blocked: only one fascicle still conducts.",
+      "he": "הצרור הימני וסיב אחד של השמאלי חסומים: רק סיב אחד מוליך.",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "vectorEffect": {
+      "en": "RBBB terminal vector + the axis shift of the hemiblock.",
+      "he": "וקטור מסיים של RBBB + שינוי הציר של ההמיבלוק.",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "onPaper": {
+      "en": "RBBB pattern (rSR′ V1, QRS ≥ 120) with LAD (+LAHB) or RAD (+LPHB).",
+      "he": "דפוס RBBB עם LAD או RAD.",
+      "src": [
+        "AB p.9",
+        "HS p.70"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "RBBB + LAD = RBBB + LAHB (most common); RBBB + RAD = RBBB + LPHB (exclude RVH).",
+      "he": "RBBB + LAD = ‏RBBB + LAHB; ‏RBBB + RAD = ‏RBBB + LPHB.",
+      "src": [
+        "AB p.9",
+        "HS p.70"
+      ]
+    },
+    {
+      "en": "New during ischaemia = red flag (proximal LAD supplies the septum and RBB).",
+      "he": "חדש באיסכמיה = דגל אדום.",
+      "src": [
+        "HS p.212"
+      ]
+    },
+    {
+      "en": "Add a long PR → trifascicular.",
+      "he": "עם PR ארוך ← טריפסיקולרי.",
+      "src": [
+        "AB p.9"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "With the right bundle and one left fascicle gone, every beat depends on the single remaining fascicle. If it fails intermittently the result is Mobitz II or complete heart block, which is why bifascicular block with syncope is evaluated for pacing. The LAD septal branches supply both the right bundle and the anterior fascicle, so a new RBBB + LAHB during chest pain suggests proximal LAD ischaemia.",
+    "src": [
+      "AB p.9",
+      "HS p.70",
+      "HS p.212"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Underlying rhythm.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "pPr": {
+      "finding": "PR normal (long PR → trifascicular).",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "qrs": {
+      "finding": "RBBB: QRS ≥ 120, rSR′ V1, wide S I/V6.",
+      "leads": [
+        "V1",
+        "V6",
+        "I"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "axis": {
+      "finding": "LAD (≤ −45) with LAHB or RAD (> +90) with LPHB.",
+      "leads": [
+        "I",
+        "aVF",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.9",
+        "HS p.70"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary to RBBB.",
+      "leads": [
+        "V1",
+        "V2"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.3"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterPPr": [
+      "bifasc"
+    ],
+    "afterQrs": [
+      "rbbb",
+      "bifasc",
+      "trifasc"
+    ],
+    "afterAxis": [
+      "bifasc",
+      "trifasc"
+    ],
+    "rule": "RBBB + axis deviation → bifascicular; RBBB + LAD + PR > 200 → trifascicular."
+  },
+  "thresholds": [
+    {
+      "name": "QRS",
+      "value": "≥ 120 (RBBB)",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    {
+      "name": "LAHB axis",
+      "value": "−45° to −90°",
+      "src": [
+        "HS p.69"
+      ]
+    },
+    {
+      "name": "LPHB axis",
+      "value": "+90° to 180°",
+      "src": [
+        "HS p.70"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "I",
+      "II",
+      "aVF"
+    ],
+    "affected": [
+      "V1",
+      "V2"
+    ],
+    "reciprocal": [],
+    "artery": "If new with ischaemia: proximal LAD",
+    "artery_src": [
+      "HS p.212"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "rSR′ V1 + LAD",
+      "en": "RBBB + LAHB.",
+      "src": [
+        "AB p.9"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Bi = Both RBB and a Branch (fascicle).\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Syncope → monitor/evaluate for pacing.",
+        "he": "התעלפות ← ניטור והערכה לקוצב.",
+        "src": [
+          "AB p.9"
+        ]
+      },
+      {
+        "en": "New with chest pain → treat as ACS (urgent cath).",
+        "he": "חדש עם כאב חזה ← כמו ACS.",
+        "src": [
+          "HS p.212"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not dismiss a NEW bifascicular block in chest pain.",
+        "he": "לא להתעלם מחסם ביפסיקולרי חדש בכאב חזה.",
+        "src": [
+          "HS p.212"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "If symptomatic (syncope) or intermittent higher-degree block.",
+      "src": [
+        "AB p.9"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "BIFASC-v1",
+      "he": "בת 77, כאב חזה לסירוגין. RBBB חדש עם ציר 70- ‏(LAHB), עליית ST ב-aVR ושקיעות מפושטות.",
+      "en": "77-year-old, intermittent chest pain. New RBBB with axis −70° (LAHB), STE in aVR and diffuse STD.",
+      "answer": "New bifascicular block + aVR STE pattern → global ischaemia / LMCA or 3-vessel disease → urgent cath.",
+      "src": [
+        "HS p.211",
+        "HS p.212"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "rbbb",
+      "tell": "Isolated RBBB: normal axis."
+    },
+    {
+      "id": "trifasc",
+      "tell": "+ PR > 200."
+    },
+    {
+      "id": "lbbb",
+      "tell": "LBBB: QS in V1, no R′."
+    }
+  ],
+  "interventions": {
+    "note": "No drug fixes it; pacing protects against progression.",
+    "src": [
+      "AB p.9"
+    ]
+  },
+  "lecturerWords": {
+    "he": "ביפסיקולרי: RBBB מלא + חסם בסיב אחד (לרוב LAHB) — ‏rSR′ עם סטיית ציר.",
+    "src": [
+      "AB p.9"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "defaultStage": "rbbb_lahb",
+    "stageLabel": "Combination",
+    "stageOrder": [
+      "rbbb_lahb",
+      "rbbb_lphb"
+    ],
+    "stages": {
+      "rbbb_lahb": {
+        "include": [
+          "rbbb",
+          "lahb"
+        ]
+      },
+      "rbbb_lphb": {
+        "include": [
+          "rbbb",
+          "lphb"
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "RBBB pattern: QRS ≥ 120, V1 terminal R′",
+    "RBBB + LAHB: axis ≤ −45; RBBB + LPHB: axis > +90"
+  ],
+  "flashcards": [
+    {
+      "he": "חסם דו-סיבי",
+      "en": "Bifascicular block",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "RBBB עם LAHB",
+      "en": "RBBB + LAHB",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "RBBB עם LPHB",
+      "en": "RBBB + LPHB",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דגל אדום",
+      "en": "Red flag (new in ischaemia)",
+      "src": [
+        "HS p.212"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מחלת הולכה דיסטלית",
+      "en": "Distal conduction disease",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "התקדמות לחסם מלא",
+      "en": "Progression to complete block",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

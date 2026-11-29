@@ -1,0 +1,365 @@
+{
+  "id": "pvc",
+  "category": "tachy",
+  "names": {
+    "en": "Premature ventricular contraction",
+    "he": "פעימה חדרית מוקדמת (PVC)",
+    "aka": [
+      "PVC",
+      "VPB",
+      "פעימה חדרית מוקדמת"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "TA p.5 (PAC vs PVC table) and HS p.83, 90 (complete compensatory pause, R-on-T link to long QT p.43)."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Usually benign; dangerous when frequent with structural disease, or R-on-T with long QT (TdP).",
+    "he": "לרוב שפיר; מסוכן כשתכוף עם מחלה מבנית או R על T עם QT ארוך.",
+    "src": [
+      "TA p.5",
+      "HS p.43"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "A ventricular focus fires early; the impulse spreads cell to cell, outside His–Purkinje.",
+      "he": "מוקד חדרי יורה מוקדם; הדחף מתפשט מתא לתא מחוץ למערכת ההולכה.",
+      "src": [
+        "TA p.5"
+      ]
+    },
+    "vectorEffect": {
+      "en": "A slow, abnormal QRS vector; repolarisation follows in the opposite direction (discordant T); the SA node is not reset.",
+      "he": "וקטור QRS איטי וחריג; הרה-פולריזציה בכיוון ההפוך (T מנוגד); הקוצב לא מתאפס.",
+      "src": [
+        "TA p.5",
+        "HS p.83"
+      ]
+    },
+    "onPaper": {
+      "en": "Early wide bizarre QRS > 120 with no P before it, opposite T, pause = exactly 2 R–R.",
+      "he": "QRS מוקדם, רחב ומשונה מעל 120 ללא P לפניו, T הפוך, הפוגה = בדיוק 2 מחזורים.",
+      "src": [
+        "TA p.5",
+        "HS p.83"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Wide bizarre QRS > 120 ms, no preceding P, discordant T.",
+      "he": "QRS רחב ומשונה מעל 120, ללא P לפניו, T הפוך.",
+      "src": [
+        "TA p.5"
+      ]
+    },
+    {
+      "en": "Fully compensatory pause: the interval around the PVC = exactly 2 normal R–R.",
+      "he": "הפוגה מפצה מלאה: המרווח סביב ה-PVC = בדיוק 2 מחזורים.",
+      "src": [
+        "TA p.5",
+        "HS p.83"
+      ]
+    },
+    {
+      "en": "The sinus P keeps marching (hidden in or after the PVC).",
+      "he": "ה-P הסינוסי ממשיך (חבוי בתוך ה-PVC או אחריו).",
+      "src": [
+        "TA p.5"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Because the PVC usually cannot travel retrograde through the AV node (or meets it refractory), the sinus node fires on schedule. Its next P falls during or just after the PVC, finds the ventricles refractory and does not conduct; the following P conducts normally. So the R–R around the PVC equals exactly two sinus cycles. Repolarisation after a cell-to-cell activation starts where depolarisation started, so the T points opposite to the QRS. With a long QT, a PVC landing on the T (R-on-T) can trigger torsades.",
+    "src": [
+      "TA p.5",
+      "HS p.43",
+      "HS p.83"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Underlying sinus rate.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.5"
+      ]
+    },
+    "rhythm": {
+      "finding": "Early beat + fully compensatory pause.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.5",
+        "HS p.83"
+      ]
+    },
+    "pPr": {
+      "finding": "No P before the PVC; the sinus P is hidden inside/after it.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.5"
+      ]
+    },
+    "qrs": {
+      "finding": "Wide (> 120) and bizarre.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.5"
+      ]
+    },
+    "axis": {
+      "finding": "Underlying axis normal; the PVC has its own axis.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.90"
+      ]
+    },
+    "stT": {
+      "finding": "T opposite to the PVC QRS (secondary).",
+      "leads": [
+        "V5",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.5"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "pvc",
+      "pac"
+    ],
+    "afterRhythm": [
+      "pvc",
+      "pac",
+      "mobitz1"
+    ],
+    "afterQrs": [
+      "pvc"
+    ],
+    "rule": "Early wide beat, no P, compensatory pause → PVC. Early P + non-compensatory pause → PAC (even if aberrant)."
+  },
+  "thresholds": [
+    {
+      "name": "QRS",
+      "value": "> 120 ms",
+      "src": [
+        "TA p.5"
+      ]
+    },
+    {
+      "name": "Pause",
+      "value": "= 2 × normal R–R",
+      "src": [
+        "TA p.5",
+        "HS p.83"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)",
+      "V1",
+      "V6"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Wide, early, no P",
+      "en": "Classic PVC.",
+      "src": [
+        "TA p.5"
+      ]
+    },
+    {
+      "name": "Exactly 2 cycles",
+      "en": "Compensatory pause.",
+      "src": [
+        "HS p.83"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Ventricle = Very independent\": the sinus does not notice it (compensatory).",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Check K⁺/Mg²⁺, ischaemia, QT; echo if frequent.",
+        "he": "לבדוק אשלגן/מגנזיום, איסכמיה, QT; אקו אם תכופות.",
+        "src": [
+          "AB p.24",
+          "HS p.43"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not ignore R-on-T PVCs with a long QT.",
+        "he": "לא להתעלם מ-R על T עם QT ארוך.",
+        "src": [
+          "HS p.43"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "PVC-v1",
+      "he": "בן 55 עם היפוקלמיה (K ‏3.0), דפיקות. פעימות רחבות מוקדמות ללא P והפוגה מפצה.",
+      "en": "55-year-old, K 3.0, palpitations. Early wide beats with no P and a compensatory pause.",
+      "answer": "PVCs, likely related to hypokalaemia: replace K (slowly), check Mg.",
+      "src": [
+        "TA p.5",
+        "AB p.24",
+        "AB p.26"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "pac",
+      "tell": "Aberrant PAC is wide too, but an early P precedes it and the pause is non-compensatory."
+    },
+    {
+      "id": "vt_mono",
+      "tell": "≥3 PVCs in a row at > 100 = VT."
+    }
+  ],
+  "interventions": {
+    "note": "Not affected by adenosine or vagal manoeuvres.",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "PVC: ‏QRS רחב ומשונה, אין P לפניו, T הפוך, הפוגה מפצה — בדיוק פעמיים RR.",
+    "src": [
+      "TA p.5"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          62,
+          85
+        ]
+      },
+      "av": {
+        "mode": "normal"
+      },
+      "ectopy": {
+        "type": "pvc",
+        "every": [
+          3,
+          5
+        ],
+        "coupling": [
+          0.55,
+          0.68
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "early wide QRS ≥ 120 ms with no preceding P",
+    "T discordant to the PVC QRS",
+    "fully compensatory pause = 2 × R–R (±4%)"
+  ],
+  "flashcards": [
+    {
+      "he": "פעימה חדרית מוקדמת",
+      "en": "Premature ventricular contraction",
+      "src": [
+        "TA p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הפוגה מפצה",
+      "en": "Compensatory pause",
+      "src": [
+        "TA p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "QRS רחב ומשונה",
+      "en": "Wide bizarre QRS",
+      "src": [
+        "TA p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "T מנוגד",
+      "en": "Discordant T wave",
+      "src": [
+        "TA p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "R על T",
+      "en": "R-on-T",
+      "src": [
+        "HS p.43"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "הולכה מתא לתא",
+      "en": "Cell-to-cell conduction",
+      "src": [
+        "TA p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

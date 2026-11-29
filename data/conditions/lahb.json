@@ -1,0 +1,394 @@
+{
+  "id": "lahb",
+  "category": "conduction",
+  "names": {
+    "en": "Left anterior hemiblock (LAFB)",
+    "he": "חסם המיסיב קדמי שמאלי",
+    "aka": [
+      "LAHB",
+      "LAFB",
+      "Left anterior fascicular block"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.7–8 (LAHB vs old inferior MI) and HS p.40, 69 (criteria: −45 to −90, rS with a small r!)."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Benign and common in the population; matters as part of a bifascicular/trifascicular block.",
+    "he": "שפיר ושכיח; חשוב כחלק מחסם ביפסיקולרי/טריפסיקולרי.",
+    "src": [
+      "HS p.69"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "The anterior-superior fascicle of the left bundle is blocked.",
+      "he": "הסיב הקדמי-עליון של הצרור השמאלי חסום.",
+      "src": [
+        "AB p.7",
+        "HS p.69"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The LV is activated first via the posterior fascicle (small inferior r), then upward and leftward: the main vector swings superior.",
+      "he": "ה-LV מופעל קודם דרך הסיב האחורי (r קטן למטה), ואז למעלה ושמאלה.",
+      "src": [
+        "AB p.8"
+      ]
+    },
+    "onPaper": {
+      "en": "LAD −45 to −90; rS in II, III, aVF (small r present); qR in aVL; QRS ~100–120.",
+      "he": "LAD ‏45- עד 90-; ‏rS ב-II, ‏III, ‏aVF; ‏qR ב-aVL.",
+      "src": [
+        "AB p.7",
+        "HS p.69"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Left axis −45° to −90°; lead I positive, II/III/aVF mostly negative.",
+      "he": "ציר שמאלי 45- עד 90-; ‏I חיובי, ‏II/III/aVF שליליים.",
+      "src": [
+        "AB p.7",
+        "HS p.69"
+      ]
+    },
+    {
+      "en": "rS in II, III, aVF — make sure the small r exists, otherwise think old inferior MI (QS).",
+      "he": "rS ב-II, ‏III, ‏aVF — לוודא r קטן, אחרת אוטם תחתון ישן (QS).",
+      "src": [
+        "AB p.8",
+        "HS p.69"
+      ]
+    },
+    {
+      "en": "qR in aVL; QRS only slightly wide (100–120).",
+      "he": "qR ב-aVL; ‏QRS מעט רחב.",
+      "src": [
+        "AB p.7",
+        "HS p.69"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "A fascicular block changes the ORDER of LV activation, not much its duration, so the axis moves a lot while the QRS widens only slightly. In LAHB the first LV tissue to depolarise is the inferior wall (via the posterior fascicle), producing a small initial r in the inferior leads and a small q in aVL; then the activation sweeps superiorly and leftward, giving deep S waves inferiorly. In an old inferior MI the inferior wall is dead, so that initial r is lost and the complex is QS — the key DDx.",
+    "src": [
+      "AB p.7",
+      "AB p.8",
+      "HS p.69"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Underlying rhythm.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.7"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.7"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.7"
+      ]
+    },
+    "qrs": {
+      "finding": "rS in II, III, aVF (small r!); qR in aVL; QRS 100–120.",
+      "leads": [
+        "II",
+        "III",
+        "aVF",
+        "aVL"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.7",
+        "AB p.8",
+        "HS p.69"
+      ],
+      "external": [
+        "R-peak time aVL > 45 ms (handwritten)"
+      ]
+    },
+    "axis": {
+      "finding": "Left axis −45° to −90°.",
+      "leads": [
+        "I",
+        "aVF",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.69"
+      ]
+    },
+    "stT": {
+      "finding": "Normal.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.7"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterQrs": [
+      "lahb",
+      "old_mi"
+    ],
+    "afterAxis": [
+      "lahb",
+      "old_mi",
+      "lvh",
+      "lbbb",
+      "wpw"
+    ],
+    "rule": "LAD + rS (small r) in II/III/aVF → LAHB. LAD + QS in II/III/aVF → old inferior MI. LAD + high voltage → LVH."
+  },
+  "thresholds": [
+    {
+      "name": "Axis",
+      "value": "−45° to −90°",
+      "src": [
+        "HS p.69"
+      ]
+    },
+    {
+      "name": "QRS",
+      "value": "~100–120 (usually < 120)",
+      "src": [
+        "AB p.7",
+        "HS p.69"
+      ]
+    },
+    {
+      "name": "R-peak time aVL",
+      "value": "> 45 ms (handwritten note)",
+      "src": [
+        "HS p.69"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "I",
+      "II",
+      "III",
+      "aVF",
+      "aVL"
+    ],
+    "affected": [
+      "II",
+      "III",
+      "aVF"
+    ],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "LAD + small r inferiorly",
+      "en": "LAHB, not inferior MI.",
+      "src": [
+        "AB p.8",
+        "HS p.69"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"LAHB: Left And High\" (axis up and left).",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Look for RBBB and PR: RBBB + LAHB (± long PR) = multifascicular.",
+        "he": "לחפש RBBB ו-PR.",
+        "src": [
+          "AB p.9"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not diagnose inferior MI from negative inferior complexes without checking for the small r.",
+        "he": "לא לאבחן אוטם תחתון בלי לחפש r קטן.",
+        "src": [
+          "AB p.8"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "No (isolated).",
+      "src": [
+        "HS p.69"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "LAHB-v1",
+      "he": "בן 65, אק\"ג טרום-ניתוחי. ציר 60-, ‏rS ב-II ‏III ‏aVF, ‏qR ב-aVL, ‏QRS ‏108.",
+      "en": "65-year-old, pre-op ECG. Axis −60°, rS in II/III/aVF, qR in aVL, QRS 108 ms.",
+      "answer": "Left anterior hemiblock: benign, no treatment.",
+      "src": [
+        "AB p.7",
+        "HS p.69"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "old_mi",
+      "tell": "Old inferior MI: QS (no r) in II/III/aVF."
+    },
+    {
+      "id": "lphb",
+      "tell": "LPHB: RAD with rS in I."
+    },
+    {
+      "id": "lvh",
+      "tell": "LVH: LAD with high voltage."
+    }
+  ],
+  "interventions": {
+    "note": "No intervention changes it.",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "LAHB: ‏LAD ‏45- עד 90-, ‏rS ב-II, ‏III, ‏aVF — לוודא שיש r קטן, אחרת אולי אוטם תחתון!",
+    "src": [
+      "HS p.69"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "qrsDur": [
+        100,
+        115
+      ],
+      "vectors": {
+        "qi": [
+          [
+            -0.06,
+            -0.01
+          ],
+          [
+            0.13,
+            0.18
+          ],
+          [
+            0.1,
+            0.2
+          ]
+        ],
+        "qm": [
+          [
+            0.5,
+            0.75
+          ],
+          [
+            -1.25,
+            -1
+          ],
+          [
+            -0.3,
+            -0.15
+          ]
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "axis −45 to −90",
+    "rS in II, III, aVF (small r present)",
+    "qR in aVL",
+    "QRS < 120"
+  ],
+  "flashcards": [
+    {
+      "he": "חסם הסיב הקדמי השמאלי",
+      "en": "Left anterior fascicular block",
+      "src": [
+        "AB p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "סטיית ציר שמאלה",
+      "en": "Left axis deviation",
+      "src": [
+        "AB p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל r קטן",
+      "en": "Small initial r",
+      "src": [
+        "AB p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "qR ב-aVL",
+      "en": "qR in aVL",
+      "src": [
+        "AB p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אוטם תחתון ישן",
+      "en": "Old inferior MI (QS)",
+      "src": [
+        "AB p.8"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "המיבלוק",
+      "en": "Hemiblock",
+      "src": [
+        "AB p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

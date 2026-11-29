@@ -1,0 +1,421 @@
+{
+  "id": "mobitz2",
+  "category": "brady",
+  "names": {
+    "en": "2nd-degree AVB Mobitz II",
+    "he": "חסם מדרגה שנייה מוביץ 2",
+    "aka": [
+      "Mobitz II",
+      "Type II 2nd-degree AVB",
+      "מוביץ 2"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "BR p.3, 5, 7 (\"REQUIRES pacemaker even if stable\"), HS p.46, 78–80 (atropine may worsen it) — a guaranteed exam contrast with Mobitz I."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Can progress suddenly to complete block or asystole. Pacemaker even when asymptomatic.",
+    "he": "יכול להתקדם פתאום לחסם מלא או אסיסטולה. קוצב גם ללא תסמינים.",
+    "src": [
+      "BR p.3",
+      "HS p.78"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Infra-nodal (His–Purkinje) tissue fails all-or-none: it conducts normally, then suddenly not at all.",
+      "he": "הרקמה מתחת לצומת (היס-פורקינייה) נכשלת \"הכל או לא כלום\": מוליכה רגיל ואז פתאום לא.",
+      "src": [
+        "HS p.78"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Conducted beats travel through diseased bundles, so the QRS vector is usually wide (BBB/fascicular).",
+      "he": "הפעימות המולכות עוברות בצרורות חולים, ולכן ה-QRS לרוב רחב.",
+      "src": [
+        "BR p.5",
+        "HS p.78"
+      ]
+    },
+    "onPaper": {
+      "en": "Constant PR (normal or long), then a P with no QRS; QRS usually wide.",
+      "he": "PR קבוע (תקין או ארוך), ואז P ללא QRS; ‏QRS לרוב רחב.",
+      "src": [
+        "BR p.3",
+        "BR p.5"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Constant PR, sudden dropped QRS; the PR after the drop is the same as before.",
+      "he": "PR קבוע, נפילה פתאומית של QRS; ה-PR אחרי הנפילה זהה.",
+      "src": [
+        "BR p.3",
+        "HS p.78"
+      ]
+    },
+    {
+      "en": "His–Purkinje level → usually wide QRS; pathologic (structural disease, anterior MI, fibrosis).",
+      "he": "ברמת היס-פורקינייה ← QRS לרוב רחב; פתולוגי.",
+      "src": [
+        "BR p.5",
+        "HS p.78"
+      ]
+    },
+    {
+      "en": "Pacemaker even if asymptomatic; atropine may make it worse.",
+      "he": "קוצב גם ללא תסמינים; אטרופין עלול להחמיר.",
+      "src": [
+        "BR p.3",
+        "HS p.80"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Mobitz II lives below the AV node. His–Purkinje cells do not show decremental conduction: they either conduct at full speed or fail completely, so the PR never stretches before a drop. Because the AV node is healthy, sympathetic drive does not help the block site; atropine only speeds the sinus and sends more impulses into the fixed infranodal block, which can worsen conduction (HS p.80). Two or more consecutive drops (high-grade block) are always type II.",
+    "src": [
+      "BR p.3",
+      "HS p.78",
+      "HS p.79",
+      "HS p.80"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Ventricular rate lower than atrial (dropped beats).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regularly irregular: groups ending in a dropped QRS; P–P constant.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.4"
+      ]
+    },
+    "pPr": {
+      "finding": "Constant PR in all conducted beats; a P with no QRS.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.3",
+        "BR p.5"
+      ]
+    },
+    "qrs": {
+      "finding": "Usually wide (≥ 120, BBB pattern): infra-Hisian.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.5",
+        "HS p.78"
+      ]
+    },
+    "axis": {
+      "finding": "Normal or fascicular deviation.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.78"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary to the BBB only.",
+      "leads": [
+        "V1"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.44"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "mobitz1",
+      "mobitz2",
+      "avb21",
+      "cavb",
+      "sinus_brady"
+    ],
+    "afterRhythm": [
+      "mobitz1",
+      "mobitz2",
+      "avb21",
+      "pac"
+    ],
+    "afterPPr": [
+      "mobitz2"
+    ],
+    "rule": "Dropped QRS with constant PR before and after → Mobitz II. PR lengthening before the drop → Mobitz I. Every second P dropped → 2:1 (can’t tell)."
+  },
+  "thresholds": [
+    {
+      "name": "PR",
+      "value": "constant (normal or prolonged)",
+      "src": [
+        "BR p.3",
+        "HS p.78"
+      ]
+    },
+    {
+      "name": "QRS",
+      "value": "usually wide ≥ 120",
+      "src": [
+        "BR p.5"
+      ]
+    },
+    {
+      "name": "High-grade block",
+      "value": "≥ 2 consecutive drops (e.g. 3:1) = type II",
+      "src": [
+        "HS p.78"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)",
+      "V1"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "Often anterior MI (septal ischaemia, LAD) or degenerative fibrosis",
+    "artery_src": [
+      "HS p.78"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Same PR before and after the drop",
+      "en": "No warning lengthening.",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    {
+      "name": "Wide QRS + dropped beats",
+      "en": "Infra-Hisian block.",
+      "src": [
+        "BR p.5"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Mobitz TWO → Trouble, Wide, Order a pacer.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Permanent pacemaker even if stable.",
+        "he": "קוצב קבוע גם אם יציב.",
+        "src": [
+          "BR p.3",
+          "BR p.7"
+        ]
+      },
+      {
+        "en": "Unstable → transcutaneous/transvenous pacing.",
+        "he": "לא יציב ← קיצוב חיצוני/זמני.",
+        "src": [
+          "BR p.7",
+          "HS p.79"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not rely on atropine: it can worsen an infranodal block.",
+        "he": "לא לסמוך על אטרופין: עלול להחמיר חסם מתחת לצומת.",
+        "src": [
+          "BR p.3",
+          "HS p.80"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "YES, even without symptoms.",
+      "src": [
+        "BR p.3",
+        "BR p.5",
+        "BR p.7"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "MOBITZ2-v1",
+      "he": "בן 74, אחרי אוטם קדמי, סחרחורות. PR ‏170 קבוע, ‏QRS רחב, P בודד ללא QRS.",
+      "en": "74-year-old after anterior MI, dizzy. PR 170 ms constant, wide QRS, a single P without QRS.",
+      "answer": "Mobitz II (infra-Hisian): pacing pads ready, permanent pacemaker; avoid relying on atropine.",
+      "src": [
+        "BR p.3",
+        "BR p.7",
+        "HS p.78",
+        "HS p.80"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "mobitz1",
+      "tell": "PR grows before the drop and the post-drop PR is the shortest."
+    },
+    {
+      "id": "avb21",
+      "tell": "2:1 hides the pattern; use QRS width and the PR of conducted beats."
+    },
+    {
+      "id": "pac",
+      "tell": "A blocked PAC is early and has a different P shape; P–P is not constant."
+    }
+  ],
+  "interventions": {
+    "exercise_atropine": "Worse conduction (more P arrive at the fixed infranodal block).",
+    "vagal": "Better conduction (slower sinus).",
+    "src": [
+      "BR p.3",
+      "HS p.78",
+      "HS p.80"
+    ]
+  },
+  "lecturerWords": {
+    "he": "מוביץ 2: PR לא מתארך, P לא מולך פתאום — פתולוגי, דורש קוצב גם ביציב!",
+    "src": [
+      "BR p.3"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          65,
+          90
+        ]
+      },
+      "av": {
+        "mode": "mobitz2",
+        "pr": [
+          150,
+          190
+        ],
+        "ratio": [
+          "3:2",
+          "4:3",
+          "5:4"
+        ],
+        "site": "his-purkinje"
+      }
+    },
+    "defaultStage": "wide",
+    "stageLabel": "QRS",
+    "stageOrder": [
+      "wide",
+      "narrow"
+    ],
+    "stageTimes": {
+      "wide": "infra-Hisian (usual)",
+      "narrow": "block in the His bundle"
+    },
+    "stages": {
+      "wide": {
+        "include": [
+          "rbbb"
+        ]
+      },
+      "narrow": {}
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": "AV",
+      "showDecrement": false
+    }
+  },
+  "acceptance": [
+    "at least one dropped QRS",
+    "measured PR constant (SD < 12 ms), PR after the drop = PR before ±15 ms",
+    "PP constant",
+    "wide QRS ≥ 120 (default)"
+  ],
+  "flashcards": [
+    {
+      "he": "מוביץ 2",
+      "en": "Mobitz II",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "נפילת QRS פתאומית",
+      "en": "Sudden dropped QRS",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מתחת לצומת",
+      "en": "Infra-nodal (His–Purkinje)",
+      "src": [
+        "HS p.78"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חסם בדרגה גבוהה",
+      "en": "High-grade AV block",
+      "src": [
+        "HS p.78"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קוצב גם ללא תסמינים",
+      "en": "Pacemaker even if asymptomatic",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אטרופין עלול להחמיר",
+      "en": "Atropine may worsen",
+      "src": [
+        "HS p.80"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "id": "af_bbb",
+  "category": "tachy",
+  "names": {
+    "en": "AF with BBB",
+    "he": "פרפור עליות עם חסם צרור",
+    "aka": [
+      "AF + BBB",
+      "AF with LBBB",
+      "AF with RBBB"
+    ]
+  },
+  "examYield": {
+    "level": "Low",
+    "why": "TA p.4: the wide irregular DDx (vs pre-excited AF and TdP)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Risk profile of AF (stroke); the danger is confusing it with pre-excited AF.",
+    "he": "כמו AF; הסכנה — לבלבל עם AF עם טרום-עירור.",
+    "src": [
+      "TA p.4"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "AF (chaotic atria) in a patient with a fixed bundle-branch block.",
+      "he": "AF במטופל עם חסם צרור קבוע.",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Every conducted beat travels the same abnormal route → identical wide vector each time.",
+      "he": "כל פעימה עוברת באותה דרך חריגה ← אותו וקטור רחב.",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "onPaper": {
+      "en": "Irregularly irregular, no P, every QRS wide with the SAME shape; rate usually < 200.",
+      "he": "לא סדיר, אין P, כל QRS רחב באותה צורה.",
+      "src": [
+        "TA p.4"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Irregularly irregular + fixed, consistent BBB morphology.",
+      "he": "לא סדיר + צורת BBB קבועה.",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    {
+      "en": "Vs pre-excited AF: there the QRS varies and the rate is > 200.",
+      "he": "מול AF עם טרום-עירור: שם ה-QRS משתנה והקצב מעל 200.",
+      "src": [
+        "TA p.4",
+        "HS p.88"
+      ]
+    },
+    {
+      "en": "Treat as AF (rate control is safe here).",
+      "he": "טיפול כמו AF.",
+      "src": [
+        "TA p.10"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "The width comes from the bundle, not from the impulses, so it is the same every beat; the irregularity comes from the AV node filtering chaotic atrial input. A pathway, in contrast, gives varying fusion and much faster rates. With LBBB, remember that ischaemia criteria change (Sgarbossa).",
+    "src": [
+      "TA p.4",
+      "HS p.68",
+      "HS p.88"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Variable, usually 80–150.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "rhythm": {
+      "finding": "Irregularly irregular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "pPr": {
+      "finding": "No P; f waves.",
+      "leads": [
+        "V1",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.9"
+      ]
+    },
+    "qrs": {
+      "finding": "Wide with a FIXED BBB morphology.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.4"
+      ]
+    },
+    "axis": {
+      "finding": "As for the BBB.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.40"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary discordant changes.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.6"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "af_bbb",
+      "af_wpw",
+      "tdp",
+      "af"
+    ],
+    "afterRhythm": [
+      "af_bbb",
+      "af_wpw",
+      "tdp"
+    ],
+    "afterQrs": [
+      "af_bbb"
+    ],
+    "rule": "Irregular + wide with a constant shape → AF + BBB; varying width and > 200 → pre-excited AF."
+  },
+  "thresholds": [
+    {
+      "name": "QRS",
+      "value": "≥ 120, constant",
+      "src": [
+        "TA p.4"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V6",
+      "II (rhythm)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Same wide shape every beat, irregular",
+      "en": "AF + BBB.",
+      "src": [
+        "TA p.4"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Same Shape = Safe(r): AF + bundle branch.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Rate control + anticoagulation as for AF.",
+        "he": "בקרת קצב ונוגדי קרישה.",
+        "src": [
+          "TA p.10"
+        ]
+      },
+      {
+        "en": "Compare with a sinus ECG to confirm the BBB.",
+        "he": "השוואה לאק\"ג סינוס.",
+        "src": [
+          "HS p.87"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not give AV-node blockers until pre-excited AF is excluded (varying width, > 200).",
+        "he": "לא לתת חוסמי צומת לפני שלילת AF עם טרום-עירור.",
+        "src": [
+          "HS p.88"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "AF_BBB-v1",
+      "he": "בן 80 עם LBBB ידוע, דפיקות. קצב לא סדיר 120, ‏QRS רחב זהה בכל פעימה.",
+      "en": "80-year-old with a known LBBB, palpitations. Irregular rhythm at 120, the same wide QRS in every beat.",
+      "answer": "AF with LBBB: rate control and anticoagulation.",
+      "src": [
+        "TA p.4",
+        "TA p.10"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "af_wpw",
+      "tell": "Varying width and > 200."
+    },
+    {
+      "id": "tdp",
+      "tell": "Twisting amplitude, long QT."
+    },
+    {
+      "id": "vt_mono",
+      "tell": "Regular."
+    }
+  ],
+  "interventions": {
+    "av_blockers": "Slow the ventricular rate (safe once pre-excitation is excluded).",
+    "src": [
+      "TA p.10"
+    ]
+  },
+  "lecturerWords": {
+    "he": "AF עם BBB: כאוס לא סדיר + BBB קבוע — כל פעימה איטית ורחבה באותה צורה.",
+    "src": [
+      "TA p.4"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "defaultStage": "lbbb",
+    "stageLabel": "Bundle",
+    "stageOrder": [
+      "lbbb",
+      "rbbb"
+    ],
+    "stages": {
+      "lbbb": {
+        "include": [
+          "af",
+          "lbbb"
+        ]
+      },
+      "rbbb": {
+        "include": [
+          "af",
+          "rbbb"
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": "AV",
+      "chaoticA": true
+    }
+  },
+  "acceptance": [
+    "irregularly irregular (CV ≥ 0.08), no P waves",
+    "every QRS wide (≥ 120) with a FIXED width (per-beat SD < 20 ms)",
+    "mean rate < 170"
+  ],
+  "flashcards": [
+    {
+      "he": "פרפור עליות עם חסם צרור",
+      "en": "AF with bundle-branch block",
+      "src": [
+        "TA p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "צורה קבועה",
+      "en": "Fixed morphology",
+      "src": [
+        "TA p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "רחב ולא סדיר",
+      "en": "Wide and irregular",
+      "src": [
+        "TA p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "בקרת קצב",
+      "en": "Rate control",
+      "src": [
+        "TA p.10"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חסם צרור שמאלי",
+      "en": "Left bundle-branch block",
+      "src": [
+        "AB p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חסם צרור ימני",
+      "en": "Right bundle-branch block",
+      "src": [
+        "AB p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

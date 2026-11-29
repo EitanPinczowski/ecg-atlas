@@ -1,0 +1,358 @@
+{
+  "id": "trifasc",
+  "category": "conduction",
+  "names": {
+    "en": "Trifascicular block",
+    "he": "חסם תלת-פסיקולרי",
+    "aka": [
+      "Trifascicular block",
+      "RBBB + LAHB + 1st-degree AVB"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "AB p.9 and HS p.70 (lecturer: \"a combination; the term is used less today\") — high risk of CAVB."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "High risk of complete heart block; usually needs a permanent pacemaker.",
+    "he": "סיכון גבוה לחסם מלא; לרוב דורש קוצב.",
+    "src": [
+      "AB p.9"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "RBBB + LAHB + slowed conduction in the remaining pathway (long PR).",
+      "he": "RBBB + LAHB + הולכה איטית במסלול שנותר (PR ארוך).",
+      "src": [
+        "AB p.9",
+        "HS p.70"
+      ]
+    },
+    "vectorEffect": {
+      "en": "RBBB terminal vector, superior axis, and a longer AV delay.",
+      "he": "וקטור RBBB, ציר עליון ועיכוב AV ארוך.",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "onPaper": {
+      "en": "rSR′ V1 + LAD + PR > 200.",
+      "he": "rSR′ ב-V1 + LAD + ‏PR מעל 200.",
+      "src": [
+        "AB p.9"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "RBBB + LAD (LAHB) + PR > 200.",
+      "he": "RBBB + LAD + ‏PR מעל 200.",
+      "src": [
+        "AB p.9",
+        "HS p.70"
+      ]
+    },
+    {
+      "en": "Significant distal conduction disease → high risk of CAVB → usually a pacemaker.",
+      "he": "מחלת הולכה משמעותית ← סיכון לחסם מלא ← קוצב.",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    {
+      "en": "The long PR may be nodal or in the last fascicle; the term is \"a combination\".",
+      "he": "ה-PR הארוך יכול להיות בצומת או בסיב האחרון.",
+      "src": [
+        "HS p.70"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Strictly, true trifascicular block would mean all three fascicles are blocked (= complete heart block). In practice the term describes RBBB + LAHB + 1st-degree AVB, where the long PR may come from the AV node or from slow conduction in the posterior fascicle; the ECG cannot tell. The clinical point is the same: very little reserve, so syncope must be assumed to be intermittent CAVB until proven otherwise.",
+    "src": [
+      "AB p.9",
+      "HS p.70"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Underlying rhythm.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular, 1:1.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "pPr": {
+      "finding": "PR > 200 ms.",
+      "leads": [
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "qrs": {
+      "finding": "RBBB (QRS ≥ 120, rSR′ V1).",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "axis": {
+      "finding": "LAD (LAHB).",
+      "leads": [
+        "I",
+        "aVF",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary to RBBB.",
+      "leads": [
+        "V1",
+        "V2"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.3"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterPPr": [
+      "trifasc",
+      "avb1"
+    ],
+    "afterQrs": [
+      "trifasc",
+      "bifasc",
+      "rbbb"
+    ],
+    "afterAxis": [
+      "trifasc"
+    ],
+    "rule": "RBBB + LAD + PR > 200 → trifascicular (combination)."
+  },
+  "thresholds": [
+    {
+      "name": "PR",
+      "value": "> 200 ms",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    {
+      "name": "QRS",
+      "value": "≥ 120 (RBBB)",
+      "src": [
+        "AB p.9"
+      ]
+    },
+    {
+      "name": "Axis",
+      "value": "LAD",
+      "src": [
+        "AB p.9"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "I",
+      "aVF",
+      "II"
+    ],
+    "affected": [
+      "V1",
+      "V2"
+    ],
+    "reciprocal": [],
+    "artery": "Degenerative or ischaemic",
+    "artery_src": [
+      "AB p.9"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Three abnormalities on one ECG",
+      "en": "Long PR + RBBB + LAD.",
+      "src": [
+        "AB p.9"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Tri = three strikes: PR, RBBB, LAD.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Evaluate for permanent pacing (especially with syncope).",
+        "he": "הערכה לקוצב קבוע.",
+        "src": [
+          "AB p.9"
+        ]
+      },
+      {
+        "en": "Stop AV-nodal drugs; look for ischaemia.",
+        "he": "להפסיק תרופות מאטות.",
+        "src": [
+          "HS p.75"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not discharge a syncope patient with trifascicular block without monitoring.",
+        "he": "לא לשחרר מטופל עם התעלפות וחסם טריפסיקולרי בלי ניטור.",
+        "src": [
+          "AB p.9"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Usually YES (high risk of CAVB).",
+      "src": [
+        "AB p.9"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "TRIFASC-v1",
+      "he": "בן 81, התעלפות. PR ‏240, ‏RBBB, ציר 60-.",
+      "en": "81-year-old, syncope. PR 240 ms, RBBB, axis −60°.",
+      "answer": "\"Trifascicular\" block (RBBB + LAHB + 1st-degree AVB): admit, monitor, permanent pacemaker.",
+      "src": [
+        "AB p.9"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "bifasc",
+      "tell": "No long PR."
+    },
+    {
+      "id": "avb1",
+      "tell": "Long PR without BBB."
+    },
+    {
+      "id": "cavb",
+      "tell": "Progression: no P–QRS relation."
+    }
+  ],
+  "interventions": {
+    "note": "Pacing is the protection.",
+    "src": [
+      "AB p.9"
+    ]
+  },
+  "lecturerWords": {
+    "he": "טריפסיקולרי: RBBB + LAD (LAHB) + חסם AV דרגה ראשונה — סיכון גבוה לחסם מלא, לרוב קוצב.",
+    "src": [
+      "AB p.9"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "include": [
+      "rbbb",
+      "lahb",
+      "avb1"
+    ],
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "RBBB (QRS ≥ 120, V1 R′)",
+    "LAD (≤ −45)",
+    "PR > 200 ms"
+  ],
+  "flashcards": [
+    {
+      "he": "חסם תלת-סיבי",
+      "en": "Trifascicular block",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "שילוב",
+      "en": "Combination (RBBB + LAHB + long PR)",
+      "src": [
+        "HS p.70"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "PR מוארך",
+      "en": "Prolonged PR",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "סיכון לחסם מלא",
+      "en": "Risk of complete heart block",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "התעלפות",
+      "en": "Syncope",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קוצב קבוע",
+      "en": "Permanent pacemaker",
+      "src": [
+        "AB p.9"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

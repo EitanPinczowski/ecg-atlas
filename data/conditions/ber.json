@@ -1,0 +1,412 @@
+{
+  "id": "ber",
+  "category": "ischemia",
+  "names": {
+    "en": "Benign early repolarization",
+    "he": "רה-פולריזציה מוקדמת שפירה",
+    "aka": [
+      "Early repolarisation",
+      "BER",
+      "High take-off",
+      "רה-פולריזציה מוקדמת"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "AB p.15, 19 (benign persistent STE in young men, concave \"smile\", stable on serial ECGs) and HS p.44, 63, 208 (J notch, STE DDx list)."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Benign normal variant, but only after STEMI and pericarditis are excluded.",
+    "he": "וריאנט תקין שפיר, רק אחרי שלילת STEMI ופריקרדיטיס.",
+    "src": [
+      "AB p.19"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Nothing is injured: the epicardium simply starts repolarising early in young, vagotonic hearts.",
+      "he": "אין פגיעה: האפיקרד מתחיל רה-פולריזציה מוקדם בלבבות צעירים עם טונוס וגאלי.",
+      "src": [
+        "AB p.19"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The J point is lifted and the ST rises smoothly into a large T: an early repolarisation vector pointing toward V2–V5.",
+      "he": "נקודת J מורמת וה-ST עולה בהדרגה ל-T גדול: וקטור רה-פולריזציה מוקדם לכיוון V2–V5.",
+      "src": [
+        "AB p.19",
+        "HS p.63"
+      ]
+    },
+    "onPaper": {
+      "en": "Concave STE (V2–V5) with a J-point notch/slur, large asymmetric upright T, R preserved, no reciprocal STD, unchanged on repeat ECG.",
+      "he": "עליית ST קעורה עם חריץ בנקודת J, ‏T גדול וא-סימטרי, ‏R שמור, ללא ירידה מראה, ללא שינוי.",
+      "src": [
+        "AB p.19"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Young healthy men and athletes; stable STE that does not change over serial ECGs.",
+      "he": "גברים צעירים ובריאים וספורטאים; עליית ST יציבה ללא שינוי.",
+      "src": [
+        "AB p.19"
+      ]
+    },
+    {
+      "en": "Concave \"smile\" STE + J notch + big T + preserved R.",
+      "he": "עליית ST קעורה \"חיוך\" + חריץ J + ‏T גדול + ‏R שמור.",
+      "src": [
+        "AB p.19",
+        "HS p.63"
+      ]
+    },
+    {
+      "en": "No reciprocal changes (reciprocity favours STEMI).",
+      "he": "ללא שינויים רציפרוקליים (רציפרוקליות מכוונת ל-STEMI).",
+      "src": [
+        "AB p.15"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Early repolarisation is a diagnosis of stability: the STE is the same today, in an hour and next year. The lecture uses three tools against STEMI: shape (concave vs convex/tombstone), reciprocity (absent in BER), and evolution on serial ECGs (absent in BER). Against pericarditis: BER has larger T waves, a slower rate and no PR depression. A ratio of STE to T amplitude in V6 < 0.25 favours BER over pericarditis [external].",
+    "src": [
+      "AB p.15",
+      "AB p.19",
+      "AB p.20",
+      "HS p.63"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Often slow-normal (athlete, vagal).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.19"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal; no PR depression.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.20"
+      ]
+    },
+    "qrs": {
+      "finding": "Normal, R preserved; J-point notch/slur V3–V5.",
+      "leads": [
+        "V3",
+        "V4",
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.19",
+        "HS p.45"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Concave STE ≥ 1 mm in V2–V5 with large upright asymmetric T; no reciprocal STD.",
+      "leads": [
+        "V2",
+        "V3",
+        "V4",
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.19"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "ber",
+      "pericarditis",
+      "stemi_antsep",
+      "hyperacute",
+      "brugada"
+    ],
+    "rule": "Concave STE, J notch, big T, no reciprocal, stable → BER. Add PR depression, tachycardia, diffuse → pericarditis. Convex or evolving with reciprocal → STEMI."
+  },
+  "thresholds": [
+    {
+      "name": "STE",
+      "value": "usually modest (≤ 2–3 mm), concave",
+      "src": [
+        "AB p.19",
+        "HS p.63"
+      ]
+    },
+    {
+      "name": "STE/T ratio V6",
+      "value": "< 0.25 favours BER vs pericarditis [external]",
+      "src": [],
+      "external": true
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "affected": [
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Young man, smile-shaped STE, J notch",
+      "en": "Early repolarisation.",
+      "src": [
+        "AB p.19"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"BER smiles back at you, the same smile tomorrow.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Compare with an old ECG and repeat in 10–60 min: no change supports BER.",
+        "he": "להשוות לאק\"ג קודם ולחזור: ללא שינוי תומך ב-BER.",
+        "src": [
+          "AB p.14",
+          "AB p.19"
+        ]
+      },
+      {
+        "en": "Correlate with the clinic (no chest pain).",
+        "he": "קורלציה קלינית.",
+        "src": [
+          "AB p.19"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not activate the cath lab for stable concave STE without reciprocity in an asymptomatic athlete.",
+        "he": "לא להפעיל צנתור בעליית ST יציבה בספורטאי אסימפטומטי.",
+        "src": [
+          "AB p.15",
+          "AB p.19"
+        ]
+      },
+      {
+        "en": "Do not call it BER if there is chest pain and it changes.",
+        "he": "לא לקבוע BER אם יש כאב והתמונה משתנה.",
+        "src": [
+          "AB p.19"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "BER-v1",
+      "he": "בן 21, שחקן כדורגל, בדיקה לפני עונה. דופק 54, עליית ST קעורה 1.5 מ\"מ ב-V3–V5 עם חריץ בנקודת J; אק\"ג זהה לפני שנה.",
+      "en": "21-year-old football player, pre-season check. HR 54, concave 1.5 mm STE in V3–V5 with a J notch; identical ECG a year ago.",
+      "answer": "Benign early repolarisation: no action.",
+      "src": [
+        "AB p.19"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "pericarditis",
+      "tell": "PR depression, faster rate, lower T, aVR STD."
+    },
+    {
+      "id": "stemi_antsep",
+      "tell": "Convex/tombstone STE, reciprocal STD, evolution."
+    },
+    {
+      "id": "hyperacute",
+      "tell": "Broad tall T in a patient with chest pain, evolving."
+    },
+    {
+      "id": "brugada",
+      "tell": "Coved STE V1–V2 with TWI."
+    }
+  ],
+  "interventions": {
+    "note": "Exercise often normalises the STE (rate-related) [external].",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "רה-פולריזציה מוקדמת: גברים צעירים בריאים וספורטאים. עליית ST יציבה, ללא שינוי באק\"ג חוזר; גלי R שמורים; ST קעור \"חיוך\".",
+    "src": [
+      "AB p.19"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          50,
+          72
+        ]
+      },
+      "av": {
+        "mode": "normal"
+      }
+    },
+    "morph": {
+      "stLead": {
+        "V2": [
+          0.1,
+          0.14
+        ],
+        "V3": [
+          0.15,
+          0.22
+        ],
+        "V4": [
+          0.15,
+          0.22
+        ],
+        "V5": [
+          0.11,
+          0.16
+        ],
+        "V6": [
+          0.04,
+          0.08
+        ]
+      },
+      "jWave": {
+        "V3": [
+          0.06,
+          0.1
+        ],
+        "V4": [
+          0.07,
+          0.11
+        ],
+        "V5": [
+          0.06,
+          0.1
+        ]
+      },
+      "tMult": [
+        1.4,
+        1.7
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "concave STE ≥ 1 mm in V4–V5 with a J-point notch",
+    "no reciprocal STD (≤ −0.5 mm) in any lead",
+    "large upright asymmetric T in V2–V4, R preserved"
+  ],
+  "flashcards": [
+    {
+      "he": "רה-פולריזציה מוקדמת",
+      "en": "Early repolarisation",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חריץ בנקודת J",
+      "en": "J-point notch",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עלייה קעורה",
+      "en": "Concave elevation",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "וריאנט תקין",
+      "en": "Normal variant",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אק\"ג חוזר",
+      "en": "Serial ECG",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "ספורטאים",
+      "en": "Athletes",
+      "src": [
+        "AB p.19"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

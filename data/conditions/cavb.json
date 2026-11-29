@@ -1,0 +1,426 @@
+{
+  "id": "cavb",
+  "category": "brady",
+  "names": {
+    "en": "Complete (3rd-degree) AV block",
+    "he": "חסם AV מלא (מדרגה שלישית)",
+    "aka": [
+      "CAVB",
+      "3rd-degree AVB",
+      "חסם מלא",
+      "AV dissociation"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "BR p.3–5, 7 (case 1: 78-year-old, HR 36), HS p.46, 79 and the CBL case p.208 — a classic tracing question."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "Life depends on a slow escape focus; syncope, asystole. Pacemaker.",
+    "he": "החיים תלויים במוקד מפלט איטי; התעלפות, אסיסטולה. קוצב.",
+    "src": [
+      "BR p.3",
+      "HS p.79"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "No atrial impulse crosses to the ventricles; a lower pacemaker (junction 40–60, ventricle 20–40) takes over.",
+      "he": "אף דחף עלייתי לא עובר לחדרים; קוצב נמוך (צומת 40–60, חדר 20–40) משתלט.",
+      "src": [
+        "BR p.3",
+        "HS p.41"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Atria and ventricles each keep their own vector timing: two independent clocks (AV dissociation).",
+      "he": "לעליות ולחדרים שני שעונים נפרדים (דיסוציאציה).",
+      "src": [
+        "BR p.4",
+        "HS p.79"
+      ]
+    },
+    "onPaper": {
+      "en": "Regular P–P, regular (slow) R–R, PR varies at random; P waves march through QRS and T.",
+      "he": "P-P סדיר, ‏R-R סדיר ואיטי, ‏PR משתנה באקראי; גלי P \"צועדים\" דרך ה-QRS וה-T.",
+      "src": [
+        "BR p.4"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "No P–QRS relation: constant P–P, constant R–R, variable PR.",
+      "he": "אין קשר P-QRS: ‏P-P קבוע, ‏R-R קבוע, ‏PR משתנה.",
+      "src": [
+        "BR p.4"
+      ]
+    },
+    {
+      "en": "Junctional escape 40–60 narrow; ventricular escape 20–40 wide.",
+      "he": "מפלט צומתי 40–60 צר; מפלט חדרי 20–40 רחב.",
+      "src": [
+        "BR p.3",
+        "HS p.46"
+      ]
+    },
+    {
+      "en": "Causes: degenerative, drugs, MI, hyperK, Lyme, after TAVI → pacemaker; check reversible causes first.",
+      "he": "סיבות: ניווני, תרופות, אוטם, היפרקלמיה, ליים, אחרי TAVI ← קוצב; לבדוק סיבות הפיכות.",
+      "src": [
+        "BR p.3",
+        "BR p.7"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "\"The fastest pacemaker wins\": once the AV conduction is cut, the highest surviving automatic tissue sets the ventricular rate. A junctional escape (block in the node) gives a narrow QRS at 40–60 and responds to atropine; a ventricular escape (block below His) is wide at 20–40 and does not. Before implanting, the lecture case checks reversible causes: potassium, TSH, medications and travel (Lyme). In an inferior MI the block is often nodal and transient, but a hypotensive patient may still need temporary pacing.",
+    "src": [
+      "BR p.3",
+      "BR p.7",
+      "HS p.41",
+      "HS p.79",
+      "HS p.208"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Atrial rate normal (e.g. 90), ventricular slow (e.g. 38).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "P–P regular and R–R regular, but independent.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.4"
+      ]
+    },
+    "pPr": {
+      "finding": "PR varies at random; some P hidden in QRS/T.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.4",
+        "HS p.208"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow if junctional escape, wide if ventricular escape.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.5"
+      ]
+    },
+    "axis": {
+      "finding": "Depends on the escape focus.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.79"
+      ]
+    },
+    "stT": {
+      "finding": "Secondary changes with a wide escape; look for inferior STE (MI cause).",
+      "leads": [
+        "II",
+        "III",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.208"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "cavb",
+      "avb21",
+      "mobitz2",
+      "sinus_brady"
+    ],
+    "afterRhythm": [
+      "cavb",
+      "avb21"
+    ],
+    "afterPPr": [
+      "cavb"
+    ],
+    "rule": "Regular P–P + regular R–R + random PR → complete AV block. Constant conducted PR with 2 P per QRS → 2:1. Isorhythmic dissociation: atropine speeds the sinus and captures."
+  },
+  "thresholds": [
+    {
+      "name": "Junctional escape",
+      "value": "40–60 bpm, narrow",
+      "src": [
+        "BR p.3",
+        "HS p.41"
+      ]
+    },
+    {
+      "name": "Ventricular escape",
+      "value": "20–40 bpm, wide",
+      "src": [
+        "BR p.3",
+        "HS p.41"
+      ]
+    },
+    {
+      "name": "Lecture figure",
+      "value": "P 90/min regular, QRS 38/min wide",
+      "src": [
+        "BR p.3"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)",
+      "V1 (P waves)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "Inferior MI (RCA → AV-node artery) or anterior MI (septal)",
+    "artery_src": [
+      "HS p.59",
+      "HS p.208"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "P waves marching through",
+      "en": "Map the P–P; P waves ignore the QRS.",
+      "src": [
+        "BR p.4"
+      ]
+    },
+    {
+      "name": "Slow, regular, unrelated",
+      "en": "Regular R–R at 30–40 with random PR.",
+      "src": [
+        "BR p.3"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"3rd degree = 3 independent things: P–P regular, R–R regular, no relationship.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Check reversible causes: K⁺, TSH, drugs, Lyme (travel), ischaemia.",
+        "he": "לבדוק סיבות הפיכות: אשלגן, TSH, תרופות, ליים, איסכמיה.",
+        "src": [
+          "BR p.7"
+        ]
+      },
+      {
+        "en": "Unstable → transcutaneous pacing via pads, then temporary transvenous; then permanent pacemaker.",
+        "he": "לא יציב ← קיצוב חיצוני, זמני ואז קבוע.",
+        "src": [
+          "BR p.7",
+          "HS p.79"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not suppress the escape rhythm (e.g. antiarrhythmics for the wide escape beats).",
+        "he": "לא לדכא את קצב המפלט.",
+        "src": [
+          "HS p.74"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "YES.",
+      "src": [
+        "BR p.3",
+        "BR p.5",
+        "BR p.7"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "CAVB-v1",
+      "he": "בן 78, שתי נפילות בשבוע האחרון, דופק 36, יציב. גלי P סדירים שאינם קשורים ל-QRS איטי.",
+      "en": "78-year-old man, two falls this week, HR 36, stable. Regular P waves unrelated to a slow QRS.",
+      "answer": "Complete AV block. Electrolytes (K), TSH, medications, travel (Lyme) all normal → permanent pacemaker.",
+      "src": [
+        "BR p.7"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "avb21",
+      "tell": "2:1 has a constant conducted PR."
+    },
+    {
+      "id": "mobitz2",
+      "tell": "Some conducted beats with a constant PR."
+    },
+    {
+      "id": "sinus_brady",
+      "tell": "One P before every QRS."
+    }
+  ],
+  "interventions": {
+    "exercise_atropine": "Sinus speeds; a junctional (nodal) escape may speed slightly; a ventricular escape does not respond.",
+    "vagal": "Slows the P–P; no effect on a ventricular escape.",
+    "src": [
+      "HS p.79",
+      "HS p.80"
+    ]
+  },
+  "lecturerWords": {
+    "he": "חסם מלא: אין קשר בין P ל-QRS; מפלט צומתי 40–60 צר, חדרי 20–40 רחב; דורש קוצב.",
+    "src": [
+      "BR p.3"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          72,
+          100
+        ]
+      },
+      "av": {
+        "mode": "dissociation",
+        "escRate": [
+          25,
+          38
+        ]
+      }
+    },
+    "defaultStage": "ventricular",
+    "stageLabel": "Escape",
+    "stageOrder": [
+      "junctional",
+      "ventricular"
+    ],
+    "stageTimes": {
+      "junctional": "40–60, narrow",
+      "ventricular": "20–40, wide"
+    },
+    "stages": {
+      "junctional": {
+        "rhythm": {
+          "av": {
+            "mode": "dissociation",
+            "escRate": [
+              40,
+              55
+            ],
+            "escWide": false
+          }
+        }
+      },
+      "ventricular": {
+        "rhythm": {
+          "av": {
+            "mode": "dissociation",
+            "escRate": [
+              25,
+              35
+            ]
+          }
+        }
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": "AV"
+    }
+  },
+  "acceptance": [
+    "atrial rate (P scan) > ventricular rate",
+    "R–R regular (CV < 0.06)",
+    "PR varies (no fixed P–QRS relation)",
+    "junctional escape 40–60 narrow; ventricular 20–40 wide ≥ 120"
+  ],
+  "flashcards": [
+    {
+      "he": "חסם עלייתי-חדרי מלא",
+      "en": "Complete (3rd-degree) AV block",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דיסוציאציה עלייתית-חדרית",
+      "en": "AV dissociation",
+      "src": [
+        "BR p.4"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קצב מפלט צומתי",
+      "en": "Junctional escape rhythm (40–60)",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קצב מפלט חדרי",
+      "en": "Ventricular escape rhythm (20–40)",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מחלת ליים",
+      "en": "Lyme disease",
+      "src": [
+        "BR p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קיצוב חיצוני",
+      "en": "Transcutaneous pacing",
+      "src": [
+        "BR p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "id": "atrial_tach",
+  "category": "tachy",
+  "names": {
+    "en": "Atrial tachycardia",
+    "he": "טכיקרדיה עלייתית",
+    "aka": [
+      "AT",
+      "Focal atrial tachycardia",
+      "טכיקרדיה עלייתית"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "TA p.3, 7 (adenosine table: P unmasked, atrial rate unchanged) and HS p.85, 90 (RP > PR, V1 adenosine strip)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Usually tolerated; incessant AT can cause tachycardiomyopathy [external].",
+    "he": "לרוב נסבל.",
+    "src": [
+      "TA p.3"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "A single atrial focus with abnormal automaticity fires fast and regularly instead of the SA node.",
+      "he": "מוקד עלייתי יחיד עם אוטומטיות חריגה יורה מהר ובסדירות.",
+      "src": [
+        "TA p.1",
+        "TA p.3"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The P vector depends on the focus (e.g. low atrium → negative in II); conduction below is normal.",
+      "he": "וקטור ה-P תלוי במוקד (למשל עלייה תחתונה ← שלילי ב-II); ההולכה תקינה.",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "onPaper": {
+      "en": "Regular narrow tachycardia with a non-sinus P before each QRS (long RP).",
+      "he": "טכיקרדיה צרה וסדירה עם P לא סינוסי לפני כל QRS (RP ארוך).",
+      "src": [
+        "TA p.6",
+        "HS p.90"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "P of a different morphology from sinus, before each QRS; long RP (RP > PR).",
+      "he": "P בצורה שונה מסינוס, לפני כל QRS; ‏RP ארוך.",
+      "src": [
+        "TA p.6",
+        "HS p.90"
+      ]
+    },
+    {
+      "en": "Adenosine: transient AV block unmasks the P waves; the atrial rate does not change.",
+      "he": "אדנוזין: חסם AV חולף חושף את גלי ה-P; הקצב העלייתי לא משתנה.",
+      "src": [
+        "TA p.7",
+        "HS p.90"
+      ]
+    },
+    {
+      "en": "Warm-up/cool-down (automaticity) rather than abrupt on/off.",
+      "he": "התחממות/התקררות הדרגתית.",
+      "src": [
+        "HS p.81"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Because the focus is in the atrium and does not need the AV node, AV-node block does not stop it: adenosine simply removes the QRS complexes for a few seconds and the P waves keep marching at the same rate. That is the diagnostic use of adenosine (HS p.90 V1 strip). The P axis localises the focus; a negative P in the inferior leads points to a low atrial focus. Fast AT may conduct 2:1 (more A than V), which the HS algorithm lists alongside flutter.",
+    "src": [
+      "TA p.3",
+      "TA p.7",
+      "HS p.84",
+      "HS p.85",
+      "HS p.90"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "> 100 (here 130–170).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "pPr": {
+      "finding": "Non-sinus P (negative in II here) before every QRS; RP > PR.",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "TA p.6",
+        "HS p.90"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    "axis": {
+      "finding": "QRS axis normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Rate-related changes only.",
+      "leads": [
+        "V5"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.57"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sinus_tach",
+      "avnrt",
+      "avrt_ortho",
+      "atrial_tach",
+      "flutter"
+    ],
+    "afterRhythm": [
+      "sinus_tach",
+      "avnrt",
+      "avrt_ortho",
+      "atrial_tach",
+      "flutter"
+    ],
+    "afterPPr": [
+      "atrial_tach",
+      "sinus_tach"
+    ],
+    "rule": "P before each QRS but with an abnormal axis → atrial tachycardia. Adenosine shows P waves continuing at the same rate."
+  },
+  "thresholds": [
+    {
+      "name": "RP vs PR",
+      "value": "RP > PR (long RP)",
+      "src": [
+        "TA p.6",
+        "HS p.90"
+      ]
+    },
+    {
+      "name": "Adenosine",
+      "value": "P persist, rate unchanged (~90%)",
+      "src": [
+        "TA p.7"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "V1 (P morphology)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "n/a",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Inverted P in II at 150",
+      "en": "Not sinus.",
+      "src": [
+        "TA p.3"
+      ]
+    },
+    {
+      "name": "Adenosine: P continue",
+      "en": "Atrial focus.",
+      "src": [
+        "HS p.90"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Atrial tach keeps Talking during adenosine\" (P waves continue).",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Rate control (β-blocker/CCB) or antiarrhythmics; ablation of the focus.",
+        "he": "בקרת קצב או אנטי-אריתמיות; אבלציה של המוקד.",
+        "src": [],
+        "external": true
+      },
+      {
+        "en": "Adenosine as a diagnostic test (unmask P).",
+        "he": "אדנוזין ככלי אבחוני.",
+        "src": [
+          "HS p.90"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not expect adenosine to terminate it.",
+        "he": "לא לצפות שאדנוזין יעצור.",
+        "src": [
+          "TA p.7"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "ATRIAL_TACH-v1",
+      "he": "בת 60, דפיקות. טכיקרדיה סדירה 150, ‏P הפוך ב-II לפני כל QRS. אחרי אדנוזין: QRS נעלמים ל-4 שניות, P ממשיכים ב-150.",
+      "en": "60-year-old, palpitations. Regular tachycardia at 150 with an inverted P in II before each QRS. Adenosine: QRS disappear for 4 s, P waves continue at 150.",
+      "answer": "Focal atrial tachycardia (adenosine unmasks persisting P at an unchanged rate). Rate control/ablation.",
+      "src": [
+        "TA p.7",
+        "HS p.90"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "sinus_tach",
+      "tell": "Sinus P is upright in II; gradual onset."
+    },
+    {
+      "id": "flutter",
+      "tell": "Flutter: continuous sawtooth at 300, no isoelectric baseline."
+    },
+    {
+      "id": "avnrt",
+      "tell": "AVNRT: no visible P; adenosine terminates it."
+    }
+  ],
+  "interventions": {
+    "adenosine": "AV block unmasks the P waves; atrial rate unchanged; tachycardia continues.",
+    "src": [
+      "TA p.7",
+      "HS p.90"
+    ]
+  },
+  "lecturerWords": {
+    "he": "טכיקרדיה עלייתית: מוקד יחיד, ‏P שונה מסינוס; אדנוזין — גלי P נחשפים ללא שינוי בקצב העלייתי.",
+    "src": [
+      "TA p.7"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          130,
+          170
+        ]
+      },
+      "av": {
+        "mode": "normal"
+      }
+    },
+    "morph": {
+      "pr": [
+        130,
+        160
+      ],
+      "vectors": {
+        "pRA": [
+          0.03,
+          -0.1,
+          0.06
+        ],
+        "pLA": [
+          0.05,
+          -0.04,
+          -0.02
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "regular narrow tachycardia 130–170 with a P before each QRS, P shape not sinus (negative in II)",
+    "adenosine: AV block unmasks the P waves, atrial rate unchanged"
+  ],
+  "flashcards": [
+    {
+      "he": "טכיקרדיה עלייתית מוקדית",
+      "en": "Focal atrial tachycardia",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "אוטומטיות חריגה",
+      "en": "Abnormal automaticity",
+      "src": [
+        "TA p.1"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "RP ארוך",
+      "en": "Long RP",
+      "src": [
+        "HS p.90"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חשיפת גלי P",
+      "en": "Unmasking P waves",
+      "src": [
+        "TA p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קצב עלייתי ללא שינוי",
+      "en": "Atrial rate unchanged",
+      "src": [
+        "TA p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מוקד עלייתי",
+      "en": "Atrial focus",
+      "src": [
+        "TA p.3"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

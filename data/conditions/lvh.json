@@ -1,0 +1,432 @@
+{
+  "id": "lvh",
+  "category": "chambers",
+  "names": {
+    "en": "LVH (+ strain)",
+    "he": "היפרטרופיה של חדר שמאל",
+    "aka": [
+      "LVH",
+      "LVH with strain",
+      "היפרטרופיה של חדר שמאל"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.28–29 (Sokolow, strain mechanism, LVH ↔ LAE) and HS p.71–72 (Sokolow is \"the only criterion needed for the exam\"; Cornell 24/20 per lecture)."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Chronic marker of pressure load (HTN, AS) with higher CV risk; strain is not an acute MI.",
+    "he": "סמן כרוני לעומס לחץ; ‏strain אינו אוטם חריף.",
+    "src": [
+      "AB p.28",
+      "HS p.71"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Chronic pressure load (hypertension, aortic stenosis) or genetic HCM thickens the LV.",
+      "he": "עומס לחץ כרוני (יל\"ד, היצרות אאורטלית) או HCM מעבה את ה-LV.",
+      "src": [
+        "AB p.28",
+        "HS p.71"
+      ]
+    },
+    "vectorEffect": {
+      "en": "More muscle → a bigger leftward/posterior QRS vector; thick wall + high cavity pressure → chronic subendocardial ischaemia → repolarisation vector reverses.",
+      "he": "יותר שריר ← וקטור QRS גדול שמאלה ואחורה; דופן עבה ← איסכמיה תת-אנדוקרדיאלית כרונית ← וקטור הרה-פולריזציה מתהפך.",
+      "src": [
+        "AB p.28",
+        "HS p.72"
+      ]
+    },
+    "onPaper": {
+      "en": "Tall R V5–V6, deep S V1 (Sokolow > 35 mm); strain: downsloping STD + asymmetric TWI in I, aVL, V5–V6.",
+      "he": "R גבוה ב-V5–V6, ‏S עמוק ב-V1 (סוקולוב מעל 35); ‏strain: שקיעה יורדת + היפוך T א-סימטרי.",
+      "src": [
+        "AB p.28",
+        "HS p.72"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Sokolow–Lyon: S V1 + R V5 or V6 > 35 mm (7 big boxes) — the exam criterion.",
+      "he": "סוקולוב-ליון: S ב-V1 + ‏R ב-V5/V6 מעל 35 מ\"מ — הקריטריון למבחן.",
+      "src": [
+        "AB p.28",
+        "HS p.72"
+      ]
+    },
+    {
+      "en": "Also R aVL > 11 mm; Cornell S V3 + R aVL > 24 mm men / > 20 women (lecture).",
+      "he": "גם R ב-aVL מעל 11 מ\"מ; קורנל מעל 24 בגברים / 20 בנשים.",
+      "src": [
+        "HS p.72"
+      ]
+    },
+    {
+      "en": "Strain: downsloping STD + asymmetric TWI in I, aVL, V5–V6; often LAD and LAE.",
+      "he": "Strain: שקיעה יורדת + ‏T הפוך א-סימטרי בלטרליים; לעיתים LAD ו-LAE.",
+      "src": [
+        "AB p.28",
+        "HS p.72"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Voltage criteria measure the extra muscle: the LV vector points left and back, so V5–V6 (facing it) get tall R and V1 (opposite) gets a deep S. The strain pattern is chronic subendocardial ischaemia: coronary flow happens only in diastole, the thick wall and high diastolic pressure squeeze the endocardium even with normal coronaries. The resulting ST/T vector is discordant to the QRS in the lateral leads. The lecture uses Cornell > 24 mm in men; the original literature uses > 28 mm [external]. Voltage alone is not specific in thin young people [external].",
+    "src": [
+      "AB p.28",
+      "HS p.71",
+      "HS p.72"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Often LAE (wide notched P, deep terminal V1).",
+      "leads": [
+        "II",
+        "V1"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.29",
+        "HS p.72"
+      ]
+    },
+    "qrs": {
+      "finding": "High voltage: S V1 + R V5/V6 > 35 mm; R aVL > 11 mm.",
+      "leads": [
+        "V1",
+        "V5",
+        "V6",
+        "aVL"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.28",
+        "HS p.72"
+      ]
+    },
+    "axis": {
+      "finding": "May be LAD.",
+      "leads": [
+        "I",
+        "aVF",
+        "II"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.40",
+        "HS p.72"
+      ]
+    },
+    "stT": {
+      "finding": "Strain: downsloping STD + asymmetric TWI in I, aVL, V5–V6 (strain stage).",
+      "leads": [
+        "V5",
+        "V6",
+        "I",
+        "aVL"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.28",
+        "HS p.72"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterQrs": [
+      "lvh",
+      "apical_hcm",
+      "lbbb"
+    ],
+    "afterStT": [
+      "lvh",
+      "nstemi",
+      "hypok"
+    ],
+    "rule": "Sokolow > 35 with lateral discordant STD/TWI → LVH with strain. Same STD without voltage → ischaemia. Giant TWI V3–V5 → apical HCM. Wide QRS ≥ 120 → LBBB (voltage criteria do not apply)."
+  },
+  "thresholds": [
+    {
+      "name": "Sokolow–Lyon",
+      "value": "S V1 + R V5/V6 > 35 mm",
+      "src": [
+        "AB p.28",
+        "HS p.72"
+      ]
+    },
+    {
+      "name": "R aVL",
+      "value": "> 11–12 mm",
+      "src": [
+        "AB p.28",
+        "HS p.72"
+      ]
+    },
+    {
+      "name": "Cornell (lecture)",
+      "value": "S V3 + R aVL > 24 mm men / > 20 mm women",
+      "src": [
+        "HS p.72"
+      ]
+    },
+    {
+      "name": "Cornell (literature)",
+      "value": "> 28 mm men / > 20 women [external — differs from lecture]",
+      "src": [],
+      "external": true
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V1",
+      "V5",
+      "V6",
+      "aVL",
+      "I"
+    ],
+    "affected": [
+      "V5",
+      "V6",
+      "I",
+      "aVL"
+    ],
+    "reciprocal": [],
+    "artery": "n/a (strain without coronary occlusion)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "Huge voltage + lateral reverse-tick STD",
+      "en": "LVH with strain.",
+      "src": [
+        "AB p.28"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"35 = 7 big boxes = Sokolow.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Control BP; echo (AS? HCM?).",
+        "he": "איזון לחץ דם; אקו.",
+        "src": [
+          "HS p.71"
+        ]
+      },
+      {
+        "en": "Compare strain with old ECGs before calling ischaemia.",
+        "he": "להשוות strain לאק\"ג קודם.",
+        "src": [
+          "AB p.28"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not call lateral strain an acute NSTEMI without symptoms/troponin.",
+        "he": "לא לאבחן strain כ-NSTEMI.",
+        "src": [
+          "AB p.28",
+          "HS p.64"
+        ]
+      },
+      {
+        "en": "Do not apply voltage criteria in LBBB.",
+        "he": "לא להשתמש בקריטריוני מתח ב-LBBB.",
+        "src": [],
+        "external": true
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "LVH-v1",
+      "he": "בן 72 עם יל\"ד ממושך לא מאוזן. ‏S ב-V1 ‏18 מ\"מ + ‏R ב-V5 ‏26 מ\"מ, שקיעת ST יורדת עם T הפוך ב-I, aVL, V5–V6.",
+      "en": "72-year-old with long-standing uncontrolled hypertension. S V1 18 mm + R V5 26 mm, downsloping STD with TWI in I, aVL, V5–V6.",
+      "answer": "LVH with strain (Sokolow 44 > 35).",
+      "src": [
+        "AB p.28",
+        "HS p.72"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "nstemi",
+      "tell": "STD without voltage, often dynamic."
+    },
+    {
+      "id": "apical_hcm",
+      "tell": "Giant symmetric TWI deepest V3–V5."
+    },
+    {
+      "id": "lbbb",
+      "tell": "QRS ≥ 120, no septal q in V6, broad notched R."
+    }
+  ],
+  "interventions": {
+    "note": "Stage buttons: voltage only vs with strain.",
+    "src": [
+      "AB p.28"
+    ]
+  },
+  "lecturerWords": {
+    "he": "סוקולוב-ליון: ‏S ב-V1 ‏+ ‏R ב-V5 (או V6) מעל 35 מ\"מ — \"אלה הקריטריונים היחידים שצריך לדעת למבחן\".",
+    "src": [
+      "HS p.72"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "morph": {
+      "rMult": [
+        1.65,
+        2
+      ],
+      "axis": [
+        -15,
+        35
+      ]
+    },
+    "defaultStage": "strain",
+    "stageLabel": "Pattern",
+    "stageOrder": [
+      "voltage",
+      "strain"
+    ],
+    "stageTimes": {
+      "voltage": "voltage only",
+      "strain": "with strain"
+    },
+    "stages": {
+      "voltage": {},
+      "strain": {
+        "st": [
+          {
+            "dir": [
+              -0.9,
+              0.1,
+              -0.35
+            ],
+            "mag": [
+              0.07,
+              0.11
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              -0.95,
+              0.15,
+              -0.3
+            ],
+            "mag": [
+              0.55,
+              0.75
+            ]
+          }
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "Sokolow–Lyon S V1 + R V5/V6 > 35 mm",
+    "strain: downsloping STD ≤ −0.5 mm + T inversion in V5–V6 and I"
+  ],
+  "flashcards": [
+    {
+      "he": "היפרטרופיה של חדר שמאל",
+      "en": "Left ventricular hypertrophy",
+      "src": [
+        "AB p.28"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "דפוס מאמץ",
+      "en": "Strain pattern",
+      "src": [
+        "AB p.28"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "היצרות המסתם האאורטלי",
+      "en": "Aortic stenosis",
+      "src": [
+        "AB p.28"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "יתר לחץ דם",
+      "en": "Hypertension",
+      "src": [
+        "AB p.28"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מתח גבוה",
+      "en": "High voltage",
+      "src": [
+        "AB p.28"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "עומס לחץ כרוני",
+      "en": "Chronic pressure load",
+      "src": [
+        "HS p.71"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

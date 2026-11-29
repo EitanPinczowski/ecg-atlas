@@ -1,0 +1,402 @@
+{
+  "id": "wellens",
+  "category": "ischemia",
+  "names": {
+    "en": "Wellens syndrome (A & B)",
+    "he": "תסמונת וולנס",
+    "aka": [
+      "Wellens",
+      "LAD T-wave syndrome",
+      "תסמונת וולנס"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "HS p.64 (critical proximal LAD stenosis, type A vs B, seen pain-free; lecturer called it a typical exam question)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Critical proximal LAD stenosis: high risk of extensive anterior MI within days.",
+    "he": "היצרות קריטית של LAD פרוקסימלי: סיכון גבוה לאוטם קדמי נרחב.",
+    "src": [
+      "HS p.64"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "A critical proximal LAD stenosis briefly occluded (the chest pain) and reperfused.",
+      "he": "היצרות קריטית של LAD פרוקסימלי נחסמה לזמן קצר (הכאב) והתפתחה רה-פרפוזיה.",
+      "src": [
+        "HS p.64"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Reperfused anterior wall repolarises abnormally: the T vector swings away from V2–V3.",
+      "he": "הדופן הקדמית לאחר רה-פרפוזיה מבצעת רה-פולריזציה חריגה: וקטור T מתרחק מ-V2–V3.",
+      "src": [
+        "HS p.58",
+        "HS p.64"
+      ]
+    },
+    "onPaper": {
+      "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved.",
+      "he": "V2–V3: סוג A ‏T דו-פאזי או סוג B ‏T הפוך עמוק וסימטרי; R נשמר.",
+      "src": [
+        "HS p.64"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Pattern in V2–V3 seen when the patient is pain-free.",
+      "he": "הדפוס ב-V2–V3 מופיע כשהמטופל ללא כאב.",
+      "src": [
+        "HS p.64"
+      ]
+    },
+    {
+      "en": "Type A biphasic T (less common); type B deep symmetric TWI (more common).",
+      "he": "סוג A דו-פאזי (פחות שכיח); סוג B הפוך עמוק (שכיח יותר).",
+      "src": [
+        "HS p.64"
+      ]
+    },
+    {
+      "en": "Means critical proximal LAD stenosis → angiography, not a stress test.",
+      "he": "משמעו היצרות קריטית ב-LAD ← צנתור, לא מבחן מאמץ.",
+      "src": [
+        "HS p.64"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Wellens is a reperfusion pattern: the artery opened again, so the ECG shows T-wave changes instead of STE, and troponin may be normal or mildly raised. The danger is that the stenosis re-occludes; a stress test can provoke an extensive anterior MI [external]. R waves are preserved and there are no Q waves, which distinguishes it from an evolving completed infarct [external].",
+    "src": [
+      "HS p.58",
+      "HS p.64"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "R preserved, no Q.",
+      "leads": [
+        "V2",
+        "V3"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.64"
+      ],
+      "external": [
+        "no Q / preserved R [external]"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Type A: biphasic T V2–V3; type B: deep symmetric TWI V2–V3 (± V1–V4); no STE.",
+      "leads": [
+        "V2",
+        "V3",
+        "V4"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "HS p.64"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "wellens",
+      "nstemi",
+      "apical_hcm",
+      "hypok",
+      "stemi_antsep"
+    ],
+    "rule": "Deep symmetric / biphasic T in V2–V3 in a pain-free patient after chest pain → Wellens. Giant TWI V3–V5 with LVH voltage → apical HCM. Q + TWI → evolving/old anterior MI."
+  },
+  "thresholds": [
+    {
+      "name": "Leads",
+      "value": "V2–V3",
+      "src": [
+        "HS p.64"
+      ]
+    },
+    {
+      "name": "Type A",
+      "value": "biphasic T, positive then negative terminal",
+      "src": [
+        "HS p.64"
+      ]
+    },
+    {
+      "name": "Type B",
+      "value": "deep symmetric inverted T",
+      "src": [
+        "HS p.64"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "affected": [
+      "V2",
+      "V3"
+    ],
+    "reciprocal": [],
+    "artery": "Proximal LAD (critical stenosis)",
+    "artery_src": [
+      "HS p.64"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Pain-free + deep TWI V2–V3",
+      "en": "Wellens: critical LAD.",
+      "src": [
+        "HS p.64"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Wellens = Warning: the LAD is about to close.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Admit, antithrombotics, early angiography.",
+        "he": "אשפוז, טיפול אנטי-טרומבוטי, צנתור מוקדם.",
+        "src": [
+          "HS p.64",
+          "HS p.212"
+        ]
+      },
+      {
+        "en": "Serial ECGs and troponin.",
+        "he": "אק\"ג וטרופונין חוזרים.",
+        "src": [
+          "AB p.14"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not send for a stress test [external].",
+        "he": "לא לשלוח למבחן מאמץ.",
+        "src": [],
+        "external": true
+      },
+      {
+        "en": "Do not discharge because the pain has gone.",
+        "he": "לא לשחרר כי הכאב חלף.",
+        "src": [
+          "HS p.64"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "WELLENS-v1",
+      "he": "בן 55, כאב חזה אתמול שחלף. היום ללא כאב; גלי T הפוכים, עמוקים וסימטריים ב-V2–V3, ‏R שמור.",
+      "en": "55-year-old, chest pain yesterday, now pain-free. Deep symmetric TWI in V2–V3, R preserved.",
+      "answer": "Wellens type B: critical proximal LAD stenosis → angiography (no stress test).",
+      "src": [
+        "HS p.64"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "apical_hcm",
+      "tell": "Giant TWI deepest V3–V5 with LVH voltage, no chest pain story."
+    },
+    {
+      "id": "nstemi",
+      "tell": "STD as well, not confined to V2–V3."
+    },
+    {
+      "id": "hypok",
+      "tell": "Flat T with U waves, diffuse."
+    }
+  ],
+  "interventions": {
+    "note": "Pain recurrence may turn the T waves upright again with STE (\"pseudo-normalisation\") [external].",
+    "src": []
+  },
+  "lecturerWords": {
+    "he": "וולנס: אק\"ג ב-V2–V3 המעיד על היצרות קריטית ב-LAD פרוקסימלי; מופיע כשהמטופל ללא כאב. סוג A ‏T דו-פאזי, סוג B ‏T הפוך עמוק.",
+    "src": [
+      "HS p.64"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "defaultStage": "B",
+    "stageLabel": "Type",
+    "stageOrder": [
+      "A",
+      "B"
+    ],
+    "stageTimes": {
+      "A": "biphasic T (less common)",
+      "B": "deep symmetric TWI (more common)"
+    },
+    "stages": {
+      "A": {
+        "tBi": {
+          "V2": [
+            0.3,
+            0.4
+          ],
+          "V3": [
+            0.3,
+            0.4
+          ],
+          "V4": [
+            0.1,
+            0.18
+          ]
+        }
+      },
+      "B": {
+        "tAdd": [
+          {
+            "dir": [
+              -0.15,
+              0,
+              -1
+            ],
+            "mag": [
+              0.6,
+              0.8
+            ]
+          }
+        ],
+        "tSym": true,
+        "tSigma": [
+          42,
+          50
+        ]
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "type A: T in V2–V3 positive then terminally negative (≤ −0.1 mV)",
+    "type B: deep symmetric T inversion V2–V3 (≤ −0.3 mV)",
+    "no STE, no Q, R preserved"
+  ],
+  "flashcards": [
+    {
+      "he": "תסמונת וולנס",
+      "en": "Wellens syndrome",
+      "src": [
+        "HS p.64"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "גל T דו-פאזי",
+      "en": "Biphasic T wave",
+      "src": [
+        "HS p.64"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "היפוך T עמוק",
+      "en": "Deep T inversion",
+      "src": [
+        "HS p.64"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "היצרות קריטית",
+      "en": "Critical stenosis",
+      "src": [
+        "HS p.64"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "ללא כאב",
+      "en": "Pain-free",
+      "src": [
+        "HS p.64"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "רה-פרפוזיה",
+      "en": "Reperfusion",
+      "src": [
+        "HS p.210"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

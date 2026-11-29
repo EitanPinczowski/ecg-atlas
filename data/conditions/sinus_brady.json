@@ -1,0 +1,390 @@
+{
+  "id": "sinus_brady",
+  "category": "brady",
+  "names": {
+    "en": "Sinus bradycardia",
+    "he": "ברדיקרדיה סינוסית",
+    "aka": [
+      "Sinus brady",
+      "ברדיקרדיה סינוסית"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "BR p.5 and p.7 list the causes and the \"treat the patient, not the number\" rule; HS p.41, 74–75 add SA-node etiologies."
+  },
+  "risk": {
+    "level": "safe",
+    "en": "Usually benign (athletes, sleep). Dangerous only with symptoms or a reversible cause (drugs, hyperK, hypothyroid, ↑ICP, inferior MI).",
+    "he": "לרוב שפיר (ספורטאים, שינה). מסוכן רק עם תסמינים או סיבה הפיכה (תרופות, היפרקלמיה, תת-פעילות בלוטת התריס, לחץ תוך-גולגולתי, אוטם תחתון).",
+    "src": [
+      "BR p.5",
+      "BR p.7"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "The SA node fires slower than 60/min: high vagal tone, drugs that slow automaticity, or SA-node disease.",
+      "he": "הקוצב הסינוסי יורה לאט מ-60 לדקה: טונוס וגאלי גבוה, תרופות שמאטות אוטומטיות או מחלת הקוצב.",
+      "src": [
+        "BR p.5",
+        "HS p.74"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Every vector is normal; only the time between beats grows.",
+      "he": "כל הוקטורים תקינים; רק הזמן בין הפעימות מתארך.",
+      "src": [
+        "BR p.5"
+      ]
+    },
+    "onPaper": {
+      "en": "Normal P–QRS–T 1:1 with a long TP segment; rate < 60.",
+      "he": "P-QRS-T תקינים 1:1 עם מקטע TP ארוך; דופק מתחת ל-60.",
+      "src": [
+        "BR p.5",
+        "HS p.41"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Sinus P before every QRS at < 60/min; intervals normal.",
+      "he": "P סינוסי לפני כל QRS בקצב מתחת ל-60; מרווחים תקינים.",
+      "src": [
+        "BR p.5",
+        "HS p.41"
+      ]
+    },
+    {
+      "en": "Causes: athletes/sleep, β-blockers, verapamil/diltiazem, digoxin, ivabradine, amiodarone, hypothyroid, hypothermia, ↑ICP, inferior MI.",
+      "he": "סיבות: ספורטאים/שינה, חוסמי β, ורפמיל/דילטיאזם, דיגוקסין, איבברדין, אמיודרון, תת-פעילות התריס, היפותרמיה, לחץ תוך-גולגולתי, אוטם תחתון.",
+      "src": [
+        "BR p.5"
+      ]
+    },
+    {
+      "en": "Treat symptoms, not the number: HR 40 in a 30-year-old athlete is normal, in an 85-year-old it is pathologic.",
+      "he": "מטפלים בתסמינים ולא במספר: 40 בספורטאי בן 30 תקין, בן 85 — פתולוגי.",
+      "src": [
+        "BR p.5",
+        "BR p.7"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Sinus bradycardia is a rate problem at the very top of the conduction system: the P wave and everything after it are normal. Look for the reversible list (drugs, hyperK, ischaemia, hypothyroidism) before thinking of a pacemaker; it rarely needs pacing. If unstable, the acute ladder is atropine-responsive nodal tissue → dopamine/adrenaline → external or transvenous pacing.",
+    "src": [
+      "BR p.5",
+      "BR p.7",
+      "HS p.74",
+      "HS p.75"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Rate < 60 (≥ 6 big boxes between R waves).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "BR p.2",
+        "BR p.5"
+      ]
+    },
+    "rhythm": {
+      "finding": "Regular, 1:1 sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Upright P in II; PR 120–200 ms.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.5"
+      ]
+    },
+    "qrs": {
+      "finding": "Narrow.",
+      "leads": [
+        "V1",
+        "V6"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.2"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Normal (look for inferior STE: inferior MI is a cause).",
+      "leads": [
+        "II",
+        "III",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "BR p.5"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterRate": [
+      "sinus_brady",
+      "sss",
+      "avb1",
+      "mobitz1",
+      "mobitz2",
+      "avb21",
+      "cavb",
+      "hyperk"
+    ],
+    "afterRhythm": [
+      "sinus_brady",
+      "avb1",
+      "sss"
+    ],
+    "afterPPr": [
+      "sinus_brady"
+    ],
+    "rule": "Slow + every P conducted with normal PR → sinus bradycardia. Long PR → 1st-degree AVB. Dropped QRS → 2nd degree. No P–QRS relation → CAVB."
+  },
+  "thresholds": [
+    {
+      "name": "Rate",
+      "value": "< 60 bpm",
+      "src": [
+        "BR p.2",
+        "HS p.41"
+      ]
+    },
+    {
+      "name": "Athlete resting rate",
+      "value": "can be ~40 and normal",
+      "src": [
+        "BR p.5"
+      ]
+    },
+    {
+      "name": "Junctional escape",
+      "value": "40–60 bpm (if the SA node fails)",
+      "src": [
+        "HS p.41"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II (rhythm strip)"
+    ],
+    "affected": [],
+    "reciprocal": [],
+    "artery": "Inferior MI (RCA → SA-node branch) is one cause",
+    "artery_src": [
+      "BR p.5"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Slow but perfect",
+      "en": "Everything is normal except the rate.",
+      "src": [
+        "BR p.5"
+      ]
+    },
+    {
+      "name": "Check the drug list",
+      "en": "β-blockers, CCB, digoxin, amiodarone, ivabradine.",
+      "src": [
+        "BR p.5"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "Causes \"DIVE\": Drugs, Inferior MI / ICP, Vagal (athlete, sleep), Endocrine (hypothyroid) + hypothermia.",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Assess stability (BP, mental state, chest pain, pulmonary oedema).",
+        "he": "להעריך יציבות (ל\"ד, הכרה, כאב חזה, בצקת ריאות).",
+        "src": [
+          "BR p.7"
+        ]
+      },
+      {
+        "en": "Look for reversible causes: drugs, hyperK, ischaemia, hypothyroid.",
+        "he": "לחפש סיבות הפיכות: תרופות, היפרקלמיה, איסכמיה, תת-פעילות התריס.",
+        "src": [
+          "BR p.7"
+        ]
+      },
+      {
+        "en": "Unstable → dopamine/adrenaline, external or transvenous pacing.",
+        "he": "לא יציב ← דופמין/אדרנלין, קיצוב חיצוני או זמני.",
+        "src": [
+          "BR p.7"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not pace an asymptomatic athlete.",
+        "he": "לא לקצב ספורטאי אסימפטומטי.",
+        "src": [
+          "BR p.5"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Rarely; only if symptomatic and irreversible (SSS is the pacing indication).",
+      "src": [
+        "BR p.7",
+        "HS p.74"
+      ]
+    }
+  },
+  "vignettes": [
+    {
+      "id": "SINUS_BRADY-v1",
+      "he": "בן 68 מטופל בקרבדילול ודילטיאזם, סחרחורת. דופק 44, ‏P לפני כל QRS, ‏PR ‏170.",
+      "en": "68-year-old on carvedilol + diltiazem, dizziness. HR 44, P before every QRS, PR 170 ms.",
+      "answer": "Drug-induced sinus bradycardia: stop/reduce the β-blocker and CCB, check K and TSH; pace only if unstable and not reversible.",
+      "src": [
+        "BR p.5",
+        "BR p.7"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "avb21",
+      "tell": "2:1 block can look like a slow sinus rhythm: look for a P hidden in the T (P–P is half the R–R)."
+    },
+    {
+      "id": "sss",
+      "tell": "Sick sinus alternates fast AF with pauses and slow sinus."
+    },
+    {
+      "id": "cavb",
+      "tell": "In CAVB the P waves march through at a faster rate, unrelated to QRS."
+    }
+  ],
+  "interventions": {
+    "exercise_atropine": "Sinus rate rises (healthy node).",
+    "vagal": "Rate slows further.",
+    "src": [
+      "BR p.3",
+      "HS p.80"
+    ]
+  },
+  "lecturerWords": {
+    "he": "לטפל במטופל, לא במספר: ספורטאי בן 30 עם דופק 40 — תקין.",
+    "src": [
+      "BR p.5"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          38,
+          55
+        ]
+      },
+      "av": {
+        "mode": "normal"
+      }
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "measured HR < 60",
+    "sinus P before every QRS, PR 120–200 ms",
+    "QRS < 120 ms"
+  ],
+  "flashcards": [
+    {
+      "he": "ברדיקרדיה",
+      "en": "Bradycardia (< 60)",
+      "src": [
+        "BR p.2"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טונוס וגאלי",
+      "en": "Vagal tone",
+      "src": [
+        "BR p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "חוסמי בטא",
+      "en": "β-blockers",
+      "src": [
+        "BR p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "תת-פעילות של בלוטת התריס",
+      "en": "Hypothyroidism",
+      "src": [
+        "BR p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "לחץ תוך-גולגולתי מוגבר",
+      "en": "Raised intracranial pressure",
+      "src": [
+        "BR p.5"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "סיבה הפיכה",
+      "en": "Reversible cause",
+      "src": [
+        "BR p.7"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

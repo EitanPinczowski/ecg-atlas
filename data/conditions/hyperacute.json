@@ -1,0 +1,542 @@
+{
+  "id": "hyperacute",
+  "category": "ischemia",
+  "names": {
+    "en": "Hyperacute T / MI evolution (helper preset)",
+    "he": "גלי T היפראקוטיים",
+    "aka": [
+      "Hyperacute T",
+      "MI evolution",
+      "גלי T היפראקוטיים"
+    ]
+  },
+  "examYield": {
+    "level": "Med",
+    "why": "AB p.14–15 (natural course table) and HS p.58 (dynamics; \"narrow & pointy T = hyperK, broad = hyperacute\")."
+  },
+  "risk": {
+    "level": "lethal",
+    "en": "The earliest sign of an occlusion: repeat the ECG in 5–10 minutes.",
+    "he": "הסימן המוקדם ביותר לחסימה: לחזור על אק\"ג תוך 5–10 דקות.",
+    "src": [
+      "AB p.14"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Minutes after occlusion: local K⁺ leak and shortened APs in the ischaemic zone.",
+      "he": "דקות אחרי חסימה: דליפת K⁺ מקומית וקיצור פוטנציאל הפעולה באזור.",
+      "src": [
+        "AB p.10",
+        "AB p.14",
+        "HS p.50"
+      ]
+    },
+    "vectorEffect": {
+      "en": "Repolarisation of the ischaemic zone finishes early, enlarging the T vector toward it.",
+      "he": "הרה-פולריזציה באזור מסתיימת מוקדם ומגדילה את וקטור T לכיוונו.",
+      "src": [
+        "HS p.58"
+      ]
+    },
+    "onPaper": {
+      "en": "Tall, BROAD, pointed T in the territory (V2–V4) before any STE; then STE, Q, TWI, and Q persists.",
+      "he": "T גבוה, רחב וחד בטריטוריה לפני עליית ST; אחר כך עליית ST, ‏Q, היפוך T, ‏Q נשאר.",
+      "src": [
+        "AB p.14",
+        "HS p.58"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Stage 1 (first ~10–20 min): hyperacute T, tall and broad; easy to miss.",
+      "he": "שלב 1 (10–20 דקות ראשונות): T היפראקוטי, גבוה ורחב; קל לפספס.",
+      "src": [
+        "AB p.14"
+      ]
+    },
+    {
+      "en": "Then STE (tombstone) → Q + R loss (hours) → TWI → ST baseline with Q (old MI).",
+      "he": "אחר כך עליית ST ← ‏Q ואובדן R ← היפוך T ← ‏ST בבסיס עם Q.",
+      "src": [
+        "AB p.14"
+      ]
+    },
+    {
+      "en": "Broad base = ischaemia; narrow, pointy, symmetric = hyperK.",
+      "he": "בסיס רחב = איסכמיה; צר, חד וסימטרי = היפרקלמיה.",
+      "src": [
+        "HS p.58",
+        "AB p.14"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "This page is the MI timeline in one place. Use the Evolution buttons: hyperacute (minutes), acute (tens of minutes), hours, days, weeks. The hyperacute T is the ischaemic version of a peaked T: local hyperkalaemia in the injured zone shortens repolarisation, but it is broader-based and asymmetric compared with the narrow tented T of systemic hyperK, and it sits in one territory. Repeat the ECG every 5–10 minutes: change confirms active ischaemia.",
+    "src": [
+      "AB p.14",
+      "HS p.49",
+      "HS p.58"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Normal.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "Normal.",
+      "leads": [
+        "II"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.37"
+      ]
+    },
+    "qrs": {
+      "finding": "Normal at first; Q appears after hours.",
+      "leads": [
+        "V1",
+        "V2",
+        "V3"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "AB p.14"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Tall broad T in V2–V4 (> 10 mm in chest leads) without STE criteria; evolves.",
+      "leads": [
+        "V2",
+        "V3",
+        "V4"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.14",
+        "HS p.45",
+        "HS p.58"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterStT": [
+      "hyperacute",
+      "hyperk",
+      "ber",
+      "stemi_antsep"
+    ],
+    "rule": "Broad tall T in one territory in a patient with pain → hyperacute (repeat ECG). Narrow symmetric tented T everywhere with renal failure → hyperK. Stable big T + concave STE → BER."
+  },
+  "thresholds": [
+    {
+      "name": "T amplitude",
+      "value": "≤ 5 mm limb, ≤ 10 mm chest (normal)",
+      "src": [
+        "HS p.45"
+      ]
+    },
+    {
+      "name": "Timeline",
+      "value": "minutes → tens of minutes → hours → days–weeks",
+      "src": [
+        "AB p.14"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "affected": [
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "reciprocal": [],
+    "artery": "LAD (in this preset)",
+    "artery_src": [
+      "AB p.13"
+    ]
+  },
+  "deadGiveaways": [
+    {
+      "name": "Broad tall T + chest pain",
+      "en": "Hyperacute phase: repeat ECG in 5–10 min.",
+      "src": [
+        "AB p.14"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"T → ST → Q → T↓ → Q forever.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "Repeat ECG every 5–10 min; compare with baseline.",
+        "he": "אק\"ג חוזר כל 5–10 דקות; להשוות.",
+        "src": [
+          "AB p.14"
+        ]
+      },
+      {
+        "en": "Check K⁺ if T are tall and narrow.",
+        "he": "לבדוק אשלגן אם ה-T צרים.",
+        "src": [
+          "HS p.58"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not dismiss tall T waves in a patient with chest pain.",
+        "he": "לא לפטור T גבוה במטופל עם כאב חזה.",
+        "src": [
+          "AB p.14"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "HYPERACUTE-v1",
+      "he": "בן 49, כאב חזה שהתחיל לפני 15 דקות. ‏T גבוהים ורחבים ב-V2–V4, ללא עליית ST. אחרי 20 דקות: עליית ST ב-V1–V4.",
+      "en": "49-year-old with chest pain for 15 minutes. Tall broad T in V2–V4, no STE. 20 min later: STE V1–V4.",
+      "answer": "Hyperacute T evolving to anterior STEMI: serial ECG made the diagnosis.",
+      "src": [
+        "AB p.14"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "hyperk",
+      "tell": "Narrow, symmetric, tented T; diffuse; P loss and QRS widening later."
+    },
+    {
+      "id": "ber",
+      "tell": "Stable big T with concave STE and J notch."
+    }
+  ],
+  "interventions": {
+    "note": "Use the Evolution stage buttons to step through the natural course.",
+    "src": [
+      "AB p.14"
+    ]
+  },
+  "lecturerWords": {
+    "he": "שלב 1 — דקות ראשונות: T היפראקוטי (גבוה, רחב, מחודד) — המוקדם ביותר, קשה לתפוס, דומה ל-T של היפרקלמיה.",
+    "src": [
+      "AB p.14"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    },
+    "defaultStage": "hyperacute",
+    "stageLabel": "Evolution",
+    "stageOrder": [
+      "hyperacute",
+      "acute",
+      "hours",
+      "days",
+      "weeks"
+    ],
+    "stageTimes": {
+      "hyperacute": "first minutes",
+      "acute": "tens of minutes",
+      "hours": "several hours",
+      "days": "days",
+      "weeks": "weeks (old MI)"
+    },
+    "stages": {
+      "hyperacute": {
+        "st": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              0.02,
+              0.05
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              0.45,
+              0.65
+            ]
+          }
+        ]
+      },
+      "acute": {
+        "st": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              0.24,
+              0.36
+            ]
+          }
+        ],
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              0.15,
+              0.3
+            ]
+          }
+        ],
+        "convex": [
+          0.4,
+          0.8
+        ]
+      },
+      "hours": {
+        "st": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              0.18,
+              0.27
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            -0.25,
+            0,
+            1
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.55,
+            0.75
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              -0.3,
+              -0.15
+            ]
+          }
+        ],
+        "convex": [
+          0.1,
+          0.3
+        ]
+      },
+      "days": {
+        "st": [
+          {
+            "dir": [
+              -0.35,
+              0,
+              1
+            ],
+            "mag": [
+              0,
+              0.03
+            ]
+          }
+        ],
+        "necrosis": {
+          "dir": [
+            -0.25,
+            0,
+            1
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.5,
+            0.7
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              -0.7,
+              -0.5
+            ]
+          }
+        ]
+      },
+      "weeks": {
+        "necrosis": {
+          "dir": [
+            -0.25,
+            0,
+            1
+          ],
+          "q": [
+            0.35,
+            0.5
+          ],
+          "rLoss": [
+            0.5,
+            0.7
+          ],
+          "w": 0.14
+        },
+        "tAdd": [
+          {
+            "dir": [
+              -0.25,
+              0.1,
+              1
+            ],
+            "mag": [
+              -0.15,
+              -0.05
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "acceptance": [
+    "hyperacute: tall broad T in V2–V4 (≥ 0.6 mV, FWHM ≥ 95 ms) without STE criteria",
+    "acute: STE; hours: Q; days: TWI; weeks: Q with ST back to baseline"
+  ],
+  "flashcards": [
+    {
+      "he": "גל T היפראקוטי",
+      "en": "Hyperacute T wave",
+      "src": [
+        "AB p.14"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מהלך טבעי של אוטם",
+      "en": "Natural course of MI",
+      "src": [
+        "AB p.14"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "מצבה",
+      "en": "Tombstone (STE)",
+      "src": [
+        "AB p.14"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "נמק",
+      "en": "Necrosis",
+      "src": [
+        "AB p.14"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "השוואה לאק\"ג בסיס",
+      "en": "Comparison with baseline ECG",
+      "src": [
+        "AB p.14"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "בסיס רחב",
+      "en": "Broad base",
+      "src": [
+        "HS p.58"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}

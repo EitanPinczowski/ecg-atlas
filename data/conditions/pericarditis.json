@@ -1,0 +1,426 @@
+{
+  "id": "pericarditis",
+  "category": "ischemia",
+  "names": {
+    "en": "Acute pericarditis",
+    "he": "פריקרדיטיס",
+    "aka": [
+      "Acute pericarditis",
+      "פריקרדיטיס",
+      "דלקת קרום הלב"
+    ]
+  },
+  "examYield": {
+    "level": "High",
+    "why": "AB p.19–20 (diffuse STE, PR depression, aVR) and HS p.64, 165–167, 208 (II > III, NSAIDs + colchicine, tamponade)."
+  },
+  "risk": {
+    "level": "urgent",
+    "en": "Usually benign, but rule out STEMI and watch for tamponade.",
+    "he": "לרוב שפיר, אבל לשלול STEMI ולהיזהר מטמפונדה.",
+    "src": [
+      "HS p.165",
+      "HS p.167"
+    ]
+  },
+  "causalChain": {
+    "whatBreaks": {
+      "en": "Inflamed epicardium (viral, autoimmune, Dressler) injures the outer myocardium all around the heart.",
+      "he": "אפיקרד מודלק (ויראלי, אוטואימוני, דרסלר) פוגע בשכבה החיצונית של שריר הלב מסביב.",
+      "src": [
+        "HS p.165"
+      ]
+    },
+    "vectorEffect": {
+      "en": "The injury current points outward everywhere (no single territory) and the atrial epicardium shifts the PR segment.",
+      "he": "זרם הפגיעה מכוון החוצה בכל מקום (ללא טריטוריה) והאפיקרד העלייתי מזיז את מקטע ה-PR.",
+      "src": [
+        "AB p.20",
+        "HS p.64"
+      ]
+    },
+    "onPaper": {
+      "en": "Diffuse concave STE (II, aVF, V4–V6 …), PR depression; aVR shows the opposite (STD + PR elevation); no reciprocal STD elsewhere.",
+      "he": "עליית ST קעורה מפושטת, שקיעת PR; ב-aVR ההפך (שקיעת ST ועליית PR); ללא ירידה מראה.",
+      "src": [
+        "AB p.20"
+      ]
+    }
+  },
+  "defaultBullets": [
+    {
+      "en": "Diffuse concave STE, not territorial; usually no reciprocal changes except aVR (and V1).",
+      "he": "עליית ST קעורה מפושטת, לא טריטוריאלית; ללא שינויים רציפרוקליים מלבד aVR.",
+      "src": [
+        "AB p.20",
+        "HS p.64"
+      ]
+    },
+    {
+      "en": "PR depression vs TP = key; PR elevation in aVR.",
+      "he": "שקיעת PR ביחס ל-TP = המפתח; עליית PR ב-aVR.",
+      "src": [
+        "AB p.20"
+      ]
+    },
+    {
+      "en": "Young, pleuritic pain better leaning forward, fever/raised CRP, friction rub; II > III (inferior STEMI III > II).",
+      "he": "צעיר, כאב פלאוריטי שמשתפר בהתכופפות קדימה, חום, שפשוף; II > III.",
+      "src": [
+        "AB p.20",
+        "HS p.64",
+        "HS p.165"
+      ]
+    }
+  ],
+  "digDeeper": {
+    "en": "Because the pericardium wraps the whole heart, the ST vector is roughly the mean of all outward-facing surfaces, which lies near the normal QRS axis (+45 to +60°). That is why II and the lateral chest leads are elevated most, II > III, and aVR (pointing at −150°) is depressed. The atrial injury current shifts PR the same way: depressed in most leads, elevated in aVR. Compared with early repolarisation: lower T amplitude, faster rate, PR depression. Tamponade adds low voltage and electrical alternans.",
+    "src": [
+      "AB p.19",
+      "AB p.20",
+      "HS p.64",
+      "HS p.165",
+      "HS p.167"
+    ]
+  },
+  "checklist": {
+    "rate": {
+      "finding": "Often sinus tachycardia (~100).",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.20",
+        "HS p.64"
+      ]
+    },
+    "rhythm": {
+      "finding": "Sinus.",
+      "leads": [
+        "II rhythm strip"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.41"
+      ]
+    },
+    "pPr": {
+      "finding": "PR depression in II and lateral leads vs TP; PR elevation in aVR.",
+      "leads": [
+        "II",
+        "aVR",
+        "V5"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.20"
+      ]
+    },
+    "qrs": {
+      "finding": "Normal (low voltage + alternans if effusion/tamponade).",
+      "leads": [
+        "V3",
+        "V4"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.167"
+      ]
+    },
+    "axis": {
+      "finding": "Normal.",
+      "leads": [
+        "I",
+        "aVF"
+      ],
+      "status": "NORMAL",
+      "src": [
+        "HS p.39"
+      ]
+    },
+    "stT": {
+      "finding": "Diffuse concave STE (I, II, aVF, V2–V6); aVR STD; no reciprocal STD elsewhere.",
+      "leads": [
+        "II",
+        "aVF",
+        "V4",
+        "V5",
+        "V6",
+        "aVR"
+      ],
+      "status": "ABNORMAL",
+      "src": [
+        "AB p.20",
+        "HS p.64"
+      ]
+    }
+  },
+  "differentialNarrowing": {
+    "afterPPr": [
+      "pericarditis"
+    ],
+    "afterStT": [
+      "pericarditis",
+      "ber",
+      "stemi_inf_rv",
+      "stemi_antlat",
+      "stemi_ext_ant"
+    ],
+    "rule": "Diffuse concave STE + PR depression + aVR STD/PR elevation, no reciprocal → pericarditis. STE confined to a territory with reciprocal STD → STEMI. Same STE in a young man, slow rate, big T, no PR change → BER."
+  },
+  "thresholds": [
+    {
+      "name": "STE",
+      "value": "diffuse, concave, ≥ 1 mm in many leads across territories",
+      "src": [
+        "AB p.20"
+      ]
+    },
+    {
+      "name": "PR depression",
+      "value": "vs TP line; PR elevation in aVR",
+      "src": [
+        "AB p.20"
+      ]
+    },
+    {
+      "name": "II vs III",
+      "value": "II > III (inferior STEMI III > II)",
+      "src": [
+        "HS p.64"
+      ]
+    }
+  ],
+  "leads": {
+    "inspect": [
+      "II",
+      "aVR",
+      "V5",
+      "V6"
+    ],
+    "affected": [
+      "I",
+      "II",
+      "aVF",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "reciprocal": [
+      "aVR"
+    ],
+    "artery": "n/a (not coronary)",
+    "artery_src": []
+  },
+  "deadGiveaways": [
+    {
+      "name": "PR depression + diffuse STE",
+      "en": "Pericarditis.",
+      "src": [
+        "AB p.20"
+      ]
+    },
+    {
+      "name": "aVR: PR up, ST down",
+      "en": "Supports pericarditis.",
+      "src": [
+        "AB p.20"
+      ]
+    }
+  ],
+  "mnemonics": [
+    {
+      "text": "\"Pericarditis: everything up (ST) and everything down (PR), except aVR which does the opposite.\"",
+      "external": true
+    }
+  ],
+  "clinical": {
+    "do": [
+      {
+        "en": "NSAIDs + colchicine.",
+        "he": "NSAIDs + קולכיצין.",
+        "src": [
+          "HS p.165"
+        ]
+      },
+      {
+        "en": "Echo for effusion; correlate with clinic, CRP, troponin.",
+        "he": "אקו לנוזל; קורלציה עם הקליניקה.",
+        "src": [
+          "HS p.165",
+          "AB p.20"
+        ]
+      }
+    ],
+    "neverDo": [
+      {
+        "en": "Do not give fibrinolysis for diffuse STE without reciprocity.",
+        "he": "לא לתת תרומבוליזה בעליית ST מפושטת ללא רציפרוקליות.",
+        "src": [
+          "HS p.60",
+          "HS p.165"
+        ]
+      },
+      {
+        "en": "Avoid steroids (recurrence).",
+        "he": "להימנע מסטרואידים.",
+        "src": [
+          "HS p.165"
+        ]
+      }
+    ],
+    "pacing": {
+      "rule": "Not applicable.",
+      "src": [],
+      "external": true
+    }
+  },
+  "vignettes": [
+    {
+      "id": "PERICARDITIS-v1",
+      "he": "בן 24, שבוע אחרי הצטננות, כאב חזה חד שמחמיר בשכיבה ומשתפר בהתכופפות. דופק 104. עליית ST מפושטת קעורה ושקיעת PR.",
+      "en": "24-year-old, a week after a cold, sharp chest pain worse lying down, better leaning forward. HR 104. Diffuse concave STE and PR depression.",
+      "answer": "Acute pericarditis: NSAIDs + colchicine, echo for effusion.",
+      "src": [
+        "AB p.20",
+        "HS p.165"
+      ],
+      "external": true
+    }
+  ],
+  "lookAlikes": [
+    {
+      "id": "ber",
+      "tell": "Slower rate, tall T, J notch, no PR depression, stable."
+    },
+    {
+      "id": "stemi_inf_rv",
+      "tell": "Territorial STE III > II with reciprocal STD in I/aVL."
+    },
+    {
+      "id": "stemi_antlat",
+      "tell": "Reciprocal STD in III/aVF, convex STE."
+    },
+    {
+      "id": "lmca",
+      "tell": "The mirror image: aVR STE with diffuse STD."
+    }
+  ],
+  "interventions": {
+    "note": "Serial ECG: STE does not evolve into Q waves.",
+    "src": [
+      "AB p.19"
+    ]
+  },
+  "lecturerWords": {
+    "he": "פריקרדיטיס: עליית ST מפושטת, לא טריטוריאלית, בדרך כלל ללא שינויים רציפרוקליים; שקיעת PR = מפתח; ב-aVR עליית PR.",
+    "src": [
+      "AB p.20"
+    ]
+  },
+  "preset": {
+    "base": "normal",
+    "rhythm": {
+      "atrial": {
+        "type": "sinus",
+        "rate": [
+          90,
+          115
+        ]
+      },
+      "av": {
+        "mode": "normal"
+      }
+    },
+    "morph": {
+      "pr": [
+        165,
+        195
+      ],
+      "st": [
+        {
+          "dir": [
+            0.45,
+            0.75,
+            0.45
+          ],
+          "mag": [
+            0.13,
+            0.19
+          ]
+        }
+      ],
+      "prDep": [
+        0.06,
+        0.1
+      ]
+    },
+    "ladder": {
+      "rows": [
+        "SA",
+        "A",
+        "AV",
+        "V"
+      ],
+      "blockedAt": null
+    }
+  },
+  "acceptance": [
+    "diffuse STE ≥ 1 mm in ≥ 4 leads across territories (II, aVF, V4–V6)",
+    "aVR: ST depression + PR elevation",
+    "PR depression in II vs TP",
+    "no reciprocal STD outside aVR/V1; II > III"
+  ],
+  "flashcards": [
+    {
+      "he": "דלקת קרום הלב",
+      "en": "Pericarditis",
+      "src": [
+        "AB p.20"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "שקיעת PR",
+      "en": "PR depression",
+      "src": [
+        "AB p.20"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "כאב פלאוריטי",
+      "en": "Pleuritic pain",
+      "src": [
+        "AB p.20"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "שפשוף פריקרדיאלי",
+      "en": "Pericardial friction rub",
+      "src": [
+        "HS p.165"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "טמפונדה",
+      "en": "Tamponade",
+      "src": [
+        "HS p.167"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    },
+    {
+      "he": "קולכיצין",
+      "en": "Colchicine",
+      "src": [
+        "HS p.165"
+      ],
+      "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
+    }
+  ]
+}
