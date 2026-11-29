@@ -1,0 +1,181 @@
+{
+ "id": "lbbb",
+ "analogy": {
+  "he": "הכביש לחדר שמאל, העיר הגדולה, חסום: הכול נכנס דרך ימין וחוצה לאט את כל העיר.",
+  "en": "The road to the big city, the left ventricle, is closed: everyone enters from the right and crosses the whole city slowly."
+ },
+ "quick": {
+  "he": [
+   "QRS ≥120 מ\"ש (חלקי: 100–120) עם S דומיננטי / QS ב-V1 ו-R רחב, מחורץ וחד-פאזי ב-I, aVL, V5–V6 ללא q.",
+   "ST/T דיסקורדנטי הוא צפוי (עליית ST ב-V1–V3, ירידה והיפוך T לטרליים) — כללי STEMI הרגילים לא חלים: משתמשים בסגרבוסה.",
+   "תמיד פתולוגי; LBBB חדש עלול להעיד על אוטם נרחב; לחפש מחלה ניוונית, קרדיומיופתיה, התערבות במסתם אאורטלי/מיטרלי."
+  ],
+  "en": [
+   "QRS ≥120 ms (incomplete: 100–120) with a dominant S / QS in V1 and a broad, notched monophasic R in I, aVL, V5–V6 without a q.",
+   "Discordant ST/T is EXPECTED (STE in V1–V3, STD and T inversion laterally), so the usual STEMI rules don't apply: use Sgarbossa.",
+   "Always pathologic; NEW LBBB may mean a large MI; look for degenerative disease, cardiomyopathy, aortic/mitral valve intervention."
+  ],
+  "src": [
+   "AB p.5",
+   "AB p.6",
+   "HS p.68",
+   "HS p.69",
+   "AB p.7"
+  ]
+ },
+ "exam": {
+  "he": "LBBB תמיד נחשב פתולוגי. ב-V1–V3: rS או QS; ב-V5–V6, I, aVL: R רחב חד-פאזי או מחורץ, ללא q. השינויים הדיסקורדנטיים צפויים ואינם איסכמיה — ולכן צריך קריטריונים מיוחדים (סגרבוסה); עליית ST קונקורדנטית היא הקריטריון החזק ביותר.\nערכי סף: QRS, complete LBBB: ≥120 ms; QRS, incomplete LBBB: 100–120 ms with LBBB morphology; R-peak time V5–V6: >60 ms; Sgarbossa A (strongest): concordant STE ≥1 mm in leads with a positive QRS (5 points); Sgarbossa B: concordant STD ≥1 mm in V1–V3 (3 points); Sgarbossa C: discordant STE ≥25% of the preceding S depth (lecture, modified/Smith); original ≥5 mm (2 points); Specificity for MI: ~90% (as said in the lecture)",
+  "en": "QRS ≥120 ms; QS or rS in V1–V3; broad notched monophasic R in I, aVL, V5–V6 with no septal q; ST/T discordant to the QRS.\nThresholds: QRS, complete LBBB: ≥120 ms; QRS, incomplete LBBB: 100–120 ms with LBBB morphology; R-peak time V5–V6: >60 ms; Sgarbossa A (strongest): concordant STE ≥1 mm in leads with a positive QRS (5 points); Sgarbossa B: concordant STD ≥1 mm in V1–V3 (3 points); Sgarbossa C: discordant STE ≥25% of the preceding S depth (lecture, modified/Smith); original ≥5 mm (2 points); Specificity for MI: ~90% (as said in the lecture)",
+  "src": [
+   "AB p.5",
+   "AB p.6",
+   "HS p.68",
+   "HS p.69"
+  ]
+ },
+ "deep": {
+  "he": "העירור נכנס רק דרך הצרור הימני. המחיצה מופעלת מימין לשמאל, ולכן נעלם ה-q ב-V5–V6. הדחף מתפשט בחדר שמאל מתא לתא ולא בסיבי Purkinje, ולכן QRS רחב עם חריץ. גם הרפולריזציה משתבשת, ולכן ST ו-T פונים נגד הכיוון של ה-QRS. שינוי באותו כיוון (concordant), או הרמה גדולה מדי ביחס ל-S, לא מוסבר בחסם: אלה קריטריוני Sgarbossa.",
+  "en": "Activation enters only through the right bundle. The septum fires right to left, so the q in V5–V6 disappears. The impulse crosses the left ventricle cell to cell, not through Purkinje fibres, giving a wide, notched QRS. Repolarisation is disturbed too, so ST and T point against the QRS. A concordant shift, or an elevation out of proportion to the S, is not explained by the block: the Sgarbossa criteria.",
+  "src": [
+   "AB p.5",
+   "HS p.68",
+   "HS p.69"
+  ]
+ },
+ "trap": {
+  "he": "להפעיל כללי STEMI רגילים. ב-LBBB הרמת ST ב-V1–V3 צפויה; משתמשים ב-Sgarbossa (סעיף C: מ-25% מעומק ה-S).",
+  "en": "Applying ordinary STEMI rules. In LBBB, ST elevation in V1–V3 is expected; use Sgarbossa (C: at least 25% of the S depth).",
+  "src": [
+   "HS p.68",
+   "HS p.69"
+  ]
+ },
+ "story": [
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "left",
+    "step": "block"
+   },
+   "cap": {
+    "he": "הצרור השמאלי חסום.",
+    "en": "The left bundle is blocked."
+   },
+   "src": [
+    "AB p.5"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "left",
+    "step": "septum-rtl"
+   },
+   "cap": {
+    "he": "המחיצה מופעלת מימין לשמאל: אין q ב-V6.",
+    "en": "The septum fires right to left: no q in V6."
+   },
+   "src": [
+    "AB p.5"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "left",
+    "step": "lv-late"
+   },
+   "cap": {
+    "he": "חדר שמאל מופעל לאט: R רחב ומחורץ ב-V5–V6.",
+    "en": "The left ventricle fires slowly: a broad notched R in V5–V6."
+   },
+   "src": [
+    "AB p.5"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "discordance"
+   },
+   "cap": {
+    "he": "ST ו-T הפוכים לכיוון ה-QRS: זה צפוי.",
+    "en": "ST and T oppose the QRS: this is expected."
+   },
+   "src": [
+    "HS p.68"
+   ]
+  },
+  {
+   "anim": "concordance",
+   "params": {
+    "rule": "A"
+   },
+   "cap": {
+    "he": "הרמת ST מ-1 מ\"מ באותו כיוון של QRS חיובי: חשד חזק לאוטם.",
+    "en": "ST elevation of 1 mm in the same direction as a positive QRS: strong evidence for MI."
+   },
+   "src": [
+    "HS p.69"
+   ]
+  },
+  {
+   "anim": "concordance",
+   "params": {
+    "rule": "BC"
+   },
+   "cap": {
+    "he": "וגם: צניחה מ-1 מ\"מ ב-V1–V3, או הרמה נגדית מ-25% מה-S.",
+    "en": "Also: depression of 1 mm in V1–V3, or discordant elevation of at least 25% of the S."
+   },
+   "src": [
+    "HS p.69"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "ב-LBBB רואים הרמת ST של 1 מ\"מ בחיבור שבו ה-QRS חיובי. מה זה?",
+   "en": "In LBBB there is 1 mm ST elevation in a lead with a positive QRS. What is it?"
+  },
+  "options": [
+   {
+    "he": "שינוי משני צפוי",
+    "en": "An expected secondary change"
+   },
+   {
+    "he": "Sgarbossa חיובי: חשד לאוטם",
+    "en": "Positive Sgarbossa: suspect MI"
+   },
+   {
+    "he": "סימן להיפוקלמיה",
+    "en": "A sign of hypokalaemia"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "LBBB מלא: QRS מ-{{c1::120}} מ\"ש ומעלה",
+   "en": "Complete LBBB: QRS {{c1::120}} ms or more",
+   "src": [
+    "AB p.5",
+    "HS p.68"
+   ]
+  },
+  {
+   "he": "Sgarbossa C: הרמה נגדית מ-{{c1::25%}} מעומק ה-S",
+   "en": "Sgarbossa C: discordant elevation of at least {{c1::25%}} of the S depth",
+   "src": [
+    "HS p.69"
+   ]
+  },
+  {
+   "he": "Sgarbossa B: צניחת ST מ-1 מ\"מ ב-{{c1::V1–V3}}",
+   "en": "Sgarbossa B: ST depression of 1 mm in {{c1::V1–V3}}",
+   "src": [
+    "HS p.69"
+   ]
+  }
+ ]
+}

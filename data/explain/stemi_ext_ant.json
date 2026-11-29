@@ -1,0 +1,168 @@
+{
+ "id": "stemi_ext_ant",
+ "analogy": {
+  "he": "סוגרים את הברז הראשי לפני כל הפיצולים: כמעט כל הבית נשאר בלי מים.",
+  "en": "The main valve is shut before all the branches: almost the whole house loses water."
+ },
+ "quick": {
+  "he": [
+   "עליית ST ב-V1–V6, ‏I, ‏aVL עם ירידה ב-II, III, aVF.",
+   "עורק אשם: LAD פרוקסימלי (או גזע שמאלי).",
+   "RBBB חדש באוטם קדמי = דגל אדום ל-LAD פרוקסימלי."
+  ],
+  "en": [
+   "STE V1–V6, I, aVL with reciprocal II, III, aVF.",
+   "Culprit: proximal LAD (or left main).",
+   "New RBBB during anterior MI = proximal LAD red flag."
+  ],
+  "src": [
+   "AB p.17",
+   "HS p.59",
+   "HS p.212"
+  ]
+ },
+ "exam": {
+  "he": "קדמי נרחב — LAD פרוקסימלי לפני D1: עליית ST ב-V1–V4 + I, aVL, V5–V6; ירידה מראה ב-II, III, aVF.\nערכי סף: STE: ≥ 1 mm, V2–V3 ≥ 2 mm; Territory: V1–V6 = LM or proximal LAD",
+  "en": "STE V1–V6 + I + aVL; reciprocal STD II, III, aVF.\nThresholds: STE: ≥ 1 mm, V2–V3 ≥ 2 mm; Territory: V1–V6 = LM or proximal LAD",
+  "src": [
+   "AB p.17",
+   "AB p.11",
+   "HS p.59"
+  ]
+ },
+ "deep": {
+  "he": "חסימה של LAD פרוקסימלי, לפני הענף האלכסוני הראשון, או של ה-left main, פוגעת במחיצה, בקיר הקדמי ובקיר הצדדי יחד. ענפי המחיצה מזינים את הצרור הימני וחלק מהענף הקדמי, ולכן RBBB חדש מעיד על חסימה מאוד פרוקסימלית ואוטם גדול, עם סיכון להלם ולהפרעות קצב.",
+  "en": "Occlusion of the proximal LAD, above the first diagonal, or of the left main injures septum, anterior and lateral walls together. Septal branches supply the right bundle and part of the anterior fascicle, so a new RBBB means a very proximal lesion and a large infarct, with risk of shock and arrhythmia.",
+  "src": [
+   "AB p.17",
+   "HS p.59",
+   "HS p.212"
+  ]
+ },
+ "trap": {
+  "he": "לפספס RBBB חדש בתוך אוטם קדמי. זה דגל אדום לחסימה פרוקסימלית.",
+  "en": "Missing a new RBBB within an anterior MI. It is a red flag for a proximal occlusion.",
+  "src": [
+   "AB p.17",
+   "HS p.212"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "extensive-anterior",
+    "step": "occlude"
+   },
+   "cap": {
+    "he": "חסימה גבוהה ב-LAD, לפני הענף האלכסוני הראשון.",
+    "en": "A high LAD occlusion, above the first diagonal."
+   },
+   "src": [
+    "AB p.17"
+   ]
+  },
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "extensive-anterior",
+    "step": "vector"
+   },
+   "cap": {
+    "he": "מחיצה, קדמי וצדדי איסכמיים יחד.",
+    "en": "Septum, anterior and lateral walls are ischaemic together."
+   },
+   "src": [
+    "AB p.17"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "ste",
+    "leads": [
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "V5",
+     "V6",
+     "I",
+     "aVL"
+    ]
+   },
+   "cap": {
+    "he": "הרמה ב-V1–V6, I, aVL.",
+    "en": "Elevation in V1–V6, I and aVL."
+   },
+   "src": [
+    "AB p.17",
+    "HS p.59"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "reciprocal",
+    "leads": [
+     "II",
+     "III",
+     "aVF"
+    ]
+   },
+   "cap": {
+    "he": "צניחה הדדית ב-II, III, aVF.",
+    "en": "Reciprocal depression in II, III, aVF."
+   },
+   "src": [
+    "AB p.17"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "right",
+    "step": "block"
+   },
+   "cap": {
+    "he": "RBBB חדש כאן = חסימה פרוקסימלית.",
+    "en": "A new RBBB here means a proximal occlusion."
+   },
+   "src": [
+    "HS p.212"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "הרמת ST ב-V1–V6, I ו-aVL. היכן החסימה?",
+   "en": "ST elevation in V1–V6, I and aVL. Where is the occlusion?"
+  },
+  "options": [
+   {
+    "he": "RCA דיסטלי",
+    "en": "Distal RCA"
+   },
+   {
+    "he": "LAD פרוקסימלי או left main",
+    "en": "Proximal LAD or left main"
+   },
+   {
+    "he": "LCx דיסטלי",
+    "en": "Distal LCx"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "הרמת ST ב-V1–V6 עם I ו-aVL: עורק {{c1::LAD פרוקסימלי / left main}}",
+   "en": "ST elevation in V1–V6 with I and aVL: {{c1::proximal LAD / left main}}",
+   "src": [
+    "HS p.59"
+   ]
+  }
+ ]
+}

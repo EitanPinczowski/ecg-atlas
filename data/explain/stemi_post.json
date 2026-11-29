@@ -1,0 +1,173 @@
+{
+ "id": "stemi_post",
+ "analogy": {
+  "he": "שריפה בקיר האחורי, ואין שם חלון: רואים אותה רק בהשתקפות במראה שמלפנים.",
+  "en": "A fire on the back wall with no window there: you only see its reflection in the mirror at the front."
+ },
+ "quick": {
+  "he": [
+   "תמונת מראה: שקיעה אופקית V1–V3, ‏R גבוה, ‏T חיובי.",
+   "לאשר ב-V7–V9 (מתחת לשכמה): עליית ST ישירה = חסימה חריפה.",
+   "לעיתים קרובות עם אוטם תחתון; לרוב LCx."
+  ],
+  "en": [
+   "Mirror image: horizontal STD V1–V3, tall R, upright T in V1–V2.",
+   "Confirm with V7–V9 (under the left scapula): direct STE = acute occlusion → urgent reperfusion.",
+   "Often with inferior STEMI (posterior extension); usually LCx."
+  ],
+  "src": [
+   "AB p.18",
+   "HS p.60",
+   "HS p.62",
+   "AB p.13",
+   "HS p.59"
+  ]
+ },
+ "exam": {
+  "he": "אוטם אחורי (לרוב LCx): שקיעת ST ב-V1–V3 כמראה, ‏R גבוה ב-V1–V2; לאשר ב-V7–V9 — עליית ST.\nערכי סף: V1–V3: horizontal STD + R/S > 1 in V1–V2 + upright T",
+  "en": "Horizontal STD V1–V3 + tall R (R/S > 1) V1–V2 + upright T; STE in V7–V9.\nThresholds: V1–V3: horizontal STD + R/S > 1 in V1–V2 + upright T",
+  "src": [
+   "AB p.18",
+   "HS p.62"
+  ]
+ },
+ "deep": {
+  "he": "חסימת LCx או RCA פוגעת בקיר האחורי, שאף חיבור רגיל לא פונה אליו. וקטור ה-ST פונה אחורה, ולכן V1–V3 רואים את התמונה ההפוכה: צניחת ST במקום הרמה, R גבוה במקום Q, ו-T זקוף במקום הפוך. חיבורים אחוריים V7–V9 מראים את ההרמה ישירות.",
+  "en": "LCx or RCA occlusion injures the posterior wall, which no standard lead faces. The ST vector points backward, so V1–V3 see the inverse: ST depression instead of elevation, a tall R instead of a Q, an upright T instead of an inverted one. Posterior leads V7–V9 show the elevation directly.",
+  "src": [
+   "AB p.13",
+   "AB p.18",
+   "HS p.62"
+  ]
+ },
+ "trap": {
+  "he": "לקרוא צניחת ST ב-V1–V3 \"איסכמיה, NSTEMI\". זו יכולה להיות חסימה מלאה מאחור שדורשת רפרפוזיה דחופה.",
+  "en": "Reading ST depression in V1–V3 as \"ischaemia, NSTEMI\". It can be a complete posterior occlusion needing urgent reperfusion.",
+  "src": [
+   "AB p.18",
+   "HS p.60"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "posterior",
+    "step": "occlude"
+   },
+   "cap": {
+    "he": "הקיר האחורי איסכמי.",
+    "en": "The posterior wall is ischaemic."
+   },
+   "src": [
+    "AB p.13",
+    "AB p.18"
+   ]
+  },
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "posterior",
+    "step": "vector"
+   },
+   "cap": {
+    "he": "וקטור ה-ST פונה אחורה, הרחק מ-V1–V3.",
+    "en": "The ST vector points back, away from V1–V3."
+   },
+   "src": [
+    "AB p.18"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "mirror",
+    "leads": [
+     "V1",
+     "V2",
+     "V3"
+    ]
+   },
+   "cap": {
+    "he": "מלפנים: צניחה אופקית, R גבוה, T זקוף.",
+    "en": "From the front: horizontal depression, tall R, upright T."
+   },
+   "src": [
+    "AB p.18"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "flip",
+    "leads": [
+     "V2"
+    ]
+   },
+   "cap": {
+    "he": "הופכים את הנייר: מתקבל STEMI עם Q.",
+    "en": "Flip the paper: it becomes a STEMI with a Q."
+   },
+   "src": [
+    "HS p.62"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "posterior-leads",
+    "leads": [
+     "V7",
+     "V8",
+     "V9"
+    ]
+   },
+   "cap": {
+    "he": "מאשרים ב-V7–V9 ופועלים לרפרפוזיה דחופה.",
+    "en": "Confirm with V7–V9 and proceed to urgent reperfusion."
+   },
+   "src": [
+    "AB p.18"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "באילו חיבורים תראו הרמת ST ישירה באוטם אחורי?",
+   "en": "Which leads show direct ST elevation in a posterior MI?"
+  },
+  "options": [
+   {
+    "he": "חיבורים V7–V9",
+    "en": "V7–V9"
+   },
+   {
+    "he": "חיבורים V1–V3",
+    "en": "V1–V3"
+   },
+   {
+    "he": "חיבור aVR",
+    "en": "aVR"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "אוטם אחורי: צניחת ST ב-{{c1::V1–V3}} עם R גבוה",
+   "en": "Posterior MI: ST depression in {{c1::V1–V3}} with a tall R",
+   "src": [
+    "AB p.18"
+   ]
+  },
+  {
+   "he": "אישור אוטם אחורי בחיבורים {{c1::V7–V9}}",
+   "en": "Confirm a posterior MI with leads {{c1::V7–V9}}",
+   "src": [
+    "AB p.18"
+   ]
+  }
+ ]
+}

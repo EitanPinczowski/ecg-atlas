@@ -1,0 +1,176 @@
+{
+ "id": "stemi_antlat",
+ "analogy": {
+  "he": "אותה שריפה בקיר הקדמי, אבל היא גולשת לצד: גם השכנים מהצד (I, aVL, V5–V6) מזעיקים, והמחיצה פחות.",
+  "en": "The same fire on the front wall, spreading to the side: the side neighbours (I, aVL, V5–V6) raise the alarm, the septum less so."
+ },
+ "quick": {
+  "he": [
+   "כמו אנטרוספטלי אבל V1 נחסך, ומתפשט ל-V5–V6 ו-I/aVL.",
+   "ירידה מראה ב-II, III, aVF מעלה ספציפיות.",
+   "I/aVL = לטרלי גבוה; V5–V6 = לטרלי נמוך."
+  ],
+  "en": [
+   "Like anteroseptal but V1 spared, extending to V5–V6 and I/aVL.",
+   "Reciprocal STD in II, III, aVF raises specificity.",
+   "I/aVL = high lateral (LCx or diagonal); V5–V6 = low lateral."
+  ],
+  "src": [
+   "AB p.16",
+   "AB p.15",
+   "HS p.60",
+   "AB p.13",
+   "HS p.61"
+  ]
+ },
+ "exam": {
+  "he": "קדמי וקדמי-לטרלי: עליית ST ב-V2–V6 וב-I ו-aVL — \"כמו אנטרוספטלי אבל V1 נחסך\".\nערכי סף: STE: ≥ 1 mm in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Reciprocal STD: > 0.5 mm in the opposite wall",
+  "en": "STE in V3–V6, I, aVL; V1 spared; reciprocal STD in III and aVF.\nThresholds: STE: ≥ 1 mm in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Reciprocal STD: > 0.5 mm in the opposite wall",
+  "src": [
+   "AB p.16",
+   "AB p.11",
+   "AB p.12",
+   "AB p.15"
+  ]
+ },
+ "deep": {
+  "he": "חסימה של LAD אמצעי, ענף אלכסוני או LCx פוגעת בקיר הקדמי והצדדי. וקטור ה-ST פונה קדימה, שמאלה ולמעלה, ולכן מורם ב-V3–V6, I ו-aVL, והחיבורים התחתונים, בעיקר III, רואים תמונת ראי. צניחה הדדית כזו מעלה את הספציפיות ל-STEMI.",
+  "en": "Occlusion of the mid LAD, a diagonal or the LCx injures the anterior and lateral walls. The ST vector points forward, left and up, so V3–V6, I and aVL rise while the inferior leads, especially III, see the mirror image. That reciprocal depression raises specificity for STEMI.",
+  "src": [
+   "AB p.13",
+   "AB p.15",
+   "HS p.61"
+  ]
+ },
+ "trap": {
+  "he": "להתעלם מצניחת ST ב-III ו-aVF. היא רמז חזק להרמה קטנה ב-aVL.",
+  "en": "Ignoring ST depression in III and aVF. It is a strong clue to a small elevation in aVL.",
+  "src": [
+   "AB p.12",
+   "AB p.15"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "anterolateral",
+    "step": "occlude"
+   },
+   "cap": {
+    "he": "נחסם עורק לקיר הקדמי-צדדי.",
+    "en": "An artery to the anterolateral wall occludes."
+   },
+   "src": [
+    "AB p.13"
+   ]
+  },
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "anterolateral",
+    "step": "vector"
+   },
+   "cap": {
+    "he": "וקטור ה-ST פונה קדימה, שמאלה ולמעלה.",
+    "en": "The ST vector points forward, left and up."
+   },
+   "src": [
+    "AB p.13"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "ste",
+    "leads": [
+     "V3",
+     "V4",
+     "V5",
+     "V6",
+     "I",
+     "aVL"
+    ]
+   },
+   "cap": {
+    "he": "הרמה ב-V3–V6, I ו-aVL.",
+    "en": "Elevation in V3–V6, I and aVL."
+   },
+   "src": [
+    "AB p.13",
+    "HS p.60"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "reciprocal",
+    "leads": [
+     "II",
+     "III",
+     "aVF"
+    ]
+   },
+   "cap": {
+    "he": "צניחה הדדית ב-II, III, aVF.",
+    "en": "Reciprocal depression in II, III, aVF."
+   },
+   "src": [
+    "AB p.12",
+    "AB p.15"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "high-vs-low"
+   },
+   "cap": {
+    "he": "I ו-aVL: צדדי גבוה. V5–V6: צדדי נמוך.",
+    "en": "I and aVL: high lateral. V5–V6: low lateral."
+   },
+   "src": [
+    "HS p.60"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "הרמת ST ב-I ו-aVL. איפה תחפשו צניחה הדדית?",
+   "en": "ST elevation in I and aVL. Where is the reciprocal depression?"
+  },
+  "options": [
+   {
+    "he": "III ו-aVF",
+    "en": "III and aVF"
+   },
+   {
+    "he": "חיבורים V5–V6",
+    "en": "V5–V6"
+   },
+   {
+    "he": "חיבור aVL",
+    "en": "aVL"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "I ו-aVL מסתכלים על הקיר ה{{c1::צדדי הגבוה}}",
+   "en": "I and aVL look at the {{c1::high lateral}} wall",
+   "src": [
+    "HS p.60"
+   ]
+  },
+  {
+   "he": "STEMI צדדי: צניחה הדדית בחיבורים ה{{c1::תחתונים}}",
+   "en": "Lateral STEMI: reciprocal depression in the {{c1::inferior}} leads",
+   "src": [
+    "AB p.15"
+   ]
+  }
+ ]
+}
