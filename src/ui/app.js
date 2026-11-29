@@ -94,6 +94,7 @@
     if (withLadder) P.drawLadder(ctx, src.ladder, lay.ladderTop, P.MARGIN, mmPx, th);
   }
   function drawAll() {
+    if (!ecg || $('#atlasView').hidden) return;
     const wrap = $('#paperwrap'), lay = P.layout();
     dpr = window.devicePixelRatio || 1;
     mmPx = Math.max(2.4, Math.min(5, (wrap.clientWidth - 2) / lay.width));
@@ -141,6 +142,7 @@
       <div class="legend">mm (10 mm = 1 mV). Big number = this tracing; small = the same synthetic patient with the pathology removed. Highlighted: R/S ≥3 mm, Q ≥1 mm, ST ≥0.5 mm, T ≥2 mm different.</div>`;
   }
   function drawOverlay() {
+    if (!ecg) return;
     const lay = P.layout(), cv = $('#ov'), ctx = sizeCanvas(cv, lay.width, lay.height), th = theme();
     cv.classList.toggle('active', !!S.tool || S.cols);
     let txt = '';
@@ -347,7 +349,7 @@
     document.addEventListener('click', e => {
       const t = e.target.closest('button'); if (!t) return;
       const ds = t.dataset;
-      if (S.view !== 'atlas' && !ds.cond && !ds.view && !ds.mode && !['bLang', 'bTheme'].includes(t.id)) { if (API.onClick) API.onClick(t, ds); return; }
+      if (S.view !== 'atlas' && !ds.cond && !ds.view && !ds.mode && !['bLang', 'bTheme'].includes(t.id)) { if (S.view !== 'quiz' && API.onClick) API.onClick(t, ds); return; }
       if (ds.cond) { if (S.view !== 'atlas') { location.hash = 'atlas-' + ds.cond; return; } S.q = ''; $('#search').value = ''; selectCond(ds.cond); renderAll(); }
       else if (ds.view) { location.hash = ds.view === 'atlas' ? 'atlas-' + S.id : ds.view; }
       else if (ds.cat) { S.q = ''; $('#search').value = ''; S.cat = ds.cat; const done = store.get('pretest', {}); if (!done[ds.cat] && !S.blind) S.pretest = makePretest(ds.cat); const first = ORDER.find(id => COND[id].category === ds.cat); if (COND[S.id].category !== ds.cat && first) { selectCond(first); S.cat = ds.cat; } renderAll(); }
@@ -394,7 +396,7 @@
     $('#search').addEventListener('keydown', e => { if (e.key === 'Enter') { const h = searchIds(S.q); if (h && h.length) { selectCond(h[0]); renderAll(); } } });
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
-      if (S.view !== 'atlas') { if (API.onKey) API.onKey(e); return; }
+      if (S.view !== 'atlas') { if (S.view !== 'quiz' && API.onKey) API.onKey(e); return; }
       const k = e.key;
       if (k === ' ') { e.preventDefault(); revealNext(); }
       else if (k === 'n' || k === 'N') newExample();

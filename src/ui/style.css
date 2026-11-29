@@ -167,3 +167,42 @@ ul.cols2 { columns: 2 340px; display: block; } ul.cols2 li { break-inside: avoid
 [hidden] { display: none !important; }
 .panel { grid-template-columns: minmax(0, 1fr); }
 .heartbox .btn, .topt, .pretest .btn, .tnode .btn { white-space: normal; text-align: start; }
+/* ---------- Phase 3: quiz ---------- */
+.quizwrap { padding-block: 14px; }
+.qhome { display: grid; gap: 14px; max-width: 1100px; } .qhome h1, .qrun h1 { font: 600 24px/1.2 var(--f-display); margin: 0; }
+.qcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.qcard { display: grid; gap: 8px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+.qcard h2 { font: 600 16px var(--f-display); margin: 0; } .qcard p { margin: 0; font-size: 13px; color: var(--muted); }
+.qcard select, .qfoot input { padding: 4px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink); }
+.chk { display: flex; gap: 6px; align-items: center; font-size: 12.5px; }
+.qfoot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qrun { display: grid; gap: 10px; max-width: 1140px; }
+.qbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.qtimer { font: 600 15px var(--f-mono); margin-left: auto; }
+.qstem p { font-size: 15px; margin: 0; }
+details.mini { border: 0; padding: 0; } details.mini summary { font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.qhints { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; font-size: 13px; } .qhints ol { margin: 0; padding-inline-start: 18px; }
+.qread { display: grid; gap: 6px; } .qread textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--r); padding: 8px; background: var(--surface); }
+.qstep { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
+.qask { font: 600 17px/1.35 var(--f-display); margin: 0; }
+.qopts { display: grid; gap: 6px; }
+.qopt { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; text-align: start; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); padding: 8px 12px; cursor: pointer; }
+.qopt kbd { font: 12px var(--f-mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: var(--surface); }
+.qopt:hover:not(:disabled) { border-color: var(--muted); } .qopt.on { border-color: var(--accent); outline: 2px solid var(--accent); }
+.qopt.right { border-color: var(--ok); background: var(--ok-bg); } .qopt.wrong { border-color: var(--danger); background: var(--danger-bg); }
+.qopt:disabled { cursor: default; color: inherit; }
+.qfb { border-radius: var(--r); padding: 10px 12px; font-size: 13.5px; display: grid; gap: 4px; } .qfb p { margin: 0; }
+.qfb.ok { background: var(--ok-bg); } .qfb.bad { background: var(--danger-bg); }
+.qfull { display: grid; gap: 10px; border-top: 2px solid var(--line); padding-top: 12px; }
+.qbanner { border-radius: var(--r); padding: 10px 12px; font-size: 15px; } .qbanner.ok { background: var(--ok-bg); color: var(--ok); } .qbanner.mid { background: var(--warn-bg); color: var(--warn); } .qbanner.bad { background: var(--danger-bg); color: var(--danger); }
+ul.nev li::marker { content: '✗ '; color: var(--danger); }
+.reading { white-space: pre-wrap; background: var(--bg); border-radius: var(--r); padding: 8px; margin: 4px 0; }
+.chip.okc { color: var(--ok); border-color: var(--ok); }
+.qbig { font: 600 40px var(--f-display); margin: 0; }
+.flashhide canvas { filter: blur(14px) grayscale(1); opacity: .25; }
+.tracker section { display: grid; gap: 6px; }
+table.heat td.hm { text-align: center; background: color-mix(in srgb, var(--ok) calc(var(--a, 0) * 55%), var(--danger-bg)); font-family: var(--f-mono); }
+table.heat td.hm span { display: block; font-size: 10px; color: var(--muted); }
+table.heat th { font: 600 11px var(--f-display); color: var(--muted); }
+.twocol { align-items: start; }
+.tracker section.seg { display: flex; } .tracker section > .btn { justify-self: start; }

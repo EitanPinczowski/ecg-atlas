@@ -1,0 +1,91 @@
+/* Quiz logic without DOM (testable in Node): option shuffling, proof templating, per-step scoring,
+   spaced repetition (short intervals, High-yield weighting, exam countdown), weakest-first queue, tracker statistics. */
+(function (root) {
+  'use strict';
+  const MIN = 60e3, DAY = 864e5;
+  // Leitner boxes in minutes; short because the exam is < 2 weeks away
+  const BOX = [0, 10, 60, 6 * 60, 24 * 60, 3 * 24 * 60];
+  const YW = { High: 2, Med: 1.3, Low: 1 };
+
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  // per step: shuffled option order (array of option ids)
+  function shuffleOptions(q, seed) { const r = rng(seed); return q.steps.map(s => shuffle(s.options.map(o => o.id), r)); }
+
+  // "{QRS} ms", "{ST.V5}", "{R.V5}" … → measured values from measure.js output
+  function fill(tpl, m) {
+    const f = (v, d) => (v == null || !isFinite(v) ? '–' : (+v).toFixed(d));
+    return String(tpl).replace(/\{([A-Z]+)(?:\.([A-Za-z0-9]+))?\}/g, (all, k, lead) => {
+      if (lead) { const L = m.leads[lead]; if (k === 'ST') return f(m.stMm[lead], 1); if (!L) return '–'; if (k === 'R') return f(L.R * 10, 1); if (k === 'S') return f(Math.abs(L.S) * 10, 1); if (k === 'T') return f(L.T * 10, 1); if (k === 'Q') return f(Math.abs(L.Q) * 10, 1); return all; }
+      switch (k) {
+        case 'HR': return f(m.hr, 0); case 'PR': return m.pWaves && m.pWaves.present ? f(m.pr, 0) : '–'; case 'QRS': return f(m.qrs, 0); case 'QT': return f(m.qt, 0); case 'QTC': return f(m.qtc, 0);
+        case 'AXIS': return f(m.axis, 0); case 'ATRIAL': return m.atrial ? f(m.atrial.rate, 0) : '–'; case 'RRCV': return f(m.rrCV, 2); case 'SOKOLOW': return f(m.sokolow, 0); case 'JTC': return f(m.jtc, 0);
+        default: return all;
+      }
+    });
+  }
+
+  // a finished attempt: steps [{ok}] → fraction correct (multi-step scored per step)
+  const frac = steps => (steps.length ? steps.filter(s => s.ok).length / steps.length : 0);
+
+  // reading keywords hit/miss (case-insensitive, word-ish match)
+  function keywords(text, kw) { const t = ' ' + String(text || '').toLowerCase() + ' '; const hit = [], miss = []; for (const k of kw || []) (t.includes(String(k).toLowerCase()) ? hit : miss).push(k); return { hit, miss }; }
+
+  function daysLeft(examDate, now) { const d = new Date(examDate + 'T08:00:00').getTime(); return Math.ceil((d - now) / DAY); }
+  // spaced-repetition update. rec: {box, due, n, ok, last}
+  function srUpdate(rec, f, now, dLeft) {
+    rec = Object.assign({ box: 0, due: 0, n: 0, ok: 0 }, rec || {});
+    rec.n++; rec.ok += f; rec.last = now;
+    if (f >= 0.999) rec.box = Math.min(BOX.length - 1, rec.box + 1); else if (f >= 0.5) rec.box = Math.max(1, rec.box); else rec.box = 1;
+    let iv = BOX[rec.box] * MIN;
+    if (dLeft != null && dLeft >= 0) iv = Math.min(iv, Math.max(30 * MIN, dLeft * DAY / 3)); // never schedule past the exam
+    rec.due = now + iv;
+    return rec;
+  }
+  // weakest-first queue: due items by (1 − accuracy) × yield weight × overdue; then new items (High first)
+  function queue(questions, db, o) {
+    o = o || {}; const now = o.now || Date.now(), sr = (db && db.sr) || {}, yieldOf = o.yieldOf || (() => 'Med');
+    const pool = questions.filter(q => (!o.cat || q.category === o.cat) && (!o.tier || q.tier === +o.tier));
+    const scored = pool.map(q => {
+      const r = sr[q.id], w = YW[yieldOf(q)] || 1;
+      if (!r) return { q, s: 0.9 * w + (o.r ? o.r() * 0.2 : 0), due: true, isNew: true };
+      const acc = r.n ? r.ok / r.n : 0, over = Math.max(0, (now - r.due) / (60 * MIN));
+      return { q, s: (1.2 - acc) * w * (1 + Math.min(over, 24) / 24) + (o.r ? o.r() * 0.1 : 0), due: r.due <= now, isNew: false };
+    });
+    const due = scored.filter(x => x.due).sort((a, b) => b.s - a.s);
+    return due.slice(0, o.n || 20).map(x => x.q.id);
+  }
+
+  // tracker statistics from attempts
+  function stats(attempts, questions) {
+    const Q = Object.fromEntries(questions.map(q => [q.id, q])), heat = {}, conf = { sure: [0, 0], think: [0, 0], guess: [0, 0] }, hinted = [0, 0], unaided = [0, 0], confusion = {}, tags = {}, kinds = {};
+    for (const a of attempts) {
+      const q = Q[a.qid]; if (!q) continue; const f = frac(a.steps);
+      const c = (heat[q.category] = heat[q.category] || {}), t = (c[q.tier] = c[q.tier] || [0, 0]); t[0] += f; t[1]++;
+      (a.hints ? hinted : unaided)[0] += f; (a.hints ? hinted : unaided)[1]++;
+      for (const s of a.steps) {
+        if (s.conf && conf[s.conf]) { conf[s.conf][0] += s.ok ? 1 : 0; conf[s.conf][1]++; }
+        const k = (kinds[s.kind || 'other'] = kinds[s.kind || 'other'] || [0, 0]); k[0] += s.ok ? 1 : 0; k[1]++;
+        if (!s.ok && s.trueCond && s.chosenCond && s.trueCond !== s.chosenCond) { const r = (confusion[s.trueCond] = confusion[s.trueCond] || {}); r[s.chosenCond] = (r[s.chosenCond] || 0) + 1; }
+      }
+      for (const tg of a.tags || []) tags[tg] = (tags[tg] || 0) + 1;
+    }
+    const pct = x => (x[1] ? x[0] / x[1] : null);
+    return { heat, hinted: { n: hinted[1], acc: pct(hinted) }, unaided: { n: unaided[1], acc: pct(unaided) },
+      calibration: Object.fromEntries(Object.entries(conf).map(([k, v]) => [k, { n: v[1], acc: pct(v) }])), confusion, tags,
+      kinds: Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, { n: v[1], acc: pct(v) }])), n: attempts.length };
+  }
+  // calibration target: Sure ≈ 90 %+, Think ≈ 60–80 %, Guess ≈ 25–50 %
+  const CAL_TARGET = { sure: 0.9, think: 0.7, guess: 0.35 };
+
+  function validDb(db) { return db && typeof db === 'object' && Array.isArray(db.attempts) && typeof db.sr === 'object'; }
+  function merge(a, b) { // import: union of attempts (by t+qid), sr = the more recent record
+    const seen = new Set(a.attempts.map(x => x.t + x.qid)), out = { v: 1, attempts: a.attempts.slice(), sr: Object.assign({}, a.sr), examDate: b.examDate || a.examDate };
+    for (const x of b.attempts) if (!seen.has(x.t + x.qid)) out.attempts.push(x);
+    for (const [k, r] of Object.entries(b.sr || {})) if (!out.sr[k] || (r.last || 0) > (out.sr[k].last || 0)) out.sr[k] = r;
+    out.attempts.sort((x, y) => x.t - y.t); return out;
+  }
+
+  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
+})(typeof self !== 'undefined' ? self : this);

@@ -1,0 +1,278 @@
+/* Quiz mode (#quiz…): Practice, Exam simulation, Spot-the-Trap Sprint, Flash, Drill My Weakest, Tracker.
+   Questions: ECG_DATA.questions (data/questions.json). Logic: ECGQuizCore. Storage: localStorage 'ecg.quiz' (try/catch) + Export/Import JSON. */
+(function () {
+  'use strict';
+  const A = window.ECGApp, E = ECGEngine, M = ECGMeasure, QC = ECGQuizCore, D = ECG_DATA;
+  const { COND, esc, name, store, srcChips } = A;
+  const QS = D.questions || [], QI = Object.fromEntries(QS.map(q => [q.id, q]));
+  const $ = (s, el) => (el || document).querySelector(s);
+  const CATS = [['brady', 'Brady / AV block'], ['tachy', 'Tachy'], ['conduction', 'Conduction'], ['ischemia', 'Ischaemia'], ['electrolytes', 'Electrolytes'], ['chambers', 'Chambers']];
+  const CONF = [['sure', 'Sure', 'S'], ['think', 'Think so', 'T'], ['guess', 'Guess', 'G']];
+  const TAGS = [['gap', 'Knowledge gap'], ['misread', 'Misread the tracing'], ['trap', 'Fell for a look-alike'], ['measure', 'Measurement error'], ['rushed', 'Rushed']];
+  const yieldOf = q => { const ys = q.conditions.map(id => COND[id] && COND[id].examYield.level); return ys.includes('High') ? 'High' : ys.includes('Med') ? 'Med' : 'Low'; };
+  const rnd = () => 1 + Math.floor(Math.random() * 999999);
+
+  // ---------------- storage ----------------
+  function load() { let db = null; try { db = JSON.parse(localStorage.getItem('ecg.quiz') || 'null'); } catch (e) { db = null; } return QC.validDb(db) ? db : { v: 1, attempts: [], sr: {}, examDate: store.get('examDate', '2026-12-12') }; }
+  function save(db) { try { localStorage.setItem('ecg.quiz', JSON.stringify(db)); } catch (e) { /* storage full or blocked: keep in memory */ } }
+  let DB = load();
+  const examDate = () => DB.examDate || store.get('examDate', '2026-12-12');
+  const dLeft = () => QC.daysLeft(examDate(), Date.now());
+
+  // ---------------- session ----------------
+  let SS = null; // { mode, ids, i, results, cur, timer… }
+  let tick = null;
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+
+  function newCur(q) {
+    const seed = rnd();
+    return { q, seed, order: QC.shuffleOptions(q, seed), step: 0, picks: [], conf: null, pick: null, submitted: false, hints: 0, reading: '', readingDone: q.tier < 3 && !SS.readAll, steps: [], tags: [], ecg: null, meas: null };
+  }
+  function ecgFor(cur) {
+    const st = cur.q.steps[cur.step], spec = (st && st.ecg) || cur.q.ecg;
+    const key = JSON.stringify(spec);
+    if (cur.ecgKey !== key) { cur.ecg = E.generate(Object.assign({ seed: cur.seed, conditions: spec.c }, spec.o || {})); cur.ecgKey = key; if (!cur.meas) cur.meas = M.measure(E.generate({ seed: cur.seed, conditions: cur.q.ecg.c })); }
+    return cur.ecg;
+  }
+
+  // ---------------- render: home ----------------
+  function home(el) {
+    stopTimer(); SS = null;
+    const due = QC.queue(QS, DB, { yieldOf, n: 999 }).length, d = dLeft();
+    const byTier = t => QS.filter(q => q.tier === t).length;
+    el.innerHTML = `<div class="qhome"><h1>Quiz</h1><p class="legend">${QS.length} questions · Tier 1 ${byTier(1)} · Tier 2 ${byTier(2)} · Tier 3 ${byTier(3)} (multi-step, scored per step). Every attempt draws a fresh ECG. Keys: 1–4 answer · S/T/G confidence · Enter submit/next · H hint.</p>
+      <div class="qcards">
+        <div class="qcard"><h2>Practice</h2><p>Pick a category and tier. Hints, step-by-step feedback.</p>
+          <div class="seg"><select id="qCat" aria-label="Category"><option value="">All categories</option>${CATS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><select id="qTier" aria-label="Tier"><option value="">All tiers</option><option value="1">Tier 1 · spot it</option><option value="2">Tier 2 · vignette</option><option value="3">Tier 3 · multi-step case</option></select></div>
+          <label class="chk"><input type="checkbox" id="qRead"> Write-your-reading for every question (always on in Tier 3)</label>
+          <button class="btn on" data-qstart="practice">Start practice</button></div>
+        <div class="qcard"><h2>Drill my weakest</h2><p>Spaced repetition, High-yield weighted, intervals capped by the exam date. <b>${due}</b> due now.</p><button class="btn on" data-qstart="drill">Start drill</button></div>
+        <div class="qcard"><h2>Exam simulation</h2><p>12 mixed questions, 18 minutes, no hints, feedback at the end (like the ~10 ECG questions in the exam, HS p.213).</p><button class="btn on" data-qstart="exam">Start exam</button></div>
+        <div class="qcard"><h2>Spot-the-Trap Sprint</h2><p>60 seconds. One ECG, two look-alike answers. How many can you get?</p><button class="btn on" data-qstart="sprint">Start sprint</button></div>
+        <div class="qcard"><h2>Flash</h2><p>The ECG shows for 4 seconds, then disappears. Train the gestalt.</p><button class="btn on" data-qstart="flash">Start flash</button></div>
+        <div class="qcard"><h2>Tracker</h2><p>${DB.attempts.length} attempts. Heatmap, calibration, confusion matrix, error types.</p><button class="btn" data-qgo="tracker">Open tracker</button></div>
+      </div>
+      <div class="qfoot"><label>Exam date <input type="date" id="qExam" value="${esc(examDate())}"></label> <span class="chip">${d >= 0 ? d + ' days left' : 'exam date passed'}</span>
+        <button class="btn" id="qExport">Export progress (JSON)</button><label class="btn" for="qImport">Import…</label><input type="file" id="qImport" accept="application/json,.json" hidden></div></div>`;
+  }
+
+  function start(mode) {
+    const cat = ($('#qCat') || {}).value || '', tier = ($('#qTier') || {}).value || '', readAll = !!($('#qRead') || {}).checked;
+    let ids;
+    if (mode === 'practice') ids = QC.shuffle(QS.filter(q => (!cat || q.category === cat) && (!tier || q.tier === +tier)).map(q => q.id), Math.random);
+    else if (mode === 'drill') { ids = QC.queue(QS, DB, { yieldOf, n: 20, r: Math.random }); if (!ids.length) ids = QC.shuffle(QS.map(q => q.id), Math.random).slice(0, 10); }
+    else if (mode === 'exam') { const pick = (t, n) => QC.shuffle(QS.filter(q => q.tier === t), Math.random).slice(0, n).map(q => q.id); ids = QC.shuffle([...pick(1, 5), ...pick(2, 4), ...pick(3, 3)], Math.random); }
+    else ids = QC.shuffle(QS.filter(q => q.tier === 1).map(q => q.id), Math.random);
+    SS = { mode, ids, i: 0, results: [], readAll, t0: Date.now(), score: 0, n: 0 };
+    if (mode === 'exam') SS.deadline = Date.now() + 18 * 60e3;
+    if (mode === 'sprint') SS.deadline = Date.now() + 60e3;
+    if (location.hash === '#quiz-' + mode) render($('#quizView')); else location.hash = 'quiz-' + mode;
+  }
+
+  // ---------------- render: question ----------------
+  function render(el) {
+    if (!SS) { home(el); return; }
+    if (SS.i >= SS.ids.length || (SS.deadline && Date.now() > SS.deadline && SS.mode !== 'exam' ? true : false)) { finish(el); return; }
+    if (SS.mode === 'sprint' || SS.mode === 'flash') { renderSpeed(el); return; }
+    const q = QI[SS.ids[SS.i]]; if (!SS.cur || SS.cur.q !== q) SS.cur = newCur(q);
+    const cur = SS.cur, st = q.steps[cur.step], he = A.S.lang === 'he';
+    const showFb = cur.submitted && SS.mode !== 'exam', last = cur.step === q.steps.length - 1;
+    const needRead = !cur.readingDone, opts = cur.order[cur.step].map(id => st.options.find(o => o.id === id));
+    const hintTxt = q.hints.slice(0, cur.hints).map(h => `<li>${esc(h.text)}</li>`).join('');
+    el.innerHTML = `<div class="qrun">
+      <div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span class="chip">${esc(SS.mode)}</span><span>Question ${SS.i + 1}/${SS.ids.length}</span><span class="chip">Tier ${q.tier}</span><span class="chip">${esc(q.category)}</span>${q.lecture ? `<span class="chip yield">Lecture case: ${esc(q.lecture)}</span>` : ''}<span id="qTimer" class="qtimer"></span></div>
+      <div class="qstem">${he && q.stem.he ? `<p class="he" lang="he" dir="rtl">${esc(q.stem.he)}</p>` : `<p>${esc(q.stem.en)}</p>${q.stem.he && !q.auto ? `<details class="mini"><summary>עברית</summary><p class="he" lang="he" dir="rtl">${esc(q.stem.he)}</p></details>` : ''}`}</div>
+      <div class="paperwrap"><canvas id="qCv"></canvas></div>
+      <details class="mini"><summary>Extra leads V4R · V7–V9</summary><div class="paperwrap"><canvas id="qCvX"></canvas></div></details>
+      ${SS.mode !== 'exam' && q.hints.length ? `<div class="qhints"><button class="btn" id="qHint" ${cur.hints >= q.hints.length || cur.submitted ? 'disabled' : ''}>Hint ${cur.hints + 1 > q.hints.length ? '' : cur.hints + 1}/${q.hints.length} <kbd>H</kbd></button>${hintTxt ? `<ol>${hintTxt}</ol>` : ''}</div>` : ''}
+      ${needRead ? `<div class="qread"><label for="qReading"><b>Write your reading first</b> ${q.tier === 3 ? '(mandatory in Tier 3)' : ''}: rate, rhythm, intervals, axis, QRS, ST/T, diagnosis.</label><textarea id="qReading" rows="3" placeholder="e.g. sinus 80, PR 160, QRS 150 LBBB, concordant STE V5–V6 …">${esc(cur.reading)}</textarea><button class="btn on" id="qReadOk" ${cur.reading.trim().length < 15 ? 'disabled' : ''}>Lock my reading and show the question</button></div>` : `
+      <div class="qstep"><h2 class="sec">${q.steps.length > 1 ? `Step ${cur.step + 1} of ${q.steps.length}` : 'Question'}</h2><p class="qask">${esc(he && st.ask.he ? st.ask.he : st.ask.en)}</p>
+        <div class="qopts">${opts.map((o, k) => { const cls = showFb ? (o.correct ? 'right' : cur.pick === o.id ? 'wrong' : '') : (cur.pick === o.id ? 'on' : ''); return `<button class="qopt ${cls}" data-qopt="${o.id}" ${cur.submitted ? 'disabled' : ''}><kbd>${k + 1}</kbd><span>${esc(o.text)}</span></button>`; }).join('')}</div>
+        ${!cur.submitted ? `<div class="seg qconf"><span class="legend">Confidence (required):</span>${CONF.map(([k, l, key]) => `<button class="btn ${cur.conf === k ? 'on' : ''}" data-qconf="${k}">${l} <kbd>${key}</kbd></button>`).join('')}<button class="btn on" id="qSubmit" ${cur.pick && cur.conf ? '' : 'disabled'}>Submit <kbd>↵</kbd></button></div>` : ''}
+        ${showFb ? stepFeedback(cur, st) : ''}
+        ${cur.submitted ? `<button class="btn on" id="qNext">${last ? (SS.mode === 'exam' ? 'Next question' : 'See full feedback') : 'Next step'} <kbd>↵</kbd></button>` : ''}</div>`}
+      <div id="qFull"></div></div>`;
+    drawQ(cur);
+    if (SS.deadline) startTimer();
+  }
+  function stepFeedback(cur, st) {
+    const pick = st.options.find(o => o.id === cur.pick), cor = st.options.find(o => o.correct), ok = pick === cor;
+    return `<div class="qfb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct' : '✗ Not this one'}</b>
+      ${ok ? '' : `<p><b>Your answer:</b> ${esc(pick.why)} ${srcChips(pick.src)}${pick.external ? '<span class="chip ext">external</span>' : ''}</p>`}
+      <p><b>${esc(cor.text)}:</b> ${esc(cor.why)} ${srcChips(cor.src)}${cor.external ? '<span class="chip ext">external</span>' : ''}</p>
+      <details class="mini"><summary>Why the other options are wrong</summary><ul class="bul">${st.options.filter(o => o !== cor && o !== pick).map(o => `<li><b>${esc(o.text)}:</b> ${esc(o.why)} ${srcChips(o.src)}</li>`).join('')}</ul></details></div>`;
+  }
+  function drawQ(cur) {
+    const cv = $('#qCv'); if (!cv) return;
+    const e = ecgFor(cur), spot = new Set(); cur.q.hints.slice(0, cur.hints).forEach(h => h.spotlight.forEach(l => spot.add(l)));
+    A.sheet(cv, e, { maxW: Math.min(1100, $('.qrun').clientWidth), mark: spot, ladder: false });
+    const x = $('#qCvX'); if (x) A.sheet(x, e, { extra: E.EXTRA, maxW: Math.min(1100, $('.qrun').clientWidth), mark: spot });
+  }
+  function startTimer() {
+    stopTimer();
+    const upd = () => { const t = $('#qTimer'); const left = Math.max(0, SS.deadline - Date.now()); if (t) t.textContent = `⏱ ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`; if (!left) { stopTimer(); finish($('#quizView')); } };
+    upd(); tick = setInterval(upd, 500);
+  }
+
+  // ---------------- actions ----------------
+  function submit() {
+    const cur = SS.cur; if (!cur || cur.submitted || !cur.pick || !cur.conf) return;
+    const st = cur.q.steps[cur.step], pick = st.options.find(o => o.id === cur.pick), cor = st.options.find(o => o.correct);
+    cur.steps.push({ ok: pick === cor, chosen: pick.id, chosenCond: pick.cond || null, trueCond: cor.cond || null, kind: st.kind, conf: cur.conf });
+    cur.submitted = true;
+    if (SS.mode === 'exam') next(); else render($('#quizView'));
+  }
+  function next() {
+    const cur = SS.cur, q = cur.q;
+    if (cur.step < q.steps.length - 1) { cur.step++; cur.pick = null; cur.conf = null; cur.submitted = false; render($('#quizView')); return; }
+    record(cur);
+    if (SS.mode === 'exam') { SS.i++; SS.cur = null; render($('#quizView')); return; }
+    full(cur);
+  }
+  function record(cur) {
+    const f = QC.frac(cur.steps);
+    const a = { qid: cur.q.id, t: Date.now(), mode: SS.mode, steps: cur.steps, frac: f, hints: cur.hints, reading: cur.reading || undefined, tags: [], seed: cur.seed };
+    DB.attempts.push(a); DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], f, Date.now(), dLeft()); save(DB);
+    SS.results.push(a); cur.attempt = a;
+  }
+  // full feedback after the last step: banner, visual diff, proof with measured values, Do/Never, Atlas link, error tags, reading compare
+  function full(cur) {
+    const q = cur.q, a = cur.attempt, f = a.frac, el = $('#qFull'), m = cur.meas;
+    const wrongDx = cur.steps.map((s, i) => ({ s, st: q.steps[i] })).find(x => !x.s.ok && x.s.chosenCond && COND[x.s.chosenCond]);
+    const kw = QC.keywords(cur.reading, q.kw);
+    const model = q.steps.map(s => s.options.find(o => o.correct).text).join(' → ');
+    el.innerHTML = `<div class="qfull">
+      <div class="qbanner ${f === 1 ? 'ok' : f >= 0.5 ? 'mid' : 'bad'}"><b>${f === 1 ? '✓ All steps correct' : f >= 0.5 ? '◐ Partly correct' : '✗ Missed'}</b> ${cur.steps.filter(s => s.ok).length}/${cur.steps.length} steps${cur.hints ? ` · ${cur.hints} hint(s) used` : ' · unaided'}</div>
+      <h2 class="sec">Visual diff</h2>${wrongDx ? `<div class="twocol"><div><b>This ECG (${esc(name(q.ecg.c.map(c => c.id || c).slice(-1)[0]))})</b><div class="paperwrap"><canvas id="qDiffA"></canvas></div></div><div><b>What your answer (${esc(name(wrongDx.s.chosenCond))}) would look like</b><div class="paperwrap"><canvas id="qDiffB"></canvas></div></div></div>` : '<p class="legend">Green dashed = the same patient without the pathology. Red frames = the leads that carry the answer.</p><div class="paperwrap"><canvas id="qDiffA"></canvas></div>'}
+      <h2 class="sec">Proof from this tracing (measured)</h2><ul class="bul">${q.proof.map(p => `<li>${esc(QC.fill(p, m))}</li>`).join('')}</ul>
+      ${q.management ? `<div class="twocol"><div><h2 class="sec">Do</h2><ul class="bul">${q.management.do.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h2 class="sec">Never do</h2><ul class="bul nev">${q.management.neverDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="chips">${srcChips(q.management.src)}</div>` : ''}
+      ${cur.reading ? `<h2 class="sec">Your reading vs the model</h2><div class="twocol"><div><b>You wrote</b><p class="reading">${esc(cur.reading)}</p></div><div><b>Model</b><p>${esc(model)}</p><p class="legend">Key terms: ${kw.hit.map(k => `<span class="chip okc">✓ ${esc(k)}</span>`).join('')}${kw.miss.map(k => `<span class="chip">✗ ${esc(k)}</span>`).join('')}</p></div></div>` : ''}
+      ${f < 1 ? `<h2 class="sec">What went wrong? (tag it, the tracker counts them)</h2><div class="seg">${TAGS.map(([k, l]) => `<button class="btn ${a.tags.includes(k) ? 'on' : ''}" data-qtag="${k}">${l}</button>`).join('')}</div>` : ''}
+      ${q.external.length ? `<p class="legend">${q.external.map(x => `<span class="chip ext">${esc(x)}</span>`).join(' ')}</p>` : ''}
+      <div class="seg"><button class="btn" data-qatlas="${esc(q.atlas)}">Open the Atlas page →</button><button class="btn on" id="qNextQ">Next question <kbd>↵</kbd></button></div></div>`;
+    const base = E.generate({ seed: cur.seed, conditions: q.ecg.c, normalMorph: true });
+    const aff = new Set(q.conditions.flatMap(id => (COND[id] && COND[id].leads.affected) || []));
+    A.sheet($('#qDiffA'), cur.ecg, { ghost: wrongDx ? null : base, mark: aff, maxW: wrongDx ? $('#qFull').clientWidth / 2 - 10 : Math.min(1000, $('#qFull').clientWidth), ladder: false });
+    if (wrongDx) A.sheet($('#qDiffB'), E.generate({ seed: cur.seed, conditions: [wrongDx.s.chosenCond] }), { maxW: $('#qFull').clientWidth / 2 - 10, ladder: false });
+    const n = $('#qNext'); if (n) n.remove(); const sub = $('.qconf'); if (sub) sub.remove();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ---------------- speed modes: sprint (2 options) + flash (4 options, ECG hides) ----------------
+  function renderSpeed(el) {
+    if (!SS.cur || SS.cur.done) {
+      const q = QI[SS.ids[SS.i % SS.ids.length]], st = q.steps[0], cor = st.options.find(o => o.correct);
+      let opts = st.options.map(o => o.id);
+      if (SS.mode === 'sprint') { const trap = st.options.find(o => !o.correct && /Look-alike/.test(o.why)) || st.options.find(o => !o.correct); opts = QC.shuffle([cor.id, trap.id], Math.random); } else opts = QC.shuffle(opts, Math.random);
+      SS.cur = { q, seed: rnd(), opts, pick: null, done: false, shownAt: Date.now() };
+    }
+    const cur = SS.cur, st = cur.q.steps[0];
+    const hidden = SS.mode === 'flash' && !cur.pick && Date.now() - cur.shownAt > 4000;
+    el.innerHTML = `<div class="qrun"><div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span class="chip">${SS.mode === 'sprint' ? 'Spot-the-Trap Sprint' : 'Flash'}</span><span>Score ${SS.score}/${SS.n}</span><span id="qTimer" class="qtimer"></span></div>
+      <div class="paperwrap ${hidden ? 'flashhide' : ''}"><canvas id="qCv"></canvas></div>
+      <div class="qopts">${cur.opts.map((id, k) => { const o = st.options.find(x => x.id === id); const cls = cur.pick ? (o.correct ? 'right' : cur.pick === id ? 'wrong' : '') : ''; return `<button class="qopt ${cls}" data-qsp="${id}" ${cur.pick ? 'disabled' : ''}><kbd>${k + 1}</kbd><span>${esc(o.text)}</span></button>`; }).join('')}</div>
+      ${cur.pick ? `<div class="qfb ${st.options.find(o => o.id === cur.pick).correct ? 'ok' : 'bad'}">${esc(st.options.find(o => o.correct).why)} <button class="btn on" id="qSpNext">Next <kbd>↵</kbd></button></div>` : ''}</div>`;
+    const e = E.generate({ seed: cur.seed, conditions: cur.q.ecg.c });
+    A.sheet($('#qCv'), e, { maxW: Math.min(1100, $('.qrun').clientWidth), ladder: false });
+    if (SS.deadline) startTimer();
+    if (SS.mode === 'flash' && !cur.pick && !hidden) setTimeout(() => { if (SS && SS.cur === cur && !cur.pick) renderSpeed($('#quizView')); }, 4050);
+  }
+  function speedPick(id) {
+    const cur = SS.cur; if (cur.pick) return; cur.pick = id; const st = cur.q.steps[0], o = st.options.find(x => x.id === id), cor = st.options.find(x => x.correct);
+    SS.n++; if (o.correct) SS.score++;
+    const a = { qid: cur.q.id, t: Date.now(), mode: SS.mode, steps: [{ ok: o.correct, chosen: id, chosenCond: o.cond, trueCond: cor.cond, kind: 'dx' }], frac: o.correct ? 1 : 0, hints: 0, tags: [] };
+    DB.attempts.push(a); if (!o.correct) DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], 0, Date.now(), dLeft()); save(DB);
+    if (SS.mode === 'sprint' && o.correct) { cur.done = true; SS.i++; render($('#quizView')); } else renderSpeed($('#quizView'));
+  }
+
+  function finish(el) {
+    stopTimer();
+    const rs = SS.results, mode = SS.mode;
+    if (mode === 'sprint' || mode === 'flash') { el.innerHTML = `<div class="qrun"><h1>${mode === 'sprint' ? 'Sprint over' : 'Flash done'}</h1><p class="qbig">${SS.score} / ${SS.n}</p><div class="seg"><button class="btn on" data-qstart="${mode}">Again</button><button class="btn" data-qgo="home">Quiz home</button><button class="btn" data-qgo="tracker">Tracker</button></div></div>`; SS = null; return; }
+    const tot = rs.reduce((s, a) => s + a.frac, 0);
+    el.innerHTML = `<div class="qrun"><h1>${mode === 'exam' ? 'Exam simulation: results' : 'Session done'}</h1><p class="qbig">${(100 * tot / Math.max(1, rs.length)).toFixed(0)}% <span class="legend">(${rs.length} questions, multi-step scored per step)</span></p>
+      <table class="meas"><tbody>${rs.map(a => { const q = QI[a.qid]; return `<tr><td>${a.frac === 1 ? '✓' : a.frac >= 0.5 ? '◐' : '✗'}</td><td>${esc(q.id)}</td><td class="wrapcell">${esc(q.steps.map(s => s.options.find(o => o.correct).text).join(' → '))}</td><td><button class="linkbtn" data-qreview="${a.qid}">review</button></td></tr>`; }).join('')}</tbody></table>
+      <div class="seg"><button class="btn on" data-qgo="home">Quiz home</button><button class="btn" data-qgo="tracker">Tracker</button></div></div>`;
+    SS = null;
+  }
+
+  // ---------------- tracker ----------------
+  function tracker(el) {
+    stopTimer();
+    const st = QC.stats(DB.attempts, QS), pc = v => (v == null ? '–' : Math.round(v * 100) + '%');
+    const heatCell = x => { if (!x) return '<td class="hm">–</td>'; const acc = x[0] / x[1]; return `<td class="hm" style="--a:${acc.toFixed(2)}" title="${x[1]} attempts">${pc(acc)}<span>${x[1]}</span></td>`; };
+    const confRows = Object.entries(st.confusion).flatMap(([t, r]) => Object.entries(r).map(([c, n]) => [t, c, n])).sort((a, b) => b[2] - a[2]);
+    const tagRows = Object.entries(st.tags).sort((a, b) => b[1] - a[1]);
+    const wk = QC.queue(QS, DB, { yieldOf, n: 8 });
+    el.innerHTML = `<div class="qrun tracker"><div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span>${st.n} attempts · exam in ${dLeft()} days</span></div>
+      <section><h2 class="sec">Heatmap: accuracy by category × tier</h2><table class="meas heat"><thead><tr><th></th><th>Tier 1</th><th>Tier 2</th><th>Tier 3</th></tr></thead><tbody>${CATS.map(([k, l]) => `<tr><td>${l}</td>${[1, 2, 3].map(t => heatCell(st.heat[k] && st.heat[k][t])).join('')}</tr>`).join('')}</tbody></table></section>
+      <section class="twocol"><div><h2 class="sec">Hinted vs unaided</h2><table class="meas"><tbody><tr><td>Unaided</td><td>${pc(st.unaided.acc)}</td><td>${st.unaided.n}</td></tr><tr><td>With hints</td><td>${pc(st.hinted.acc)}</td><td>${st.hinted.n}</td></tr></tbody></table><p class="legend">Only unaided accuracy predicts the exam.</p></div>
+        <div><h2 class="sec">Calibration (per step)</h2><table class="meas"><tbody>${CONF.map(([k, l]) => { const c = st.calibration[k]; const gap = c.acc == null ? '' : c.acc < QC.CAL_TARGET[k] - 0.15 ? '<span class="flag">over-confident</span>' : c.acc > QC.CAL_TARGET[k] + 0.25 ? 'under-confident' : 'calibrated'; return `<tr><td>${l}</td><td>${pc(c.acc)}</td><td>${c.n}</td><td>${gap}</td></tr>`; }).join('')}</tbody></table><p class="legend">Target: Sure ≥ 90%, Think so ≈ 70%, Guess ≈ 35%.</p></div></section>
+      <section class="twocol"><div><h2 class="sec">Confusion matrix (true → your answer)</h2>${confRows.length ? `<table class="meas"><tbody>${confRows.slice(0, 15).map(([t, c, n]) => `<tr><td><button class="linkbtn" data-cond="${t}">${esc(name(t))}</button></td><td>→ ${esc(name(c))}</td><td>${n}×</td><td><button class="linkbtn" data-qtrap="${t}|${c}">trap page</button></td></tr>`).join('')}</tbody></table>` : '<p class="legend">No confusions yet.</p>'}</div>
+        <div><h2 class="sec">Error types</h2>${tagRows.length ? `<table class="meas"><tbody>${tagRows.map(([k, n]) => `<tr><td>${esc((TAGS.find(t => t[0] === k) || [k, k])[1])}</td><td>${n}</td></tr>`).join('')}</tbody></table>` : '<p class="legend">Tag your mistakes after a wrong answer.</p>'}
+          <h2 class="sec">By step type</h2><table class="meas"><tbody>${Object.entries(st.kinds).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${pc(v.acc)}</td><td>${v.n}</td></tr>`).join('')}</tbody></table></div></section>
+      <section><h2 class="sec">Weakest right now (drill queue)</h2><ol class="bul">${wk.map(id => `<li>${esc(id)} · ${esc(QI[id].conditions.map(name).join(', '))}</li>`).join('') || '<li>Nothing due.</li>'}</ol><button class="btn on" data-qstart="drill">Drill these</button></section>
+      <section class="seg"><button class="btn" id="qExport">Export progress (JSON)</button><label class="btn" for="qImport">Import…</label><input type="file" id="qImport" accept="application/json,.json" hidden><button class="btn wrong" id="qReset">Reset all progress</button></section></div>`;
+  }
+
+  // ---------------- export / import ----------------
+  function exportDb() {
+    const blob = new Blob([JSON.stringify(DB, null, 1)], { type: 'application/json' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `ecg-quiz-progress-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function importDb(file) {
+    const r = new FileReader();
+    r.onload = () => { try { const x = JSON.parse(r.result); if (!QC.validDb(x)) throw new Error('not a progress file'); DB = QC.merge(DB, x); save(DB); alert(`Imported: ${DB.attempts.length} attempts in total.`); A.route(); } catch (e) { alert('Import failed: ' + e.message); } };
+    r.readAsText(file);
+  }
+
+  // ---------------- router entry + events ----------------
+  function renderRoute(el, sub) {
+    if (sub === 'tracker') { tracker(el); return; }
+    if (!sub || !SS || SS.mode !== sub.split('-')[0]) { if (sub && ['practice', 'drill', 'exam', 'sprint', 'flash'].includes(sub) && !SS) { home(el); return; } if (!sub) { home(el); return; } }
+    render(el);
+  }
+  window.ECGQuiz = { render: renderRoute, _db: () => DB };
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button,[data-qgo]'); if (!t || $('#quizView').hidden) return;
+    const ds = t.dataset, el = $('#quizView');
+    if (ds.qstart) start(ds.qstart);
+    else if (ds.qgo) { stopTimer(); if (ds.qgo === 'home') { SS = null; location.hash = 'quiz'; } else location.hash = 'quiz-' + ds.qgo; }
+    else if (ds.qopt && SS && SS.cur && !SS.cur.submitted) { SS.cur.pick = ds.qopt; render(el); }
+    else if (ds.qconf && SS && SS.cur) { SS.cur.conf = ds.qconf; render(el); }
+    else if (t.id === 'qSubmit') submit();
+    else if (t.id === 'qNext') next();
+    else if (t.id === 'qNextQ') { SS.i++; SS.cur = null; render(el); window.scrollTo(0, 0); }
+    else if (t.id === 'qHint' && SS && SS.cur) { SS.cur.hints = Math.min(SS.cur.q.hints.length, SS.cur.hints + 1); render(el); }
+    else if (t.id === 'qReadOk' && SS && SS.cur) { SS.cur.readingDone = true; render(el); }
+    else if (ds.qtag && SS && SS.cur && SS.cur.attempt) { const a = SS.cur.attempt, i = a.tags.indexOf(ds.qtag); if (i >= 0) a.tags.splice(i, 1); else a.tags.push(ds.qtag); save(DB); t.classList.toggle('on'); }
+    else if (ds.qsp && SS) speedPick(ds.qsp);
+    else if (t.id === 'qSpNext' && SS) { SS.cur.done = true; SS.i++; render(el); }
+    else if (t.id === 'qExport') exportDb();
+    else if (t.id === 'qReset') { if (confirm('Delete all quiz progress on this device? (Export first if you want a backup.)')) { DB = { v: 1, attempts: [], sr: {}, examDate: examDate() }; save(DB); tracker(el); } }
+    else if (ds.qreview) { const q = QI[ds.qreview]; SS = { mode: 'practice', ids: [q.id], i: 0, results: [], readAll: false }; location.hash = 'quiz-practice'; render(el); }
+    else if (ds.qatlas) { stopTimer(); location.hash = 'atlas-' + ds.qatlas; }
+    else if (ds.qtrap) { const [a, b] = ds.qtrap.split('|'); location.hash = 'traps-' + a + '_vs_' + b; }
+    else return;
+    e.stopPropagation();
+  }, true);
+  document.addEventListener('input', e => {
+    if (e.target.id === 'qReading' && SS && SS.cur) { SS.cur.reading = e.target.value; const b = $('#qReadOk'); if (b) b.disabled = SS.cur.reading.trim().length < 15; }
+  });
+  document.addEventListener('change', e => {
+    if (e.target.id === 'qExam') { DB.examDate = e.target.value; store.set('examDate', e.target.value); save(DB); A.countdown(); home($('#quizView')); }
+    if (e.target.id === 'qImport' && e.target.files[0]) importDb(e.target.files[0]);
+  });
+  document.addEventListener('keydown', e => {
+    if ($('#quizView').hidden || !SS || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const el = $('#quizView'), cur = SS.cur, k = e.key;
+    if (SS.mode === 'sprint' || SS.mode === 'flash') { if (cur && !cur.pick && /^[1-4]$/.test(k) && cur.opts[+k - 1]) speedPick(cur.opts[+k - 1]); else if (k === 'Enter' && cur && cur.pick) { cur.done = true; SS.i++; render(el); } return; }
+    if (!cur) return;
+    if (/^[1-4]$/.test(k) && !cur.submitted && cur.readingDone) { cur.pick = cur.order[cur.step][+k - 1]; render(el); }
+    else if (/^[stg]$/i.test(k) && !cur.submitted) { cur.conf = { s: 'sure', t: 'think', g: 'guess' }[k.toLowerCase()]; render(el); }
+    else if (k === 'h' || k === 'H') { if (SS.mode !== 'exam' && !cur.submitted) { cur.hints = Math.min(cur.q.hints.length, cur.hints + 1); render(el); } }
+    else if (k === 'Enter') { e.preventDefault(); if (!cur.submitted) submit(); else if ($('#qNextQ')) { SS.i++; SS.cur = null; render(el); window.scrollTo(0, 0); } else next(); }
+  });
+  window.addEventListener('resize', () => { if (!$('#quizView').hidden && SS && SS.cur && SS.cur.q && SS.cur.ecg) drawQ(SS.cur); });
+})();

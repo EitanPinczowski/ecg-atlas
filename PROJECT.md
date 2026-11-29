@@ -6,7 +6,8 @@ Read this first in every new session. Then read only the files the current phase
 - Phase 0 (extraction): DONE 2026-11-28. Conflicts resolved; phase order confirmed.
 - Phase 1: DONE 2026-11-28 incl. the fix pass (artifact v2). Artifact: https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr (republish `dist/ecg-study.html` to keep the URL). `node --test test/` → 24/24 pass: 5 presets × 50 seeds, normal (QRS ±10, PR ±10, QTc ±15 ms), LBBB QRS ±10 ms, Sgarbossa variant, STEMI evolution stages, morph-slider rhythm progression, 3D chest leads + flashcards, calibration, calipers.
 - Phase 2: DONE 2026-11-29 (cloud session). All 54 conditions at gold depth (`data/src/text-*.js` → `node tools/gen-conditions.js`, lint ok), presets + acceptance × 50 seeds, Atlas P1/P2 features. `node --test` → 92/92.
-- Phase 3: NEXT. Phase 4 after it.
+- Phase 3: DONE 2026-11-29 (cloud session). Quiz at `#quiz`: 91 questions (38 hand-written incl. all lecture vignettes + 53 auto Tier-1), 5 modes, feedback, tracker, SR drill, export/import. `node --test` → 99/99.
+- Phase 4: NEXT.
 
 ## Phase 1 code map
 - `src/engine.js` — dipole projection (x left, y inferior, z anterior; limb leads Einthoven/Goldberger; chest + V4R/V7–V9 in 3D with azimuth + elevation), Gaussian P/QRS(3)/T(asymmetric, width scales with √RR), delta/U/coved, ST offsets (`st` vectors, `limbOnly`, `stLead`, `stDisc` discordant, `convex` tombstone dome), necrosis (`necrosis` {dir,q,rLoss}: pathologic Q + R loss), rhythm scheduler (sinus, wenckebach, mobitz2, dissociation; AF = chaotic atrial impulses into an AV node with concealed conduction, calibrated to the preset rate, Ashman beats) → beats + ladder segs. Rhythm presets progress with the morph slider (Wenckebach from 0.15 with increments × t; AF: P fades, f waves and R–R irregularity grow, AF from 0.3). Presets come from each condition's JSON `preset` (`rhythm`, `morph`, `stages` + `stageOrder`/`stageLabel`/`stageTimes`, `variants`).
@@ -56,8 +57,22 @@ Read this first in every new session. Then read only the files the current phase
 ## Exam intel (HS p.213)
 About 30 cardiology questions; about 10 of the questions overall are ECG tracings, some with a vignette and some plain "what's on the ECG?".
 
+## Phase 3 map (added 2026-11-29)
+- Questions: `data/src/questions.js` (hand-written, compact: Tier 3 multi-step cases + Tier 2 vignettes) → `node tools/gen-questions.js` → `data/questions.json` (also builds one Tier-1 "what's on this ECG?" item per Atlas condition except normal, distractors = the condition's Atlas look-alikes, "why" = the look-alike tell). Lint: 4 options, exactly one correct per step, sources exist in `extracted/`, ECGs generate, ≥7/category, ≥12/tier, ≥45 total, High-yield coverage, required lecture vignettes. Counts: tiers 53/23/15; brady 12, tachy 25, conduction 12, ischaemia 24, electrolytes 9, chambers 9.
+- Lecture vignettes: runner Mobitz I (T2-BRADY-RUNNER), 78-y CAVB (T3-BRADY-CAVB78), dialysis hyperK (T3-LYTES-DIALYSIS), V4R (T3-ISCH-V4R), adenosine (T3-TACHY-ADENOSINE-FLUTTER, T2-TACHY-AVNRT-ADENOSINE), atropine in infra-nodal block (T3-BRADY-ATROPINE-INFRANODAL), AV-nodal blockers in WPW+AF (T3-TACHY-WPW-AF), CBL cases HS p.208–212 (T3-ISCH-CBL1, T3-ISCH-CBL2), gold Sgarbossa (T3-ISCH-007).
+- Steps may carry their own ECG (`ecg` per step: adenosine strip, atropine strip, the second CBL-2 ECG). Rhythm-setting condition goes LAST in `ecg.c` (later presets override the rhythm).
+- Logic: `src/quizcore.js` (UMD, tested): seeded option shuffle, `{QRS}`/`{ST.V5}`… proof templating from measure.js, per-step scoring, Leitner SR (10 min → 1 h → 6 h → 1 d → 3 d, capped at ⅓ of the days left), weakest-first queue (accuracy × yield weight × overdue), stats (heatmap, hinted vs unaided, calibration, confusion, error tags, step kinds), import merge.
+- UI: `src/ui/quiz.js`. Modes: Practice (filters, hints with lead spotlight), Drill my weakest, Exam simulation (12 q: 5 T1 + 4 T2 + 3 T3, 18 min, no hints, feedback at the end), Spot-the-Trap Sprint (60 s, correct vs its look-alike), Flash (4 s then blurred). Write-your-reading mandatory in Tier 3 (optional toggle otherwise) with key-term hit/miss vs the model. Confidence tag required per step (S/T/G). Feedback: banner, step-by-step why for every option with sources, visual diff (your wrong answer's ECG on the same synthetic patient, or a normal ghost + red frames on the answer leads), measured proof, Do/Never-do, Atlas link, error tags. Keys 1–4, S/T/G, Enter, H. Fresh ECG seed every attempt; the ladder diagram is hidden in the quiz (it would give the answer away).
+- Storage: `localStorage['ecg.quiz']` inside try/catch (in-memory fallback), Export/Import JSON (merge), exam date setting (default 2026-12-12) drives the header countdown and SR caps.
+
 ## Phase 2 simplifications
 - Look-alike morph blends the two signals sample by sample (rhythm differences blend crudely; morphology pairs look right).
 - Decision-tree content is hand-written from the lecture algorithms (HS p.84, p.208, BR p.3–5) and kept short.
 - Autonomic interventions are rule-based (rate × 1.45 / × 0.75; Wenckebach → 1:1 or 3:2; infra-nodal 2:1 ↔ 1:1), not a physiological AV-node model.
 - The artifact URL was not republished from the cloud session (no Artifact tool there): the local session should republish `dist/ecg-study.html` to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr.
+
+## Phase 3 simplifications
+- Tier-1 items are generated from the Atlas text (one per condition), so their depth is lighter than the hand-written Tier 2/3.
+- Confidence is not asked in Sprint/Flash (speed modes); there only right/wrong is recorded (wrong answers do feed the SR queue).
+- Write-your-reading is scored by key-term matching, not by understanding.
+- 3 dx steps have no Atlas look-alike among distractors (generator warns): T3-ISCH-CBL2 steps 1/3, T2-LYTES-SINE.
