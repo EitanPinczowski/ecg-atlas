@@ -166,7 +166,7 @@
     const now = Date.now(), L = deckList();
     const row = d => { const c = R.counts(d[0], now); return '<a class="dk-row" href="#review-' + d[0] + '"><span class="dk-name">' + label(d) + '</span>' + cnt(c) + '</a>'; };
     const noNew = !window.SRS.isNewAllowed(now, settings(load()));
-    el.innerHTML = '<section class="rv dk"><h2>Decks</h2><div class="dk-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div>' +
+    el.innerHTML = '<section class="rv dk"><header class="rv-head"><h2>Decks</h2><span><a class="btn" href="#stats">Statistics</a> <a class="btn" href="#browse">Browse</a></span></header><div class="dk-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div>' +
       (noNew ? '<p class="dk-note">Last days before the exam: reviews only, no new cards.</p>' : '') +
       '<div class="dk-list">' + (window.SRS.isCram(now, settings(load())) ? [['cram', 'Cram (last 3 days)', 'שינון אחרון (3 ימים)']] : []).concat(L.filtered).map(row).join('') + '</div><h3>By category</h3><div class="dk-list">' + L.cats.map(row).join('') + '</div></section>';
   }
@@ -209,11 +209,76 @@
   }
   R.renderDrill = renderDrill; R.drillClick = drillClick;
 
+  // ---------- stats: #stats ----------
+  function renderStats(target) {
+    el = target || el; if (!el || !window.SRS) return;
+    const SR = window.SRS, st = load(), now = Date.now(), o = settings(st), hm = SR.heatmap(st.log, o), sk = SR.streak(st.log, now, o);
+    const ret = SR.trueRetention(st.log), ret7 = SR.trueRetention(st.log, now - 7 * SR.DAY), fc = SR.forecast(st.cards, now, o);
+    const byState = { new: 0, learning: 0, review: 0, relearning: 0 }; allCards(st).forEach(c => { const r = st.cards[c.id]; byState[r ? r.state : 'new']++; });
+    // calendar heatmap: from the first review (or 4 weeks ago) to the exam, Monday-first weeks
+    const first = Math.min(now - 27 * SR.DAY, ...st.log.map(e => e.t)), start = new Date(first); start.setHours(12, 0, 0, 0); start.setDate(start.getDate() - (start.getDay() + 6) % 7);
+    const end = Math.max(now, o.examAt || now), max = Math.max(1, ...Object.values(hm)); let cells = '';
+    const exD = o.examAt ? new Date(o.examAt) : null, examK = exD ? exD.getFullYear() * 10000 + (exD.getMonth() + 1) * 100 + exD.getDate() : 0;
+    for (let t = start.getTime(); t <= end + SR.DAY; t += SR.DAY) {
+      const d = new Date(t), k = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(), n = hm[k] || 0, lv = n ? Math.min(4, 1 + Math.floor(3 * n / max)) : 0;
+      const ex = k === examK;
+      cells += '<i class="hm l' + lv + (t > now ? ' fut' : '') + (ex ? ' exam' : '') + '" title="' + d.toDateString() + ': ' + n + '"></i>';
+    }
+    const fmax = Math.max(1, ...fc.map(x => x.n));
+    const bars = fc.map(x => '<div class="fc"><span style="height:' + Math.round(100 * x.n / fmax) + '%"></span><small data-noi18n>' + (x.day % 100) + '</small><b data-noi18n>' + (x.n || '') + '</b></div>').join('');
+    el.innerHTML = '<section class="rv st"><header class="rv-head"><button class="btn" data-rv="decks">← Decks</button><a class="btn" href="#browse">Browse</a></header><h2>Statistics</h2>' +
+      '<div class="st-tiles"><div><b>' + sk.days + '</b><span>day streak</span>' + (sk.freezes ? '<small>' + sk.freezes + ' ❄ freeze</small>' : '') + '</div>' +
+      '<div><b>' + (ret.pct == null ? '—' : ret.pct + '%') + '</b><span>true retention</span><small>' + ret.n + ' reviews</small></div>' +
+      '<div><b>' + (ret7.pct == null ? '—' : ret7.pct + '%') + '</b><span>last 7 days</span></div>' +
+      '<div><b>' + st.log.length + '</b><span>answers</span></div></div>' +
+      '<p class="rv-counts"><span class="n-new">' + byState.new + ' New</span> · <span class="n-lrn">' + (byState.learning + byState.relearning) + ' Learning</span> · <span class="n-due">' + byState.review + ' Review</span></p>' +
+      '<h3>Reviews per day</h3><div class="hm-grid">' + cells + '</div><p class="dk-legend">One freeze per week keeps the streak alive.</p>' +
+      '<h3>Due cards until the exam</h3><div class="fc-row">' + bars + '</div></section>';
+  }
+  R.renderStats = renderStats;
+
+  // ---------- browser: #browse (search he/en, flag, suspend, notes, add my own card) ----------
+  let bq = '', bnote = null;
+  function renderBrowse(target) {
+    el = target || el; if (!el || !window.SRS) return;
+    const st = load(), cs = allCards(st), hits = window.SRS.search(cs, bq, st.notes), TYPE = { term: 'Term', cloze: 'Cloze', ecg: 'ECG', occl: 'Occlusion', terr: 'Territory', quiz: 'Quiz', mine: 'Mine' };
+    const rows = hits.slice(0, 80).map(c => {
+      const r = st.cards[c.id], fl = st.flags && st.flags[c.id], su = r && r.suspended, id = esc(c.id);
+      return '<div class="br-row' + (su ? ' susp' : '') + '"><div class="br-txt"><small>' + TYPE[c.type] + (r && r.leech ? ' · <span class="chip leech">leech</span>' : '') + '</small><div>' + span(txt(c.front)) + '</div><div class="br-back">' + span(txt(c.back)) + '</div>' +
+        (st.notes[c.id] ? '<div class="rv-note">✎ ' + span(st.notes[c.id]) + '</div>' : '') +
+        (bnote === c.id ? '<textarea id="brNote" rows="3">' + esc(st.notes[c.id] || '') + '</textarea><button class="btn primary" data-rv="bnotesave" data-id="' + id + '">Save note</button>' : '') + '</div>' +
+        '<div class="br-act"><button class="btn' + (fl ? ' on' : '') + '" data-rv="bflag" data-id="' + id + '" title="Flag" aria-pressed="' + !!fl + '">⚑</button>' +
+        '<button class="btn' + (su ? ' on' : '') + '" data-rv="bsusp" data-id="' + id + '" title="Suspend" aria-pressed="' + !!su + '">⏸</button>' +
+        '<button class="btn" data-rv="bnote" data-id="' + id + '" title="Note">✎</button></div></div>';
+    }).join('');
+    el.innerHTML = '<section class="rv br"><header class="rv-head"><button class="btn" data-rv="decks">← Decks</button><a class="btn" href="#stats">Statistics</a></header><h2>Browse cards</h2>' +
+      '<input id="brQ" type="search" placeholder="Search (Hebrew or English)" value="' + esc(bq) + '" autocomplete="off">' +
+      '<p class="dk-legend"><span data-noi18n>' + hits.length + '</span> cards' + (hits.length > 80 ? ' (first 80 shown)' : '') + '</p><div class="br-list">' + rows + '</div>' +
+      '<h3>Add my own card</h3><div class="br-add"><textarea id="brF" rows="2" placeholder="Front"></textarea><textarea id="brB" rows="2" placeholder="Back"></textarea><button class="btn primary" data-rv="badd">Add card</button></div></section>';
+    const q = el.querySelector && el.querySelector('#brQ');
+    if (q && q.addEventListener) q.addEventListener('input', () => { bq = q.value; const pos = q.selectionStart; renderBrowse(); const q2 = el.querySelector('#brQ'); if (q2) { q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (e) { /* ok */ } } });
+  }
+  function browseClick(t, ds) {
+    const st = load(), id = ds.id, val = s => { const n = el.querySelector && el.querySelector(s); return n ? String(n.value || '').trim() : ''; };
+    if (ds.rv === 'bflag') { st.flags = st.flags || {}; if (st.flags[id]) delete st.flags[id]; else st.flags[id] = 1; }
+    else if (ds.rv === 'bsusp') { const r = Object.assign(window.SRS.newCard(), st.cards[id] || {}); r.suspended = !r.suspended; st.cards[id] = r; }
+    else if (ds.rv === 'bnote') { bnote = bnote === id ? null : id; renderBrowse(); return true; }
+    else if (ds.rv === 'bnotesave') { const v = val('#brNote'); if (v) st.notes[id] = v.slice(0, 2000); else delete st.notes[id]; bnote = null; }
+    else if (ds.rv === 'badd') { const f = val('#brF'), b = val('#brB'); if (!f || !b) return true; st.mine = (st.mine || []).concat([{ id: Date.now().toString(36), front: f.slice(0, 1000), back: b.slice(0, 2000) }]); }
+    else if (ds.rv === 'decks') { location.hash = 'decks'; return true; }
+    else return false;
+    save(st); renderBrowse(); return true;
+  }
+  R.renderBrowse = renderBrowse; R.browseClick = browseClick;
+  R.setQuery = q => { bq = q || ''; };
+
   R.init = function () {
     A = window.ECGApp; const U = window.ECGUI; if (!A || !U || !U.registerRoute) return false;
     U.registerRoute('review', render, { click, key, label: 'Review', advanced: true });
     U.registerRoute('decks', renderDecks, { label: 'Decks' });
     U.registerRoute('drill', renderDrill, { click: drillClick, label: 'Drill', advanced: true });
+    U.registerRoute('stats', renderStats, { click: (t, ds) => (ds.rv === 'decks' ? ((location.hash = 'decks'), true) : false), label: 'Statistics', advanced: true });
+    U.registerRoute('browse', renderBrowse, { click: browseClick, label: 'Browse', advanced: true });
     if (U.registerHomeCard) U.registerHomeCard('l1-today', homeCard, 5);
     return true;
   };

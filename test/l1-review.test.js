@@ -62,6 +62,23 @@ test('drill route renders 4 options and reveals after a pick', () => {
   assert.match(el.innerHTML, /New tracings/); assert.match(el.innerHTML, /dr-item ok/);
 });
 
+test('stats and browser: flag, suspend, note, add my own card', () => {
+  const { el, routes, mem, R } = setup();
+  routes.stats.render(el, '');
+  assert.match(el.innerHTML, /day streak/); assert.match(el.innerHTML, /hm-grid/); assert.match(el.innerHTML, /class="fc"/);
+  R.setQuery('ונקבך'); routes.browse.render(el, '');
+  assert.match(el.innerHTML, /data-rv="bflag" data-id="[a-z]+:mobitz1/);
+  const id = /data-rv="bflag" data-id="([^"]+)"/.exec(el.innerHTML)[1];
+  routes.browse.click({}, { rv: 'bflag', id }); routes.browse.click({}, { rv: 'bsusp', id });
+  let st = JSON.parse(mem.srs); assert.ok(st.flags[id]); assert.strictEqual(st.cards[id].suspended, true);
+  el.querySelector = s => ({ '#brNote': { value: 'my note' }, '#brF': { value: 'Q?' }, '#brB': { value: 'A!' } })[s] || null;
+  routes.browse.click({}, { rv: 'bnotesave', id }); routes.browse.click({}, { rv: 'badd' });
+  st = JSON.parse(mem.srs); assert.strictEqual(st.notes[id], 'my note'); assert.strictEqual(st.mine.length, 1);
+  assert.ok(R.allCards().some(c => c.type === 'mine' && c.front.en === 'Q?'));
+  // suspended card is not offered for review
+  assert.strictEqual(R.counts('all').new, 20);
+});
+
 test('grade buttons go through click()', () => {
   const { el, routes, mem } = setup();
   routes.review.render(el, 'all');

@@ -287,7 +287,33 @@
       .sort((a, b) => ((hy && hy(b)) ? 1 : 0) - ((hy && hy(a)) ? 1 : 0) || R(a) - R(b) || (a < b ? -1 : 1));
   }
 
-  const api = { cards, clozeOf, deckIds, leeches, contrastDrill, isCram, cramQueue, W, DEFAULTS, EXAM_AT, MIN, DAY, opts, retrievability, ivlFor, initS, initD, nextD, newCard, answer, preview, fmt,
+  // --- stats: reviews per day, streak (1 freeze per week), true retention ---
+  function heatmap(log, o) { o = opts(o); const m = {}; for (const e of log || []) { const k = dayKey(e.t, o); m[k] = (m[k] || 0) + 1; } return m; }
+  const keyToDate = k => new Date(Math.floor(k / 10000), Math.floor(k / 100) % 100 - 1, k % 100, 12);
+  const k2 = d => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  const weekOf = k => { const d = keyToDate(k); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return k2(d); }; // Monday of that week
+  // streak of study days back from today; one missed day per calendar week (Mon–Sun) is bridged by a freeze
+  function streak(log, now, o) {
+    o = opts(o); const hm = heatmap(log, o), keys = Object.keys(hm).map(Number); if (!keys.length) return { days: 0, freezes: 0 };
+    const minK = Math.min(...keys), used = {}, d = keyToDate(dayKey(now, o)); let days = 0, freezes = 0, lastFreeze = false;
+    if (!hm[k2(d)]) d.setDate(d.getDate() - 1); // today not studied yet: the streak is still alive
+    while (k2(d) >= minK) {
+      const k = k2(d);
+      if (hm[k]) { days++; lastFreeze = false; }
+      else { const w = weekOf(k); if (used[w]) break; used[w] = 1; freezes++; lastFreeze = true; }
+      d.setDate(d.getDate() - 1);
+    }
+    if (lastFreeze) freezes--; // a freeze that bridged nothing does not count
+    return { days, freezes };
+  }
+  // true retention = share of reviews of mature-or-young review cards (from state 'review') not answered Again
+  function trueRetention(log, since) { let n = 0, ok = 0; for (const e of log || []) if (e.from === 'review' && (!since || e.t >= since)) { n++; if (e.g > 1) ok++; } return { n, pct: n ? Math.round(100 * ok / n) : null }; }
+  // browser search over front/back/id/notes, Hebrew or English, case- and niqqud-insensitive
+  const norm = s => String(s || '').toLowerCase().replace(/[֑-ׇ]/g, '').replace(/[״"׳']/g, '');
+  function search(list, q, notes) { const n = norm(q).trim(); if (!n) return list.slice(); const parts = n.split(/\s+/);
+    return list.filter(c => { const h = norm([c.id, c.front && c.front.en, c.front && c.front.he, c.back && c.back.en, c.back && c.back.he, notes && notes[c.id]].join(' ')); return parts.every(p => h.includes(p)); }); }
+
+  const api = { cards, clozeOf, deckIds, leeches, contrastDrill, isCram, cramQueue, heatmap, streak, trueRetention, search, W, DEFAULTS, EXAM_AT, MIN, DAY, opts, retrievability, ivlFor, initS, initD, nextD, newCard, answer, preview, fmt,
     pushUndo, undo, queue, isNewAllowed, doneToday, loadMap, forecast, balance, dayKey, dayStart, fromLeitner, migrate, gradeFromQuiz, rng, hash };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SRS = Object.assign(root.SRS || {}, api);
 })(typeof window !== 'undefined' ? window : globalThis);
