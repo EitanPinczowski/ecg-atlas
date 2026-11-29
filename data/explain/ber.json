@@ -1,0 +1,147 @@
+{
+ "id": "ber",
+ "analogy": {
+  "he": "חיוך: ST קעור שנראה אותו דבר היום, בעוד שעה ובעוד שנה.",
+  "en": "A smile: a concave ST that looks the same today, in an hour and next year."
+ },
+ "quick": {
+  "he": [
+   "גברים צעירים ובריאים וספורטאים; עליית ST יציבה ללא שינוי.",
+   "עליית ST קעורה \"חיוך\" + חריץ J + ‏T גדול + ‏R שמור.",
+   "ללא שינויים רציפרוקליים (רציפרוקליות מכוונת ל-STEMI)."
+  ],
+  "en": [
+   "Young healthy men and athletes; stable STE that does not change over serial ECGs.",
+   "Concave \"smile\" STE + J notch + big T + preserved R.",
+   "No reciprocal changes (reciprocity favours STEMI)."
+  ],
+  "src": [
+   "AB p.19",
+   "HS p.63",
+   "AB p.15"
+  ]
+ },
+ "exam": {
+  "he": "רה-פולריזציה מוקדמת: גברים צעירים בריאים וספורטאים. עליית ST יציבה, ללא שינוי באק\"ג חוזר; גלי R שמורים; ST קעור \"חיוך\".\nערכי סף: STE: usually modest (≤ 2–3 mm), concave",
+  "en": "Concave STE (V2–V5) with a J-point notch/slur, large asymmetric upright T, R preserved, no reciprocal STD, unchanged on repeat ECG.\nThresholds: STE: usually modest (≤ 2–3 mm), concave",
+  "src": [
+   "AB p.19",
+   "HS p.63"
+  ]
+ },
+ "deep": {
+  "he": "אין פגיעה בשריר: האפיקרד פשוט מתחיל רפולריזציה מוקדם בלבבות צעירים עם טונוס וגאלי. נקודת J מורמת, ה-ST עולה בצורה חלקה ל-T גדול, וגל R נשמר. מבדילים מ-STEMI לפי צורה, היעדר צניחה הדדית והיעדר שינוי באק\"ג חוזר.",
+  "en": "Nothing is injured: the epicardium simply starts repolarising early in young, vagotonic hearts. The J point lifts, the ST rises smoothly into a large T and the R is preserved. Shape, no reciprocal change and no evolution on serial ECGs separate it from STEMI.",
+  "src": [
+   "AB p.19",
+   "HS p.63"
+  ]
+ },
+ "trap": {
+  "he": "לקבוע BER כשיש צניחה הדדית. צניחה הדדית מצביעה על STEMI.",
+  "en": "Calling it early repolarisation when there is reciprocal depression. Reciprocity favours STEMI.",
+  "src": [
+   "AB p.15"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "none",
+    "step": "healthy"
+   },
+   "cap": {
+    "he": "שריר בריא, בלי איסכמיה.",
+    "en": "Healthy muscle, no ischaemia."
+   },
+   "src": [
+    "AB p.19"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "j-notch"
+   },
+   "cap": {
+    "he": "חריץ בנקודת J.",
+    "en": "A notch at the J point."
+   },
+   "src": [
+    "AB p.19"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "concave-ste"
+   },
+   "cap": {
+    "he": "הרמה קעורה, בדרך כלל עד 2–3 מ\"מ.",
+    "en": "Concave elevation, usually up to 2–3 mm."
+   },
+   "src": [
+    "AB p.19",
+    "HS p.63"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "big-t"
+   },
+   "cap": {
+    "he": "T גדול ו-R שמור.",
+    "en": "A big T and preserved R."
+   },
+   "src": [
+    "AB p.19"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "stable"
+   },
+   "cap": {
+    "he": "בלי צניחה הדדית ובלי שינוי לאורך זמן.",
+    "en": "No reciprocal change and no evolution."
+   },
+   "src": [
+    "AB p.15",
+    "AB p.19"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "איזה ממצא נגד BER?",
+   "en": "Which finding argues against early repolarisation?"
+  },
+  "options": [
+   {
+    "he": "צניחה הדדית",
+    "en": "Reciprocal depression"
+   },
+   {
+    "he": "חריץ J",
+    "en": "A J notch"
+   },
+   {
+    "he": "גיל צעיר",
+    "en": "Young age"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "BER: הרמת ST {{c1::קעורה}} בלי צניחה הדדית",
+   "en": "Early repolarisation: {{c1::concave}} STE without reciprocal change",
+   "src": [
+    "AB p.19"
+   ]
+  }
+ ]
+}

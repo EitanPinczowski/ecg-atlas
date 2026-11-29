@@ -1,0 +1,147 @@
+{
+ "id": "ivcd",
+ "analogy": {
+  "he": "אין מחסום אחד: כל הכבישים בעיר איטיים.",
+  "en": "No single roadblock: every road in town is slow."
+ },
+ "quick": {
+  "he": [
+   "QRS ‏≥120 שאינו עונה על RBBB או LBBB.",
+   "סיבות: LVH, אוטם, חוסמי תעלות Na, היפרקלמיה.",
+   "בכל QRS רחב חדש — אשלגן ותרופות."
+  ],
+  "en": [
+   "QRS ≥ 120 that does not meet RBBB or LBBB criteria.",
+   "Causes: LVH, MI, Na-channel blockers (TCA, class IC), hyperkalaemia.",
+   "Check K⁺ and drugs in any new wide QRS."
+  ],
+  "src": [
+   "HS p.69",
+   "AB p.2",
+   "AB p.25"
+  ]
+ },
+ "exam": {
+  "he": "IVCD: הרחבת QRS שאינה עונה על קריטריוני RBBB או LBBB — ‏LVH, אוטם, חוסמי Na, היפרקלמיה.\nערכי סף: QRS: ≥ 120 ms",
+  "en": "QRS ≥ 120 without the RBBB (no rSR′) or LBBB (septal q preserved) pattern.\nThresholds: QRS: ≥ 120 ms",
+  "src": [
+   "HS p.69",
+   "AB p.2"
+  ]
+ },
+ "deep": {
+  "he": "האטה מפושטת של ההולכה בחדרים בלי תבנית של חסם צרור: סדר ההפעלה נשמר אבל הכול איטי. חוסמי תעלות נתרן והיפרקלמיה מאטים את פאזה 0 בכל תא, ומחלת שריר וצלקת עושים זאת מבנית.",
+  "en": "Diffuse slowing of ventricular conduction without a bundle pattern: the order is normal but everything is slow. Sodium-channel blockers and hyperkalaemia slow phase 0 in every cell; muscle disease and scar do it structurally.",
+  "src": [
+   "AB p.2",
+   "HS p.69"
+  ]
+ },
+ "trap": {
+  "he": "לראות QRS רחב חדש ולא לבדוק אשלגן ותרופות.",
+  "en": "Seeing a new wide QRS and not checking potassium and drugs.",
+  "src": [
+   "AB p.25"
+  ]
+ },
+ "story": [
+  {
+   "anim": "k-ap",
+   "params": {
+    "channel": "na",
+    "step": "slow"
+   },
+   "cap": {
+    "he": "פאזה 0 איטית בכל התאים.",
+    "en": "Slow phase 0 in every cell."
+   },
+   "src": [
+    "AB p.2"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "diffuse"
+   },
+   "cap": {
+    "he": "ההולכה איטית בכל החדרים.",
+    "en": "Conduction is slow throughout."
+   },
+   "src": [
+    "HS p.69"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "wide"
+   },
+   "cap": {
+    "he": "QRS מ-120 מ\"ש ומעלה.",
+    "en": "QRS 120 ms or more."
+   },
+   "src": [
+    "AB p.2",
+    "HS p.69"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "no-pattern"
+   },
+   "cap": {
+    "he": "לא RBBB ולא LBBB.",
+    "en": "Neither RBBB nor LBBB."
+   },
+   "src": [
+    "HS p.69"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "causes"
+   },
+   "cap": {
+    "he": "לבדוק LVH, אוטם, תרופות ואשלגן.",
+    "en": "Check LVH, MI, drugs and potassium."
+   },
+   "src": [
+    "AB p.2",
+    "HS p.69"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "QRS מתרחב במהירות עם T מחודד. מה קודם?",
+   "en": "A rapidly widening QRS with peaked T. What first?"
+  },
+  "options": [
+   {
+    "he": "היפרקלמיה",
+    "en": "Hyperkalaemia"
+   },
+   {
+    "he": "חסם LBBB",
+    "en": "LBBB"
+   },
+   {
+    "he": "תסמונת WPW",
+    "en": "WPW"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "IVCD: QRS מ-{{c1::120}} מ\"ש בלי תבנית חסם צרור",
+   "en": "IVCD: QRS {{c1::120}} ms or more with no bundle pattern",
+   "src": [
+    "HS p.69"
+   ]
+  }
+ ]
+}

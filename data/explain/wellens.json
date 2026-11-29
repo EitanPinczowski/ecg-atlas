@@ -1,0 +1,152 @@
+{
+ "id": "wellens",
+ "analogy": {
+  "he": "אזעקה שנדלקת דווקא כשהכאב עבר: הצינור נפתח, אבל הוא עומד להיסתם שוב.",
+  "en": "An alarm that lights up only after the pain has gone: the pipe reopened but is about to block again."
+ },
+ "quick": {
+  "he": [
+   "הדפוס ב-V2–V3 מופיע כשהמטופל ללא כאב.",
+   "סוג A דו-פאזי (פחות שכיח); סוג B הפוך עמוק (שכיח יותר).",
+   "משמעו היצרות קריטית ב-LAD ← צנתור, לא מבחן מאמץ."
+  ],
+  "en": [
+   "Pattern in V2–V3 seen when the patient is pain-free.",
+   "Type A biphasic T (less common); type B deep symmetric TWI (more common).",
+   "Means critical proximal LAD stenosis → angiography, not a stress test."
+  ],
+  "src": [
+   "HS p.64"
+  ]
+ },
+ "exam": {
+  "he": "וולנס: אק\"ג ב-V2–V3 המעיד על היצרות קריטית ב-LAD פרוקסימלי; מופיע כשהמטופל ללא כאב. סוג A ‏T דו-פאזי, סוג B ‏T הפוך עמוק.\nערכי סף: Leads: V2–V3; Type A: biphasic T, positive then negative terminal; Type B: deep symmetric inverted T",
+  "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved.\nThresholds: Leads: V2–V3; Type A: biphasic T, positive then negative terminal; Type B: deep symmetric inverted T",
+  "src": [
+   "HS p.64"
+  ]
+ },
+ "deep": {
+  "he": "היצרות קריטית ב-LAD פרוקסימלי נחסמה לזמן קצר (הכאב) ונפתחה. הקיר הקדמי שעבר רפרפוזיה מבצע רפולריזציה לא תקינה, ווקטור ה-T פונה הרחק מ-V2–V3: T דו-פאזי או הפוך עמוק וסימטרי. ההיצרות עדיין שם ועלולה להיסתם שוב.",
+  "en": "A critical proximal LAD stenosis occluded briefly (the pain) and reopened. The reperfused anterior wall repolarises abnormally and the T vector swings away from V2–V3: a biphasic or deep symmetric inverted T. The stenosis is still there and can occlude again.",
+  "src": [
+   "HS p.64"
+  ]
+ },
+ "trap": {
+  "he": "לשלוח את החולה למבחן מאמץ כי הוא בלי כאב. צריך צנתור.",
+  "en": "Sending the patient for a stress test because the pain has gone. They need angiography.",
+  "src": [
+   "HS p.64"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "anteroseptal",
+    "step": "occlude"
+   },
+   "cap": {
+    "he": "כאב: ה-LAD נחסם לזמן קצר.",
+    "en": "Pain: the LAD closes briefly."
+   },
+   "src": [
+    "HS p.64"
+   ]
+  },
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "anteroseptal",
+    "step": "reperfuse"
+   },
+   "cap": {
+    "he": "הזרימה חוזרת והכאב עובר.",
+    "en": "Flow returns and the pain stops."
+   },
+   "src": [
+    "HS p.64"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "biphasic-t",
+    "leads": [
+     "V2",
+     "V3"
+    ]
+   },
+   "cap": {
+    "he": "סוג A: ‏T דו-פאזי ב-V2–V3.",
+    "en": "Type A: biphasic T in V2–V3."
+   },
+   "src": [
+    "HS p.64"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "deep-twi",
+    "leads": [
+     "V2",
+     "V3"
+    ]
+   },
+   "cap": {
+    "he": "סוג B (השכיח): T הפוך עמוק וסימטרי.",
+    "en": "Type B (commoner): deep symmetric inverted T."
+   },
+   "src": [
+    "HS p.64"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "angio"
+   },
+   "cap": {
+    "he": "היצרות קריטית: צנתור, לא מבחן מאמץ.",
+    "en": "Critical stenosis: angiography, not a stress test."
+   },
+   "src": [
+    "HS p.64"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "היה כאב בחזה שחלף, ועכשיו T הפוך עמוק ב-V2–V3. מה הצעד?",
+   "en": "Chest pain has resolved; deep inverted T in V2–V3. Next step?"
+  },
+  "options": [
+   {
+    "he": "מבחן מאמץ",
+    "en": "Stress test"
+   },
+   {
+    "he": "צנתור",
+    "en": "Angiography"
+   },
+   {
+    "he": "שחרור",
+    "en": "Discharge"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "Wellens: עורק {{c1::LAD פרוקסימלי}}",
+   "en": "Wellens: the {{c1::proximal LAD}}",
+   "src": [
+    "HS p.64"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "af_bbb",
+ "analogy": {
+  "he": "תזמורת בלי מנצח, ואחד הכבישים לחדר תמיד סגור באותה צורה.",
+  "en": "The conductorless orchestra again, with the same road always closed."
+ },
+ "quick": {
+  "he": [
+   "לא סדיר + צורת BBB קבועה.",
+   "מול AF עם טרום-עירור: שם ה-QRS משתנה והקצב מעל 200.",
+   "טיפול כמו AF."
+  ],
+  "en": [
+   "Irregularly irregular + fixed, consistent BBB morphology.",
+   "Vs pre-excited AF: there the QRS varies and the rate is > 200.",
+   "Treat as AF (rate control is safe here)."
+  ],
+  "src": [
+   "TA p.4",
+   "HS p.88",
+   "TA p.10"
+  ]
+ },
+ "exam": {
+  "he": "AF עם BBB: כאוס לא סדיר + BBB קבוע — כל פעימה איטית ורחבה באותה צורה.\nערכי סף: QRS: ≥ 120, constant",
+  "en": "Irregularly irregular, no P, every QRS wide with the SAME shape; rate usually < 200.\nThresholds: QRS: ≥ 120, constant",
+  "src": [
+   "TA p.4"
+  ]
+ },
+ "deep": {
+  "he": "AF בחולה עם חסם צרור קבוע. הרוחב בא מהצרור ולא מהדחפים, ולכן כל פעימה רחבה באותה צורה; האי-סדירות באה מהסינון האקראי של הצומת. מסלול עוקף, לעומת זאת, נותן איחוי משתנה וקצב מהיר בהרבה.",
+  "en": "AF in a patient with a fixed bundle-branch block. The width comes from the bundle, so every beat has the same wide shape; the irregularity comes from random AV-node filtering. A pathway instead gives varying fusion and much faster rates.",
+  "src": [
+   "TA p.4",
+   "HS p.88"
+  ]
+ },
+ "trap": {
+  "he": "להתבלבל עם AF ב-WPW. כאן ה-QRS זהה בכל פעימה והקצב לרוב נמוך מ-200.",
+  "en": "Confusing it with AF in WPW. Here every QRS is identical and the rate is usually under 200.",
+  "src": [
+   "TA p.4",
+   "HS p.88"
+  ]
+ },
+ "story": [
+  {
+   "anim": "af-wavelets",
+   "params": {
+    "step": "chaos"
+   },
+   "cap": {
+    "he": "עליות בפרפור.",
+    "en": "The atria fibrillate."
+   },
+   "src": [
+    "TA p.4"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "left",
+    "step": "block"
+   },
+   "cap": {
+    "he": "ויש חסם צרור קבוע.",
+    "en": "And there is a fixed bundle block."
+   },
+   "src": [
+    "TA p.4"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "irregular-wide"
+   },
+   "cap": {
+    "he": "לא סדיר לחלוטין ורחב.",
+    "en": "Irregularly irregular and wide."
+   },
+   "src": [
+    "TA p.4"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "same-shape"
+   },
+   "cap": {
+    "he": "כל QRS באותה צורה.",
+    "en": "Every QRS the same shape."
+   },
+   "src": [
+    "TA p.4"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "treatment"
+   },
+   "cap": {
+    "he": "מטפלים כמו ב-AF.",
+    "en": "Treat as AF."
+   },
+   "src": [
+    "TA p.10"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "מה מבדיל בינו לבין AF עם WPW?",
+   "en": "What separates it from AF with WPW?"
+  },
+  "options": [
+   {
+    "he": "צורת QRS קבועה",
+    "en": "A constant QRS shape"
+   },
+   {
+    "he": "היעדר גלי P",
+    "en": "No P waves"
+   },
+   {
+    "he": "קצב לא סדיר",
+    "en": "Irregular rhythm"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "AF עם BBB: צורת ה-QRS {{c1::קבועה}}",
+   "en": "AF with BBB: the QRS shape is {{c1::constant}}",
+   "src": [
+    "TA p.4"
+   ]
+  }
+ ]
+}

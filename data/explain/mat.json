@@ -1,0 +1,146 @@
+{
+ "id": "mat",
+ "analogy": {
+  "he": "שלושה מנצחים או יותר בעליות, כל אחד בתורו ובסגנון שלו.",
+  "en": "Three or more conductors in the atria, taking turns, each with a different style."
+ },
+ "quick": {
+  "he": [
+   "3 צורות P לפחות, לא סדיר, מעל 100.",
+   "מטופל טיפוסי: COPD, מחלת ריאות כרונית.",
+   "אותה תמונה מתחת ל-100 = קוצב נודד."
+  ],
+  "en": [
+   "≥3 P morphologies, irregular, rate > 100.",
+   "Typical patient: COPD / chronic lung disease, hypoxaemia.",
+   "Same picture < 100 = wandering atrial pacemaker."
+  ],
+  "src": [
+   "TA p.3",
+   "HS p.84",
+   "HS p.47"
+  ]
+ },
+ "exam": {
+  "he": "MAT: אוטומטיות חריגה ב-3 מוקדים לפחות — מחלת ריאות, COPD; גלי P בצורות שונות, לא סדיר.\nערכי סף: P morphologies: ≥ 3; Rate: > 100 (< 100 = wandering pacemaker)",
+  "en": "Irregular rhythm > 100 with ≥3 different P shapes and varying PR.\nThresholds: P morphologies: ≥ 3; Rate: > 100 (< 100 = wandering pacemaker)",
+  "src": [
+   "TA p.3",
+   "HS p.84",
+   "HS p.47"
+  ]
+ },
+ "deep": {
+  "he": "אוטומטיות לא תקינה בשלושה מוקדים עלייתיים לפחות, מתיחה של העליות, היפוקסמיה ומחלת ריאה. כל מוקד נותן P בצורה אחרת ובקצב משלו, ולכן הקצב לא סדיר. בניגוד ל-AF יש P לפני כל QRS וקו בסיס שטוח ביניהם.",
+  "en": "Abnormal automaticity in at least three atrial foci, driven by atrial stretch, hypoxaemia and lung disease. Each focus gives its own P shape and rate, so the rhythm is irregular. Unlike AF there is a P before every QRS and a flat baseline between.",
+  "src": [
+   "TA p.1",
+   "TA p.3"
+  ]
+ },
+ "trap": {
+  "he": "לקרוא AF כי הקצב לא סדיר. בדקו אם יש גלי P ברורים בצורות שונות.",
+  "en": "Calling it AF because it is irregular. Check for clear P waves of different shapes.",
+  "src": [
+   "TA p.3"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "copd"
+   },
+   "cap": {
+    "he": "חולה ריאה עם היפוקסמיה.",
+    "en": "A hypoxaemic lung patient."
+   },
+   "src": [
+    "TA p.3"
+   ]
+  },
+  {
+   "anim": "af-wavelets",
+   "params": {
+    "foci": 3
+   },
+   "cap": {
+    "he": "שלושה מוקדים לפחות יורים לסירוגין.",
+    "en": "At least three foci fire in turn."
+   },
+   "src": [
+    "TA p.3"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "p-shapes"
+   },
+   "cap": {
+    "he": "שלוש צורות P לפחות.",
+    "en": "At least three P shapes."
+   },
+   "src": [
+    "HS p.84"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "irregular"
+   },
+   "cap": {
+    "he": "לא סדיר, מעל 100.",
+    "en": "Irregular, above 100."
+   },
+   "src": [
+    "HS p.84"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "wap"
+   },
+   "cap": {
+    "he": "אותה תמונה מתחת ל-100: wandering pacemaker.",
+    "en": "The same picture below 100: wandering pacemaker."
+   },
+   "src": [
+    "HS p.47"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "קצב לא סדיר 90 עם שלוש צורות P. איך קוראים לזה?",
+   "en": "Irregular rhythm at 90 with three P shapes. What is it called?"
+  },
+  "options": [
+   {
+    "he": "קוצב נודד",
+    "en": "Wandering atrial pacemaker"
+   },
+   {
+    "he": "טכיקרדיה רב-מוקדית (MAT)",
+    "en": "MAT"
+   },
+   {
+    "he": "פרפור עליות",
+    "en": "AF"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "MAT: לפחות {{c1::3}} צורות של גל P",
+   "en": "MAT: at least {{c1::3}} P-wave shapes",
+   "src": [
+    "TA p.3",
+    "HS p.84"
+   ]
+  }
+ ]
+}

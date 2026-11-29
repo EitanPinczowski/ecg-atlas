@@ -1,0 +1,154 @@
+{
+ "id": "lae",
+ "analogy": {
+  "he": "החלק השני של התזמורת מאחר ונמשך: P ארוך עם שתי דבשות.",
+  "en": "The second section runs late and long: a wide P with two humps."
+ },
+ "quick": {
+  "he": [
+   "P מעל 120 מ\"ש, לעיתים עם שני דבשות.",
+   "V1: חלק סופי שלילי עמוק ורחב.",
+   "סיבות: היצרות מיטרלית, ‏LVH."
+  ],
+  "en": [
+   "P > 120 ms (3 small boxes), sometimes bifid \"M\" (notched).",
+   "V1: deep, wide terminal negative phase.",
+   "Causes: mitral stenosis, LVH (LVH + P mitrale strengthens left structural disease)."
+  ],
+  "src": [
+   "AB p.27",
+   "HS p.71",
+   "AB p.28",
+   "AB p.29"
+  ]
+ },
+ "exam": {
+  "he": "הגדלת עלייה שמאלית (P mitrale): ‏P רחב (מעל 120 מ\"ש), לעיתים עם חריץ בצורת \"M\"; ב-V1 ‏P דו-פאזי עם חלק סופי שלילי עמוק ורחב.\nערכי סף: P duration: > 120 ms",
+  "en": "P ≥ 120 ms, notched \"M\" in II; V1 biphasic with a deep wide terminal negative part.\nThresholds: P duration: > 120 ms",
+  "src": [
+   "AB p.27",
+   "HS p.71"
+  ]
+ },
+ "deep": {
+  "he": "העלייה השמאלית עוברת דה-פולריזציה אחרי הימנית, ולכן הגדלתה מאריכה את סוף ה-P ומפרידה את שני החצאים לשתי דבשות. היא יושבת מאחור, ולכן ב-V1 רואים מרכיב שלילי מאוחר, עמוק ורחב.",
+  "en": "The left atrium depolarises after the right, so enlargement delays the end of the P and separates its halves into two humps. It lies posteriorly, so V1 shows a deep, wide terminal negative part.",
+  "src": [
+   "AB p.27",
+   "HS p.71"
+  ]
+ },
+ "trap": {
+  "he": "להסתכל רק על II. ה-V1 עם המרכיב השלילי הסופי חשוב לא פחות.",
+  "en": "Looking only at lead II. The terminal negative part in V1 matters just as much.",
+  "src": [
+   "AB p.27",
+   "AB p.28"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "load"
+   },
+   "cap": {
+    "he": "היצרות מיטרלית או חדר שמאל נוקשה.",
+    "en": "Mitral stenosis or a stiff left ventricle."
+   },
+   "src": [
+    "AB p.27",
+    "HS p.71"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "la-late"
+   },
+   "cap": {
+    "he": "העלייה השמאלית מסיימת מאוחר.",
+    "en": "The left atrium finishes late."
+   },
+   "src": [
+    "AB p.27"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "bifid",
+    "leads": [
+     "II"
+    ]
+   },
+   "cap": {
+    "he": "P ארוך מ-120 מ\"ש, לפעמים בצורת M.",
+    "en": "P over 120 ms, sometimes M-shaped."
+   },
+   "src": [
+    "AB p.27"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "v1-terminal",
+    "leads": [
+     "V1"
+    ]
+   },
+   "cap": {
+    "he": "ב-V1 סוף שלילי עמוק ורחב.",
+    "en": "In V1 a deep wide negative end."
+   },
+   "src": [
+    "AB p.28"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "look-lvh"
+   },
+   "cap": {
+    "he": "עם LVH: מחזק מחלה מבנית משמאל.",
+    "en": "With LVH it strengthens left structural disease."
+   },
+   "src": [
+    "AB p.29"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "איזה מסתם מצביע קלאסית על LAE?",
+   "en": "Which valve lesion classically gives LAE?"
+  },
+  "options": [
+   {
+    "he": "היצרות מיטרלית",
+    "en": "Mitral stenosis"
+   },
+   {
+    "he": "אי-ספיקה תלת-צניפית",
+    "en": "Tricuspid regurgitation"
+   },
+   {
+    "he": "היצרות ריאתית",
+    "en": "Pulmonary stenosis"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "LAE: משך P מעל {{c1::120}} מ\"ש",
+   "en": "LAE: P duration over {{c1::120}} ms",
+   "src": [
+    "AB p.27",
+    "HS p.71"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "id": "rvh",
+ "analogy": {
+  "he": "החדר הקטן עשה חדר כושר עד שהוא מתגבר על הגדול: החץ פונה ימינה וקדימה.",
+  "en": "The small ventricle has trained until it outweighs the big one: the arrow swings right and forward."
+ },
+ "quick": {
+  "he": [
+   "R גבוה ב-V1 + ציר ימני.",
+   "S עמוק ב-V5–V6; ‏QRS מעט רחב.",
+   "Strain ימני: שקיעה + היפוך T ב-V1–V2; ‏P pulmonale."
+  ],
+  "en": [
+   "Tall R V1 (≥ 7 mm or R/S > 1) + RAD.",
+   "Deep S in V5–V6 (≥ 7 mm or R/S < 1); QRS mildly wide (≤ 120).",
+   "RV strain: STD + TWI in V1–V2; RA dilates → P pulmonale."
+  ],
+  "src": [
+   "AB p.29",
+   "HS p.72"
+  ]
+ },
+ "exam": {
+  "he": "RVH: חיבורים ימניים V1–V2 — בדרך כלל R קטן ב-V1; ב-RVH ‏R גבוה ודומיננטי; תומך: ציר ימני. Strain: שקיעת ST והיפוך T ב-V1–V2.\nערכי סף: R in V1: ≥ 7 mm or R/S > 1; S in V5–V6: ≥ 7 mm or R/S < 1; Axis: > +90°; QRS: mildly wide, ≤ 120 ms",
+  "en": "RAD > 90°, dominant R in V1 (≥ 7 mm or R/S > 1), deep S in V5–V6; strain STD/TWI in V1–V2; often P pulmonale.\nThresholds: R in V1: ≥ 7 mm or R/S > 1; S in V5–V6: ≥ 7 mm or R/S < 1; Axis: > +90°; QRS: mildly wide, ≤ 120 ms",
+  "src": [
+   "AB p.29",
+   "HS p.72"
+  ]
+ },
+ "deep": {
+  "he": "בדרך כלל חדר שמאל שולט, ולכן ב-V1 יש r קטן ו-S עמוק. רק חדר ימין מעובה מאוד, מעומס לחץ (מחלת ריאה, יתר לחץ ריאתי) או מומים מולדים, משנה את המאזן: R שולט ב-V1, ‏S עמוק ב-V6 וציר ימני. strain מופיע ב-V1–V2.",
+  "en": "The left ventricle normally dominates, so V1 shows a small r and deep S. Only a markedly thickened right ventricle, from pressure load or congenital disease, shifts the balance: dominant R in V1, deep S in V6, right axis, with strain in V1–V2.",
+  "src": [
+   "HS p.72",
+   "AB p.29"
+  ]
+ },
+ "trap": {
+  "he": "לקרוא R גבוה ב-V1 כ-RVH בלי לחשוב על אוטם אחורי, RBBB או WPW.",
+  "en": "Calling a tall R in V1 RVH without considering posterior MI, RBBB or WPW.",
+  "external": true
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "load"
+   },
+   "cap": {
+    "he": "עומס ממושך על חדר ימין.",
+    "en": "Long-standing right ventricular load."
+   },
+   "src": [
+    "HS p.72"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "vector-right"
+   },
+   "cap": {
+    "he": "הווקטור פונה ימינה וקדימה.",
+    "en": "The vector swings right and forward."
+   },
+   "src": [
+    "HS p.72"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "tall-r",
+    "leads": [
+     "V1"
+    ]
+   },
+   "cap": {
+    "he": "R ב-V1 מ-7 מ\"מ או R/S מעל 1.",
+    "en": "R in V1 of 7 mm, or R/S over 1."
+   },
+   "src": [
+    "AB p.29",
+    "HS p.72"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "deep-s",
+    "leads": [
+     "V5",
+     "V6"
+    ]
+   },
+   "cap": {
+    "he": "S עמוק ב-V5–V6 וציר ימני.",
+    "en": "Deep S in V5–V6 and right axis."
+   },
+   "src": [
+    "HS p.72"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "strain",
+    "leads": [
+     "V1",
+     "V2"
+    ]
+   },
+   "cap": {
+    "he": "Strain ב-V1–V2 ו-P ריאתי.",
+    "en": "Strain in V1–V2 and P pulmonale."
+   },
+   "src": [
+    "AB p.29"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "איזה ציר מתאים ל-RVH?",
+   "en": "Which axis fits RVH?"
+  },
+  "options": [
+   {
+    "he": "מעל ‎+90°",
+    "en": "Beyond +90°"
+   },
+   {
+    "he": "מתחת ל-‎−45°",
+    "en": "Below −45°"
+   },
+   {
+    "he": "בדיוק 0°",
+    "en": "Exactly 0°"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "RVH: ‏R ב-V1 מ-{{c1::7}} מ\"מ",
+   "en": "RVH: R in V1 {{c1::7}} mm or more",
+   "src": [
+    "HS p.72"
+   ]
+  }
+ ]
+}

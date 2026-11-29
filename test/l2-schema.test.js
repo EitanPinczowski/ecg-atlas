@@ -53,7 +53,8 @@ for (const f of files) {
       assert.strictEqual(d.quick[lang].length, 3, 'quick.' + lang + ' needs 3 bullets');
       d.quick[lang].forEach((b) => assert.ok(b.trim()));
     }
-    d.quick.he.forEach((b) => assert.ok(HEBREW.test(b)));
+    // A bullet that is pure notation ("RBBB + LAD = RBBB + LAHB") has no Hebrew words; English prose is still rejected.
+    d.quick.he.forEach((b) => assert.ok(HEBREW.test(b) || !/\b[a-z]{3,}\b/.test(b), 'quick.he not Hebrew: ' + b));
     sourced(d.quick, 'quick');
     for (const k of ['exam', 'deep', 'trap']) { both(d[k], k); sourced(d[k], k); }
 
