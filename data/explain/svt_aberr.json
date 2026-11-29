@@ -1,0 +1,148 @@
+{
+ "id": "svt_aberr",
+ "analogy": {
+  "he": "מכוניות מגיעות כל כך מהר שאחד הכבישים עוד לא נפתח מחדש.",
+  "en": "Cars arrive so fast that one road has not yet reopened."
+ },
+ "quick": {
+  "he": [
+   "SVT סדיר דרך צרור חסום ← צורת BBB טיפוסית.",
+   "תלוי קצב: תעלות Na לא התאוששו.",
+   "אם תלוי צומת, אדנוזין עוצר."
+  ],
+  "en": [
+   "Regular SVT conducted through a blocked bundle → typical RBBB/LBBB shape.",
+   "Rate-dependent: Na channels/bundle not yet recovered at fast rates.",
+   "If AV-node dependent (AVNRT), adenosine terminates it."
+  ],
+  "src": [
+   "TA p.3",
+   "HS p.47",
+   "TA p.7"
+  ]
+ },
+ "exam": {
+  "he": "SVT עם הולכה סוטה: SVT סדיר דרך צרור חסום — צורת RBBB/LBBB טיפוסית.\nערכי סף: QRS: ≥ 120 (BBB morphology)",
+  "en": "Wide regular tachycardia with a TYPICAL BBB morphology (rSR′ V1 + slurred S V6 here).\nThresholds: QRS: ≥ 120 (BBB morphology)",
+  "src": [
+   "TA p.3",
+   "HS p.47"
+  ]
+ },
+ "deep": {
+  "he": "טכיקרדיה על-חדרית סדירה מגיעה לאחד הצרורות לפני שהתאושש, והוא נחסם תלוי-קצב. החדרים מופעלים כמו ב-RBBB או LBBB טיפוסי, כי שאר מערכת ההולכה תקינה. אם הטכיקרדיה תלויה בצומת, אדנוזין עוצר אותה.",
+  "en": "A regular SVT reaches a bundle before it has recovered, causing rate-dependent block. The ventricles activate as in typical RBBB or LBBB because the rest of the system is normal. If the rhythm depends on the node, adenosine stops it.",
+  "src": [
+   "TA p.3",
+   "TA p.7",
+   "HS p.47"
+  ]
+ },
+ "trap": {
+  "he": "לקבוע אברנטיות בלי הוכחה. כשיש ספק, מתייחסים כמו ל-VT.",
+  "en": "Diagnosing aberrancy without proof. When in doubt, treat as VT.",
+  "src": [
+   "TA p.3"
+  ]
+ },
+ "story": [
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avnode",
+    "step": "run"
+   },
+   "cap": {
+    "he": "טכיקרדיה על-חדרית מהירה.",
+    "en": "A fast supraventricular rhythm."
+   },
+   "src": [
+    "TA p.3"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "right",
+    "step": "block"
+   },
+   "cap": {
+    "he": "אחד הצרורות עדיין רפרקטורי.",
+    "en": "One bundle is still refractory."
+   },
+   "src": [
+    "HS p.47"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "right",
+    "step": "rv-late"
+   },
+   "cap": {
+    "he": "החדר הזה מופעל באיחור.",
+    "en": "That ventricle activates late."
+   },
+   "src": [
+    "TA p.3"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "typical-bbb"
+   },
+   "cap": {
+    "he": "QRS רחב בצורת חסם צרור טיפוסי.",
+    "en": "A wide QRS with a typical bundle-block shape."
+   },
+   "src": [
+    "TA p.3"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "safety"
+   },
+   "cap": {
+    "he": "ספק? מטפלים כ-VT.",
+    "en": "In doubt? Treat as VT."
+   },
+   "src": [
+    "TA p.3"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "טכיקרדיה רחבה בלי אק\"ג ישן ובלי ודאות. מה מניחים?",
+   "en": "A wide tachycardia, no old ECG, no certainty. What do you assume?"
+  },
+  "options": [
+   {
+    "he": "טכיקרדיה חדרית (VT)",
+    "en": "VT"
+   },
+   {
+    "he": "אברנטיות",
+    "en": "Aberrancy"
+   },
+   {
+    "he": "סינוס",
+    "en": "Sinus rhythm"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "SVT עם אברנטיות: חסם צרור {{c1::תלוי-קצב}}",
+   "en": "SVT with aberrancy: {{c1::rate-dependent}} bundle block",
+   "src": [
+    "HS p.47"
+   ]
+  }
+ ]
+}

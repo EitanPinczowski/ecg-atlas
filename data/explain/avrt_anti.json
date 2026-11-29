@@ -1,0 +1,146 @@
+{
+ "id": "avrt_anti",
+ "analogy": {
+  "he": "אותו מסלול מירוץ, בכיוון ההפוך: יורדים בדרך העפר וחוזרים בכביש הראשי.",
+  "en": "The same race track run the other way: down the side track and back up the main road."
+ },
+ "quick": {
+  "he": [
+   "רחבה וסדירה (כ-5% מה-AVRT): אבחנה מבדלת של VT.",
+   "מפתח: אק\"ג סינוס קודם עם גל דלתא ← מסלול עוקף.",
+   "כשלא בטוחים — לטפל כמו ב-VT."
+  ],
+  "en": [
+   "Wide regular tachycardia (~5% of AVRT): the DDx of VT.",
+   "Key: an old sinus ECG with a delta wave → accessory pathway → likely AVRT.",
+   "When unsure, treat as VT (cardioversion / procainamide)."
+  ],
+  "src": [
+   "TA p.8",
+   "HS p.87"
+  ]
+ },
+ "exam": {
+  "he": "אנטידרומי: למטה במסלול העוקף ולמעלה בצומת — QRS רחב, קשה מאוד להבדיל מ-VT; מסתכלים על אק\"ג סינוס קודם.\nערכי סף: Share of AVRT: ~5% antidromic",
+  "en": "Wide regular tachycardia, indistinguishable from VT on one tracing.\nThresholds: Share of AVRT: ~5% antidromic",
+  "src": [
+   "HS p.87"
+  ]
+ },
+ "deep": {
+  "he": "הדחף יורד דרך המסלול העוקף ועולה דרך צומת ה-AV. כל החדרים מופעלים מנקודה אחת מחוץ למערכת ההולכה, ולכן ה-QRS רחב מאוד ונראה כמו מוקד חדרי. זו קדם-עירור מלאה, כ-5% ממקרי ה-AVRT.",
+  "en": "The impulse goes down the accessory pathway and back up the AV node. The whole ventricle is activated from one point outside the conduction system, so the QRS is very wide and looks like a ventricular focus. This is maximal pre-excitation, about 5% of AVRT.",
+  "src": [
+   "TA p.8",
+   "HS p.87"
+  ]
+ },
+ "trap": {
+  "he": "להניח שטכיקרדיה רחבה וסדירה היא AVRT. כשלא בטוחים, מטפלים כ-VT.",
+  "en": "Assuming a wide regular tachycardia is AVRT. When unsure, treat as VT.",
+  "src": [
+   "TA p.3"
+  ]
+ },
+ "story": [
+  {
+   "anim": "kent",
+   "params": {
+    "rhythm": "sinus"
+   },
+   "cap": {
+    "he": "בסינוס יש לעתים גל דלתא: רמז למסלול עוקף.",
+    "en": "The sinus ECG may show a delta wave: the clue to a pathway."
+   },
+   "src": [
+    "HS p.87"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avrt",
+    "step": "down-pathway"
+   },
+   "cap": {
+    "he": "הדחף יורד דרך המסלול העוקף.",
+    "en": "The impulse goes down the accessory pathway."
+   },
+   "src": [
+    "TA p.8"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avrt",
+    "step": "muscle"
+   },
+   "cap": {
+    "he": "החדרים מופעלים תא אחר תא: QRS רחב.",
+    "en": "The ventricles fire cell to cell: a wide QRS."
+   },
+   "src": [
+    "TA p.8"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avrt",
+    "step": "up-node"
+   },
+   "cap": {
+    "he": "הוא עולה בחזרה דרך הצומת.",
+    "en": "It returns up through the node."
+   },
+   "src": [
+    "TA p.8",
+    "HS p.87"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "wide-regular"
+   },
+   "cap": {
+    "he": "על הנייר: רחב וסדיר, נראה כמו VT.",
+    "en": "On paper: wide and regular, looking like VT."
+   },
+   "src": [
+    "TA p.8"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "לחולה עם טכיקרדיה רחבה יש באק\"ג ישן גל דלתא. מה הסביר?",
+   "en": "A wide tachycardia, and an old ECG shows a delta wave. What is likely?"
+  },
+  "options": [
+   {
+    "he": "AVRT אנטידרומי",
+    "en": "Antidromic AVRT"
+   },
+   {
+    "he": "AVNRT רגיל",
+    "en": "Typical AVNRT"
+   },
+   {
+    "he": "קצב עלייתי רב-מוקדי (MAT)",
+    "en": "MAT"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "AVRT אנטידרומי: יורד ב{{c1::מסלול העוקף}} ועולה בצומת",
+   "en": "Antidromic AVRT: down the {{c1::accessory pathway}}, up the node",
+   "src": [
+    "TA p.8"
+   ]
+  }
+ ]
+}

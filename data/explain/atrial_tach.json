@@ -1,0 +1,150 @@
+{
+ "id": "atrial_tach",
+ "analogy": {
+  "he": "מתופף אחר בעליות חטף את המקלות והוא מהיר מהמנצח.",
+  "en": "A different drummer in the atria has grabbed the sticks and plays faster than the conductor."
+ },
+ "quick": {
+  "he": [
+   "P בצורה שונה מסינוס, לפני כל QRS; ‏RP ארוך.",
+   "אדנוזין: חסם AV חולף חושף את גלי ה-P; הקצב העלייתי לא משתנה.",
+   "התחממות/התקררות הדרגתית."
+  ],
+  "en": [
+   "P of a different morphology from sinus, before each QRS; long RP (RP > PR).",
+   "Adenosine: transient AV block unmasks the P waves; the atrial rate does not change.",
+   "Warm-up/cool-down (automaticity) rather than abrupt on/off."
+  ],
+  "src": [
+   "TA p.6",
+   "HS p.90",
+   "TA p.7",
+   "HS p.81"
+  ]
+ },
+ "exam": {
+  "he": "טכיקרדיה עלייתית: מוקד יחיד, ‏P שונה מסינוס; אדנוזין — גלי P נחשפים ללא שינוי בקצב העלייתי.\nערכי סף: RP vs PR: RP > PR (long RP); Adenosine: P persist, rate unchanged (~90%)",
+  "en": "Regular narrow tachycardia with a non-sinus P before each QRS (long RP).\nThresholds: RP vs PR: RP > PR (long RP); Adenosine: P persist, rate unchanged (~90%)",
+  "src": [
+   "TA p.7",
+   "TA p.6",
+   "HS p.90"
+  ]
+ },
+ "deep": {
+  "he": "מוקד עלייתי יחיד עם אוטומטיות לא תקינה יורה מהר וסדיר במקום צומת הסינוס. צורת ה-P תלויה במיקום המוקד. המוקד לא צריך את צומת ה-AV, ולכן אדנוזין רק מעלים את ה-QRS לכמה שניות וגלי ה-P ממשיכים באותו קצב.",
+  "en": "A single atrial focus with abnormal automaticity fires fast and regularly instead of the sinus node. The P shape depends on where the focus sits. The focus does not need the AV node, so adenosine only removes the QRS for a few seconds while the P waves carry on at the same rate.",
+  "src": [
+   "TA p.1",
+   "TA p.3",
+   "TA p.7"
+  ]
+ },
+ "trap": {
+  "he": "לצפות שאדנוזין יעצור את הטכיקרדיה. ברוב המקרים הוא רק חושף את גלי ה-P.",
+  "en": "Expecting adenosine to stop it. In most cases it only unmasks the P waves.",
+  "src": [
+   "TA p.7"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "focus"
+   },
+   "cap": {
+    "he": "מוקד עלייתי אחד משתלט.",
+    "en": "One atrial focus takes over."
+   },
+   "src": [
+    "TA p.3"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "p-shape"
+   },
+   "cap": {
+    "he": "P בצורה שונה מסינוס לפני כל QRS.",
+    "en": "A non-sinus P before each QRS."
+   },
+   "src": [
+    "TA p.6"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "long-rp"
+   },
+   "cap": {
+    "he": "RP ארוך: ה-P קרוב ל-QRS הבא.",
+    "en": "Long RP: the P sits near the next QRS."
+   },
+   "src": [
+    "TA p.6",
+    "HS p.90"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "warm-up"
+   },
+   "cap": {
+    "he": "מתחזק ונחלש בהדרגה.",
+    "en": "It warms up and cools down."
+   },
+   "src": [
+    "HS p.81"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "adenosine"
+   },
+   "cap": {
+    "he": "אדנוזין: ה-QRS נעלם, ה-P ממשיך.",
+    "en": "Adenosine: QRS vanish, P waves continue."
+   },
+   "src": [
+    "TA p.7",
+    "HS p.90"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "נתנו אדנוזין ונשארו גלי P מהירים בלי QRS. מה האבחנה?",
+   "en": "Adenosine leaves rapid P waves with no QRS. Diagnosis?"
+  },
+  "options": [
+   {
+    "he": "חזרה בצומת (AVNRT)",
+    "en": "AVNRT"
+   },
+   {
+    "he": "טכיקרדיה עלייתית",
+    "en": "Atrial tachycardia"
+   },
+   {
+    "he": "פרפור חדרים (VF)",
+    "en": "VF"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "טכיקרדיה עלייתית: {{c1::RP ארוך}} מ-PR",
+   "en": "Atrial tachycardia: {{c1::long RP}} (RP > PR)",
+   "src": [
+    "TA p.6",
+    "HS p.90"
+   ]
+  }
+ ]
+}

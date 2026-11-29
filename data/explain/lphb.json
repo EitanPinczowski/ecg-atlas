@@ -1,0 +1,152 @@
+{
+ "id": "lphb",
+ "analogy": {
+  "he": "הענף העבה והמוגן נחסם: אם גם הוא נפל, כנראה שהנזק רחב.",
+  "en": "The thick, protected branch is blocked: if even that one fails, the damage is probably wide."
+ },
+ "quick": {
+  "he": [
+   "ציר ימני: ‏I שלילי, ‏aVF חיובי.",
+   "rS ב-I/aVL, ‏qR ב-II/III/aVF.",
+   "אבחנה של שלילה: RVH, ‏cor pulmonale, אוטם צידי."
+  ],
+  "en": [
+   "Right axis (+90 to 180): lead I negative, aVF positive.",
+   "rS in I/aVL, qR in II/III/aVF (R III > R II); QRS ≤ 120.",
+   "Diagnosis of exclusion: rule out RVH, cor pulmonale, lateral MI, thin habitus."
+  ],
+  "src": [
+   "AB p.8",
+   "HS p.70",
+   "HS p.40"
+  ]
+ },
+ "exam": {
+  "he": "LPHB: נדיר — כמעט תמיד פתולוגי! ‏RAD לאחר שלילת RVH, ‏cor pulmonale ואוטם צידי.\nערכי סף: Axis: +90° to 180°; QRS: ≤ 120 (unless RBBB too)",
+  "en": "RAD +90 to 180; rS in I and aVL; qR in II, III, aVF with R III > R II.\nThresholds: Axis: +90° to 180°; QRS: ≤ 120 (unless RBBB too)",
+  "src": [
+   "HS p.70",
+   "AB p.8"
+  ]
+ },
+ "deep": {
+  "he": "הענף האחורי-תחתון קצר, עבה ובעל אספקת דם כפולה, ולכן חסימתו מעידה על מחלה נרחבת. ההפעלה מתחילה למעלה-שמאלה דרך הענף הקדמי (r קטן ב-I) ואז פונה למטה וימינה: ציר ימני, rS ב-I ו-aVL ו-qR בתחתונים.",
+  "en": "The posterior-inferior fascicle is short, thick and has a double blood supply, so blocking it implies extensive disease. Activation starts up and left through the anterior fascicle (small r in I), then swings down and right: right axis, rS in I and aVL, qR inferiorly.",
+  "src": [
+   "AB p.8",
+   "HS p.70"
+  ]
+ },
+ "trap": {
+  "he": "לאבחן LPHB לפני ששוללים RVH, מחלת ריאה, אוטם צדדי או מבנה גוף רזה.",
+  "en": "Diagnosing LPHB before excluding RVH, cor pulmonale, lateral MI or a thin habitus.",
+  "src": [
+   "HS p.40",
+   "HS p.70"
+  ]
+ },
+ "story": [
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "lphb",
+    "step": "block"
+   },
+   "cap": {
+    "he": "הענף האחורי-תחתון חסום.",
+    "en": "The posterior-inferior fascicle is blocked."
+   },
+   "src": [
+    "AB p.8"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "lphb",
+    "step": "superior-first"
+   },
+   "cap": {
+    "he": "קודם מופעל הקיר הקדמי-עליון: r קטן ב-I.",
+    "en": "The anterosuperior wall fires first: small r in I."
+   },
+   "src": [
+    "HS p.70"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "lphb",
+    "step": "sweep-down"
+   },
+   "cap": {
+    "he": "הגל פונה למטה וימינה.",
+    "en": "The wave swings down and right."
+   },
+   "src": [
+    "AB p.8"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "axis",
+    "range": [
+     90,
+     180
+    ]
+   },
+   "cap": {
+    "he": "ציר ‎+90° עד 180°.",
+    "en": "Axis +90° to 180°."
+   },
+   "src": [
+    "HS p.70"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "exclude"
+   },
+   "cap": {
+    "he": "אבחנה בדרך של שלילה.",
+    "en": "A diagnosis of exclusion."
+   },
+   "src": [
+    "HS p.70"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "ציר ימני אצל צעיר רזה בלי מחלה. LPHB?",
+   "en": "Right axis in a thin healthy young person. Is it LPHB?"
+  },
+  "options": [
+   {
+    "he": "לא בהכרח: קודם שוללים סיבות אחרות",
+    "en": "Not necessarily: exclude other causes first"
+   },
+   {
+    "he": "כן, תמיד",
+    "en": "Yes, always"
+   },
+   {
+    "he": "זה LAHB",
+    "en": "It is LAHB"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "LPHB: ציר {{c1::‎+90° עד 180°}}",
+   "en": "LPHB: axis {{c1::+90° to 180°}}",
+   "src": [
+    "HS p.70"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "id": "pvc",
+ "analogy": {
+  "he": "מישהו בקומת החדרים מקדים וצועק; המנצח למעלה לא שמע וממשיך בקצב שלו.",
+  "en": "Someone down in the ventricles shouts early; the conductor upstairs did not hear and keeps the same tempo."
+ },
+ "quick": {
+  "he": [
+   "QRS רחב ומשונה מעל 120, ללא P לפניו, T הפוך.",
+   "הפוגה מפצה מלאה: המרווח סביב ה-PVC = בדיוק 2 מחזורים.",
+   "ה-P הסינוסי ממשיך (חבוי בתוך ה-PVC או אחריו)."
+  ],
+  "en": [
+   "Wide bizarre QRS > 120 ms, no preceding P, discordant T.",
+   "Fully compensatory pause: the interval around the PVC = exactly 2 normal R–R.",
+   "The sinus P keeps marching (hidden in or after the PVC)."
+  ],
+  "src": [
+   "TA p.5",
+   "HS p.83"
+  ]
+ },
+ "exam": {
+  "he": "PVC: ‏QRS רחב ומשונה, אין P לפניו, T הפוך, הפוגה מפצה — בדיוק פעמיים RR.\nערכי סף: QRS: > 120 ms; Pause: = 2 × normal R–R",
+  "en": "Early wide bizarre QRS > 120 with no P before it, opposite T, pause = exactly 2 R–R.\nThresholds: QRS: > 120 ms; Pause: = 2 × normal R–R",
+  "src": [
+   "TA p.5",
+   "HS p.83"
+  ]
+ },
+ "deep": {
+  "he": "מוקד בחדר יורה מוקדם, והדחף מתפשט מתא לתא מחוץ ל-His–Purkinje: QRS רחב ומשונה, ו-T בכיוון ההפוך. בדרך כלל הדחף לא עולה דרך הצומת, ולכן צומת הסינוס ממשיך בזמנו. ה-P הבא מוצא חדרים רפרקטוריים, ורק זה שאחריו מוליך: המרווח סביב ה-PVC הוא בדיוק שני R–R.",
+  "en": "A ventricular focus fires early and spreads cell to cell outside His–Purkinje: a wide bizarre QRS with an opposite T. It usually does not travel back through the node, so the sinus keeps its schedule. The next P meets refractory ventricles and only the following one conducts: the interval around the PVC is exactly two R–R.",
+  "src": [
+   "TA p.5",
+   "HS p.83"
+  ]
+ },
+ "trap": {
+  "he": "לחפש P לפני ה-PVC ולטעות ב-P של הסינוס שמסתתר בתוכו או אחריו כאילו הוא מוליך אליו.",
+  "en": "Mistaking the marching sinus P, hidden in or after the PVC, for a P that conducted it.",
+  "src": [
+   "TA p.5"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "sinus"
+   },
+   "cap": {
+    "he": "קצב סינוס סדיר.",
+    "en": "Regular sinus rhythm."
+   },
+   "src": [
+    "TA p.5"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "early-wide"
+   },
+   "cap": {
+    "he": "פעימה מוקדמת, רחבה מ-120 מ\"ש, בלי P לפניה.",
+    "en": "An early beat, over 120 ms wide, with no preceding P."
+   },
+   "src": [
+    "TA p.5"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "discordant-t"
+   },
+   "cap": {
+    "he": "ה-T הפוך לכיוון ה-QRS.",
+    "en": "The T opposes the QRS."
+   },
+   "src": [
+    "TA p.5"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "hidden-p"
+   },
+   "cap": {
+    "he": "הסינוס ממשיך; ה-P שלו מסתתר ולא מוליך.",
+    "en": "The sinus carries on; its P hides and does not conduct."
+   },
+   "src": [
+    "TA p.5"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "compensatory"
+   },
+   "cap": {
+    "he": "הפוגה מפצה: בדיוק שני R–R.",
+    "en": "A compensatory pause: exactly two R–R."
+   },
+   "src": [
+    "TA p.5",
+    "HS p.83"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "R–R רגיל 800 מ\"ש. כמה זמן בין הפעימה שלפני ה-PVC לזו שאחריו?",
+   "en": "Normal R–R is 800 ms. How long from the beat before the PVC to the beat after it?"
+  },
+  "options": [
+   {
+    "he": "1200 מ\"ש",
+    "en": "1200 ms"
+   },
+   {
+    "he": "1600 מ\"ש",
+    "en": "1600 ms"
+   },
+   {
+    "he": "800 מ\"ש",
+    "en": "800 ms"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "PVC: הפוגה {{c1::מפצה}} (פעמיים R–R)",
+   "en": "PVC: a {{c1::compensatory}} pause (two R–R)",
+   "src": [
+    "TA p.5"
+   ]
+  }
+ ]
+}

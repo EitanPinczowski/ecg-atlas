@@ -1,0 +1,149 @@
+{
+ "id": "pac",
+ "analogy": {
+  "he": "מתופף שמקדים מכה אחת, והמנצח מתחיל לספור מחדש ממנה.",
+  "en": "A drummer comes in one beat early, and the conductor restarts the count from there."
+ },
+ "quick": {
+  "he": [
+   "P מוקדם בצורה שונה (לעתים בתוך ה-T הקודם), QRS לרוב צר.",
+   "איפוס הקוצב ← הפוגה לא מפצה (פחות מ-2 מחזורים).",
+   "PAC עם הולכה סוטה = QRS רחב, אך יש לפניו P מוקדם."
+  ],
+  "en": [
+   "Early P of different shape (sometimes buried in the previous T), usually narrow QRS.",
+   "SA node reset → non-compensatory pause (< 2 × P–P around it).",
+   "Aberrant PAC = wide QRS, but an early P precedes it."
+  ],
+  "src": [
+   "TA p.4",
+   "TA p.5",
+   "HS p.82",
+   "HS p.83"
+  ]
+ },
+ "exam": {
+  "he": "PAC מאפס את הקוצב הסינוסי ולכן ההפוגה לא מפצה — פחות מפעמיים מחזור.\nערכי סף: Pause: < 2 × normal R–R (non-compensatory); QRS: narrow unless aberrant",
+  "en": "Early P of different shape → narrow QRS → pause shorter than 2 R–R (non-compensatory).\nThresholds: Pause: < 2 × normal R–R (non-compensatory); QRS: narrow unless aberrant",
+  "src": [
+   "TA p.4",
+   "TA p.5",
+   "HS p.82"
+  ]
+ },
+ "deep": {
+  "he": "מוקד עלייתי אקטופי יורה לפני הפעימה הבאה של הסינוס. הדחף מתפשט לכל הכיוונים, מגיע לצומת הסינוס ומפרק אותו מוקדם, ולכן המחזור הבא מתחיל מה-PAC. כך המרווח סביב הפעימה קצר משני מחזורים רגילים (הפוגה לא מפצה).",
+  "en": "An ectopic atrial focus fires before the next sinus beat. The impulse spreads all round, reaches the sinus node and discharges it early, so the next cycle starts from the PAC. The interval around it is therefore less than two normal cycles (a non-compensatory pause).",
+  "src": [
+   "TA p.4",
+   "TA p.5",
+   "HS p.82"
+  ]
+ },
+ "trap": {
+  "he": "PAC עם הולכה אברנטית נראה כמו PVC. חפשו גל P מוקדם לפניו, אולי מוסתר ב-T הקודם.",
+  "en": "An aberrant PAC looks like a PVC. Look for an early P before it, perhaps hidden in the previous T.",
+  "src": [
+   "TA p.4",
+   "HS p.83"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "sinus"
+   },
+   "cap": {
+    "he": "קצב סינוס סדיר.",
+    "en": "Regular sinus rhythm."
+   },
+   "src": [
+    "TA p.4"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "early-p"
+   },
+   "cap": {
+    "he": "P מוקדם בצורה אחרת, לפעמים בתוך ה-T.",
+    "en": "An early P of a different shape, sometimes inside the T."
+   },
+   "src": [
+    "TA p.4"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "narrow-qrs"
+   },
+   "cap": {
+    "he": "ההולכה לחדרים רגילה: QRS צר.",
+    "en": "Normal conduction to the ventricles: narrow QRS."
+   },
+   "src": [
+    "TA p.4"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "reset"
+   },
+   "cap": {
+    "he": "צומת הסינוס מתאפס.",
+    "en": "The sinus node is reset."
+   },
+   "src": [
+    "TA p.4",
+    "HS p.82"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pause"
+   },
+   "cap": {
+    "he": "ההפוגה קצרה משני מחזורים.",
+    "en": "The pause is shorter than two cycles."
+   },
+   "src": [
+    "TA p.5"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "המרווח סביב הפעימה המוקדמת קצר משני R–R רגילים. מה זה מרמז?",
+   "en": "The interval around the early beat is under two normal R–R. What does it suggest?"
+  },
+  "options": [
+   {
+    "he": "פעימה עלייתית מוקדמת (PAC)",
+    "en": "A PAC"
+   },
+   {
+    "he": "פעימה חדרית מוקדמת (PVC)",
+    "en": "A PVC"
+   },
+   {
+    "he": "חסם מלא",
+    "en": "Complete heart block"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "PAC: הפוגה {{c1::לא מפצה}}",
+   "en": "PAC: a {{c1::non-compensatory}} pause",
+   "src": [
+    "TA p.4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "id": "tdp",
+ "analogy": {
+  "he": "סרט מסתובב: הקומפלקסים גדלים, קטנים ומתהפכים סביב קו הבסיס.",
+  "en": "A twisting ribbon: the complexes swell, shrink and flip around the baseline."
+ },
+ "quick": {
+  "he": [
+   "VT רב-צורתי על רקע QT ארוך: גובה וכיוון משתנים.",
+   "התחלה: קצר-ארוך-קצר.",
+   "מגנזיום IV; תיקון אשלגן; הפסקת תרופות מאריכות QT."
+  ],
+  "en": [
+   "Polymorphic VT on a background of long QT: complexes change height and direction (\"twisting of the points\").",
+   "Initiation: short-long-short (PVC → pause → sinus with longer QT → PVC on T).",
+   "IV magnesium; correct K; stop QT-prolonging drugs; unstable → defibrillation."
+  ],
+  "src": [
+   "TA p.4",
+   "HS p.91",
+   "HS p.172",
+   "HS p.43"
+  ]
+ },
+ "exam": {
+  "he": "Torsade de Pointes: ‏VT רב-צורתי על רקע QT ארוך, קומפלקסים רחבים בגובה משתנה; מגנזיום IV.\nערכי סף: QTc (LQTS): > 440 men / > 450–460 women; Treatment: IV magnesium",
+  "en": "Long QT, then a PVC on the T (short-long-short) starting wide complexes whose height and direction twist.\nThresholds: QTc (LQTS): > 440 men / > 450–460 women; Treatment: IV magnesium",
+  "src": [
+   "HS p.91",
+   "HS p.172",
+   "HS p.43"
+  ]
+ },
+ "deep": {
+  "he": "QT ארוך פירושו פלטו ארוך, ובזמן הזה תעלות קלציום יכולות להיפתח שוב וליצור EAD. אם הוא מגיע לסף נורית פעימה על גל T. הפוגה אחרי PVC מאריכה עוד את ה-QT הבא (קצר-ארוך-קצר). מוקדים מתחרים מסתובבים סביב הציר, ולכן האמפליטודה משתנה.",
+  "en": "A long QT means a long plateau, during which calcium channels can reopen and cause an EAD. If it reaches threshold it fires a beat on the T. The pause after a PVC lengthens the next QT further (short-long-short). Competing foci rotate around the axis, so the amplitude waxes and wanes.",
+  "src": [
+   "TA p.1",
+   "HS p.91",
+   "HS p.172"
+  ]
+ },
+ "trap": {
+  "he": "לטפל בזה כמו ב-VT רגיל ולתת תרופה שמאריכה QT. נותנים מגנזיום, מתקנים אשלגן ומפסיקים תרופות מאריכות QT.",
+  "en": "Treating it like ordinary VT with a QT-prolonging drug. Give magnesium, correct potassium and stop QT drugs.",
+  "src": [
+   "HS p.91",
+   "HS p.43"
+  ]
+ },
+ "story": [
+  {
+   "anim": "k-ap",
+   "params": {
+    "qt": "long"
+   },
+   "cap": {
+    "he": "QT ארוך: הפלטו נמשך.",
+    "en": "Long QT: the plateau drags on."
+   },
+   "src": [
+    "HS p.172"
+   ]
+  },
+  {
+   "anim": "k-ap",
+   "params": {
+    "qt": "long",
+    "ead": true
+   },
+   "cap": {
+    "he": "מופיע EAD.",
+    "en": "An EAD appears."
+   },
+   "src": [
+    "TA p.1"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "short-long-short"
+   },
+   "cap": {
+    "he": "PVC, הפוגה, פעימה עם QT עוד יותר ארוך, ו-R על T.",
+    "en": "PVC, pause, an even longer QT, then R on T."
+   },
+   "src": [
+    "HS p.172"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "twisting"
+   },
+   "cap": {
+    "he": "קומפלקסים שמסתובבים סביב קו הבסיס.",
+    "en": "Complexes twisting around the baseline."
+   },
+   "src": [
+    "TA p.4",
+    "HS p.91"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "treatment"
+   },
+   "cap": {
+    "he": "מגנזיום לווריד; לא יציב: דפיברילציה.",
+    "en": "IV magnesium; unstable: defibrillate."
+   },
+   "src": [
+    "HS p.91"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "TdP, חולה עם דופק ויציב. מה קודם?",
+   "en": "TdP, patient with a pulse and stable. What first?"
+  },
+  "options": [
+   {
+    "he": "מגנזיום לווריד",
+    "en": "IV magnesium"
+   },
+   {
+    "he": "אדנוזין",
+    "en": "Adenosine"
+   },
+   {
+    "he": "תרופה מקבוצה III",
+    "en": "A class III drug"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "Torsades: הטיפול הוא {{c1::מגנזיום}} לווריד",
+   "en": "Torsades: treat with IV {{c1::magnesium}}",
+   "src": [
+    "HS p.91"
+   ]
+  }
+ ]
+}
