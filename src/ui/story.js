@@ -61,6 +61,69 @@
   }
   ST.resolve = resolve;
 
+  // ---------- F4 tap-to-explain: which wave/segment is at time t in a lead, with this tracing's measured value ----------
+  // meas = ECGMeasure.measure(ecg). Normal values: normal.json key (BR p.2, HS p.37); ST thresholds per night/COMMON.md.
+  const NORM_SRC = ['BR p.2', 'HS p.37'];
+  function explainAt(meas, lead, t, o) {
+    o = o || {}; if (!meas || !meas.beats || !meas.beats.length) return null;
+    const bs = meas.beats.filter(b => b.on != null).sort((a, b) => a.on - b.on); let i = bs.findIndex(b => t < (b.tEnd || b.off + 0.3)); if (i < 0) i = bs.length - 1;
+    const b = bs[i], nx = bs[i + 1], L = (b.lead && b.lead[lead]) || {}, sex = o.sex === 'M' ? 'M' : 'F', r = x => Math.round(x);
+    const pOn = b.pOn != null ? b.pOn : null, stEnd = Math.min(b.off + 0.08, b.tEnd || b.off + 0.08);
+    const mk = (key, en, he, value, normal, abn, men, mhe, src) => ({ key, beat: i, lead, name: { en, he }, value, normal, abnormal: !!abn, meaning: { en: men, he: mhe }, src: src || NORM_SRC });
+    if (pOn != null && t >= pOn && t < pOn + 0.12 && t < b.on) {
+      const mm = b.pAmp != null ? +(b.pAmp * 10).toFixed(1) : null;
+      return mk('p', 'P wave', 'גל P', mm != null ? mm + ' mm' : '—', '≤ 120 ms, ≤ 2.5 mm, upright in II', mm != null && mm > 2.5, 'Atrial depolarisation.', 'דה-פולריזציה של העליות.');
+    }
+    if (pOn != null && t >= pOn && t < b.on) {
+      const pr = b.pr != null ? r(b.pr) : null, delta = pr != null && pr < 120 && b.qrs > 110;
+      return mk('pr', 'PR interval', 'מרווח PR', pr != null ? pr + ' ms' : '—', '120–200 ms', pr != null && (pr < 120 || pr > 200),
+        pr > 200 ? 'Long PR: slowed AV-node conduction.' : pr < 120 ? (delta ? 'Short PR with a wide QRS: pre-excitation (delta wave).' : 'Short PR.') : 'Atrium-to-ventricle conduction time (AV node delay).',
+        pr > 200 ? 'PR ארוך: הולכה איטית בצומת AV.' : pr < 120 ? (delta ? 'PR קצר עם QRS רחב: עירור מוקדם (גל דלתא).' : 'PR קצר.') : 'זמן ההולכה מהעליות לחדרים (העיכוב בצומת AV).', delta ? NORM_SRC.concat(['TA p.7']) : NORM_SRC);
+    }
+    if (t >= b.on && t < b.off) {
+      const q = r(b.qrs), delta = b.pr != null && b.pr < 120 && q > 110;
+      return mk(delta ? 'delta' : 'qrs', delta ? 'QRS with delta wave' : 'QRS complex', delta ? 'QRS עם גל דלתא' : 'קומפלקס QRS', q + ' ms', '< 120 ms (most < 100)', q >= 120,
+        delta ? 'Early activation through an accessory pathway slurs the QRS upstroke.' : q >= 120 ? 'Wide QRS: slow ventricular conduction (bundle branch block, ventricular origin, pre-excitation).' : 'Ventricular depolarisation.',
+        delta ? 'הפעלה מוקדמת דרך מסלול עוקף מעגלת את עליית ה-QRS.' : q >= 120 ? 'QRS רחב: הולכה חדרית איטית (חסם ענף, מקור חדרי, עירור מוקדם).' : 'דה-פולריזציה של החדרים.', delta ? NORM_SRC.concat(['TA p.7']) : NORM_SRC);
+    }
+    if (t >= b.off && t < stEnd) {
+      const mm = +((L.st || 0) * 10).toFixed(1), lim = /^V[23]$/.test(lead) ? 2 : 1;
+      return mk('st', 'ST segment', 'מקטע ST', (mm > 0 ? '+' : '') + mm + ' mm', 'isoelectric; elevation < ' + lim + ' mm in ' + lead, mm >= lim || mm <= -1,
+        mm >= lim ? 'ST elevation: think injury current (STEMI) or its mimics.' : mm <= -1 ? 'ST depression: ischaemia, reciprocal change or strain.' : 'Plateau of the action potential; normally flat.',
+        mm >= lim ? 'עליית ST: לחשוב על זרם פגיעה (STEMI) או מצבים מחקים.' : mm <= -1 ? 'ירידת ST: איסכמיה, שינוי משקף או strain.' : 'שלב הפלטו של פוטנציאל הפעולה; בדרך כלל שטוח.', []);
+    }
+    if (t >= stEnd && t < (b.tEnd || stEnd + 0.25)) {
+      const qtc = meas.qtc != null ? r(meas.qtc) : null, lim = sex === 'M' ? 440 : 460, inv = (L.T || 0) < 0;
+      return mk('t', 'T wave · QT', 'גל T · QT', 'QT ' + r(b.qt || meas.qt) + ' ms · QTc ' + (qtc != null ? qtc : '—') + ' ms', 'QTc ≤ ' + lim + ' ms (' + sex + ')', qtc != null && qtc > lim,
+        (inv ? 'Inverted T in ' + lead + '. ' : '') + 'Ventricular repolarisation; QT spans depolarisation + repolarisation.', (inv ? 'גל T הפוך ב-' + lead + '. ' : '') + 'רה-פולריזציה של החדרים; QT כולל דה-פולריזציה ורה-פולריזציה.');
+    }
+    const hr = meas.hr != null ? r(meas.hr) : null, rr = nx ? r((nx.t - b.t) * 1000) : null;
+    return mk('tp', 'TP segment (baseline) · rate', 'מקטע TP (קו בסיס) · קצב', (hr != null ? hr + ' bpm' : '—') + (rr != null ? ' · RR ' + rr + ' ms' : ''), '60–100 bpm', hr != null && (hr < 60 || hr > 100),
+      'Electrical diastole: the reference baseline for ST.', 'דיאסטולה חשמלית: קו הבסיס להשוואת ה-ST.');
+  }
+  ST.explainAt = explainAt;
+
+  // attach the bubble to any tracing canvas. opt: {cells:[{lead,x,top,w,h,t0,rhythm?}], k (px per mm), meas | ecg, sex}
+  ST.attachExplain = function (cv, opt) {
+    if (!cv || !cv.addEventListener || cv.dataset.tapExplain) return; cv.dataset.tapExplain = '1';
+    cv.addEventListener('click', e => {
+      const o = typeof opt === 'function' ? opt() : opt; if (!o) return;
+      const meas = o.meas || (o.ecg && window.ECGMeasure ? window.ECGMeasure.measure(o.ecg, { sex: o.sex }) : null); if (!meas) return;
+      const rc = cv.getBoundingClientRect(), xmm = (e.clientX - rc.left) / o.k, ymm = (e.clientY - rc.top) / o.k;
+      const cell = (o.cells || []).find(c => xmm >= c.x && xmm < c.x + c.w && ymm >= c.top && ymm < c.top + c.h); if (!cell) return;
+      const x = explainAt(meas, cell.lead, cell.t0 + (xmm - cell.x) / SPEED, o); if (!x) return;
+      ST.bubble(cv, x, e.clientX - rc.left, e.clientY - rc.top);
+    });
+  };
+  ST.bubble = function (cv, x, px, py) {
+    const host = cv.parentNode; if (!host) return; if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    let b = host.querySelector('.tx-bubble'); if (!b) { b = document.createElement('div'); b.className = 'tx-bubble'; b.setAttribute('role', 'status'); host.appendChild(b); }
+    b.innerHTML = '<button class="tx-x" aria-label="Close" data-st="txclose">×</button><b>' + esc(tx(x.name)) + '</b> <span class="tx-lead" data-noi18n>' + esc(x.lead) + '</span><div class="tx-val' + (x.abnormal ? ' abn' : '') + '" data-noi18n>' + esc(x.value) + '</div>' +
+      '<div class="tx-norm"><span>Normal:</span> <span data-noi18n>' + esc(x.normal) + '</span></div><div>' + esc(tx(x.meaning)) + '</div><div>' + chips(x.src) + '</div>';
+    b.querySelector('.tx-x').onclick = ev => { ev.stopPropagation(); b.remove(); };
+    const W = host.clientWidth || 360; b.style.left = Math.max(4, Math.min(W - 264, px - 120) + host.scrollLeft) + 'px'; b.style.top = (py + 12) + 'px';
+  };
+
   // ---------- player ----------
   let A, el, cur = null, raf = 0;
   const lang = () => (A && A.S.lang) || 'en';
@@ -72,7 +135,7 @@
   function draw(prog) {
     const cv = el && el.querySelector('#stCv'); if (!cv || !cur || !cur.ecg || !window.ECGPaper) return;
     const P = window.ECGPaper, th = A.theme(), wmm = MARGIN + DUR * SPEED + 2, k = Math.max(1.4, Math.min(4, ((el.clientWidth || 380) - 4) / wmm)), d = window.devicePixelRatio || 1;
-    cv.style.width = wmm * k + 'px'; cv.style.height = ROW * k + 'px'; cv.width = Math.round(wmm * k * d); cv.height = Math.round(ROW * k * d);
+    cur.k = k; cv.style.width = wmm * k + 'px'; cv.style.height = ROW * k + 'px'; cv.width = Math.round(wmm * k * d); cv.height = Math.round(ROW * k * d);
     const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); P.drawGrid(ctx, wmm, ROW, k, th);
     const f = cur.frames[cur.i], prev = cur.i > 0 ? cur.frames[cur.i - 1].t1 : 0, t1 = prev + (f.t1 - prev) * (prog == null ? 1 : prog);
     const X = t => (MARGIN + t * SPEED) * k;
@@ -104,13 +167,15 @@
       '<footer class="rv-foot st-ctl"><button class="btn" data-st="prev"' + (cur.i ? '' : ' disabled') + '>‹ Back</button><button class="btn" data-st="replay">↻ Replay</button><button class="btn primary" data-st="next"' + (inQ ? ' disabled' : '') + '>Next ›</button></footer></section>';
     if (inQ) draw(1); else animate();
     bindTouch(el.querySelector('#stStage'));
+    ST.attachExplain(el.querySelector('#stCv'), () => cur && cur.ecg && { cells: [{ lead: 'II', x: MARGIN, top: 0, w: DUR * SPEED, h: ROW, t0: 0 }], k: cur.k || 2,
+      meas: cur.meas || (cur.meas = window.ECGMeasure ? window.ECGMeasure.measure(cur.ecg) : null), sex: A.S.sex });
   }
   function go(d) { if (!cur) return; const max = cur.frames.length - (cur.s.predict ? 0 : 1); const i = Math.max(0, Math.min(max, cur.i + d)); if (i !== cur.i) { cur.i = i; view(); } }
   function bindTouch(node) {
     if (!node || !node.addEventListener) return; let x0 = null;
     node.addEventListener('pointerdown', e => { x0 = e.clientX; });
     node.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; const rtl = document.documentElement.dir === 'rtl';
-      if (Math.abs(dx) < 40) go(1); else go((dx < 0) !== rtl ? 1 : -1); });
+      if (Math.abs(dx) >= 40) go((dx < 0) !== rtl ? 1 : -1); }); // a plain tap on the strip = tap-to-explain (F4), not "next"
   }
   function load(id) {
     const s = ST.script(id); if (!s) return null;

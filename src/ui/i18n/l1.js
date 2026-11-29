@@ -71,6 +71,8 @@
     'Predict the next frame:': 'נבאי את השלב הבא:',
     'No story for this condition yet.': 'עדיין אין סיפור למצב הזה.',
     'Lead II rhythm strip': 'רצועת קצב בחיבור II',
+    'Normal:': 'תקין:',
+    'Close': 'סגור',
     'Cram (last 3 days)': 'שינון אחרון (3 ימים)',
     'Cram mode: everything you have seen, weakest first. Answers still update the schedule.': 'מצב שינון: כל מה שראית, החלש קודם. התשובות עדיין מעדכנות את התזמון.',
     'Last days before the exam: reviews only, no new cards.': 'הימים האחרונים לפני המבחן: חזרות בלבד, בלי כרטיסים חדשים.'

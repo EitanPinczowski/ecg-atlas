@@ -51,6 +51,28 @@ test('player: captions, next/prev, predict question, swipe-free keys', () => {
   routes.story.render(el, 'nope_x'); assert.match(el.innerHTML, /No story/);
 });
 
+test('tap-to-explain: P, PR, QRS/delta, ST, T/QTc, TP from the measured tracing', () => {
+  const { ST } = setup();
+  const M = require('../src/measure.js');
+  const g = E.generate({ seed: 3, conditions: [{ id: 'avb1' }] }), m = M.measure(g, { sex: 'F' });
+  const b = m.beats.find(x => x.pOn != null && x.on > 1);
+  const at = t => ST.explainAt(m, 'II', t, { sex: 'F' });
+  assert.strictEqual(at(b.pOn + 0.03).key, 'p');
+  const pr = at(b.on - 0.01); assert.strictEqual(pr.key, 'pr'); assert.match(pr.value, /ms/); assert.ok(pr.abnormal, '1st-degree block → long PR'); assert.match(pr.meaning.en, /Long PR/);
+  assert.ok(pr.src.includes('BR p.2'));
+  assert.strictEqual(at((b.on + b.off) / 2).key, 'qrs');
+  assert.strictEqual(at(b.off + 0.03).key, 'st');
+  const t = at((b.off + 0.1 + b.tEnd) / 2); assert.strictEqual(t.key, 't'); assert.match(t.normal, /460/);
+  assert.strictEqual(at(b.tEnd + 0.05).key, 'tp');
+  // WPW: short PR + wide QRS → delta wave, cites TA p.7
+  const w = M.measure(E.generate({ seed: 3, conditions: [{ id: 'wpw' }] })), wb = w.beats[1];
+  const d = ST.explainAt(w, 'II', (wb.on + wb.off) / 2); assert.strictEqual(d.key, 'delta'); assert.ok(d.src.includes('TA p.7'));
+  // STE threshold 2 mm in V2–V3, 1 mm elsewhere
+  const fake = { beats: [{ on: 1, off: 1.1, tEnd: 1.4, t: 1, qrs: 90, pr: 160, pOn: 0.84, lead: { V2: { st: 0.15 }, I: { st: 0.15 } } }], qtc: 400, hr: 70 };
+  assert.ok(!ST.explainAt(fake, 'V2', 1.12).abnormal); assert.ok(ST.explainAt(fake, 'I', 1.12).abnormal);
+  assert.strictEqual(ST.explainAt({ beats: [] }, 'II', 1), null);
+});
+
 test('resolve: explicit time window and missing beats are safe', () => {
   const { ST } = setup();
   assert.strictEqual(JSON.stringify(ST.resolve({ upto: { t: 3 } }, [])), JSON.stringify({ t1: 3, marks: [] }));
