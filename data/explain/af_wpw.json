@@ -1,0 +1,171 @@
+{
+ "id": "af_wpw",
+ "analogy": {
+  "he": "הצומת הוא שוטר תנועה שמסנן; המסלול העוקף הוא פרצה בגדר. כשסוגרים את השער של השוטר, כל ההמון נדחף דרך הפרצה.",
+  "en": "The AV node is a traffic officer who filters; the accessory pathway is a hole in the fence. Close the officer's gate and the whole crowd pushes through the hole."
+ },
+ "quick": {
+  "he": [
+   "לא סדיר + מהיר מאוד + QRS רחב ומשתנה = AF עם טרום-עירור.",
+   "אסור: אדנוזין, חוסמי β, ורפמיל/דילטיאזם, דיגוקסין ← VF.",
+   "יציב ← פרוקאינאמיד; לא יציב ← היפוך חשמלי; אבלציה 90–95%."
+  ],
+  "en": [
+   "Irregular + very fast (> 200) + wide and changing QRS = pre-excited AF.",
+   "FORBIDDEN: adenosine, β-blockers, verapamil/diltiazem, digoxin → faster conduction via the pathway → VF.",
+   "Stable → procainamide; unstable → electrical cardioversion; ablation 90–95%."
+  ],
+  "src": [
+   "HS p.88",
+   "TA p.8"
+  ]
+ },
+ "exam": {
+  "he": "AF ב-WPW: לא סדיר, מהיר מאוד, רחב ומשתנה — אסור לתת חוסמי צומת! (אמר שלמבחן)\nערכי סף: Ventricular rate: > 200 (up to 300–400); Ablation success: 90–95%",
+  "en": "Irregular, very fast (> 200, up to 300+), wide and varying complexes.\nThresholds: Ventricular rate: > 200 (up to 300–400); Ablation success: 90–95%",
+  "src": [
+   "TA p.8",
+   "HS p.88"
+  ]
+ },
+ "deep": {
+  "he": "ב-AF רגיל הצומת מגן על החדרים, כי ההולכה בו מואטת ככל שהדחפים תכופים יותר. המסלול העוקף לא מסנן כך, ולכן מאות דחפים בדקה יכולים לרדת ישירות לחדרים. כל פעימה היא איחוי במידה שונה, ולכן רוחב וצורת ה-QRS משתנים. חוסמי צומת מפנים את הדחפים למסלול העוקף ועלולים להוביל ל-VF. פרוקאינאמיד פועל על המסלול עצמו.",
+  "en": "In ordinary AF the node protects the ventricles because it conducts less as impulses crowd in. The accessory pathway does not filter that way, so hundreds of impulses per minute can go straight to the ventricles. Each beat is a different degree of fusion, so QRS width and shape change. Node blockers push traffic onto the pathway and can lead to VF. Procainamide acts on the pathway itself.",
+  "src": [
+   "TA p.8",
+   "HS p.87",
+   "HS p.88"
+  ]
+ },
+ "trap": {
+  "he": "לתת אדנוזין, חוסם בטא, ורפמיל, דילטיאזם או דיגוקסין \"כדי להאט\". זה אסור ומסכן חיים.",
+  "en": "Giving adenosine, a beta-blocker, verapamil, diltiazem or digoxin \"to slow it down\". This is forbidden and life-threatening.",
+  "src": [
+   "TA p.8",
+   "HS p.88"
+  ]
+ },
+ "story": [
+  {
+   "anim": "af-wavelets",
+   "params": {
+    "pathway": false
+   },
+   "cap": {
+    "he": "העליות ב-AF יורות 350–600 פעמים בדקה.",
+    "en": "In AF the atria fire 350–600 times a minute."
+   },
+   "src": [
+    "TA p.9"
+   ]
+  },
+  {
+   "anim": "kent",
+   "params": {
+    "rhythm": "af",
+    "step": "bypass"
+   },
+   "cap": {
+    "he": "המסלול העוקף לא מסנן כמו הצומת: הדחפים עוברים ישר לחדרים.",
+    "en": "The accessory pathway does not filter like the node: impulses pass straight to the ventricles."
+   },
+   "src": [
+    "TA p.8"
+   ]
+  },
+  {
+   "anim": "kent",
+   "params": {
+    "rhythm": "af",
+    "step": "fusion"
+   },
+   "cap": {
+    "he": "בכל פעימה תמהיל אחר של שתי הדרכים: רוחב QRS משתנה.",
+    "en": "Each beat mixes the two routes differently: QRS width keeps changing."
+   },
+   "src": [
+    "HS p.88"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "fbi"
+   },
+   "cap": {
+    "he": "על הנייר: לא סדיר, מהיר מאוד (מעל 200), רחב ומשתנה.",
+    "en": "On paper: irregular, very fast (over 200), wide and changing."
+   },
+   "src": [
+    "TA p.8",
+    "HS p.88"
+   ]
+  },
+  {
+   "anim": "kent",
+   "params": {
+    "rhythm": "af",
+    "step": "node-blocked"
+   },
+   "cap": {
+    "he": "חוסם צומת: יותר דחפים במסלול העוקף ועלול להתפתח VF.",
+    "en": "A node blocker: more traffic through the pathway, and VF can follow."
+   },
+   "src": [
+    "TA p.8"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "treatment"
+   },
+   "cap": {
+    "he": "לא יציב: היפוך חשמלי. יציב: פרוקאינאמיד. פתרון קבוע: אבלציה.",
+    "en": "Unstable: electrical cardioversion. Stable: procainamide. Definitive: ablation."
+   },
+   "src": [
+    "TA p.8",
+    "HS p.88"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "קצב לא סדיר, רחב ומשתנה, 250 לדקה, חולה יציב. מה נותנים?",
+   "en": "Irregular, wide, changing complexes at 250, patient stable. What do you give?"
+  },
+  "options": [
+   {
+    "he": "אדנוזין",
+    "en": "Adenosine"
+   },
+   {
+    "he": "ורפמיל",
+    "en": "Verapamil"
+   },
+   {
+    "he": "פרוקאינאמיד",
+    "en": "Procainamide"
+   }
+  ],
+  "answer": 2
+ },
+ "cloze": [
+  {
+   "he": "AF עם WPW: קצב חדרים מעל {{c1::200}}, לא סדיר, QRS רחב ומשתנה",
+   "en": "AF with WPW: ventricular rate over {{c1::200}}, irregular, wide and changing QRS",
+   "src": [
+    "TA p.8",
+    "HS p.88"
+   ]
+  },
+  {
+   "he": "AF עם WPW לא יציב: {{c1::היפוך חשמלי}}",
+   "en": "Unstable AF with WPW: {{c1::electrical cardioversion}}",
+   "src": [
+    "TA p.8"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "avrt_ortho",
+ "analogy": {
+  "he": "מסלול מירוץ גדול: יורדים בכביש הראשי (הצומת) וחוזרים למעלה בדרך עפר צדדית (המסלול העוקף).",
+  "en": "A large race track: down the main road (the AV node) and back up a side track (the accessory pathway)."
+ },
+ "quick": {
+  "he": [
+   "צרה וסדירה; P רטרוגרדי אחרי ה-QRS, ב-ST.",
+   "כ-95% מה-AVRT; השכיחה ב-WPW (הדלתא נעלמת בזמן הטכיקרדיה).",
+   "אדנוזין/וגאלי עוצרים; אבלציה של המסלול."
+  ],
+  "en": [
+   "Narrow regular tachycardia; retrograde P after the QRS, in the ST (RP < PR).",
+   "~95% of AVRT; commonest arrhythmia in WPW (delta disappears during the tachycardia).",
+   "Adenosine/vagal terminate it; ablate the pathway."
+  ],
+  "src": [
+   "TA p.6",
+   "HS p.90",
+   "HS p.87",
+   "TA p.7"
+  ]
+ },
+ "exam": {
+  "he": "אורתודרומי: למטה בצומת, למעלה במסלול העוקף — QRS צר; כ-95% מה-AVRT.\nערכי סף: Share of AVRT: ~95% orthodromic; RP: < PR",
+  "en": "Narrow regular tachycardia with a retrograde P in the ST segment (RP < PR).\nThresholds: Share of AVRT: ~95% orthodromic; RP: < PR",
+  "src": [
+   "HS p.87",
+   "TA p.6",
+   "HS p.90"
+  ]
+ },
+ "deep": {
+  "he": "המעגל גדול: עלייה, צומת AV, מערכת His–Purkinje, חדר, מסלול עוקף ובחזרה לעלייה. החדרים מופעלים בדרך הרגילה ולכן ה-QRS צר, וגל הדלתא שנראה בסינוס נעלם. העליות מופעלות רק אחרי החדרים, ולכן ה-P הרטרוגרדי מופיע בנפרד במקטע ST. הצומת הוא חלק מהמעגל, ולכן אדנוזין עוצר אותו.",
+  "en": "The circuit is large: atrium, AV node, His–Purkinje, ventricle, accessory pathway and back to the atrium. The ventricles are activated normally, so the QRS is narrow and the delta wave seen in sinus rhythm disappears. The atria are activated only after the ventricles, so the retrograde P appears separately in the ST segment. The node is part of the circuit, so adenosine stops it.",
+  "src": [
+   "TA p.3",
+   "TA p.7",
+   "HS p.87"
+  ]
+ },
+ "trap": {
+  "he": "לחשוב שבלי גל דלתא בזמן הטכיקרדיה אין WPW. בצורה האורתודרומית הדלתא נעלמת, כי ההולכה למטה היא דרך הצומת.",
+  "en": "Thinking no delta wave during the tachycardia means no WPW. In the orthodromic form the delta disappears because conduction down is through the node.",
+  "src": [
+   "HS p.87"
+  ]
+ },
+ "story": [
+  {
+   "anim": "kent",
+   "params": {
+    "rhythm": "sinus"
+   },
+   "cap": {
+    "he": "יש שתי דרכים בין העליות לחדרים: הצומת והמסלול העוקף.",
+    "en": "Two roads join atria and ventricles: the AV node and the accessory pathway."
+   },
+   "src": [
+    "TA p.7"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avrt",
+    "step": "down-node"
+   },
+   "cap": {
+    "he": "הדחף יורד דרך הצומת: החדרים מופעלים רגיל וה-QRS צר.",
+    "en": "The impulse goes down the node: normal ventricular activation, narrow QRS."
+   },
+   "src": [
+    "TA p.3",
+    "TA p.7"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avrt",
+    "step": "up-pathway"
+   },
+   "cap": {
+    "he": "מהחדר הוא עולה בחזרה במסלול העוקף.",
+    "en": "From the ventricle it climbs back up the accessory pathway."
+   },
+   "src": [
+    "TA p.7",
+    "HS p.87"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avrt",
+    "step": "atria-retro"
+   },
+   "cap": {
+    "he": "העליות מופעלות מלמטה, אחרי ה-QRS.",
+    "en": "The atria are activated from below, after the QRS."
+   },
+   "src": [
+    "TA p.6"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "retro-p-in-st"
+   },
+   "cap": {
+    "he": "על הנייר: טכיקרדיה צרה וסדירה, P ב-ST ו-RP קצר מ-PR.",
+    "en": "On paper: narrow regular tachycardia, P in the ST, RP shorter than PR."
+   },
+   "src": [
+    "TA p.6",
+    "HS p.90"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avrt",
+    "step": "terminate"
+   },
+   "cap": {
+    "he": "חסימה בצומת (וגאלי או אדנוזין) שוברת את המעגל.",
+    "en": "Blocking the node (vagal or adenosine) breaks the loop."
+   },
+   "src": [
+    "TA p.7"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "היכן תחפשו את גל ה-P ב-AVRT אורתודרומי?",
+   "en": "Where do you look for the P in orthodromic AVRT?"
+  },
+  "options": [
+   {
+    "he": "לפני ה-QRS, עם PR קצר",
+    "en": "Before the QRS with a short PR"
+   },
+   {
+    "he": "אחרי ה-QRS, במקטע ST",
+    "en": "After the QRS, in the ST segment"
+   },
+   {
+    "he": "אין פעילות עלייתית בכלל",
+    "en": "There is no atrial activity at all"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "AVRT אורתודרומי: יורד ב{{c1::צומת ה-AV}} ועולה במסלול העוקף",
+   "en": "Orthodromic AVRT: down the {{c1::AV node}}, up the accessory pathway",
+   "src": [
+    "TA p.7"
+   ]
+  },
+  {
+   "he": "כ-{{c1::95%}} ממקרי ה-AVRT הם אורתודרומיים",
+   "en": "About {{c1::95%}} of AVRT is orthodromic",
+   "src": [
+    "HS p.87"
+   ]
+  }
+ ]
+}

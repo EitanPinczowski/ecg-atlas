@@ -1,0 +1,192 @@
+{
+ "id": "flutter",
+ "analogy": {
+  "he": "קרוסלה שמסתובבת בעלייה הימנית בקצב קבוע; השומר בצומת מעלה רק כל נוסע שני.",
+  "en": "A carousel spinning in the right atrium at a steady speed; the doorman at the node lets only every second rider through."
+ },
+ "quick": {
+  "he": [
+   "גלי מסור ב-300; חדרים ב-150, ‏100 או 75.",
+   "צרה וסדירה בדיוק כ-150 = רפרוף 2:1 עד שיוכח אחרת.",
+   "טיפול כמו AF; אבלציה של ה-CTI בהצלחה גבוהה."
+  ],
+  "en": [
+   "Sawtooth F waves at ~300 in II, III, aVF and V1; ventricles at 150 (2:1), 100 (3:1), 75 (4:1).",
+   "A narrow regular tachycardia at exactly ~150 = flutter 2:1 until proven otherwise; variable block → irregular.",
+   "Treat like AF (rate control, anticoagulation); CTI ablation has a high success rate."
+  ],
+  "src": [
+   "TA p.9",
+   "HS p.84",
+   "HS p.88",
+   "TA p.10",
+   "HS p.89"
+  ]
+ },
+ "exam": {
+  "he": "רפרוף: מסור ב-300, חדרים ב-150 — גלי F ב-II, ‏III, ‏aVF ו-V1; אבלציה של ה-CTI.\nערכי סף: Atrial rate: ~300 (one big box between F waves); 2:1 / 3:1 / 4:1: 150 / 100 / 75; Leads: II, III, aVF and V1",
+  "en": "Sawtooth F waves in II, III, aVF and V1 at 300; regular QRS at 150 (2:1), 100 (3:1), 75 (4:1) or irregular (variable).\nThresholds: Atrial rate: ~300 (one big box between F waves); 2:1 / 3:1 / 4:1: 150 / 100 / 75; Leads: II, III, aVF and V1",
+  "src": [
+   "TA p.9",
+   "HS p.84",
+   "TA p.8",
+   "HS p.89",
+   "HS p.88",
+   "TA p.10"
+  ]
+ },
+ "deep": {
+  "he": "מעגל חזרה גדול ומאורגן, בדרך כלל סביב המסתם התלת-צניפי, בכ-300 לדקה. כל סיבוב הוא גל F אחד, ולכן המרווח בין הגלים קבוע (משבצת גדולה אחת) ואין קו בסיס איזואלקטרי. הצומת לא מסוגל להעביר 300 לדקה, ולכן יש בדרך כלל חסם פיזיולוגי 2:1. אדנוזין מגביר את החסם וחושף את השיניים, אך לא עוצר את המעגל.",
+  "en": "A large organised re-entry loop, usually around the tricuspid valve, at about 300/min. Each lap is one F wave, so the spacing is constant (one big box) and there is no isoelectric baseline. The node cannot pass 300/min, so there is usually physiologic 2:1 block. Adenosine increases the block and unmasks the saw teeth but does not stop the loop.",
+  "src": [
+   "TA p.8",
+   "TA p.9",
+   "HS p.88",
+   "HS p.89"
+  ]
+ },
+ "trap": {
+  "he": "טכיקרדיה צרה וסדירה בדיוק סביב 150: לחשוב על פלטר 2:1 ולחפש את גל ה-F השני שמסתתר ב-QRS או ב-T.",
+  "en": "A narrow regular tachycardia at about 150: think flutter 2:1 and hunt for the second F wave hiding in the QRS or T.",
+  "src": [
+   "TA p.9",
+   "HS p.84"
+  ]
+ },
+ "story": [
+  {
+   "anim": "flutter-loop",
+   "params": {
+    "step": "loop"
+   },
+   "cap": {
+    "he": "גל אחד מסתובב סביב המסתם התלת-צניפי.",
+    "en": "A single wave circles the tricuspid valve."
+   },
+   "src": [
+    "TA p.8",
+    "HS p.88"
+   ]
+  },
+  {
+   "anim": "flutter-loop",
+   "params": {
+    "step": "rate",
+    "atrial": 300
+   },
+   "cap": {
+    "he": "כ-300 סיבובים בדקה: משבצת גדולה בין גל לגל.",
+    "en": "About 300 laps a minute: one big box from wave to wave."
+   },
+   "src": [
+    "TA p.8",
+    "HS p.89"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "sawtooth",
+    "leads": [
+     "II",
+     "III",
+     "aVF",
+     "V1"
+    ]
+   },
+   "cap": {
+    "he": "שיני מסור ב-II, III, aVF ו-V1, בלי קו בסיס שטוח.",
+    "en": "Saw teeth in II, III, aVF and V1, with no flat baseline."
+   },
+   "src": [
+    "TA p.9"
+   ]
+  },
+  {
+   "anim": "flutter-loop",
+   "params": {
+    "step": "gate",
+    "ratio": 2
+   },
+   "cap": {
+    "he": "הצומת מעביר כל גל שני: חדרים בכ-150.",
+    "en": "The node passes every second wave: ventricles at about 150."
+   },
+   "src": [
+    "TA p.9"
+   ]
+  },
+  {
+   "anim": "flutter-loop",
+   "params": {
+    "step": "gate",
+    "ratio": 4
+   },
+   "cap": {
+    "he": "ביחס 3:1 או 4:1 הקצב הוא 100 או 75; ביחס משתנה הקצב לא סדיר.",
+    "en": "At 3:1 or 4:1 the rate is 100 or 75; with variable block it is irregular."
+   },
+   "src": [
+    "HS p.84",
+    "HS p.88"
+   ]
+  },
+  {
+   "anim": "flutter-loop",
+   "params": {
+    "step": "ablate"
+   },
+   "cap": {
+    "he": "טיפול כמו ב-AF; אבלציה של האיסתמוס (CTI) מצליחה מאוד.",
+    "en": "Treated like AF; CTI ablation is highly successful."
+   },
+   "src": [
+    "TA p.10"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "גלי F ב-300 לדקה והולכה 4:1. מה קצב החדרים?",
+   "en": "F waves at 300/min with 4:1 conduction. What is the ventricular rate?"
+  },
+  "options": [
+   {
+    "he": "150 לדקה",
+    "en": "150/min"
+   },
+   {
+    "he": "75 לדקה",
+    "en": "75/min"
+   },
+   {
+    "he": "100 לדקה",
+    "en": "100/min"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "פלטר: קצב עלייתי כ-{{c1::300}} לדקה",
+   "en": "Flutter: atrial rate about {{c1::300}}/min",
+   "src": [
+    "TA p.8"
+   ]
+  },
+  {
+   "he": "פלטר 2:1: קצב חדרים כ-{{c1::150}}",
+   "en": "Flutter 2:1: ventricular rate about {{c1::150}}",
+   "src": [
+    "TA p.9"
+   ]
+  },
+  {
+   "he": "גלי F נראים בעיקר ב-II, III, aVF ו-{{c1::V1}}",
+   "en": "F waves show mainly in II, III, aVF and {{c1::V1}}",
+   "src": [
+    "TA p.9"
+   ]
+  }
+ ]
+}
