@@ -7,7 +7,7 @@ Read this first in every new session. Then read only the files the current phase
 - Phase 1: DONE 2026-11-28 incl. the fix pass (artifact v2). Artifact: https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr (republish `dist/ecg-study.html` to keep the URL). `node --test test/` → 24/24 pass: 5 presets × 50 seeds, normal (QRS ±10, PR ±10, QTc ±15 ms), LBBB QRS ±10 ms, Sgarbossa variant, STEMI evolution stages, morph-slider rhythm progression, 3D chest leads + flashcards, calibration, calipers.
 - Phase 2: DONE 2026-11-29 (cloud session). All 54 conditions at gold depth (`data/src/text-*.js` → `node tools/gen-conditions.js`, lint ok), presets + acceptance × 50 seeds, Atlas P1/P2 features. `node --test` → 92/92.
 - Phase 3: DONE 2026-11-29 (cloud session). Quiz at `#quiz`: 91 questions (38 hand-written incl. all lecture vignettes + 53 auto Tier-1), 5 modes, feedback, tracker, SR drill, export/import. `node --test` → 99/99.
-- Phase 4: NEXT.
+- Phase 4: DONE 2026-11-29 (cloud session). Atlas P3 tools under `#lab-*`; nothing from the P3 list was cut (see "Phase 4 simplifications" for what is simplified). `node --test` → 99/99.
 
 ## Phase 1 code map
 - `src/engine.js` — dipole projection (x left, y inferior, z anterior; limb leads Einthoven/Goldberger; chest + V4R/V7–V9 in 3D with azimuth + elevation), Gaussian P/QRS(3)/T(asymmetric, width scales with √RR), delta/U/coved, ST offsets (`st` vectors, `limbOnly`, `stLead`, `stDisc` discordant, `convex` tombstone dome), necrosis (`necrosis` {dir,q,rLoss}: pathologic Q + R loss), rhythm scheduler (sinus, wenckebach, mobitz2, dissociation; AF = chaotic atrial impulses into an AV node with concealed conduction, calibrated to the preset rate, Ashman beats) → beats + ladder segs. Rhythm presets progress with the morph slider (Wenckebach from 0.15 with increments × t; AF: P fades, f waves and R–R irregularity grow, AF from 0.3). Presets come from each condition's JSON `preset` (`rhythm`, `morph`, `stages` + `stageOrder`/`stageLabel`/`stageTimes`, `variants`).
@@ -65,6 +65,9 @@ About 30 cardiology questions; about 10 of the questions overall are ECG tracing
 - UI: `src/ui/quiz.js`. Modes: Practice (filters, hints with lead spotlight), Drill my weakest, Exam simulation (12 q: 5 T1 + 4 T2 + 3 T3, 18 min, no hints, feedback at the end), Spot-the-Trap Sprint (60 s, correct vs its look-alike), Flash (4 s then blurred). Write-your-reading mandatory in Tier 3 (optional toggle otherwise) with key-term hit/miss vs the model. Confidence tag required per step (S/T/G). Feedback: banner, step-by-step why for every option with sources, visual diff (your wrong answer's ECG on the same synthetic patient, or a normal ghost + red frames on the answer leads), measured proof, Do/Never-do, Atlas link, error tags. Keys 1–4, S/T/G, Enter, H. Fresh ECG seed every attempt; the ladder diagram is hidden in the quiz (it would give the answer away).
 - Storage: `localStorage['ecg.quiz']` inside try/catch (in-memory fallback), Export/Import JSON (merge), exam date setting (default 2026-12-12) drives the header countdown and SR caps.
 
+## Phase 4 map (added 2026-11-29)
+- `src/ui/lab.js`, route `#lab-<tool>`: `heart` slow heart animation (SVG conduction system lit by the phase at the cursor, synced to lead II + Lewis ladder, 0.1–1×), `vector` frontal (I × aVF) and horizontal (V6 × −V2) QRS/ST-T loops on lead protractors + measured mean axis arrow, `ap` action-potential curves normal vs ischaemia / hypoK / hyperK with the resulting 12-lead, `artifact` Artifact Lab ("artifact or pathology?": LA/RA reversal, tremor, 50 Hz, baseline wander, none), `draw` Draw-it (draw one lead-II beat, reveal the real one, correlation score), `serial` serial ECGs of the same patient across every staged preset with an automatic "what changed" diff, `teach` teach-back (3 causal-chain boxes, saved, key-term coverage vs the Atlas), `ready` readiness view (High-yield readiness = unaided quiz accuracy + Hebrew terms learned + teach-back; today's 5 weakest), `anki` Anki CSV export (Hebrew-term deck and condition deck).
+
 ## Phase 2 simplifications
 - Look-alike morph blends the two signals sample by sample (rhythm differences blend crudely; morphology pairs look right).
 - Decision-tree content is hand-written from the lecture algorithms (HS p.84, p.208, BR p.3–5) and kept short.
@@ -76,3 +79,23 @@ About 30 cardiology questions; about 10 of the questions overall are ECG tracing
 - Confidence is not asked in Sprint/Flash (speed modes); there only right/wrong is recorded (wrong answers do feed the SR queue).
 - Write-your-reading is scored by key-term matching, not by understanding.
 - 3 dx steps have no Atlas look-alike among distractors (generator warns): T3-ISCH-CBL2 steps 1/3, T2-LYTES-SINE.
+
+## Phase 4 simplifications (nothing cut)
+- Heart animation is a schematic SVG lit by phase (atria / AV delay / blocked / ventricles / repolarisation) from the beat schedule, not a propagating wavefront.
+- VCG loops are derived from the synthetic leads (I, aVF, V6, V2), so they are as planar as the engine's dipole model.
+- AP curves are piecewise-linear schematics with lecture values (RMP −90/−100/−70…), not an ionic model.
+- Artifact Lab models only arm-lead reversal (not the other reversals), tremor, 50 Hz and baseline wander.
+- Draw-it scores shape only (z-scored correlation), not amplitude or timing in absolute mm.
+- Readiness weights (75/15/10) are a heuristic.
+
+## Final summary (cloud session, 2026-11-29)
+**Built**
+- Phase 2: all 54 Atlas conditions at gold depth (19 new teaching pages written this session: ischaemia/mimics, hypoK, chambers; 30 from the stopped local run), sourced to BR/TA/AB/HS pages or flagged external, ≥5 Hebrew flashcards each; presets incl. combinations; acceptance × 50 seeds; engine exercise/atropine/vagal + adenosine; JT/JTc for wide QRS; V4R/V7–V9 panel; bilingual search, category pretests, Hebrew term deck; Lead Zoom Inspector, Opposite-Camera Comparator, Lead-by-Lead Diff, 2.5 s column highlighter, interventions incl. MI time slider and K⁺ slider, clickable territory heart; pages: Look-alike traps (+ morph slider + test), Decision trees (6), Break the Heart sandbox, Reference + printable cheat sheet.
+- Phase 3: quiz in the same page (`#quiz`): 91 questions (Tier 1/2/3 = 53/23/15; ≥9 per category), all requested lecture vignettes, Tier 3 multi-step scored per step, shuffled options, keys 1–4, fresh ECG every attempt; Practice, Exam simulation, Spot-the-Trap Sprint, Write-your-reading, Flash, Drill My Weakest; feedback (banner, visual diff, measured proof, Do/Never, Atlas link, required confidence); tracker (heatmap, hinted vs unaided, calibration, confusion matrix, error tags); localStorage in try/catch + Export/Import JSON.
+- Phase 4: Lab with slow heart animation, vectors + VCG, AP curves, Artifact Lab, Draw-it, Serial ECGs, Teach-back, Readiness, Anki CSV export.
+
+**Tests** (`node --test`, ~2 min): 99 tests, 99 pass. test/presets.test.js 13 (Phase-1 presets × 50 seeds), test/paper.test.js 4, test/phase2.test.js 65 (coverage, source lint, 61 acceptance checks × 50 seeds, interventions), test/quiz.test.js 7 (bank lint/sync, ECG + proof for 5 seeds each, shuffle, SR, stats), test/dist.test.js 2 (single-file build; every route, every Lab tool and all 54 Atlas pages load in headless Chromium with zero console errors; Anki CSV shape). Counts per file include the per-check subtests.
+
+**dist**: `dist/ecg-study.html` ≈ 760 KB, one file, no CDNs, system fonts.
+
+**Simplified / cut**: nothing was cut from the brief's lists; simplifications are listed per phase above. Not done from the cloud: republishing the artifact (no Artifact tool in that session) — the local session should republish `dist/ecg-study.html` to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr after reading it.

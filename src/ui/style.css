@@ -206,3 +206,19 @@ table.heat td.hm span { display: block; font-size: 10px; color: var(--muted); }
 table.heat th { font: 600 11px var(--f-display); color: var(--muted); }
 .twocol { align-items: start; }
 .tracker section.seg { display: flex; } .tracker section > .btn { justify-self: start; }
+/* ---------- Phase 4: lab ---------- */
+.heartanim { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 12px; align-items: center; } @media (max-width: 800px) { .heartanim { grid-template-columns: 1fr; } }
+.hwall { fill: var(--danger-bg); stroke: var(--muted); stroke-width: 1.5; } .hatria, .hvent { fill: var(--surface); stroke: var(--line); stroke-width: 1; transition: fill .08s; }
+.hatria.lit { fill: #f6c84c; } .hvent.lit { fill: var(--danger); fill-opacity: .6; } .hvent.repol { fill: var(--recip); fill-opacity: .35; }
+.hnode { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; } .hnode.lit { fill: #f6c84c; } .hnode.blocked { fill: var(--danger); }
+.hbundle { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; } .hbundle.lit { stroke: var(--danger); stroke-width: 4; }
+.vcg { display: flex; flex-wrap: wrap; gap: 14px; } .vcg figure { margin: 0; display: grid; gap: 4px; font-size: 12px; color: var(--muted); max-width: 260px; }
+.ax { stroke: var(--muted); stroke-opacity: .5; stroke-width: .6; } .vq { fill: none; stroke: var(--inspect); stroke-width: 1.6; } .vt { fill: none; stroke: var(--normal); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.varr { stroke: var(--danger); stroke-width: 2; } .vah { fill: var(--danger); }
+.apn { fill: none; stroke: var(--normal); stroke-width: 2; } .apx { fill: none; stroke: var(--danger); stroke-width: 2.2; }
+.drawwrap canvas { touch-action: none; cursor: crosshair; }
+.serial { display: grid; gap: 10px; } .serial > div { display: grid; gap: 4px; }
+.teach { display: grid; gap: 8px; } .teach label { display: grid; gap: 4px; font-weight: 600; font-size: 13px; } .teach textarea { border: 1px solid var(--line); border-radius: var(--r); padding: 6px; background: var(--surface); font-weight: 400; }
+table.ready th { font: 600 11px var(--f-display); color: var(--muted); text-align: left; }
+.rbar { display: inline-block; width: 60px; height: 8px; border-radius: 4px; margin-right: 6px; background: linear-gradient(90deg, var(--ok) calc(var(--v) * 100%), var(--line) 0); vertical-align: middle; }
+.note { font-size: 12.5px; color: var(--muted); margin: 0; }

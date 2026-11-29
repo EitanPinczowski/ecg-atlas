@@ -17,9 +17,13 @@ test('dist: all routes and all 54 Atlas pages render without console errors', { 
   const b = await pw.chromium.launch(); const pg = await b.newPage({ viewport: { width: 1300, height: 900 } });
   const errs = []; pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   const url = 'file://' + path.join(__dirname, '..', 'dist', 'ecg-study.html');
-  const routes = ['#traps', '#trees', '#trees-ste', '#sandbox', '#ref', '#terms', '#quiz', '#lab', ...conds.map(c => '#atlas-' + c)];
+  const routes = ['#traps', '#trees', '#trees-ste', '#sandbox', '#ref', '#terms', '#quiz', '#quiz-tracker', ...['heart', 'vector', 'ap', 'artifact', 'draw', 'serial', 'teach', 'ready', 'anki'].map(t => '#lab-' + t), ...conds.map(c => '#atlas-' + c)];
   await pg.goto(url + '#atlas-normal'); await pg.waitForTimeout(200);
   for (const h of routes) { await pg.evaluate(x => { location.hash = x; }, h); await pg.waitForTimeout(40); }
+  const csv = await pg.evaluate(() => ECGApp.labCsv('all'));
+  const lines = csv.trim().split('\n');
   await b.close();
   assert.deepEqual(errs, []);
+  assert.ok(/^#separator:Comma/.test(lines[0]) && lines.length > 54 + 250, 'Anki CSV rows ' + lines.length);
+  for (const l of lines.slice(3)) assert.equal((l.match(/","/g) || []).length, 2, 'CSV row has 3 quoted fields: ' + l.slice(0, 80));
 });
