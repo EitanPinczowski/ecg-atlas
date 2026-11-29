@@ -27,3 +27,29 @@ test('dist: all routes and all 54 Atlas pages render without console errors', { 
   assert.ok(/^#separator:Comma/.test(lines[0]) && lines.length > 54 + 250, 'Anki CSV rows ' + lines.length);
   for (const l of lines.slice(3)) assert.equal((l.match(/","/g) || []).length, 2, 'CSV row has 3 quoted fields: ' + l.slice(0, 80));
 });
+
+// Group A: home screen, both languages, iPad + phone viewports, extra-large text: no console errors, no horizontal page scroll.
+test('dist: home + Hebrew/English + iPad/phone viewports + XL text, no errors, no horizontal page scroll', { skip: !pw && 'playwright not installed' }, async () => {
+  const b = await pw.chromium.launch(); const url = 'file://' + path.join(__dirname, '..', 'dist', 'ecg-study.html');
+  const errs = [], wide = [];
+  const views = [[1024, 768, true], [768, 1024, true], [1366, 1024, true], [390, 844, true], [844, 390, true]];
+  for (const lang of ['he', 'en']) for (const [w, h, touch] of views) for (const ts of (w === 390 ? [0, 2] : [0])) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: w < 600 });
+    const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(`${lang} ${w}x${h}: ${e.message}`)); pg.on('console', m => { if (m.type() === 'error') errs.push(`${lang} ${w}x${h}: ${m.text()}`); });
+    await pg.addInitScript(([l, t]) => { try { localStorage.setItem('ecg.lang', JSON.stringify(l)); localStorage.setItem('ecg.tourDone', 'true'); localStorage.setItem('ecg.ts', String(t)); } catch (e) {} }, [lang, ts]);
+    await pg.goto(url); await pg.waitForTimeout(250);
+    assert.ok(await pg.$('.hero'), 'home screen is the first screen');
+    if (lang === 'he') assert.equal(await pg.evaluate(() => document.documentElement.dir), 'rtl');
+    for (const hsh of ['#home', '#atlas-stemi_antsep', '#atlas-af', '#quiz', '#quiz-tracker', '#help', '#traps', '#ref', '#terms']) {
+      await pg.evaluate(x => { location.hash = x; }, hsh); await pg.waitForTimeout(120);
+      const sw = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (sw > 1) wide.push(`${lang} ${w}x${h} ts${ts} ${hsh}: +${sw}px`);
+    }
+    await pg.evaluate(() => ECGQuiz.start('today')); await pg.waitForTimeout(200);
+    const sw = await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (sw > 1) wide.push(`${lang} ${w}x${h} ts${ts} today: +${sw}px`);
+    await ctx.close();
+  }
+  await b.close();
+  assert.deepEqual(errs, []); assert.deepEqual(wide, []);
+});

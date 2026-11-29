@@ -86,6 +86,29 @@
     out.attempts.sort((x, y) => x.t - y.t); return out;
   }
 
-  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge };
+  // "Today's session" (~15 min): due reviews first, then the weakest category, then 1–2 new High-yield items; filled from the queue.
+  function todayQueue(questions, db, o) {
+    o = o || {}; const n = o.n || 8, now = o.now || Date.now(), sr = (db && db.sr) || {}, yieldOf = o.yieldOf || (() => 'Med'), r = o.r || Math.random;
+    const out = [], add = id => { if (id && !out.includes(id) && out.length < n) out.push(id); };
+    const reviews = queue(questions, db, Object.assign({}, o, { n: 999 })).filter(id => sr[id]);
+    reviews.slice(0, Math.ceil(n / 2)).forEach(add);
+    const acc = {}; for (const q of questions) { const x = sr[q.id]; if (!x || !x.n) continue; const a = (acc[q.category] = acc[q.category] || [0, 0]); a[0] += x.ok; a[1] += x.n; }
+    const weak = Object.entries(acc).map(([c, a]) => [c, a[0] / a[1]]).sort((a, b) => a[1] - b[1])[0];
+    if (weak && weak[1] < 0.85) shuffle(questions.filter(q => q.category === weak[0] && !out.includes(q.id)), r).slice(0, 2).forEach(q => add(q.id));
+    const fresh = shuffle(questions.filter(q => !sr[q.id] && yieldOf(q) === 'High'), r).sort((a, b) => a.tier - b.tier);
+    fresh.slice(0, Math.max(1, Math.min(2, n - out.length))).forEach(q => add(q.id));
+    queue(questions, db, Object.assign({}, o, { n: 999 })).forEach(add);
+    shuffle(questions, r).forEach(q => add(q.id));
+    return out;
+  }
+  // progress code for copy/paste transfer between devices: "ECG1." + base64(UTF-8 JSON)
+  function encodeProgress(obj) { const b = new TextEncoder().encode(JSON.stringify(obj)); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return 'ECG1.' + btoa(s); }
+  function decodeProgress(code) {
+    const s = String(code || '').replace(/\s+/g, ''); const m = s.match(/ECG1\.([A-Za-z0-9+/=]+)/); if (!m) throw new Error('bad-code');
+    const bin = atob(m[1]), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    const x = JSON.parse(new TextDecoder().decode(b)); if (!x || typeof x !== 'object' || !validDb(x.quiz)) throw new Error('bad-code'); return x;
+  }
+
+  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge, todayQueue, encodeProgress, decodeProgress };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
 })(typeof self !== 'undefined' ? self : this);

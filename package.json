@@ -22,6 +22,6 @@
   },
   "homepage": "https://github.com/EitanPinczowski/ecg-atlas#readme",
   "devDependencies": {
-    "playwright": "^1.49.1"
+    "playwright": "^1.65.1"
   }
 }

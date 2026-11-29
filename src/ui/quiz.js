@@ -8,6 +8,7 @@
   const $ = (s, el) => (el || document).querySelector(s);
   const CATS = [['brady', 'Brady / AV block'], ['tachy', 'Tachy'], ['conduction', 'Conduction'], ['ischemia', 'Ischaemia'], ['electrolytes', 'Electrolytes'], ['chambers', 'Chambers']];
   const CONF = [['sure', 'Sure', 'S'], ['think', 'Think so', 'T'], ['guess', 'Guess', 'G']];
+  const MODES = { practice: 'Practice', drill: 'Drill my weakest', exam: 'Exam simulation', today: "Today's session", sprint: 'Spot-the-Trap Sprint', flash: 'Flash' };
   const TAGS = [['gap', 'Knowledge gap'], ['misread', 'Misread the tracing'], ['trap', 'Fell for a look-alike'], ['measure', 'Measurement error'], ['rushed', 'Rushed']];
   const yieldOf = q => { const ys = q.conditions.map(id => COND[id] && COND[id].examYield.level); return ys.includes('High') ? 'High' : ys.includes('Med') ? 'Med' : 'Low'; };
   const rnd = () => 1 + Math.floor(Math.random() * 999999);
@@ -40,7 +41,7 @@
     stopTimer(); SS = null;
     const due = QC.queue(QS, DB, { yieldOf, n: 999 }).length, d = dLeft();
     const byTier = t => QS.filter(q => q.tier === t).length;
-    el.innerHTML = `<div class="qhome"><h1>Quiz</h1><p class="legend">${QS.length} questions · Tier 1 ${byTier(1)} · Tier 2 ${byTier(2)} · Tier 3 ${byTier(3)} (multi-step, scored per step). Every attempt draws a fresh ECG. Keys: 1–4 answer · S/T/G confidence · Enter submit/next · H hint.</p>
+    el.innerHTML = `<div class="qhome"><h1>Quiz</h1><button class="hero" data-home="today"><span class="hico" aria-hidden="true">▶</span><span><b>Today's session (15 min)</b><small>Reviews due + weakest topic + new High-yield cases</small></span></button><p class="legend">${QS.length} questions · Tier 1 ${byTier(1)} · Tier 2 ${byTier(2)} · Tier 3 ${byTier(3)} (multi-step, scored per step). Every attempt draws a fresh ECG. Keys: 1–4 answer · S/T/G confidence · Enter submit/next · H hint.</p>
       <div class="qcards">
         <div class="qcard"><h2>Practice</h2><p>Pick a category and tier. Hints, step-by-step feedback.</p>
           <div class="seg"><select id="qCat" aria-label="Category"><option value="">All categories</option>${CATS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><select id="qTier" aria-label="Tier"><option value="">All tiers</option><option value="1">Tier 1 · spot it</option><option value="2">Tier 2 · vignette</option><option value="3">Tier 3 · multi-step case</option></select></div>
@@ -61,6 +62,7 @@
     let ids;
     if (mode === 'practice') ids = QC.shuffle(QS.filter(q => (!cat || q.category === cat) && (!tier || q.tier === +tier)).map(q => q.id), Math.random);
     else if (mode === 'drill') { ids = QC.queue(QS, DB, { yieldOf, n: 20, r: Math.random }); if (!ids.length) ids = QC.shuffle(QS.map(q => q.id), Math.random).slice(0, 10); }
+    else if (mode === 'today') ids = QC.todayQueue(QS, DB, { yieldOf, n: 8, r: Math.random });
     else if (mode === 'exam') { const pick = (t, n) => QC.shuffle(QS.filter(q => q.tier === t), Math.random).slice(0, n).map(q => q.id); ids = QC.shuffle([...pick(1, 5), ...pick(2, 4), ...pick(3, 3)], Math.random); }
     else ids = QC.shuffle(QS.filter(q => q.tier === 1).map(q => q.id), Math.random);
     SS = { mode, ids, i: 0, results: [], readAll, t0: Date.now(), score: 0, n: 0 };
@@ -80,7 +82,7 @@
     const needRead = !cur.readingDone, opts = cur.order[cur.step].map(id => st.options.find(o => o.id === id));
     const hintTxt = q.hints.slice(0, cur.hints).map(h => `<li>${esc(h.text)}</li>`).join('');
     el.innerHTML = `<div class="qrun">
-      <div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span class="chip">${esc(SS.mode)}</span><span>Question ${SS.i + 1}/${SS.ids.length}</span><span class="chip">Tier ${q.tier}</span><span class="chip">${esc(q.category)}</span>${q.lecture ? `<span class="chip yield">Lecture case: ${esc(q.lecture)}</span>` : ''}<span id="qTimer" class="qtimer"></span></div>
+      <div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span class="chip">${esc(MODES[SS.mode] || SS.mode)}</span><span>Question ${SS.i + 1}/${SS.ids.length}</span><span class="chip">Tier ${q.tier}</span><span class="chip">${esc(q.category)}</span>${q.lecture ? `<span class="chip yield">Lecture case: ${esc(q.lecture)}</span>` : ''}<span id="qTimer" class="qtimer"></span></div>
       <div class="qstem">${he && q.stem.he ? `<p class="he" lang="he" dir="rtl">${esc(q.stem.he)}</p>` : `<p>${esc(q.stem.en)}</p>${q.stem.he && !q.auto ? `<details class="mini"><summary>עברית</summary><p class="he" lang="he" dir="rtl">${esc(q.stem.he)}</p></details>` : ''}`}</div>
       <div class="paperwrap"><canvas id="qCv"></canvas></div>
       <details class="mini"><summary>Extra leads V4R · V7–V9</summary><div class="paperwrap"><canvas id="qCvX"></canvas></div></details>
@@ -212,7 +214,7 @@
         <div><h2 class="sec">Error types</h2>${tagRows.length ? `<table class="meas"><tbody>${tagRows.map(([k, n]) => `<tr><td>${esc((TAGS.find(t => t[0] === k) || [k, k])[1])}</td><td>${n}</td></tr>`).join('')}</tbody></table>` : '<p class="legend">Tag your mistakes after a wrong answer.</p>'}
           <h2 class="sec">By step type</h2><table class="meas"><tbody>${Object.entries(st.kinds).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${pc(v.acc)}</td><td>${v.n}</td></tr>`).join('')}</tbody></table></div></section>
       <section><h2 class="sec">Weakest right now (drill queue)</h2><ol class="bul">${wk.map(id => `<li>${esc(id)} · ${esc(QI[id].conditions.map(name).join(', '))}</li>`).join('') || '<li>Nothing due.</li>'}</ol><button class="btn on" data-qstart="drill">Drill these</button></section>
-      <section class="seg"><button class="btn" id="qExport">Export progress (JSON)</button><label class="btn" for="qImport">Import…</label><input type="file" id="qImport" accept="application/json,.json" hidden><button class="btn wrong" id="qReset">Reset all progress</button></section></div>`;
+      <section class="seg"><button class="btn" id="qExport">Export progress (JSON)</button><label class="btn" for="qImport">Import…</label><input type="file" id="qImport" accept="application/json,.json" hidden><button class="btn wrong" id="qReset">Reset all progress</button></section>${A.syncHtml ? A.syncHtml() : ''}</div>`;
   }
 
   // ---------------- export / import ----------------
@@ -221,17 +223,17 @@
   }
   function importDb(file) {
     const r = new FileReader();
-    r.onload = () => { try { const x = JSON.parse(r.result); if (!QC.validDb(x)) throw new Error('not a progress file'); DB = QC.merge(DB, x); save(DB); alert(`Imported: ${DB.attempts.length} attempts in total.`); A.route(); } catch (e) { alert('Import failed: ' + e.message); } };
+    r.onload = () => { try { const x = JSON.parse(r.result); if (!QC.validDb(x)) throw new Error('not a progress file'); DB = QC.merge(DB, x); save(DB); ECGUI.notice(`Imported: ${DB.attempts.length} attempts in total.`, { kind: 'ok' }); A.route(); } catch (e) { ECGUI.notice('This file is not a progress file. Try the progress code on the home screen instead.', { kind: 'bad' }); } };
     r.readAsText(file);
   }
 
   // ---------------- router entry + events ----------------
   function renderRoute(el, sub) {
     if (sub === 'tracker') { tracker(el); return; }
-    if (!sub || !SS || SS.mode !== sub.split('-')[0]) { if (sub && ['practice', 'drill', 'exam', 'sprint', 'flash'].includes(sub) && !SS) { home(el); return; } if (!sub) { home(el); return; } }
+    if (!sub || !SS || SS.mode !== sub.split('-')[0]) { if (sub && ['practice', 'drill', 'exam', 'sprint', 'flash', 'today'].includes(sub) && !SS) { home(el); return; } if (!sub) { home(el); return; } }
     render(el);
   }
-  window.ECGQuiz = { render: renderRoute, _db: () => DB };
+  window.ECGQuiz = { render: renderRoute, _db: () => DB, _setDb: x => { DB = x; save(DB); }, start, setExamDate: d => { DB.examDate = d; save(DB); } };
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button,[data-qgo]'); if (!t || $('#quizView').hidden) return;
@@ -249,7 +251,7 @@
     else if (ds.qsp && SS) speedPick(ds.qsp);
     else if (t.id === 'qSpNext' && SS) { SS.cur.done = true; SS.i++; render(el); }
     else if (t.id === 'qExport') exportDb();
-    else if (t.id === 'qReset') { if (confirm('Delete all quiz progress on this device? (Export first if you want a backup.)')) { DB = { v: 1, attempts: [], sr: {}, examDate: examDate() }; save(DB); tracker(el); } }
+    else if (t.id === 'qReset') { ECGUI.ask('Delete all quiz progress on this device? Copy your progress code first if you want a backup.', 'Delete', () => { DB = { v: 1, attempts: [], sr: {}, examDate: examDate() }; save(DB); tracker(el); }); }
     else if (ds.qreview) { const q = QI[ds.qreview]; SS = { mode: 'practice', ids: [q.id], i: 0, results: [], readAll: false }; location.hash = 'quiz-practice'; render(el); }
     else if (ds.qatlas) { stopTimer(); location.hash = 'atlas-' + ds.qatlas; }
     else if (ds.qtrap) { const [a, b] = ds.qtrap.split('|'); location.hash = 'traps-' + a + '_vs_' + b; }

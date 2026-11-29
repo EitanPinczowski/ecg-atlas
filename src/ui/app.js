@@ -12,18 +12,20 @@
   const store = { get(k, d) { try { const v = localStorage.getItem('ecg.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('ecg.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } } };
 
   const S = { id: ORDER[0], seed: 1, stage: null, variant: null, morph: 1, noise: 0, spotlight: true, overlay: false, blind: false,
-    tool: null, lock: false, cal: null, ruler: null, lang: store.get('lang', 'en'), sex: 'M', revealed: {}, pred: {}, cur: -1,
+    tool: null, lock: false, cal: null, ruler: null, lang: (window.ECGI18n ? ECGI18n.detect(store.get('lang', null)) : store.get('lang', 'en')), pz: 1, lg: '0', sex: 'M', revealed: {}, pred: {}, cur: -1,
     axisPred: null, blindGuess: null, lecturer: false, flip: {}, view: 'atlas', cat: null, q: '', zoom: null, opp: false, cols: false, colT: null,
     auto: null, adeno: false, kSlider: null, pretest: null };
   let ecg, clean, normal, meas, measN, mmPx = 4, dpr = 1;
   const T = t => (S.lang === 'he' && t && t.he) ? `<span class="he" lang="he" dir="rtl">${esc(t.he)}</span>` : esc(t && (t.en || t.text || t));
+  const TSV = () => Math.min(1.5, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ts')) || 1);
   const name = id => (COND[id] && COND[id].names.en) || (D.index[id] && D.index[id].en) || id;
 
   // ---------- routing: #atlas-<id>[-<variant|stage>] | #quiz ----------
   function parseHash() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (/^quiz/.test(h)) return { mode: 'quiz', sub: h.slice(5) };
-    if (/^(traps|trees|sandbox|ref|terms|lab)/.test(h)) { const [v, ...rest] = h.split('-'); return { mode: 'page', view: v, sub: rest.join('-') }; }
+    if (!h || /^home/.test(h)) return { mode: 'page', view: 'home', sub: '' };
+    if (/^(traps|trees|sandbox|ref|terms|lab|help)/.test(h)) { const [v, ...rest] = h.split('-'); return { mode: 'page', view: v, sub: rest.join('-') }; }
     const m = h.match(/^atlas[-/]([a-z0-9_]+)(?:[-?](?:view=)?([a-z0-9_]+))?/i);
     return m && COND[m[1]] ? { mode: 'atlas', id: m[1], sub: m[2] } : { mode: 'atlas' };
   }
@@ -32,8 +34,10 @@
     const r = parseHash();
     S.view = r.mode === 'page' ? r.view : r.mode;
     $('#atlasView').hidden = r.mode !== 'atlas'; $('#quizView').hidden = r.mode !== 'quiz'; $('#pageView').hidden = r.mode !== 'page';
-    $('#browser').hidden = r.mode !== 'atlas'; $('#views').hidden = r.mode === 'quiz';
-    document.querySelectorAll('nav.modes .btn').forEach(b => b.classList.toggle('on', b.dataset.mode === (r.mode === 'quiz' ? 'quiz' : 'atlas')));
+    $('#browser').hidden = r.mode !== 'atlas'; $('#views').hidden = r.mode === 'quiz' || S.view === 'home';
+    const md = r.mode === 'quiz' ? (r.sub === 'tracker' ? 'quiz-tracker' : 'quiz') : S.view === 'home' ? 'home' : 'atlas'; document.body.dataset.view = md;
+    document.querySelectorAll('nav.modes .btn').forEach(b => { const on = b.dataset.mode === md.replace('-tracker', ''); b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
+    document.querySelectorAll('#bnav [data-hgo]').forEach(b => { const on = b.dataset.hgo === md; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
     document.querySelectorAll('#views .vtab').forEach(b => b.classList.toggle('on', b.dataset.view === S.view));
     if (r.mode === 'quiz') { if (window.ECGQuiz) ECGQuiz.render($('#quizView'), r.sub || ''); return; }
     if (r.mode === 'page') { const v = API.views[r.view]; if (v) v.render($('#pageView'), r.sub || ''); return; }
@@ -73,7 +77,7 @@
   function drawSheet(cv, lay, src, th, rl, withLadder) {
     const ctx = sizeCanvas(cv, lay.width, lay.height);
     P.drawGrid(ctx, lay.width, lay.gridHeight, mmPx, th);
-    ctx.font = `600 ${Math.max(10, 3 * mmPx)}px system-ui, sans-serif`; ctx.textBaseline = 'top';
+    ctx.font = `600 ${Math.max(10, 3 * mmPx) * TSV()}px system-ui, sans-serif`; ctx.textBaseline = 'top';
     const anyRole = rl.aff.size + rl.rec.size + rl.ins.size > 0;
     for (const cell of lay.cells) {
       const key = cell.rhythm ? 'II*' : cell.lead;
@@ -87,8 +91,8 @@
       if (role) {
         const col = { aff: th.danger, rec: th.recip, ins: th.inspect }[role], tag = { aff: '▲ affected', rec: '▼ reciprocal', ins: '◎ inspect' }[role];
         ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.strokeRect(cell.x * mmPx + 1, cell.top * mmPx + 1, cell.w * mmPx - 2, cell.h * mmPx - 2);
-        ctx.fillStyle = col; ctx.font = `600 ${Math.max(9, 2.6 * mmPx)}px system-ui, sans-serif`; ctx.fillText(tag, (cell.x + 1) * mmPx, (cell.top + cell.h - 4) * mmPx);
-        ctx.font = `600 ${Math.max(10, 3 * mmPx)}px system-ui, sans-serif`;
+        ctx.fillStyle = col; ctx.font = `600 ${Math.max(9, 2.6 * mmPx) * TSV()}px system-ui, sans-serif`; ctx.fillText(tag, (cell.x + 1) * mmPx, (cell.top + cell.h - 4) * mmPx);
+        ctx.font = `600 ${Math.max(10, 3 * mmPx) * TSV()}px system-ui, sans-serif`;
       }
     }
     if (withLadder) P.drawLadder(ctx, src.ladder, lay.ladderTop, P.MARGIN, mmPx, th);
@@ -97,12 +101,18 @@
     if (!ecg || $('#atlasView').hidden) return;
     const wrap = $('#paperwrap'), lay = P.layout();
     dpr = window.devicePixelRatio || 1;
-    mmPx = Math.max(2.4, Math.min(5, (wrap.clientWidth - 2) / lay.width));
+    const phone = matchMedia('(max-width: 600px)').matches, grp = phone && S.lg !== 'all';
+    const fit = (wrap.clientWidth - 2) / (grp ? 62.5 + P.MARGIN + 4 : lay.width);
+    mmPx = Math.max(grp ? 2 : 1.2, Math.min(grp ? 9 : 5, fit)) * S.pz;
+    document.querySelectorAll('#lgbar [data-lg]').forEach(b => { b.classList.toggle('on', b.dataset.lg === (phone ? S.lg : 'all')); b.setAttribute('aria-selected', String(b.dataset.lg === S.lg)); });
     const th = theme(), rl = roles();
     drawSheet($('#ecg'), lay, ecg, th, rl, true);
     drawSheet($('#extra'), P.layoutExtra(E.EXTRA), ecg, th, rl, false);
     drawOverlay(); drawZoom(); renderDiff();
+    if (grp) { const rh = S.lg === 'rhythm'; wrap.style.maxHeight = ((rh ? lay.height - 88 : 92) * mmPx) + 'px'; wrap.scrollTop = rh ? 88 * mmPx : 0; wrap.scrollLeft = rh ? 0 : Math.max(0, (P.MARGIN + (+S.lg) * 62.5 - 1) * mmPx); }
+    else wrap.style.maxHeight = '';
   }
+  function setZoom(z, keep) { const w = $('#paperwrap'), fx = w.scrollWidth ? (w.scrollLeft + w.clientWidth / 2) / w.scrollWidth : 0; S.pz = Math.max(1, Math.min(4, z)); drawAll(); if (keep !== false) w.scrollLeft = fx * w.scrollWidth - w.clientWidth / 2; }
   // ---------- Lead Zoom Inspector + Opposite-Camera Comparator ----------
   const OPP = { I: 'aVR', II: 'aVL', III: 'aVL', aVF: 'aVL', aVL: 'III', aVR: 'II', V1: 'V8', V2: 'V9', V3: 'V9', V4: 'V4R', V5: 'V4R', V6: 'V4R', V4R: 'V4', V7: 'V1', V8: 'V1', V9: 'V2' };
   function stripCanvas(cv, lead, src, th, t0, t1, zoom, mark, mirror) {
@@ -114,10 +124,10 @@
     P.drawTrace(ctx, src.leads[lead], src.fs, cell, k, { color: th.trace, width: 1.6 });
     if (mark) for (const b of meas.beats) {
       if (b.t < t0 || b.t > t1 || !b.lead) continue;
-      const X = t => (2 + (t - t0) * 25) * k, mk = (t, col, lbl) => { if (t == null || t < t0 || t > t1) return; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(X(t), 2 * k); ctx.lineTo(X(t), (hmm - 2) * k); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; ctx.font = `600 ${Math.max(9, 2.4 * k)}px system-ui`; ctx.fillText(lbl, X(t) + 2, 4 * k); };
+      const X = t => (2 + (t - t0) * 25) * k, mk = (t, col, lbl) => { if (t == null || t < t0 || t > t1) return; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(X(t), 2 * k); ctx.lineTo(X(t), (hmm - 2) * k); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; ctx.font = `600 ${Math.max(9, 2.4 * k) * TSV()}px system-ui`; ctx.fillText(lbl, X(t) + 2, 4 * k); };
       mk(b.pOn, th.recip, 'P'); mk(b.on, th.inspect, 'Q'); mk(b.off, th.inspect, 'J'); mk(b.off + 0.02, th.danger, '+20'); mk(b.tEnd, th.muted, 'Tend');
     }
-    ctx.fillStyle = th.ink; ctx.font = `600 ${Math.max(11, 3 * k)}px system-ui`; ctx.textBaseline = 'top'; ctx.fillText(lead + (mirror ? '  (blue dashed = opposite camera, flipped)' : ''), 3 * k, (hmm - 6) * k);
+    ctx.fillStyle = th.ink; ctx.font = `600 ${Math.max(11, 3 * k) * TSV()}px system-ui`; ctx.textBaseline = 'top'; ctx.fillText(lead + (mirror ? '  (blue dashed = opposite camera, flipped)' : ''), 3 * k, (hmm - 6) * k);
   }
   function sizeCanvasK(cv, wmm, hmm, k) { cv.style.width = (wmm * k) + 'px'; cv.style.height = (hmm * k) + 'px'; cv.width = Math.round(wmm * k * dpr); cv.height = Math.round(hmm * k * dpr); const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return ctx; }
   function drawZoom() {
@@ -155,7 +165,7 @@
     } else if (S.tool === 'cal') txt = 'Calipers: drag across the tracing. L locks the width so you can slide it beat to beat.';
     if (S.tool === 'ruler') {
       if (S.ruler != null) {
-        ctx.strokeStyle = th.inspect; ctx.fillStyle = th.inspect; ctx.lineWidth = 1.5; ctx.font = `600 ${Math.max(10, 2.8 * mmPx)}px system-ui`; ctx.textBaseline = 'bottom';
+        ctx.strokeStyle = th.inspect; ctx.fillStyle = th.inspect; ctx.lineWidth = 1.5; ctx.font = `600 ${Math.max(10, 2.8 * mmPx) * TSV()}px system-ui`; ctx.textBaseline = 'bottom';
         const y = S.rulerY || 20;
         [0, 300, 150, 100, 75, 60, 50, 43, 37].forEach((bpm, k) => { const x = S.ruler + k * 5 * mmPx; ctx.beginPath(); ctx.moveTo(x, y - 6); ctx.lineTo(x, y + 6); ctx.stroke(); if (k) ctx.fillText(String(bpm), x - 6, y - 7); });
         ctx.beginPath(); ctx.moveTo(S.ruler, y); ctx.lineTo(S.ruler + 40 * mmPx, y); ctx.stroke();
@@ -174,17 +184,22 @@
 
   // ---------- calipers / ruler pointer events ----------
   function bindPointer() {
-    const cv = $('#ov'); let drag = null;
+    const cv = $('#ov'), wrap = $('#paperwrap'); let drag = null, pinch = null, raf = 0, moved = false;
+    const dist = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    wrap.addEventListener('touchstart', e => { moved = false; if (e.touches.length === 2) { pinch = { d: dist(e), z: S.pz }; e.preventDefault(); } }, { passive: false });
+    wrap.addEventListener('touchmove', e => { moved = true; if (!pinch || e.touches.length < 2) return; e.preventDefault(); const z = pinch.z * dist(e) / pinch.d; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setZoom(z)); }, { passive: false });
+    wrap.addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; });
+    wrap.addEventListener('scroll', () => { if (!matchMedia('(max-width: 600px)').matches || S.lg === 'all' || S.lg === 'rhythm') return; const c = Math.max(0, Math.min(3, Math.round((wrap.scrollLeft / mmPx - P.MARGIN) / 62.5))); if (String(c) !== S.lg) { S.lg = String(c); document.querySelectorAll('#lgbar [data-lg]').forEach(b => b.classList.toggle('on', b.dataset.lg === S.lg)); } }, { passive: true });
     const pos = e => { const r = cv.getBoundingClientRect(); return { x: P.snap(e.clientX - r.left, dpr), y: e.clientY - r.top }; };
     cv.addEventListener('pointerdown', e => {
-      const p = pos(e); cv.setPointerCapture(e.pointerId);
+      if (!e.isPrimary) return; const p = pos(e); cv.setPointerCapture(e.pointerId);
       if (S.tool === 'ruler') { S.ruler = p.x; S.rulerY = p.y; drawOverlay(); return; }
       if (S.tool !== 'cal') return;
       if (S.lock && S.cal) drag = { mode: 'slide', dx: p.x - S.cal.x1 }; else { S.cal = { x1: p.x, x2: p.x, y: p.y }; drag = { mode: 'new' }; }
       drawOverlay();
     });
     const cellAt = (cvs, e) => { const r = cvs.getBoundingClientRect(), xm = (e.clientX - r.left) / mmPx, ym = (e.clientY - r.top) / mmPx; const c = P.layout().cells.find(c => !c.rhythm && xm >= c.x && xm < c.x + c.w && ym >= c.top && ym < c.top + c.h); return c ? c.lead : (ym >= 90 && ym < 120 ? 'II' : null); };
-    const zoomAt = (cvs, e) => { const l = cellAt(cvs, e); if (l) { S.zoom = l; drawZoom(); $('#zoom').scrollIntoView({ block: 'nearest' }); } };
+    const zoomAt = (cvs, e) => { if (!document.body.classList.contains('adv') || moved) return; const l = cellAt(cvs, e); if (l) { S.zoom = l; drawZoom(); $('#zoom').scrollIntoView({ block: 'nearest' }); } };
     $('#ecg').addEventListener('click', e => zoomAt($('#ecg'), e));
     $('#extra').addEventListener('click', e => { const r = $('#extra').getBoundingClientRect(), xm = (e.clientX - r.left) / mmPx, i = Math.floor((xm - P.MARGIN) / 62.5); if (E.EXTRA[i]) { S.zoom = E.EXTRA[i]; drawZoom(); } });
     cv.addEventListener('click', e => { if (S.cols && !S.tool) zoomAt(cv, e); });
@@ -335,8 +350,7 @@
       ids.map(id => `<button class="tab ${id === S.id ? 'on' : ''}" data-cond="${id}" title="${esc(COND[id].names.en)}">${hide ? '?' : esc(S.lang === 'he' ? COND[id].names.he : (COND[id].names.aka[0] || id))}${COND[id].examYield.level === 'High' ? '<span class="hy" title="High yield">●</span>' : ''}</button>`).join('');
     const set = (id, v) => { const b = $(id); if (b) b.setAttribute('aria-pressed', String(!!v)); };
     set('#bSpot', S.spotlight); set('#bOver', S.overlay); set('#bBlind', S.blind); set('#bCal', S.tool === 'cal'); set('#bRuler', S.tool === 'ruler'); set('#bLock', S.lock); set('#bCols', S.cols);
-    $('#bLang').textContent = S.lang === 'he' ? 'EN' : 'עב';
-    $('#seedLbl').textContent = 'Example #' + S.seed;
+    $('#seedLbl').textContent = (S.lang === 'he' ? 'דוגמה #' : 'Example #') + S.seed;
   }
   function renderAll() { gen(); renderTabs(); renderPanel(); drawAll(); }
 
@@ -349,7 +363,7 @@
     document.addEventListener('click', e => {
       const t = e.target.closest('button'); if (!t) return;
       const ds = t.dataset;
-      if (S.view !== 'atlas' && !ds.cond && !ds.view && !ds.mode && !['bLang', 'bTheme'].includes(t.id)) { const v = API.views[S.view]; if (S.view !== 'quiz' && v && v.click) v.click(t, ds); return; }
+      if (S.view !== 'atlas' && !ds.cond && !ds.view && !ds.mode && !['bLang', 'bTheme', 'bTs', 'bAdv', 'bHelp'].includes(t.id) && !ds.lang && !ds.hgo) { const v = API.views[S.view]; if (S.view !== 'quiz' && v && v.click) v.click(t, ds); return; }
       if (ds.cond) { if (S.view !== 'atlas') { location.hash = 'atlas-' + ds.cond; return; } S.q = ''; $('#search').value = ''; selectCond(ds.cond); renderAll(); }
       else if (ds.view) { location.hash = ds.view === 'atlas' ? 'atlas-' + S.id : ds.view; }
       else if (ds.cat) { S.q = ''; $('#search').value = ''; S.cat = ds.cat; const done = store.get('pretest', {}); if (!done[ds.cat] && !S.blind) S.pretest = makePretest(ds.cat); const first = ORDER.find(id => COND[id].category === ds.cat); if (COND[S.id].category !== ds.cat && first) { selectCond(first); S.cat = ds.cat; } renderAll(); }
@@ -371,17 +385,22 @@
       else if (ds.flip) { const k = S.id + ds.flip; S.flip[k] = !S.flip[k]; renderPanel(); }
       else if (ds.axis) { S.axisPred = ds.axis; renderPanel(); }
       else if (ds.sex) { S.sex = ds.sex; meas = M.measure(clean, { sex: S.sex }); renderPanel(); }
-      else if (ds.mode) { location.hash = ds.mode === 'quiz' ? 'quiz' : 'atlas-' + S.id; }
+      else if (ds.mode) { location.hash = ds.mode === 'quiz' ? 'quiz' : ds.mode === 'home' ? 'home' : 'atlas-' + S.id; }
       else if (API.onClick && API.onClick(t, ds)) { /* handled by a page view */ }
       else if (t.id === 'lectBtn') { S.lecturer = !S.lecturer; renderPanel(); }
       else if (t.id === 'bNew') newExample();
+      else if (t.id === 'bReveal') revealNext();
+      else if (ds.lg) { S.lg = ds.lg; S.pz = 1; drawAll(); }
+      else if (t.id === 'bZin') setZoom(S.pz * 1.25);
+      else if (t.id === 'bZout') setZoom(S.pz / 1.25);
+      else if (t.id === 'bZfit') setZoom(1, false);
       else if (t.id === 'bSpot') { S.spotlight = !S.spotlight; renderTabs(); drawAll(); }
       else if (t.id === 'bOver') { S.overlay = !S.overlay; renderTabs(); drawAll(); }
       else if (t.id === 'bBlind') toggleBlind();
       else if (t.id === 'bCal') { S.tool = S.tool === 'cal' ? null : 'cal'; renderTabs(); drawOverlay(); }
       else if (t.id === 'bRuler') { S.tool = S.tool === 'ruler' ? null : 'ruler'; renderTabs(); drawOverlay(); }
       else if (t.id === 'bLock') { S.lock = !S.lock; renderTabs(); drawOverlay(); }
-      else if (t.id === 'bLang') { S.lang = S.lang === 'he' ? 'en' : 'he'; store.set('lang', S.lang); renderTabs(); renderPanel(); if (S.view !== 'atlas') route(); }
+      
       else if (t.id === 'bTheme') { const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = nx; store.set('theme', nx); drawAll(); if (S.view !== 'atlas') route(); }
     });
     document.addEventListener('input', e => {
@@ -418,13 +437,15 @@
     // draw a 12-lead sheet (or a subset) of any generated ECG onto a canvas, sized to fit `maxW` css px
     sheet(cv, src, opt) { opt = opt || {}; const lay = opt.extra ? P.layoutExtra(opt.extra) : P.layout(), d = window.devicePixelRatio || 1, k = Math.max(1.6, Math.min(opt.maxK || 4, ((opt.maxW || cv.parentNode.clientWidth || 800) - 2) / lay.width));
       const H = opt.extra || opt.ladder === false ? lay.gridHeight : lay.height; cv.style.width = lay.width * k + 'px'; cv.style.height = H * k + 'px'; cv.width = Math.round(lay.width * k * d); cv.height = Math.round(H * k * d); const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0);
-      const th = theme(); P.drawGrid(ctx, lay.width, lay.gridHeight, k, th); ctx.font = `600 ${Math.max(10, 3 * k)}px system-ui, sans-serif`; ctx.textBaseline = 'top';
+      const th = theme(); P.drawGrid(ctx, lay.width, lay.gridHeight, k, th); ctx.font = `600 ${Math.max(10, 3 * k) * TSV()}px system-ui, sans-serif`; ctx.textBaseline = 'top';
       for (const cell of lay.cells) { if (cell.x === P.MARGIN) P.drawCal(ctx, 2, cell.y, k, th.trace); if (opt.ghost) P.drawTrace(ctx, opt.ghost.leads[cell.lead], opt.ghost.fs, cell, k, { color: th.normal, dash: [5, 4], width: 1.1 }); P.drawTrace(ctx, src.leads[cell.lead], src.fs, cell, k, { color: opt.color || th.trace }); ctx.fillStyle = th.ink; ctx.fillText(cell.rhythm ? 'II rhythm' : cell.lead, (cell.x + 1) * k, (cell.top + 1) * k);
         if (opt.mark && opt.mark.has(cell.lead) && !cell.rhythm) { ctx.strokeStyle = th.danger; ctx.lineWidth = 2; ctx.strokeRect(cell.x * k + 1, cell.top * k + 1, cell.w * k - 2, cell.h * k - 2); } }
       if (!opt.extra && opt.ladder !== false && src.ladder) P.drawLadder(ctx, src.ladder, lay.ladderTop, P.MARGIN, k, th); return { k, lay }; },
-    go(id) { location.hash = 'atlas-' + id; }, route: () => route() };
+    go(id) { location.hash = 'atlas-' + id; }, route: () => route(), drawAll: () => drawAll(),
+    setLang(l) { S.lang = l === 'he' ? 'he' : 'en'; store.set('lang', S.lang); if (window.ECGI18n) ECGI18n.set(S.lang); route(); countdown(); } };
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
   function countdown() { const ex = new Date(store.get('examDate', '2026-12-12') + 'T08:00:00'), d = Math.ceil((ex - new Date()) / 864e5); const el = $('#countdown'); if (el) { el.textContent = d >= 0 ? `Exam in ${d} d` : 'Exam passed'; el.title = 'Exam date (set in Quiz → Tracker): ' + store.get('examDate', '2026-12-12'); } }
   API.countdown = countdown;
+  if (window.ECGI18n) ECGI18n.set(S.lang);
   bind(); countdown(); setTimeout(route, 0);
 })();

@@ -1,0 +1,170 @@
+/* Shell: "Start here" home (#home), help + cheat sheet (#help), first-run tour, text size (Aa), Advanced tools toggle,
+   language switch, bottom navigation, in-page notices (no alert()), copy/paste progress code. */
+(function () {
+  'use strict';
+  const A = window.ECGApp, QC = ECGQuizCore, I = window.ECGI18n, { COND, ORDER, esc, store } = A;
+  const $ = (s, el) => (el || document).querySelector(s);
+  const he = () => A.S.lang === 'he';
+  const P2 = (en, hb) => (he() ? hb : en); // text written in both languages here
+  const Q = () => window.ECGQuiz;
+
+  // ---------------- notices (replace alert/confirm) ----------------
+  let box = null;
+  function notice(msg, o) {
+    o = o || {};
+    if (!box) { box = document.createElement('div'); box.className = 'notices'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+    const n = document.createElement('div'); n.className = 'notice ' + (o.kind || 'info');
+    n.innerHTML = `<div class="nmsg">${msg}</div><div class="seg">${(o.actions || []).map((a, i) => `<button class="btn ${i ? '' : 'on'}" data-na="${i}">${esc(a.label)}</button>`).join('')}<button class="btn" data-na="x" aria-label="Close">✕</button></div>`;
+    box.appendChild(n);
+    const close = () => n.remove();
+    n.addEventListener('click', e => { const b = e.target.closest('[data-na]'); if (!b) return; e.stopPropagation(); const a = (o.actions || [])[+b.dataset.na]; close(); if (a && a.run) a.run(); });
+    if (!o.actions || !o.actions.length) setTimeout(close, o.ms || 7000);
+    return close;
+  }
+  function ask(msg, okLabel, cb) { notice(msg, { kind: 'warn', actions: [{ label: okLabel, run: cb }, { label: P2('Cancel', 'ביטול') }] }); }
+  window.ECGUI = { notice, ask };
+
+  // ---------------- preferences: text size, advanced, language ----------------
+  const TS = [1, 1.25, 1.5];
+  function applyTs(i) { i = Math.max(0, Math.min(2, i | 0)); document.documentElement.style.setProperty('--ts', TS[i]); document.documentElement.dataset.ts = i; store.set('ts', i);
+    document.querySelectorAll('[data-ts]').forEach(b => { if (b !== document.documentElement) { b.classList.toggle('on', +b.dataset.ts === i); b.setAttribute('aria-pressed', String(+b.dataset.ts === i)); } });
+    const b = $('#bTs'); if (b) b.setAttribute('aria-label', P2('Text size: ', 'גודל טקסט: ') + ['100%', '125%', '150%'][i]); }
+  function applyAdv(on) { document.body.classList.toggle('adv', !!on); store.set('adv', !!on); const b = $('#bAdv'); if (b) b.setAttribute('aria-pressed', String(!!on)); }
+  applyTs(store.get('ts', 0)); applyAdv(store.get('adv', false));
+
+  // ---------------- progress code ----------------
+  const PREF = /^ecg\.(quiz|uiLang|lang|theme|ts|adv|tourDone|lastSync)$/;
+  function collect() {
+    const extra = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^ecg\./.test(k) && !PREF.test(k)) extra[k] = JSON.parse(localStorage.getItem(k)); } } catch (e) { /* storage blocked */ }
+    return { quiz: Q()._db(), extra, at: Date.now() };
+  }
+  function mergeExtra(extra) {
+    for (const [k, v] of Object.entries(extra || {})) {
+      if (!/^ecg\./.test(k) || PREF.test(k)) continue;
+      let cur = null; try { cur = JSON.parse(localStorage.getItem(k)); } catch (e) { cur = null; }
+      const out = cur == null ? v : (cur && v && typeof cur === 'object' && typeof v === 'object' && !Array.isArray(cur)) ? Object.assign({}, v, cur) : cur;
+      try { localStorage.setItem(k, JSON.stringify(out)); } catch (e) { /* storage blocked */ }
+    }
+  }
+  const synced = () => { const t = store.get('lastSync', 0); if (!t) return P2('never', 'אף פעם'); const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? P2('today', 'היום') : d === 1 ? P2('yesterday', 'אתמול') : P2(d + ' days ago', 'לפני ' + d + ' ימים'); };
+  function syncHtml() {
+    return `<section class="sync"><h2 class="sec">${P2('Move progress between devices', 'העברת התקדמות בין מכשירים')}</h2>
+      <p class="note">${P2('Progress is saved automatically on this device. To continue on the iPad or phone: copy the code here, send it to yourself (WhatsApp, mail) and paste it there. Last synced: ', 'ההתקדמות נשמרת אוטומטית במכשיר הזה. כדי להמשיך באייפד או בטלפון: מעתיקים את הקוד כאן, שולחים לעצמך (וואטסאפ, מייל) ומדביקים שם. סונכרן לאחרונה: ')}<b>${synced()}</b></p>
+      <div class="seg"><button class="btn on" data-sync="copy">⧉ ${P2('Copy progress code', 'העתקת קוד התקדמות')}</button><button class="btn" data-sync="paste">⇩ ${P2('Paste progress code', 'הדבקת קוד התקדמות')}</button></div>
+      <textarea id="syncOut" class="code" rows="3" readonly hidden aria-label="${P2('Progress code', 'קוד התקדמות')}" data-noi18n></textarea>
+      <div id="syncPaste" hidden><textarea id="syncIn" class="code" rows="3" aria-label="${P2('Paste the progress code here', 'הדביקו כאן את קוד ההתקדמות')}" placeholder="ECG1.…" data-noi18n></textarea><button class="btn on" data-sync="merge">${P2('Merge', 'מיזוג')}</button></div></section>`;
+  }
+  async function syncClick(k, root) {
+    if (k === 'copy') {
+      const code = QC.encodeProgress(collect()), out = $('#syncOut', root); out.hidden = false; out.value = code; out.focus(); out.select();
+      let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+      store.set('lastSync', Date.now());
+      notice(ok ? P2('Copied. Paste it on the other device (Home → Paste progress code).', 'הועתק. הדביקו אותו במכשיר השני (בית ← הדבקת קוד התקדמות).') : P2('The code is selected below: copy it by hand (long-press → Copy).', 'הקוד מסומן למטה: העתיקו אותו ידנית (לחיצה ארוכה ← העתק).'), { kind: 'ok' });
+    } else if (k === 'paste') { const p = $('#syncPaste', root); p.hidden = !p.hidden; if (!p.hidden) $('#syncIn', root).focus(); }
+    else if (k === 'merge') {
+      try { const x = QC.decodeProgress($('#syncIn', root).value); const db = QC.merge(Q()._db(), x.quiz); Q()._setDb(db); mergeExtra(x.extra); if (x.quiz.examDate) store.set('examDate', x.quiz.examDate); store.set('lastSync', Date.now());
+        notice(P2(`Merged. ${db.attempts.length} answers in total on this device.`, `מוזג. בסך הכול ${db.attempts.length} תשובות במכשיר הזה.`), { kind: 'ok' }); A.countdown(); A.route(); }
+      catch (e) { notice(P2('That does not look like a progress code. Copy the whole code (it starts with ECG1.) and try again.', 'זה לא נראה כמו קוד התקדמות. העתיקו את כל הקוד (מתחיל ב-ECG1.) ונסו שוב.'), { kind: 'bad' }); }
+    }
+  }
+
+  // ---------------- home ----------------
+  const HY = ORDER.filter(id => COND[id].examYield.level === 'High');
+  function mastery(db) {
+    const qs = (window.ECG_DATA.questions || []), best = {};
+    for (const q of qs) { const r = db.sr[q.id]; if (!r || !r.n) continue; for (const c of q.conditions) best[c] = Math.max(best[c] || 0, r.ok / r.n); }
+    const done = HY.filter(id => (best[id] || 0) >= 0.75).length; return { done, n: HY.length, p: HY.length ? done / HY.length : 0 };
+  }
+  function ring(p) { const r = 34, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 80 80" role="img" aria-label="${Math.round(p * 100)}%"><circle cx="40" cy="40" r="${r}" class="rbg"/><circle cx="40" cy="40" r="${r}" class="rfg" stroke-dasharray="${(p * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle">${Math.round(p * 100)}%</text></svg>`; }
+  function home(el) {
+    const db = Q()._db(), d = QC.daysLeft(store.get('examDate', db.examDate || '2026-12-12'), Date.now()), m = mastery(db);
+    const due = QC.queue(window.ECG_DATA.questions, db, { n: 999 }).filter(id => db.sr[id]).length;
+    const last = store.get('lastSync', 0), stale = db.attempts.length && (!last || Date.now() - last > 2 * 864e5);
+    el.innerHTML = `<div class="home">
+      <h1>${P2('Start here', 'מתחילים כאן')}</h1>
+      <button class="hero" data-home="today"><span class="hico" aria-hidden="true">▶</span><span><b>${P2("Today's session (15 min)", 'הסשן של היום (15 דק׳)')}</b><small>${P2(`${due} reviews due · your weakest topic · new High-yield cases`, `${due} חזרות ממתינות · הנושא החלש שלך · מקרים חדשים בתשואה גבוהה`)}</small></span></button>
+      <div class="hcards">
+        <button class="hcard" data-home="learn"><span class="hico" aria-hidden="true">♥</span><b>${P2('Learn', 'ללמוד')}</b><small>${P2('Atlas: pick a condition, look, go through the checklist, reveal.', 'אטלס: בוחרים מצב, מסתכלים, עוברים על הצ׳ק-ליסט וחושפים.')}</small></button>
+        <button class="hcard" data-home="practice"><span class="hico" aria-hidden="true">✎</span><b>${P2('Practice', 'לתרגל')}</b><small>${P2('Quiz with hints and full explanations.', 'שאלות עם רמזים והסברים מלאים.')}</small></button>
+        <button class="hcard" data-home="exam"><span class="hico" aria-hidden="true">⏱</span><b>${P2('Exam simulation', 'סימולציית מבחן')}</b><small>${P2('12 questions, 18 minutes, no hints.', '12 שאלות, 18 דקות, בלי רמזים.')}</small></button>
+      </div>
+      <div class="hside">
+        <section class="hprog">${ring(m.p)}<div><b>${P2('High-yield mastered', 'נושאים בתשואה גבוהה שנשלטו')}</b><p class="note">${P2(`${m.done} of ${m.n} conditions (≥75% correct). ${db.attempts.length} answers so far.`, `${m.done} מתוך ${m.n} מצבים (≥75% נכון). ${db.attempts.length} תשובות עד עכשיו.`)}</p></div></section>
+        <section class="hexam"><label for="hExam"><b>${P2('Exam date', 'תאריך המבחן')}</b></label><input type="date" id="hExam" value="${esc(store.get('examDate', db.examDate || '2026-12-12'))}"><span class="chip big">${d >= 0 ? P2(d + ' days left', 'נותרו ' + d + ' ימים') : P2('Exam date passed', 'תאריך המבחן עבר')}</span></section>
+        <section class="hts"><b>${P2('Text size', 'גודל טקסט')}</b><div class="seg" role="group" aria-label="${P2('Text size', 'גודל טקסט')}">${['A', 'A+', 'A++'].map((l, i) => `<button class="btn" data-ts="${i}" style="font-size:${14 + i * 3}px">${l}</button>`).join('')}</div></section>
+      </div>
+      ${stale ? `<p class="remind">☁ ${P2('Last synced: ', 'סונכרן לאחרונה: ')}${synced()}. ${P2('Studying on another device too? Copy your progress code below.', 'לומדת גם במכשיר אחר? העתיקי את קוד ההתקדמות למטה.')}</p>` : ''}
+      ${syncHtml()}
+      <p class="note"><button class="linkbtn" data-home="tour">${P2('Show the 1-minute tour again', 'להציג שוב את הסיור הקצר')}</button> · <button class="linkbtn" data-hgo="help">${P2('Help and controls', 'עזרה ומקשים')}</button></p></div>`;
+    applyTs(store.get('ts', 0));
+  }
+
+  // ---------------- help + cheat sheet ----------------
+  const CHEAT = [
+    ['▶ Today\'s session', 'הסשן של היום', 'Home screen. A 15-minute mix of reviews, weak topics and new High-yield cases.', 'במסך הבית. תערובת של 15 דקות: חזרות, נושאים חלשים ומקרים חדשים בתשואה גבוהה.'],
+    ['Atlas', 'אטלס', 'Pick a category, then a condition. Look at the tracing, go through the checklist (Normal / Abnormal), the answer is revealed.', 'בוחרים קטגוריה ואז מצב. מסתכלים על האק"ג, עוברים על הצ׳ק-ליסט (תקין / לא תקין) והתשובה נחשפת.'],
+    ['↻ New example', 'דוגמה חדשה', 'The same condition in a new synthetic patient.', 'אותו מצב אצל מטופל סינתטי חדש.'],
+    ['📏 Calipers', 'מחוגה', 'Tap, then drag a finger or the Pencil across an interval: ms and rate appear under the paper.', 'לוחצים ואז גוררים אצבע או עט לאורך מרווח: המילישניות והדופק מופיעים מתחת לנייר.'],
+    ['Pinch / ＋ −', 'צביטה / ＋ −', 'Zoom the ECG paper; swipe inside it to move. On a phone pick a lead group (I II III, V1–V3…).', 'הגדלה של נייר האק"ג; החלקה בתוכו כדי לזוז. בטלפון בוחרים קבוצת חיבורים (I II III,‏ V1–V3…).'],
+    ['Spotlight', 'הדגשה', 'Red frame = affected leads, blue = reciprocal, amber = the leads for this checklist step.', 'מסגרת אדומה = חיבורים מעורבים, כחולה = הדדיים, כתומה = החיבורים לשלב הנוכחי בצ׳ק-ליסט.'],
+    ['Hint', 'רמז', 'In the quiz each hint lights up the leads to look at (3 per question). Unaided answers count more.', 'בבוחן כל רמז מדגיש את החיבורים שצריך להסתכל עליהם (3 לשאלה). תשובה בלי רמזים שווה יותר.'],
+    ['Confidence', 'ביטחון', 'Sure / Think so / Guess before submitting: it trains calibration.', 'בטוחה / חושבת / ניחוש לפני השליחה: זה מאמן כיול.'],
+    ['Aa', 'Aa', 'Text size 100% / 125% / 150%.', 'גודל טקסט 100% / 125% / 150%.'],
+    ['⚙ Advanced tools', 'כלים מתקדמים', 'Shows Lead Zoom, Comparator, Diff table, Lab, sandbox and extra toolbar buttons.', 'מציג זום חיבור, משווה, טבלת הבדלים, מעבדה, ארגז חול וכפתורים נוספים.'],
+    ['Progress', 'התקדמות', 'Saved automatically on this device. Move it with Copy / Paste progress code on the home screen.', 'נשמרת אוטומטית במכשיר. מעבירים אותה עם העתקה / הדבקה של קוד התקדמות במסך הבית.'],
+    ['Keyboard (optional)', 'מקלדת (לא חובה)', '1–4 answer · S/T/G confidence · Enter next · H hint · Space reveal · N new · C calipers · ←/→ condition.', '1–4 תשובה · S/T/G ביטחון · Enter הבא · H רמז · רווח חשיפה · N חדש · C מחוגה · ←/→ מצב.']];
+  function help(el) {
+    el.innerHTML = `<div class="helpp"><h1>${P2('Help and controls', 'עזרה ומקשים')}</h1>
+      <div class="seg"><button class="btn on" data-home="tour">▶ ${P2('Replay the tour', 'להפעיל שוב את הסיור')}</button><button class="btn" data-hgo="home">⌂ ${P2('Home', 'בית')}</button></div>
+      <table class="meas cheat" data-noi18n><tbody>${CHEAT.map(r => `<tr><th scope="row">${esc(he() ? r[1] : r[0])}</th><td class="wrapcell">${esc(he() ? r[3] : r[2])}</td></tr>`).join('')}</tbody></table>
+      <p class="note">${P2('Everything works by touch; the keyboard is optional. Medical terms (PR, QRS, STEMI, lead names) stay in English, like on the exam.', 'הכול עובד במגע; המקלדת לא חובה. מונחים רפואיים (PR,‏ QRS,‏ STEMI ושמות החיבורים) נשארים באנגלית, כמו במבחן.')}</p></div>`;
+  }
+  Object.assign(A.views, { home: { render: el => home(el), click: () => false }, help: { render: el => help(el), click: () => false } });
+
+  // ---------------- tour ----------------
+  const TOUR = [
+    ['home', '.hero', 'Start here every day: Today\'s session picks what to study for you (15 minutes).', 'מתחילים כאן כל יום: הסשן של היום בוחר בשבילך מה ללמוד (15 דקות).'],
+    ['atlas-normal', '#paperwrap', 'This is the ECG tracing. Swipe inside it to move, pinch or use ＋/− to zoom. On a phone, choose a lead group above it.', 'זה האק"ג. מחליקים בתוכו כדי לזוז, צובטים או לוחצים ＋/− כדי להגדיל. בטלפון בוחרים קבוצת חיבורים מעליו.'],
+    ['atlas-normal', '#bCal', 'To measure, tap Calipers and drag a finger (or the Pencil) across an interval. The ms and the rate appear under the paper.', 'כדי למדוד, לוחצים על מחוגה וגוררים אצבע (או עט) לאורך מרווח. המילישניות והדופק מופיעים מתחת לנייר.'],
+    ['atlas-normal', '#panel', 'The checklist: for each step say Normal or Abnormal and the answer appears. In the quiz, the Hint button lights up the leads to look at.', 'הצ׳ק-ליסט: בכל שלב אומרים תקין או לא תקין והתשובה מופיעה. בבוחן, כפתור הרמז מדגיש את החיבורים שצריך לבדוק.'],
+    ['home', '.sync', 'Progress is saved automatically on this device. To move it to the iPad or phone, copy the progress code and paste it there.', 'ההתקדמות נשמרת אוטומטית במכשיר הזה. כדי להעביר אותה לאייפד או לטלפון, מעתיקים את קוד ההתקדמות ומדביקים שם.']];
+  let tourI = -1;
+  function tourShow() {
+    document.querySelectorAll('.tourhl').forEach(x => x.classList.remove('tourhl'));
+    let ov = $('#tour'); if (tourI < 0 || tourI >= TOUR.length) { if (ov) ov.remove(); tourI = -1; store.set('tourDone', true); return; }
+    const [route, sel, en, hb] = TOUR[tourI];
+    if (location.hash.slice(1) !== route) location.hash = route;
+    setTimeout(() => {
+      const t = $(sel); if (t) { t.classList.add('tourhl'); t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      if (!ov) { ov = document.createElement('div'); ov.id = 'tour'; ov.className = 'tour'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'false'); document.body.appendChild(ov); }
+      ov.setAttribute('aria-label', P2('Tour', 'סיור'));
+      ov.innerHTML = `<p class="tstep">${tourI + 1} / ${TOUR.length}</p><p>${esc(P2(en, hb))}</p><div class="seg"><button class="btn on" data-tour="next">${tourI === TOUR.length - 1 ? P2('Done', 'סיום') : P2('Next', 'הבא')}</button>${tourI ? `<button class="btn" data-tour="back">${P2('Back', 'הקודם')}</button>` : ''}<button class="btn" data-tour="skip">${P2('Skip tour', 'דילוג על הסיור')}</button></div>`;
+      const b = ov.querySelector('[data-tour=next]'); if (b) b.focus({ preventScroll: true });
+    }, 120);
+  }
+  function tour(i) { tourI = i; tourShow(); }
+
+  // ---------------- global controls ----------------
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return; const ds = t.dataset;
+    if (ds.lang) { A.setLang(ds.lang); applyTs(store.get('ts', 0)); }
+    else if (t.id === 'bTs' || 'ts' in ds) { applyTs(t.id === 'bTs' ? (store.get('ts', 0) + 1) % 3 : +ds.ts); A.drawAll(); window.dispatchEvent(new Event('resize')); }
+    else if (t.id === 'bAdv') { applyAdv(!document.body.classList.contains('adv')); A.drawAll(); notice(document.body.classList.contains('adv') ? P2('Advanced tools are on: Lead Zoom (tap a lead), Comparator, Diff table, Lab, sandbox.', 'כלים מתקדמים פעילים: זום חיבור (הקשה על חיבור), משווה, טבלת הבדלים, מעבדה, ארגז חול.') : P2('Advanced tools hidden.', 'הכלים המתקדמים הוסתרו.')); }
+    else if (t.id === 'bHelp') location.hash = 'help';
+    else if (ds.hgo) location.hash = ds.hgo === 'atlas' ? 'atlas-' + A.S.id : ds.hgo;
+    else if (ds.tour) { if (ds.tour === 'next') tour(tourI + 1); else if (ds.tour === 'back') tour(tourI - 1); else tour(-1); }
+    else if (ds.sync) syncClick(ds.sync, t.closest('main') || document);
+    else if (ds.home) {
+      const k = ds.home;
+      if (k === 'today') Q().start('today'); else if (k === 'exam') Q().start('exam');
+      else if (k === 'practice') location.hash = 'quiz'; else if (k === 'learn') location.hash = 'atlas-' + A.S.id; else if (k === 'tour') tour(0);
+    } else return;
+    e.stopPropagation();
+  }, true);
+  document.addEventListener('change', e => {
+    if (e.target.id === 'hExam' && e.target.value) { store.set('examDate', e.target.value); Q().setExamDate(e.target.value); A.countdown(); home($('#pageView')); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && tourI >= 0) tour(-1); });
+  if (!store.get('tourDone', false)) setTimeout(() => { if (!/^#(quiz|lab|atlas)/.test(location.hash) || location.hash === '' ) tour(0); }, 400);
+  A.syncHtml = syncHtml;
+})();

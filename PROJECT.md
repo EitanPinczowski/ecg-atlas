@@ -99,3 +99,17 @@ About 30 cardiology questions; about 10 of the questions overall are ECG tracing
 **dist**: `dist/ecg-study.html` ≈ 760 KB, one file, no CDNs, system fonts.
 
 **Simplified / cut**: nothing was cut from the brief's lists; simplifications are listed per phase above. Not done from the cloud: republishing the artifact (no Artifact tool in that session) — the local session should republish `dist/ecg-study.html` to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr after reading it.
+
+## Fix pass, group A: ease of use (2026-11-29)
+- Language: `src/ui/i18n.js` (DOM translator: text nodes + title/aria-label/placeholder, numbers matched as `#`, prefix rules) + `src/ui/i18n-he.js` (dictionary). עברית/English switch in the header; default = browser language, remembered in `ecg.lang`. `<html dir=rtl>` in Hebrew; `.paperwrap` stays LTR. New UI text in `home.js` is written in both languages directly. Teaching content (Atlas text, question options) stays English with the existing Hebrew fields; question stems/explanations in Hebrew are group B.
+- `src/ui/home.js`: `#home` is the first screen (Today's session = `QC.todayQueue`: due reviews → weakest category → 1–2 new High-yield; Learn / Practice / Exam cards; exam date + countdown; High-yield mastery ring; Aa text size; last-synced reminder; copy/paste progress code). `#help`: cheat sheet + tour replay. First-run 5-step tour (`ecg.tourDone`). In-page notices replace every `alert()`/`confirm()` (`ECGUI.notice/ask`, also used by `savefile.js`, which now points to the progress code).
+- Progress code: `QC.encodeProgress/decodeProgress` ("ECG1." + base64 UTF-8 JSON of the quiz db + other `ecg.*` keys); merge = `QC.merge` + local-wins for the rest. Shown on Home and in the Tracker. Test: `test/ease.test.js`.
+- Advanced tools toggle (`ecg.adv`, `body.adv`, `.advonly`): Lead Zoom, Comparator, Diff, Lab, sandbox, overlay/lock/ruler/columns/blind/realism. Core bar: New example · Reveal next step · Spotlight · Calipers · zoom.
+- Touch/phone: ≥44 px targets, bottom nav (≤900 px or coarse pointer), pinch + ＋/− zoom on the paper, lead-group picker on phones (≤600 px: one column at a time, scrolls inside the paper box), hints/feedback as sticky bottom sheets, safe areas, no horizontal page scroll (browser test at 1024×768, 768×1024, 1366×1024, 390×844, 844×390, both languages, XL text).
+- Text size: `--ts` 1 / 1.25 / 1.5 (`ecg.ts`), every CSS font size is `calc(N px * var(--fz))`; canvas lead labels and caliper readouts scale too (grid stays 25 mm/s, 10 mm/mV).
+- Dev tool: `node tools/harvest-ui.js` lists English UI strings that have no Hebrew yet. Playwright upgraded to the latest (its Chromium is installed).
+
+### Group A simplifications
+- Translation is dictionary-based on rendered text; rare dynamic strings that are not in the dictionary stay English. Atlas teaching text stays English (sourced lecture content); the Hebrew flashcards/names/vignettes are shown as before.
+- Pinch zoom redraws the Atlas paper; on other papers (quiz, pages) the ＋/− buttons are Atlas-only and pinch uses the browser's own zoom inside the box.
+- Bottom sheets are sticky bottom panels, not draggable sheets.

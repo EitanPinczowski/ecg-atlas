@@ -10,7 +10,7 @@ conds.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 const index = {}; for (const c of idx) index[c.id] = { en: c.en, he: c.he, yield: c.yield };
 const questions = fs.existsSync(R('data/questions.json')) ? JSON.parse(read('data/questions.json')).questions : [];
 const data = 'window.ECG_DATA=' + JSON.stringify({ conditions: conds, index, questions }).replace(/</g, '\\u003c') + ';';
-const js = ['src/engine.js', 'src/measure.js', 'src/paper.js', 'src/quizcore.js', 'src/ui/savefile.js', 'src/ui/app.js', 'src/ui/views.js', 'src/ui/quiz.js', 'src/ui/lab.js'].filter(f => fs.existsSync(R(f))).map(read).join('\n;\n');
+const js = ['src/engine.js', 'src/measure.js', 'src/paper.js', 'src/quizcore.js', 'src/ui/savefile.js', 'src/ui/i18n-he.js', 'src/ui/i18n.js', 'src/ui/app.js', 'src/ui/views.js', 'src/ui/quiz.js', 'src/ui/lab.js', 'src/ui/home.js'].filter(f => fs.existsSync(R(f))).map(read).join('\n;\n');
 const html = read('tools/template.html')
   .replace('/*CSS*/', () => read('src/ui/style.css'))
   .replace('/*DATA*/', () => data)
