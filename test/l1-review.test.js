@@ -1,0 +1,54 @@
+'use strict';
+// Smoke test of src/ui/review.js against a tiny fake DOM (no browser).
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.join(__dirname, '..');
+const conditions = fs.readdirSync(path.join(ROOT, 'data/conditions')).filter(f => f.endsWith('.json'))
+  .map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/conditions', f), 'utf8')));
+const questions = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/questions.json'), 'utf8')).questions;
+
+function setup() {
+  const mem = {}, routes = {};
+  const el = { innerHTML: '', clientWidth: 390, querySelector: () => null };
+  const win = {
+    ECG_DATA: { conditions, questions },
+    ECGApp: { S: { lang: 'en' }, esc: s => s, theme: () => ({}), sheet: () => null, go() {},
+      store: { get: (k, d) => (k in mem ? JSON.parse(mem[k]) : d), set: (k, v) => { mem[k] = JSON.stringify(v); } } },
+    ECGUI: { registerRoute: (n, r, o) => { routes[n] = Object.assign({ render: r }, o); } }
+  };
+  win.SRS = require('../src/srs.js');
+  const ctx = vm.createContext({ window: win, location: { hash: '' }, Math, Date, JSON, Object, Array, Set, String, document: {} });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'src/ui/review.js'), 'utf8'), ctx);
+  return { win, el, routes, mem, R: win.ECGReview };
+}
+
+test('review route registers and runs the Anki loop with undo', () => {
+  const { el, routes, mem, R } = setup();
+  assert.ok(routes.review && routes.review.click && routes.review.key);
+  routes.review.render(el, 'hy');
+  assert.match(el.innerHTML, /Show answer/);
+  const k = e => routes.review.key(Object.assign({ preventDefault() {} }, e));
+  k({ key: ' ' });
+  assert.match(el.innerHTML, /data-g="1"/); assert.match(el.innerHTML, /Again/); assert.match(el.innerHTML, />1m</); assert.match(el.innerHTML, />10m</);
+  k({ key: '3' });
+  const st = JSON.parse(mem.srs);
+  assert.strictEqual(st.log.length, 1); assert.strictEqual(Object.keys(st.cards).length, 1); assert.strictEqual(st.undo.length, 1);
+  k({ key: 'z' });
+  const st2 = JSON.parse(mem.srs);
+  assert.strictEqual(st2.log.length, 0); assert.strictEqual(Object.keys(st2.cards).length, 0);
+  assert.match(el.innerHTML, /Show answer/);
+});
+
+test('grade buttons go through click()', () => {
+  const { el, routes, mem } = setup();
+  routes.review.render(el, 'all');
+  assert.ok(routes.review.click({}, { rv: 'show' }));
+  assert.ok(routes.review.click({}, { rv: 'grade', g: '1' }));
+  const st = JSON.parse(mem.srs), rec = Object.values(st.cards)[0];
+  assert.strictEqual(rec.state, 'learning');
+  assert.strictEqual(routes.review.click({}, {}), false);
+});

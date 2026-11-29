@@ -1,0 +1,23 @@
+/* L1: review screen, decks, stats */
+.rv { max-width: 1120px; margin: 0 auto; padding: 8px 16px 96px; box-sizing: border-box; }
+.rv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.rv .btn, .dk .btn { min-height: 44px; min-width: 44px; }
+.rv-counts { font-weight: 700; font-variant-numeric: tabular-nums; }
+.n-new { color: #2f7de1; } .n-lrn { color: #d64541; } .n-due { color: #2e9d4f; }
+.rv-card { background: var(--card, var(--paper)); border: 1px solid var(--line, #ccc); border-radius: 12px; padding: 16px; min-height: 40vh; touch-action: pan-y; outline: none; overflow-wrap: anywhere; }
+.rv-big { font-size: 1.35rem; line-height: 1.5; text-align: center; margin: 12px 0; }
+.rv-cv { display: block; max-width: 100%; margin: 8px auto; }
+.rv-back hr, .rv-card hr { border: 0; border-top: 1px dashed var(--line, #ccc); }
+.rv-note { margin-top: 8px; padding: 8px; border-radius: 8px; background: rgba(255, 200, 0, .12); }
+.rv-src { margin-top: 6px; font-size: .85rem; }
+.rv .chip.leech { background: #d64541; color: #fff; }
+.rv .chip.ext { border-style: dashed; }
+.rv-foot { position: sticky; bottom: 0; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); background: var(--bg, inherit); }
+.rv-show { width: 100%; min-height: 52px; font-size: 1.1rem; }
+.rv-grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.rv-g { display: flex; flex-direction: column; align-items: center; min-height: 56px; padding: 4px; }
+.rv-g small { opacity: .8; }
+.rv-g.g1 { border-color: #d64541; } .rv-g.g2 { border-color: #888; } .rv-g.g3 { border-color: #2e9d4f; } .rv-g.g4 { border-color: #2f7de1; }
+.rv-done { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+@media (max-width: 420px) { .rv { padding: 6px 16px 96px; } .rv-big { font-size: 1.2rem; } .rv-card { padding: 12px; } }
+@media (prefers-reduced-motion: no-preference) { .rv-card { transition: transform .15s; } }
