@@ -5,7 +5,7 @@ Product: an offline single-HTML ECG Atlas + Quiz for a medical student; exam **1
 Full design: the "D/E/F" sections of `night/PLAN.md`. Read only the part named in your brief.
 
 ## Dry run
-If the file `C:\Users\eitan\OneDrive\Desktop\ecg atlas\night\DRYRUN` exists:
+If the file `C:\Users\eitan\OneDrive\Desktop\ecg atlas\night\DRY_RUN_ON` exists:
 1. Run only the tool checks listed in your brief.
 2. Write `night/dryrun/<your-id>.ok` in the MAIN repo (one line: time + "ok").
 3. Exit. No edits, no commits.

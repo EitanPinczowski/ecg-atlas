@@ -28,7 +28,7 @@
       <div class="heartanim"><svg viewBox="20 10 200 200" width="260" height="260" aria-label="Conduction system"><path d="M60 40 C30 50 30 120 60 175 C80 205 120 210 150 195 C200 170 205 110 180 70 C165 40 120 30 100 45 C90 30 75 30 60 40 Z" class="hwall"/>
         <path id="hA" d="M45 45 C40 70 55 90 100 95 C140 95 160 80 165 55" class="hatria"/><path id="hV" d="M55 120 C60 170 90 200 125 198 C165 190 190 150 175 110 C150 115 120 118 55 120 Z" class="hvent"/>
         <circle id="hSA" cx="70" cy="40" r="7" class="hnode"/><circle id="hAV" cx="100" cy="104" r="7" class="hnode"/><path id="hHis" d="M100 104 L108 125 M108 125 L92 165 M108 125 L140 150 M140 150 L120 175 M140 150 L165 160" class="hbundle"/>
-        <text x="58" y="30" class="tl" font-size="9">SA</text><text x="112" y="104" class="tl" font-size="9">AV</text><text x="112" y="130" class="tl" font-size="9">His</text></svg>
+        <circle id="hFront" cx="70" cy="40" r="5" class="hfront"/><text x="58" y="30" class="tl" font-size="9">SA</text><text x="112" y="104" class="tl" font-size="9">AV</text><text x="112" y="130" class="tl" font-size="9">His</text></svg>
         <div><div class="paperwrap"><canvas id="lStrip"></canvas></div><p class="legend" id="lPhase"></p></div></div>
       <p class="legend">The cursor sweeps lead II and the Lewis ladder; the heart lights the structure that is active at that instant (SA → atria/P → AV-node delay/PR → His–Purkinje + ventricles/QRS → repolarisation/T). Red ladder segments are blocked impulses.</p>`;
     st.ecg = E.generate({ seed: st.seed, conditions: [st.id] }); st.t = 0; frame(); if (st.run) loop();
@@ -52,6 +52,11 @@
     const ph = phaseAt(e, st.t), on = (id, v) => { const n = $('#' + id); if (n) n.classList.toggle('lit', v); };
     on('hSA', ph === 'atria' && e.beats.some(b => b.p != null && Math.abs(st.t - b.p) < 0.04)); on('hA', ph === 'atria'); on('hAV', ph === 'av' || ph === 'blocked'); on('hHis', ph === 'vent'); on('hV', ph === 'vent');
     const hv = $('#hV'); if (hv) hv.classList.toggle('repol', ph === 'repol'); const hav = $('#hAV'); if (hav) hav.classList.toggle('blocked', ph === 'blocked');
+    { const f = $('#hFront'), b = e.beats.slice().reverse().find(x => (x.q != null && st.t >= x.q && st.t < x.q + 0.1) || (x.p != null && st.t >= x.p && st.t < (x.q != null ? x.q : x.p + 0.3)));
+      let pt = null;
+      if (b && b.q != null && st.t >= b.q) { const fr = (st.t - b.q) / 0.1; pt = ECGLab.pointAlong(fr < 0.5 ? [[100, 104], [108, 125], [140, 150], [165, 160]] : [[165, 160], [175, 110]], fr < 0.5 ? fr * 2 : fr * 2 - 1); }
+      else if (b && b.p != null) { const end = b.q != null ? b.q : b.p + 0.3, fr = (st.t - b.p) / (end - b.p); pt = fr < 0.3 ? ECGLab.pointAlong([[70, 40], [96, 62], [100, 104]], fr / 0.3) : [100, 104]; }
+      if (f) { f.style.visibility = pt ? 'visible' : 'hidden'; if (pt) { f.setAttribute('cx', pt[0].toFixed(1)); f.setAttribute('cy', pt[1].toFixed(1)); } } }
     const txt = { rest: 'Electrical diastole (TP segment): baseline.', atria: 'Atria depolarise → P wave.', av: 'AV-node delay → PR segment (isoelectric).', blocked: 'Impulse blocked in the AV node / His (no QRS).', vent: 'His–Purkinje + ventricles depolarise → QRS.', repol: 'Ventricles repolarise → ST segment and T wave.' }[ph];
     const p = $('#lPhase'); if (p) p.textContent = `t = ${st.t.toFixed(2)} s · ${txt}`;
   }
@@ -83,7 +88,23 @@
     hyperk: { rmp: -75, peak: 5, plat: 0, pe: 120, re: 210, up: 7, txt: 'HyperK: RMP less negative (−75) → Na channels inactivated → slow small upstroke (wide QRS, P loss), faster K efflux → short steep phase 3 (peaked T, short QT). AB p.24–25.' }
   };
   function apPath(a, x0, k, y) { const t = [0, 10, 10 + a.up, 10 + a.up + 8, a.pe, a.re, 480], v = [a.rmp, a.rmp, a.peak, a.plat + 8, a.plat, a.rmp, a.rmp]; let s = ''; for (let i = 0; i < t.length; i++) s += `${i ? 'L' : 'M'}${(x0 + t[i] * k).toFixed(1)} ${y(v[i]).toFixed(1)} `; return s; }
+  function apPts(pts, x0, k, y) { return pts.map(([t, v], i) => (i ? 'L' : 'M') + (x0 + t * k).toFixed(1) + ' ' + y(v).toFixed(1)).join(' '); }
   function ap(el) {
+    const W = Math.min(720, el.clientWidth - 10), k = (W - 60) / 480, y = v => 20 + (40 - v) * 1.6, K = st.apK == null ? { hypok: 2.5, hyperk: 7, normal: 4, ischemia: 4 }[st.ap] : st.apK, I = st.apI == null ? (st.ap === 'ischemia' ? 1 : 0) : st.apI;
+    st.apK = K; st.apI = I;
+    const m = ECGLab.apModel({ k: K, isch: I }), n = ECGLab.apModel({ k: 4 }), ecgId = I >= 0.5 ? 'stemi_antsep' : K < 3.2 ? 'hypok' : K > 5.5 ? 'hyperk' : 'normal';
+    const btns = Object.keys(AP).map(x => '<button class="btn ' + (st.ap === x ? 'on' : '') + '" data-lap="' + x + '">' + { normal: 'Normal', ischemia: 'Ischaemia', hypok: 'HypoK', hyperk: 'HyperK' }[x] + '</button>').join('');
+    const ticks = [-100, -90, -70, 0, 25].map(v => '<text x="44" y="' + (y(v) + 3) + '" font-size="9" text-anchor="end" class="tl">' + v + '</text>').join('');
+    el.innerHTML = '<div class="seg">' + btns + '</div>' +
+      '<label class="morph"><span>K⁺</span><input type="range" id="lApK" min="1.5" max="9" step="0.1" value="' + K + '" aria-label="Serum potassium"><span data-noi18n>' + K.toFixed(1) + ' mEq/L</span></label>' +
+      '<label class="morph"><span>Ischaemia</span><input type="range" id="lApI" min="0" max="1" step="0.05" value="' + I + '" aria-label="Ischaemia"><span data-noi18n>' + Math.round(I * 100) + '%</span></label>' +
+      '<svg viewBox="0 0 ' + W + ' 250" width="' + W + '" height="250" role="img" aria-label="Action potential"><line x1="50" x2="' + W + '" y1="' + y(0) + '" y2="' + y(0) + '" class="ax"/>' + ticks +
+      '<path d="' + apPts(n.pts, 50, k, y) + '" class="apn"/><path d="' + apPts(m.pts, 50, k, y) + '" class="apx"/><text x="' + (W - 4) + '" y="240" font-size="9" text-anchor="end" class="tl">ms →</text></svg>' +
+      '<p class="note" data-noi18n>RMP ' + m.rmp.toFixed(0) + ' mV · phase-0 peak ' + m.peak.toFixed(0) + ' mV (Na⁺ availability ' + Math.round(m.vmax / 2) + '%) · plateau ' + m.plat.toFixed(0) + ' mV · AP duration ' + m.re.toFixed(0) + ' ms' + (m.u ? ' · late hump (U)' : '') + '</p>' +
+      '<p>' + esc((AP[st.ap] || AP.normal).txt) + '</p><p class="note"><b class="k-nor">Green</b> = normal AP (K⁺ 4), <b class="k-aff">red</b> = this cell. RMP follows the K⁺ (Nernst) shift; upstroke follows Na-channel availability; duration follows K⁺ currents and ischaemia. Below: the matching ECG preset.</p><div class="paperwrap"><canvas id="lApCv"></canvas></div><button class="linkbtn" data-cond="' + ecgId + '">Open ' + esc(name(ecgId)) + ' →</button>';
+    A.sheet($('#lApCv'), E.generate({ seed: st.seed, conditions: [ecgId] }), { maxW: W, ladder: false });
+  }
+  function apOld(el) {
     const W = Math.min(720, el.clientWidth - 10), k = (W - 60) / 480, y = v => 20 + (40 - v) * 1.6, a = AP[st.ap], n = AP.normal;
     const ecgId = { ischemia: 'stemi_antsep', hypok: 'hypok', hyperk: 'hyperk', normal: 'normal' }[st.ap];
     el.innerHTML = `<div class="seg">${Object.keys(AP).map(x => `<button class="btn ${st.ap === x ? 'on' : ''}" data-lap="${x}">${{ normal: 'Normal', ischemia: 'Ischaemia', hypok: 'HypoK', hyperk: 'HyperK' }[x]}</button>`).join('')}</div>
@@ -95,13 +116,21 @@
 
   // ===================== artifact lab =====================
   const ARTS = {
-    reversal: { n: 'Limb-lead reversal (LA ↔ RA)', tell: 'Lead I is negative (P, QRS and T all inverted) and aVR looks upright, yet the rhythm is regular sinus: think reversed arm leads before dextrocardia. HS p.45.' },
+    rev_la_ra: { n: 'Limb-lead reversal (LA ↔ RA)', tell: 'Lead I is negative (P, QRS and T all inverted) and aVR looks upright, yet the rhythm is regular sinus: think reversed arm leads before dextrocardia. HS p.45.' },
+    rev_la_ll: { n: 'Limb-lead reversal (LA ↔ LL)', tell: 'Leads I and II swap, III inverts, aVL and aVF swap; P in I larger than in II. Easy to miss: compare with a previous ECG. [external]' },
+    rev_ra_ll: { n: 'Limb-lead reversal (RA ↔ LL)', tell: 'Lead II inverts (P, QRS, T negative in II); I and III invert and swap. [external]' },
+    rev_rl_ra: { n: 'Neutral (RL) ↔ RA reversal', tell: 'Lead II is almost a flat line: it now measures between the two legs. [external]' },
+    rev_rl_la: { n: 'Neutral (RL) ↔ LA reversal', tell: 'Lead III is almost a flat line: it now measures between the two legs. [external]' },
+    precordial: { n: 'Precordial misplacement (V1 ↔ V3)', tell: 'R-wave progression breaks: V1 shows a bigger r than V2 and V3 looks like V1. Re-check electrode positions before calling poor R-wave progression or an old MI. [external]' },
+    speed50: { n: 'Wrong paper speed (50 mm/s)', tell: 'Everything looks twice as wide and the rate looks halved; the calibration pulse is 10 mm wide instead of 5. Always check speed and gain first. HS p.41, 51.' },
+    gain20: { n: 'Wrong gain (20 mm/mV)', tell: 'Every complex is twice as tall (pseudo-LVH, exaggerated ST); the calibration pulse is 20 mm tall. Check calibration first. HS p.41, 51.' },
     tremor: { n: 'Tremor (e.g. Parkinson)', tell: 'Irregular high-frequency noise on the baseline of the limb leads; underlying rhythm visible between bursts. HS p.45.' },
     mains: { n: '50 Hz electrical interference', tell: 'Regular fine oscillation that thickens the line in every lead: an electrical device nearby. HS p.45.' },
     wander: { n: 'Baseline wander (breathing / loose electrode)', tell: 'Slow undulating baseline; measure ST against the local TP, not the paper line.' },
     none: { n: 'No artifact (true pathology)', tell: 'Clean trace: the abnormality is real.' }
   };
-  function applyArt(e, kind, r) {
+  function applyArt(e, kind, r) { if (window.ECGLab && kind !== 'none') return ECGLab.applyArtifact(e, kind, r); return applyArtOld(e, kind, r); }
+  function applyArtOld(e, kind, r) {
     const L = {}; for (const k of Object.keys(e.leads)) L[k] = Float32Array.from(e.leads[k]);
     const n = L.I.length, fs = e.fs;
     if (kind === 'reversal') { for (let i = 0; i < n; i++) { const I = e.leads.I[i], II = e.leads.II[i], III = e.leads.III[i]; L.I[i] = -I; L.II[i] = III; L.III[i] = II; L.aVR[i] = e.leads.aVL[i]; L.aVL[i] = e.leads.aVR[i]; } }
@@ -125,7 +154,7 @@
     const d = st.draw, e = E.generate({ seed: 3, conditions: [d.id] }), mm = M.measure(e), b = mm.beats.find(x => x.complete) || mm.beats[0], t0 = Math.max(0, (b.pOn || b.on - 0.2) - 0.1), t1 = t0 + 1.0;
     d.e = e; d.t0 = t0; d.t1 = t1;
     el.innerHTML = `<div class="seg">${condSel(d.id, 'draw')}<button class="btn" id="lDrawClear">Clear</button><button class="btn on" id="lDrawShow">${d.shown ? 'Hide' : 'Reveal'} the real lead II</button></div>
-      <p>Draw one beat of <b>${esc(name(d.id))}</b> in lead II (P → QRS → T) from left to right. 1 s window, 25 mm/s, 10 mm/mV. Then reveal: the score is the correlation of your shape with the real trace.</p>
+      <p>Draw one beat of <b>${esc(name(d.id))}</b> in lead II (P → QRS → T) from left to right. 1 s window, 25 mm/s, 10 mm/mV. Then reveal: the score combines shape (correlation), amplitude (peak-to-peak in mm) and timing (QRS and T peaks within 100 ms).</p>
       <div class="paperwrap drawwrap"><canvas id="lDraw"></canvas></div><p id="lDrawScore" class="qbig"></p>`;
     redrawDraw();
   }
@@ -135,7 +164,7 @@
     ctx.strokeStyle = th.ink; ctx.lineWidth = 2.2; ctx.beginPath(); d.pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke();
     if (d.shown) {
       P.drawTrace(ctx, d.e.leads.II, d.e.fs, { x: 2.5 - d.t0 * 25, y: 30, t0: d.t0, t1: d.t1 }, k, { color: th.danger, width: 1.8 });
-      const s = $('#lDrawScore'); if (s) s.textContent = d.pts.length > 10 ? `Shape match: ${Math.round(Math.max(0, score(d)) * 100)}%` : 'Draw first, then reveal.';
+      const s = $('#lDrawScore'); if (s) { if (d.pts.length > 10) { const pts = d.pts.map(([x, y]) => [d.t0 + (x / d.k - 2.5) / 25, (30 - y / d.k) / 10]), r = ECGLab.drawScore(pts, d.e.leads.II, d.e.fs, d.t0), pc = v => Math.round(v * 100) + '%'; s.textContent = `Score ${pc(r.total)} · shape ${pc(r.shape)} · amplitude ${pc(r.amp)} · timing ${pc(r.timing)}`; } else s.textContent = 'Draw first, then reveal.'; }
     } else { const s = $('#lDrawScore'); if (s) s.textContent = ''; }
   }
   function score(d) {
@@ -219,7 +248,7 @@
     if (t.id === 'lNewH') { st.seed = rnd(); heart(el); return true; }
     if (t.id === 'lNewV') { st.seed = rnd(); vector(el); return true; }
     if (t.id === 'lNewS') { st.seed = rnd(); serial(el); return true; }
-    if (ds.lap) { st.ap = ds.lap; ap(el); return true; }
+    if (ds.lap) { st.ap = ds.lap; st.apK = null; st.apI = null; ap(el); return true; }
     if (ds.lart) { st.artAns = ds.lart; artifact(el); return true; }
     if (t.id === 'lArtNext') { newArt(); artifact(el); return true; }
     if (t.id === 'lDrawClear') { st.draw.pts = []; st.draw.shown = false; redrawDraw(); return true; }
@@ -233,7 +262,7 @@
     if (k === 'serial') st.serialId = e.target.value; else if (k === 'draw') { st.draw.id = e.target.value; st.draw.pts = []; st.draw.shown = false; } else st.id = e.target.value;
     TOOL[st.tool]($('#labMain'));
   });
-  document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.teach; if (k) { const all = store.get('teach', {}); all[st.id] = Object.assign(all[st.id] || {}, { [k]: e.target.value }); store.set('teach', all); } });
+  document.addEventListener('input', e => { if (e.target.id === 'lApK' || e.target.id === 'lApI') { if (e.target.id === 'lApK') st.apK = +e.target.value; else st.apI = +e.target.value; const el = $('#labMain'); if (el) { const f = e.target.id; ap(el); const n = $('#' + f); if (n) n.focus(); } return; } const k = e.target.dataset && e.target.dataset.teach; if (k) { const all = store.get('teach', {}); all[st.id] = Object.assign(all[st.id] || {}, { [k]: e.target.value }); store.set('teach', all); } });
   // draw-it pointer
   let drawing = false;
   document.addEventListener('pointerdown', e => { if (e.target.id !== 'lDraw') return; drawing = true; e.target.setPointerCapture(e.pointerId); const r = e.target.getBoundingClientRect(); st.draw.pts = [[e.clientX - r.left, e.clientY - r.top]]; st.draw.shown = false; redrawDraw(); });

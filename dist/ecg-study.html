@@ -311,6 +311,7 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
 .tourhl { outline: 3px solid var(--inspect) !important; outline-offset: 3px; border-radius: var(--r); }
 .rk { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; font-weight: 700; } .rk.ok { background: var(--ok-bg); color: var(--ok); } .rk.bad { background: var(--danger-bg); color: var(--danger); } .rk.na { color: var(--muted); }
 .qspconf { align-items: center; margin-top: 6px; }
+.hfront { fill: #f6c84c; stroke: var(--danger); stroke-width: 2; }
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
@@ -536,6 +537,7 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
       const aberrant = irr > 0.8 && prev > 1.3 * mean && cur < 0.7 * mean && ra() < 0.6;
       const ad = rh.adeno; if (ad && q > ad[0] && q < ad[1]) continue;
       const b = { p: null, q, pr: null, conducted: true, aberrant: aberrant && !rh.atrial.preex };
+      if (b.aberrant) { b.abDeg = 0.35 + 0.65 * ra(); b.abType = ra() < 0.15 ? 'L' : 'R'; } // incomplete → complete; mostly RBBB-type (longer RBB refractoriness)
       if (rh.atrial.preex) b.preex = 0.15 + 0.85 * ra();
       beats.push(b);
       segs.push({ row: 'AV', t0: q - cond[i].delay, t1: q }, { row: 'V', t0: q, t1: q + 0.06 });
@@ -645,6 +647,27 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
     return { beats, segs };
   }
 
+  /* AF f waves: several independent re-entrant wavelets, each a 3-D dipole whose direction drifts and whose frequency (4–9 Hz) wanders,
+     projected onto every lead. Wavelets start near the right atrium (rightward/anterior), so V1 shows the coarsest waves; the waveform
+     differs from lead to lead and never repeats exactly. */
+  function fWaves(r, n, fs, amp) {
+    const K = 4, W = [];
+    for (let k = 0; k < K; k++) W.push({ d0: norm([-0.3 + 1.2 * (r() - 0.5), 0.7 + 1.0 * (r() - 0.5), 0.8 + 0.8 * (r() - 0.5)]), f: 4.5 + 4 * r(), ph: 6.283 * r(), drift: 0.4 + 0.6 * r(), dph: 6.283 * r(), a: 0.5 + 0.5 * r(), am: 0.2 + 0.6 * r() });
+    const out = {}; for (const l of ALL) out[l] = new Float32Array(n);
+    const proj3 = (v, l) => proj(v, LV[l]) * (l === 'V1' || l === 'V4R' ? 1.35 : l[0] === 'V' ? 0.8 : 1);
+    let wf = W.map(w => w.f);
+    for (let i = 0; i < n; i++) {
+      const t = i / fs;
+      for (let k = 0; k < K; k++) {
+        const w = W[k]; if (i % 25 === 0) wf[k] = Math.max(4, Math.min(9.5, wf[k] + (r() - 0.5) * 0.35)); w.ph += 6.283 * wf[k] / fs;
+        const ang = w.drift * Math.sin(6.283 * 0.25 * t + w.dph), c = Math.cos(ang), s2 = Math.sin(ang);
+        const dir = [w.d0[0] * c - w.d0[2] * s2, w.d0[1] + 0.3 * s2, w.d0[0] * s2 + w.d0[2] * c];
+        const v = amp * w.a * (1 + w.am * Math.sin(6.283 * 0.3 * t + w.dph)) * Math.sin(w.ph) / K * 1.6;
+        for (const l of ALL) out[l][i] += v * proj3(dir, l);
+      }
+    }
+    return out;
+  }
   // ---------- synthesis ----------
   function addGauss(out, fs, n, c, s, amps, sr) { // amps: per-lead peak; sr = right sigma (asymmetric)
     const s2 = sr || s, i0 = Math.max(0, Math.floor((c - 4 * s) * fs)), i1 = Math.min(n - 1, Math.ceil((c + 4 * s2) * fs));
@@ -701,7 +724,7 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
         continue;
       }
       const pre = b.preex != null ? b.preex : null;
-      let dd = b.escape && b.escWide !== false ? Math.max(d, 0.14) : b.aberrant ? Math.max(d, 0.125) : d;
+      let dd = b.escape && b.escWide !== false ? Math.max(d, 0.14) : b.aberrant ? Math.max(d, lerp(0.1, 0.14, b.abDeg ?? 1)) : d;
       if (pre != null) dd = lerp(d, 0.17, pre);
       const dl = pre != null ? Math.max(p.delta, 1.2) * pre : p.delta;
       if (dl > 0) addGauss(out, fs, n, q + 0.25 * dd, 0.03 + (pre != null ? 0.02 * pre : 0), ampsOf(qm, 0.3 * dl));
@@ -709,7 +732,7 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
       if (p.nec && p.nec.q > 0) addGauss(out, fs, n, q + p.nec.c * dd, p.nec.w * dd, ampsOf(p.nec.dir, -p.nec.q));
       addGauss(out, fs, n, q + sh.mc * dd, sh.ms * dd, ampsOf(qm, rm));
       addGauss(out, fs, n, q + sh.tc * dd, sh.ts * dd, ampsOf(qt, rm));
-      if (b.aberrant) addGauss(out, fs, n, q + 0.86 * dd, 0.06 * dd, ampsOf([-0.5, 0.05, 0.6], 1)); // RBBB-type terminal R′ (Ashman)
+      if (b.aberrant) addGauss(out, fs, n, q + 0.86 * dd, 0.06 * dd, ampsOf(b.abType === 'L' ? [0.6, 0.1, -0.55] : [-0.5, 0.05, 0.6], b.abDeg ?? 1)); // Ashman: terminal R′ (RBBB-type) or LBBB-type, graded
       const J = q + dd;
       const tp = p.sine ? q + 0.85 * dd + 0.4 * sl : Math.max(q + QT - 2.45 * sr, J + (p.tSym ? 3.4 * sl + 0.035 : dd >= 0.11 ? 2.45 * sl + 0.04 : 2.0 * sl + 0.02));
       const te = tp + 2.45 * sr;
@@ -735,15 +758,7 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
       const comps = [0, 1, 2, 3].map(() => ({ f: U(r, [3.5, 7.5]), ph: r() * 6.283, v: [r() - 0.5, r() - 0.3, r() - 0.5].map(x => x * 0.9), m: U(r, [0.15, 0.5]) }));
       for (let i = 0; i < n; i++) { const t = i / fs; let v = [0, 0, 0]; for (const c of comps) v = add(v, mul(c.v, Math.sin(6.283 * c.f * t + c.ph) * (0.75 + 0.25 * Math.sin(6.283 * c.m * t + c.ph)))); for (const l of ALL) out[l][i] += proj(v, LV[l]); }
     }
-    if (rh.fAmp > 0) {
-      const W = { V1: 1, II: 0.6, III: 0.6, aVF: 0.6, V4R: 0.8 }, f = [U(r, [5, 7.5]), U(r, [4, 6]), U(r, [7, 9])], ph = [r(), r(), r()].map(x => x * 6.283);
-      for (let i = 0; i < n; i++) {
-        const t = i / fs, mod = 0.75 + 0.25 * Math.sin(6.283 * 0.4 * t + ph[0]);
-        const v = rh.fAmp * mod * (0.6 * Math.sin(6.283 * f[0] * t + ph[0]) + 0.3 * Math.sin(6.283 * f[1] * t + ph[1]) + 0.1 * Math.sin(6.283 * f[2] * t + ph[2]));
-        const g = rh.fEnd ? 1 - smooth((t - rh.fEnd) / 0.05) : 1;
-        for (const l of ALL) out[l][i] += v * g * (W[l] ?? 0.35);
-      }
-    }
+    if (rh.fAmp > 0) { const F = fWaves(r, n, fs, rh.fAmp); for (const l of ALL) { const x = F[l], o2 = out[l]; for (let i = 0; i < n; i++) o2[i] += x[i] * (rh.fEnd ? 1 - smooth((i / fs - rh.fEnd) / 0.05) : 1); } }
     return out;
   }
 
@@ -903,7 +918,7 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
     return Object.assign(A, { leads, mi: { minutes: min, from: a, to: b, f } });
   }
 
-  const api = { FS, LEADS12, EXTRA, ALL, LV, proj, rng, generate, registerPresets, PRESETS, schedule, avModel, generateMI, MI_AT };
+  const api = { FS, LEADS12, EXTRA, ALL, LV, proj, rng, generate, registerPresets, PRESETS, schedule, avModel, generateMI, MI_AT, fWaves };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGEngine = api;
 })(typeof self !== 'undefined' ? self : this);
 
@@ -1419,6 +1434,74 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
 
   const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge, todayQueue, encodeProgress, decodeProgress, scoreReading, rhythmOf, readiness };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
+})(typeof self !== 'undefined' ? self : this);
+
+;
+/* Lab maths (UMD, tested): artifact transforms (every limb-electrode reversal, precordial misplacement, wrong speed / gain, noise),
+   Draw-it scoring (shape + amplitude + timing), parametric 5-phase ventricular action potential driven by K⁺ and ischaemia,
+   and the activation-front position for the heart animation. */
+(function (root) {
+  'use strict';
+  const clone = e => { const L = {}; for (const k of Object.keys(e.leads)) L[k] = Float32Array.from(e.leads[k]); return Object.assign({}, e, { leads: L }); };
+  // electrode swaps: [electrode placed on the RA position, LA position, LL position]; RL (ground) sits at leg potential ≈ LL
+  const SWAP = { rev_la_ra: ['LA', 'RA', 'LL'], rev_la_ll: ['RA', 'LL', 'LA'], rev_ra_ll: ['LL', 'LA', 'RA'], rev_rl_ra: ['RL', 'LA', 'LL'], rev_rl_la: ['RA', 'RL', 'LL'] };
+  function applyArtifact(e, kind, r) {
+    r = r || Math.random; const o = clone(e), L = o.leads, n = L.I.length, fs = e.fs;
+    if (SWAP[kind]) {
+      const [a, b, c] = SWAP[kind];
+      for (let i = 0; i < n; i++) {
+        const I = e.leads.I[i], II = e.leads.II[i], RA = -(I + II) / 3, LA = RA + I, LL = RA + II, pot = { RA, LA, LL, RL: LL };
+        const ra = pot[a], la = pot[b], ll = pot[c], wct = (ra + la + ll) / 3;
+        L.I[i] = la - ra; L.II[i] = ll - ra; L.III[i] = ll - la; L.aVR[i] = ra - (la + ll) / 2; L.aVL[i] = la - (ra + ll) / 2; L.aVF[i] = ll - (ra + la) / 2;
+        for (const v of Object.keys(L)) if (v[0] === 'V') L[v][i] = e.leads[v][i] - wct;
+      }
+    }
+    if (kind === 'precordial') { const t = L.V1; L.V1 = L.V3; L.V3 = t; } // V1 and V3 electrodes swapped: R-wave progression breaks
+    if (kind === 'tremor') for (const k of ['I', 'II', 'III', 'aVR', 'aVL', 'aVF']) for (let i = 0; i < n; i++) L[k][i] += (Math.sin(i / fs * 2 * Math.PI * 5.5) > 0.2 ? 1 : 0.2) * (r() - 0.5) * 0.25;
+    if (kind === 'mains') for (const k of Object.keys(L)) for (let i = 0; i < n; i++) L[k][i] += 0.06 * Math.sin(2 * Math.PI * 50 * i / fs);
+    if (kind === 'wander') for (const k of Object.keys(L)) { const ph = r() * 6; for (let i = 0; i < n; i++) L[k][i] += 0.35 * Math.sin(2 * Math.PI * 0.28 * i / fs + ph); }
+    if (kind === 'speed50') { for (const k of Object.keys(L)) { const x = e.leads[k]; for (let i = 0; i < n; i++) L[k][i] = x[Math.floor(i / 2)]; } o.speed = 50; }
+    if (kind === 'gain20' || kind === 'gain5') { const g = kind === 'gain20' ? 2 : 0.5; for (const k of Object.keys(L)) for (let i = 0; i < n; i++) L[k][i] *= g; o.gain = g; }
+    return o;
+  }
+  // Draw-it: drawn = [[t s, mV]] in the 1-s window starting at t0; truth = lead II samples. shape = z-scored correlation,
+  // amp = peak-to-peak match, timing = QRS-peak and T-peak time match (±100 ms → 0).
+  function drawScore(drawn, truth, fs, t0) {
+    const N = 200, a = [], b = [], pts = drawn.slice().sort((p, q) => p[0] - q[0]);
+    if (pts.length < 5) return { shape: 0, amp: 0, timing: 0, total: 0 };
+    for (let i = 0; i < N; i++) { const t = t0 + i / (N - 1); let j = pts.findIndex(p => p[0] >= t); if (j < 0) j = pts.length - 1; const p1 = pts[Math.max(0, j)], p0 = pts[Math.max(0, j - 1)], u = p1[0] > p0[0] ? (t - p0[0]) / (p1[0] - p0[0]) : 1; a.push(p0[1] + (p1[1] - p0[1]) * Math.max(0, Math.min(1, u))); b.push(truth[Math.min(truth.length - 1, Math.round(t * fs))]); }
+    const z = v => { const m = v.reduce((s, x) => s + x, 0) / v.length, sd = Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length) || 1; return v.map(x => (x - m) / sd); };
+    const za = z(a), zb = z(b), shape = Math.max(0, za.reduce((s, x, i) => s + x * zb[i], 0) / N);
+    const rng = v => Math.max(...v) - Math.min(...v), ra = rng(a), rb = rng(b) || 1, amp = Math.max(0, 1 - Math.abs(ra - rb) / rb);
+    const base = v => { const s = v.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+    const peakIdx = (v, from, to) => { const m = base(v); let bi = from, bv = -1; for (let i = from; i < to; i++) if (Math.abs(v[i] - m) > bv) { bv = Math.abs(v[i] - m); bi = i; } return bi; };
+    const qa = peakIdx(a, 0, N), qb = peakIdx(b, 0, N), ta = peakIdx(a, Math.min(N - 1, qa + 20), N), tb = peakIdx(b, Math.min(N - 1, qb + 20), N);
+    const dt = (x, y) => Math.abs(x - y) / (N - 1); // seconds
+    const timing = Math.max(0, 1 - (dt(qa, qb) + dt(ta, tb)) / 2 / 0.1);
+    return { shape, amp, timing, total: 0.5 * shape + 0.25 * amp + 0.25 * timing };
+  }
+  /* 5-phase ventricular AP. RMP follows the K⁺ Nernst shift (−90 mV at 4 mEq/L; ≈ −100 at 2.5, ≈ −75 at 7: AB p.21–25) and ischaemia
+     (+20 mV at full ischaemia: −70). Phase-0 height/speed follow Na-channel availability at that RMP; APD shortens with high K⁺ (more IKr)
+     and ischaemia (IKATP), lengthens with low K⁺; hypoK adds a U-like late hump. Times in ms, voltages in mV. */
+  function apModel(o) {
+    const k = Math.max(1.5, Math.min(10, o.k == null ? 4 : o.k)), isch = Math.max(0, Math.min(1, o.isch || 0));
+    const rmp = -90 + 61.5 * Math.log10(k / 4) + 20 * isch;
+    const h = v => 1 / (1 + Math.exp((v + 72) / 8)), avail = Math.min(1, h(rmp) / h(-90));
+    const peak = rmp + 115 * avail, up = 2 / Math.max(0.15, avail), plat = 5 - 15 * isch - 3 * Math.max(0, k - 5);
+    const re = 300 * Math.pow(4 / k, 0.6) * (1 - 0.27 * isch), pe = re * 0.6;
+    const pts = [[0, rmp], [10, rmp], [10 + up, peak], [10 + up + 8, plat + 8], [10 + pe, plat], [10 + re, rmp]];
+    if (k < 3) pts.push([10 + re + 60, rmp + 6 * (3 - k)], [10 + re + 140, rmp]);
+    pts.push([480, rmp]);
+    return { k, isch, rmp, peak, up, plat, pe, re, vmax: 200 * avail, u: k < 3, pts, phases: ['4 rest', '0 upstroke', '1 notch', '2 plateau', '3 repolarisation'] };
+  }
+  // activation front for the heart animation: point at fraction f along a polyline [[x,y]…]
+  function pointAlong(poly, f) {
+    const seg = []; let tot = 0; for (let i = 1; i < poly.length; i++) { const d = Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]); seg.push(d); tot += d; }
+    let s = Math.max(0, Math.min(1, f)) * tot; for (let i = 0; i < seg.length; i++) { if (s <= seg[i] || i === seg.length - 1) { const u = seg[i] ? Math.min(1, s / seg[i]) : 0; return [poly[i][0] + (poly[i + 1][0] - poly[i][0]) * u, poly[i][1] + (poly[i + 1][1] - poly[i][1]) * u]; } s -= seg[i]; }
+    return poly[poly.length - 1];
+  }
+  const api = { applyArtifact, drawScore, apModel, pointAlong, SWAP };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGLab = api;
 })(typeof self !== 'undefined' ? self : this);
 
 ;
@@ -2038,7 +2121,7 @@ window.ECGI18n = (function () {
     sheet(cv, src, opt) { opt = opt || {}; const lay = opt.extra ? P.layoutExtra(opt.extra) : P.layout(), d = window.devicePixelRatio || 1, k = Math.max(1.6, Math.min(opt.maxK || 4, ((opt.maxW || cv.parentNode.clientWidth || 800) - 2) / lay.width));
       const H = opt.extra || opt.ladder === false ? lay.gridHeight : lay.height; cv.style.width = lay.width * k + 'px'; cv.style.height = H * k + 'px'; cv.width = Math.round(lay.width * k * d); cv.height = Math.round(H * k * d); const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0);
       const th = theme(); P.drawGrid(ctx, lay.width, lay.gridHeight, k, th); ctx.font = `600 ${Math.max(10, 3 * k) * TSV()}px system-ui, sans-serif`; ctx.textBaseline = 'top';
-      for (const cell of lay.cells) { if (cell.x === P.MARGIN) P.drawCal(ctx, 2, cell.y, k, th.trace); if (opt.ghost) P.drawTrace(ctx, opt.ghost.leads[cell.lead], opt.ghost.fs, cell, k, { color: th.normal, dash: [5, 4], width: 1.1 }); P.drawTrace(ctx, src.leads[cell.lead], src.fs, cell, k, { color: opt.color || th.trace }); ctx.fillStyle = th.ink; ctx.fillText(cell.rhythm ? 'II rhythm' : cell.lead, (cell.x + 1) * k, (cell.top + 1) * k);
+      for (const cell of lay.cells) { if (cell.x === P.MARGIN) { const gx = (src.speed || 25) / 25, gy = src.gain || 1; ctx.save(); ctx.translate(2 * k, cell.y * k); ctx.scale(gx, gy); ctx.translate(-2 * k, -cell.y * k); P.drawCal(ctx, 2, cell.y, k, th.trace); ctx.restore(); } if (opt.ghost) P.drawTrace(ctx, opt.ghost.leads[cell.lead], opt.ghost.fs, cell, k, { color: th.normal, dash: [5, 4], width: 1.1 }); P.drawTrace(ctx, src.leads[cell.lead], src.fs, cell, k, { color: opt.color || th.trace }); ctx.fillStyle = th.ink; ctx.fillText(cell.rhythm ? 'II rhythm' : cell.lead, (cell.x + 1) * k, (cell.top + 1) * k);
         if (opt.mark && opt.mark.has(cell.lead) && !cell.rhythm) { ctx.strokeStyle = th.danger; ctx.lineWidth = 2; ctx.strokeRect(cell.x * k + 1, cell.top * k + 1, cell.w * k - 2, cell.h * k - 2); } }
       if (!opt.extra && opt.ladder !== false && src.ladder) P.drawLadder(ctx, src.ladder, lay.ladderTop, P.MARGIN, k, th); return { k, lay }; },
     go(id) { location.hash = 'atlas-' + id; }, route: () => route(), drawAll: () => drawAll(),
@@ -2614,7 +2697,7 @@ window.ECGI18n = (function () {
       <div class="heartanim"><svg viewBox="20 10 200 200" width="260" height="260" aria-label="Conduction system"><path d="M60 40 C30 50 30 120 60 175 C80 205 120 210 150 195 C200 170 205 110 180 70 C165 40 120 30 100 45 C90 30 75 30 60 40 Z" class="hwall"/>
         <path id="hA" d="M45 45 C40 70 55 90 100 95 C140 95 160 80 165 55" class="hatria"/><path id="hV" d="M55 120 C60 170 90 200 125 198 C165 190 190 150 175 110 C150 115 120 118 55 120 Z" class="hvent"/>
         <circle id="hSA" cx="70" cy="40" r="7" class="hnode"/><circle id="hAV" cx="100" cy="104" r="7" class="hnode"/><path id="hHis" d="M100 104 L108 125 M108 125 L92 165 M108 125 L140 150 M140 150 L120 175 M140 150 L165 160" class="hbundle"/>
-        <text x="58" y="30" class="tl" font-size="9">SA</text><text x="112" y="104" class="tl" font-size="9">AV</text><text x="112" y="130" class="tl" font-size="9">His</text></svg>
+        <circle id="hFront" cx="70" cy="40" r="5" class="hfront"/><text x="58" y="30" class="tl" font-size="9">SA</text><text x="112" y="104" class="tl" font-size="9">AV</text><text x="112" y="130" class="tl" font-size="9">His</text></svg>
         <div><div class="paperwrap"><canvas id="lStrip"></canvas></div><p class="legend" id="lPhase"></p></div></div>
       <p class="legend">The cursor sweeps lead II and the Lewis ladder; the heart lights the structure that is active at that instant (SA → atria/P → AV-node delay/PR → His–Purkinje + ventricles/QRS → repolarisation/T). Red ladder segments are blocked impulses.</p>`;
     st.ecg = E.generate({ seed: st.seed, conditions: [st.id] }); st.t = 0; frame(); if (st.run) loop();
@@ -2638,6 +2721,11 @@ window.ECGI18n = (function () {
     const ph = phaseAt(e, st.t), on = (id, v) => { const n = $('#' + id); if (n) n.classList.toggle('lit', v); };
     on('hSA', ph === 'atria' && e.beats.some(b => b.p != null && Math.abs(st.t - b.p) < 0.04)); on('hA', ph === 'atria'); on('hAV', ph === 'av' || ph === 'blocked'); on('hHis', ph === 'vent'); on('hV', ph === 'vent');
     const hv = $('#hV'); if (hv) hv.classList.toggle('repol', ph === 'repol'); const hav = $('#hAV'); if (hav) hav.classList.toggle('blocked', ph === 'blocked');
+    { const f = $('#hFront'), b = e.beats.slice().reverse().find(x => (x.q != null && st.t >= x.q && st.t < x.q + 0.1) || (x.p != null && st.t >= x.p && st.t < (x.q != null ? x.q : x.p + 0.3)));
+      let pt = null;
+      if (b && b.q != null && st.t >= b.q) { const fr = (st.t - b.q) / 0.1; pt = ECGLab.pointAlong(fr < 0.5 ? [[100, 104], [108, 125], [140, 150], [165, 160]] : [[165, 160], [175, 110]], fr < 0.5 ? fr * 2 : fr * 2 - 1); }
+      else if (b && b.p != null) { const end = b.q != null ? b.q : b.p + 0.3, fr = (st.t - b.p) / (end - b.p); pt = fr < 0.3 ? ECGLab.pointAlong([[70, 40], [96, 62], [100, 104]], fr / 0.3) : [100, 104]; }
+      if (f) { f.style.visibility = pt ? 'visible' : 'hidden'; if (pt) { f.setAttribute('cx', pt[0].toFixed(1)); f.setAttribute('cy', pt[1].toFixed(1)); } } }
     const txt = { rest: 'Electrical diastole (TP segment): baseline.', atria: 'Atria depolarise → P wave.', av: 'AV-node delay → PR segment (isoelectric).', blocked: 'Impulse blocked in the AV node / His (no QRS).', vent: 'His–Purkinje + ventricles depolarise → QRS.', repol: 'Ventricles repolarise → ST segment and T wave.' }[ph];
     const p = $('#lPhase'); if (p) p.textContent = `t = ${st.t.toFixed(2)} s · ${txt}`;
   }
@@ -2669,7 +2757,23 @@ window.ECGI18n = (function () {
     hyperk: { rmp: -75, peak: 5, plat: 0, pe: 120, re: 210, up: 7, txt: 'HyperK: RMP less negative (−75) → Na channels inactivated → slow small upstroke (wide QRS, P loss), faster K efflux → short steep phase 3 (peaked T, short QT). AB p.24–25.' }
   };
   function apPath(a, x0, k, y) { const t = [0, 10, 10 + a.up, 10 + a.up + 8, a.pe, a.re, 480], v = [a.rmp, a.rmp, a.peak, a.plat + 8, a.plat, a.rmp, a.rmp]; let s = ''; for (let i = 0; i < t.length; i++) s += `${i ? 'L' : 'M'}${(x0 + t[i] * k).toFixed(1)} ${y(v[i]).toFixed(1)} `; return s; }
+  function apPts(pts, x0, k, y) { return pts.map(([t, v], i) => (i ? 'L' : 'M') + (x0 + t * k).toFixed(1) + ' ' + y(v).toFixed(1)).join(' '); }
   function ap(el) {
+    const W = Math.min(720, el.clientWidth - 10), k = (W - 60) / 480, y = v => 20 + (40 - v) * 1.6, K = st.apK == null ? { hypok: 2.5, hyperk: 7, normal: 4, ischemia: 4 }[st.ap] : st.apK, I = st.apI == null ? (st.ap === 'ischemia' ? 1 : 0) : st.apI;
+    st.apK = K; st.apI = I;
+    const m = ECGLab.apModel({ k: K, isch: I }), n = ECGLab.apModel({ k: 4 }), ecgId = I >= 0.5 ? 'stemi_antsep' : K < 3.2 ? 'hypok' : K > 5.5 ? 'hyperk' : 'normal';
+    const btns = Object.keys(AP).map(x => '<button class="btn ' + (st.ap === x ? 'on' : '') + '" data-lap="' + x + '">' + { normal: 'Normal', ischemia: 'Ischaemia', hypok: 'HypoK', hyperk: 'HyperK' }[x] + '</button>').join('');
+    const ticks = [-100, -90, -70, 0, 25].map(v => '<text x="44" y="' + (y(v) + 3) + '" font-size="9" text-anchor="end" class="tl">' + v + '</text>').join('');
+    el.innerHTML = '<div class="seg">' + btns + '</div>' +
+      '<label class="morph"><span>K⁺</span><input type="range" id="lApK" min="1.5" max="9" step="0.1" value="' + K + '" aria-label="Serum potassium"><span data-noi18n>' + K.toFixed(1) + ' mEq/L</span></label>' +
+      '<label class="morph"><span>Ischaemia</span><input type="range" id="lApI" min="0" max="1" step="0.05" value="' + I + '" aria-label="Ischaemia"><span data-noi18n>' + Math.round(I * 100) + '%</span></label>' +
+      '<svg viewBox="0 0 ' + W + ' 250" width="' + W + '" height="250" role="img" aria-label="Action potential"><line x1="50" x2="' + W + '" y1="' + y(0) + '" y2="' + y(0) + '" class="ax"/>' + ticks +
+      '<path d="' + apPts(n.pts, 50, k, y) + '" class="apn"/><path d="' + apPts(m.pts, 50, k, y) + '" class="apx"/><text x="' + (W - 4) + '" y="240" font-size="9" text-anchor="end" class="tl">ms →</text></svg>' +
+      '<p class="note" data-noi18n>RMP ' + m.rmp.toFixed(0) + ' mV · phase-0 peak ' + m.peak.toFixed(0) + ' mV (Na⁺ availability ' + Math.round(m.vmax / 2) + '%) · plateau ' + m.plat.toFixed(0) + ' mV · AP duration ' + m.re.toFixed(0) + ' ms' + (m.u ? ' · late hump (U)' : '') + '</p>' +
+      '<p>' + esc((AP[st.ap] || AP.normal).txt) + '</p><p class="note"><b class="k-nor">Green</b> = normal AP (K⁺ 4), <b class="k-aff">red</b> = this cell. RMP follows the K⁺ (Nernst) shift; upstroke follows Na-channel availability; duration follows K⁺ currents and ischaemia. Below: the matching ECG preset.</p><div class="paperwrap"><canvas id="lApCv"></canvas></div><button class="linkbtn" data-cond="' + ecgId + '">Open ' + esc(name(ecgId)) + ' →</button>';
+    A.sheet($('#lApCv'), E.generate({ seed: st.seed, conditions: [ecgId] }), { maxW: W, ladder: false });
+  }
+  function apOld(el) {
     const W = Math.min(720, el.clientWidth - 10), k = (W - 60) / 480, y = v => 20 + (40 - v) * 1.6, a = AP[st.ap], n = AP.normal;
     const ecgId = { ischemia: 'stemi_antsep', hypok: 'hypok', hyperk: 'hyperk', normal: 'normal' }[st.ap];
     el.innerHTML = `<div class="seg">${Object.keys(AP).map(x => `<button class="btn ${st.ap === x ? 'on' : ''}" data-lap="${x}">${{ normal: 'Normal', ischemia: 'Ischaemia', hypok: 'HypoK', hyperk: 'HyperK' }[x]}</button>`).join('')}</div>
@@ -2681,13 +2785,21 @@ window.ECGI18n = (function () {
 
   // ===================== artifact lab =====================
   const ARTS = {
-    reversal: { n: 'Limb-lead reversal (LA ↔ RA)', tell: 'Lead I is negative (P, QRS and T all inverted) and aVR looks upright, yet the rhythm is regular sinus: think reversed arm leads before dextrocardia. HS p.45.' },
+    rev_la_ra: { n: 'Limb-lead reversal (LA ↔ RA)', tell: 'Lead I is negative (P, QRS and T all inverted) and aVR looks upright, yet the rhythm is regular sinus: think reversed arm leads before dextrocardia. HS p.45.' },
+    rev_la_ll: { n: 'Limb-lead reversal (LA ↔ LL)', tell: 'Leads I and II swap, III inverts, aVL and aVF swap; P in I larger than in II. Easy to miss: compare with a previous ECG. [external]' },
+    rev_ra_ll: { n: 'Limb-lead reversal (RA ↔ LL)', tell: 'Lead II inverts (P, QRS, T negative in II); I and III invert and swap. [external]' },
+    rev_rl_ra: { n: 'Neutral (RL) ↔ RA reversal', tell: 'Lead II is almost a flat line: it now measures between the two legs. [external]' },
+    rev_rl_la: { n: 'Neutral (RL) ↔ LA reversal', tell: 'Lead III is almost a flat line: it now measures between the two legs. [external]' },
+    precordial: { n: 'Precordial misplacement (V1 ↔ V3)', tell: 'R-wave progression breaks: V1 shows a bigger r than V2 and V3 looks like V1. Re-check electrode positions before calling poor R-wave progression or an old MI. [external]' },
+    speed50: { n: 'Wrong paper speed (50 mm/s)', tell: 'Everything looks twice as wide and the rate looks halved; the calibration pulse is 10 mm wide instead of 5. Always check speed and gain first. HS p.41, 51.' },
+    gain20: { n: 'Wrong gain (20 mm/mV)', tell: 'Every complex is twice as tall (pseudo-LVH, exaggerated ST); the calibration pulse is 20 mm tall. Check calibration first. HS p.41, 51.' },
     tremor: { n: 'Tremor (e.g. Parkinson)', tell: 'Irregular high-frequency noise on the baseline of the limb leads; underlying rhythm visible between bursts. HS p.45.' },
     mains: { n: '50 Hz electrical interference', tell: 'Regular fine oscillation that thickens the line in every lead: an electrical device nearby. HS p.45.' },
     wander: { n: 'Baseline wander (breathing / loose electrode)', tell: 'Slow undulating baseline; measure ST against the local TP, not the paper line.' },
     none: { n: 'No artifact (true pathology)', tell: 'Clean trace: the abnormality is real.' }
   };
-  function applyArt(e, kind, r) {
+  function applyArt(e, kind, r) { if (window.ECGLab && kind !== 'none') return ECGLab.applyArtifact(e, kind, r); return applyArtOld(e, kind, r); }
+  function applyArtOld(e, kind, r) {
     const L = {}; for (const k of Object.keys(e.leads)) L[k] = Float32Array.from(e.leads[k]);
     const n = L.I.length, fs = e.fs;
     if (kind === 'reversal') { for (let i = 0; i < n; i++) { const I = e.leads.I[i], II = e.leads.II[i], III = e.leads.III[i]; L.I[i] = -I; L.II[i] = III; L.III[i] = II; L.aVR[i] = e.leads.aVL[i]; L.aVL[i] = e.leads.aVR[i]; } }
@@ -2711,7 +2823,7 @@ window.ECGI18n = (function () {
     const d = st.draw, e = E.generate({ seed: 3, conditions: [d.id] }), mm = M.measure(e), b = mm.beats.find(x => x.complete) || mm.beats[0], t0 = Math.max(0, (b.pOn || b.on - 0.2) - 0.1), t1 = t0 + 1.0;
     d.e = e; d.t0 = t0; d.t1 = t1;
     el.innerHTML = `<div class="seg">${condSel(d.id, 'draw')}<button class="btn" id="lDrawClear">Clear</button><button class="btn on" id="lDrawShow">${d.shown ? 'Hide' : 'Reveal'} the real lead II</button></div>
-      <p>Draw one beat of <b>${esc(name(d.id))}</b> in lead II (P → QRS → T) from left to right. 1 s window, 25 mm/s, 10 mm/mV. Then reveal: the score is the correlation of your shape with the real trace.</p>
+      <p>Draw one beat of <b>${esc(name(d.id))}</b> in lead II (P → QRS → T) from left to right. 1 s window, 25 mm/s, 10 mm/mV. Then reveal: the score combines shape (correlation), amplitude (peak-to-peak in mm) and timing (QRS and T peaks within 100 ms).</p>
       <div class="paperwrap drawwrap"><canvas id="lDraw"></canvas></div><p id="lDrawScore" class="qbig"></p>`;
     redrawDraw();
   }
@@ -2721,7 +2833,7 @@ window.ECGI18n = (function () {
     ctx.strokeStyle = th.ink; ctx.lineWidth = 2.2; ctx.beginPath(); d.pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke();
     if (d.shown) {
       P.drawTrace(ctx, d.e.leads.II, d.e.fs, { x: 2.5 - d.t0 * 25, y: 30, t0: d.t0, t1: d.t1 }, k, { color: th.danger, width: 1.8 });
-      const s = $('#lDrawScore'); if (s) s.textContent = d.pts.length > 10 ? `Shape match: ${Math.round(Math.max(0, score(d)) * 100)}%` : 'Draw first, then reveal.';
+      const s = $('#lDrawScore'); if (s) { if (d.pts.length > 10) { const pts = d.pts.map(([x, y]) => [d.t0 + (x / d.k - 2.5) / 25, (30 - y / d.k) / 10]), r = ECGLab.drawScore(pts, d.e.leads.II, d.e.fs, d.t0), pc = v => Math.round(v * 100) + '%'; s.textContent = `Score ${pc(r.total)} · shape ${pc(r.shape)} · amplitude ${pc(r.amp)} · timing ${pc(r.timing)}`; } else s.textContent = 'Draw first, then reveal.'; }
     } else { const s = $('#lDrawScore'); if (s) s.textContent = ''; }
   }
   function score(d) {
@@ -2805,7 +2917,7 @@ window.ECGI18n = (function () {
     if (t.id === 'lNewH') { st.seed = rnd(); heart(el); return true; }
     if (t.id === 'lNewV') { st.seed = rnd(); vector(el); return true; }
     if (t.id === 'lNewS') { st.seed = rnd(); serial(el); return true; }
-    if (ds.lap) { st.ap = ds.lap; ap(el); return true; }
+    if (ds.lap) { st.ap = ds.lap; st.apK = null; st.apI = null; ap(el); return true; }
     if (ds.lart) { st.artAns = ds.lart; artifact(el); return true; }
     if (t.id === 'lArtNext') { newArt(); artifact(el); return true; }
     if (t.id === 'lDrawClear') { st.draw.pts = []; st.draw.shown = false; redrawDraw(); return true; }
@@ -2819,7 +2931,7 @@ window.ECGI18n = (function () {
     if (k === 'serial') st.serialId = e.target.value; else if (k === 'draw') { st.draw.id = e.target.value; st.draw.pts = []; st.draw.shown = false; } else st.id = e.target.value;
     TOOL[st.tool]($('#labMain'));
   });
-  document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.teach; if (k) { const all = store.get('teach', {}); all[st.id] = Object.assign(all[st.id] || {}, { [k]: e.target.value }); store.set('teach', all); } });
+  document.addEventListener('input', e => { if (e.target.id === 'lApK' || e.target.id === 'lApI') { if (e.target.id === 'lApK') st.apK = +e.target.value; else st.apI = +e.target.value; const el = $('#labMain'); if (el) { const f = e.target.id; ap(el); const n = $('#' + f); if (n) n.focus(); } return; } const k = e.target.dataset && e.target.dataset.teach; if (k) { const all = store.get('teach', {}); all[st.id] = Object.assign(all[st.id] || {}, { [k]: e.target.value }); store.set('teach', all); } });
   // draw-it pointer
   let drawing = false;
   document.addEventListener('pointerdown', e => { if (e.target.id !== 'lDraw') return; drawing = true; e.target.setPointerCapture(e.pointerId); const r = e.target.getBoundingClientRect(); st.draw.pts = [[e.clientX - r.left, e.clientY - r.top]]; st.draw.shown = false; redrawDraw(); });

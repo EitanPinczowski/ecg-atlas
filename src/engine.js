@@ -171,6 +171,7 @@
       const aberrant = irr > 0.8 && prev > 1.3 * mean && cur < 0.7 * mean && ra() < 0.6;
       const ad = rh.adeno; if (ad && q > ad[0] && q < ad[1]) continue;
       const b = { p: null, q, pr: null, conducted: true, aberrant: aberrant && !rh.atrial.preex };
+      if (b.aberrant) { b.abDeg = 0.35 + 0.65 * ra(); b.abType = ra() < 0.15 ? 'L' : 'R'; } // incomplete → complete; mostly RBBB-type (longer RBB refractoriness)
       if (rh.atrial.preex) b.preex = 0.15 + 0.85 * ra();
       beats.push(b);
       segs.push({ row: 'AV', t0: q - cond[i].delay, t1: q }, { row: 'V', t0: q, t1: q + 0.06 });
@@ -280,6 +281,27 @@
     return { beats, segs };
   }
 
+  /* AF f waves: several independent re-entrant wavelets, each a 3-D dipole whose direction drifts and whose frequency (4–9 Hz) wanders,
+     projected onto every lead. Wavelets start near the right atrium (rightward/anterior), so V1 shows the coarsest waves; the waveform
+     differs from lead to lead and never repeats exactly. */
+  function fWaves(r, n, fs, amp) {
+    const K = 4, W = [];
+    for (let k = 0; k < K; k++) W.push({ d0: norm([-0.3 + 1.2 * (r() - 0.5), 0.7 + 1.0 * (r() - 0.5), 0.8 + 0.8 * (r() - 0.5)]), f: 4.5 + 4 * r(), ph: 6.283 * r(), drift: 0.4 + 0.6 * r(), dph: 6.283 * r(), a: 0.5 + 0.5 * r(), am: 0.2 + 0.6 * r() });
+    const out = {}; for (const l of ALL) out[l] = new Float32Array(n);
+    const proj3 = (v, l) => proj(v, LV[l]) * (l === 'V1' || l === 'V4R' ? 1.35 : l[0] === 'V' ? 0.8 : 1);
+    let wf = W.map(w => w.f);
+    for (let i = 0; i < n; i++) {
+      const t = i / fs;
+      for (let k = 0; k < K; k++) {
+        const w = W[k]; if (i % 25 === 0) wf[k] = Math.max(4, Math.min(9.5, wf[k] + (r() - 0.5) * 0.35)); w.ph += 6.283 * wf[k] / fs;
+        const ang = w.drift * Math.sin(6.283 * 0.25 * t + w.dph), c = Math.cos(ang), s2 = Math.sin(ang);
+        const dir = [w.d0[0] * c - w.d0[2] * s2, w.d0[1] + 0.3 * s2, w.d0[0] * s2 + w.d0[2] * c];
+        const v = amp * w.a * (1 + w.am * Math.sin(6.283 * 0.3 * t + w.dph)) * Math.sin(w.ph) / K * 1.6;
+        for (const l of ALL) out[l][i] += v * proj3(dir, l);
+      }
+    }
+    return out;
+  }
   // ---------- synthesis ----------
   function addGauss(out, fs, n, c, s, amps, sr) { // amps: per-lead peak; sr = right sigma (asymmetric)
     const s2 = sr || s, i0 = Math.max(0, Math.floor((c - 4 * s) * fs)), i1 = Math.min(n - 1, Math.ceil((c + 4 * s2) * fs));
@@ -336,7 +358,7 @@
         continue;
       }
       const pre = b.preex != null ? b.preex : null;
-      let dd = b.escape && b.escWide !== false ? Math.max(d, 0.14) : b.aberrant ? Math.max(d, 0.125) : d;
+      let dd = b.escape && b.escWide !== false ? Math.max(d, 0.14) : b.aberrant ? Math.max(d, lerp(0.1, 0.14, b.abDeg ?? 1)) : d;
       if (pre != null) dd = lerp(d, 0.17, pre);
       const dl = pre != null ? Math.max(p.delta, 1.2) * pre : p.delta;
       if (dl > 0) addGauss(out, fs, n, q + 0.25 * dd, 0.03 + (pre != null ? 0.02 * pre : 0), ampsOf(qm, 0.3 * dl));
@@ -344,7 +366,7 @@
       if (p.nec && p.nec.q > 0) addGauss(out, fs, n, q + p.nec.c * dd, p.nec.w * dd, ampsOf(p.nec.dir, -p.nec.q));
       addGauss(out, fs, n, q + sh.mc * dd, sh.ms * dd, ampsOf(qm, rm));
       addGauss(out, fs, n, q + sh.tc * dd, sh.ts * dd, ampsOf(qt, rm));
-      if (b.aberrant) addGauss(out, fs, n, q + 0.86 * dd, 0.06 * dd, ampsOf([-0.5, 0.05, 0.6], 1)); // RBBB-type terminal R′ (Ashman)
+      if (b.aberrant) addGauss(out, fs, n, q + 0.86 * dd, 0.06 * dd, ampsOf(b.abType === 'L' ? [0.6, 0.1, -0.55] : [-0.5, 0.05, 0.6], b.abDeg ?? 1)); // Ashman: terminal R′ (RBBB-type) or LBBB-type, graded
       const J = q + dd;
       const tp = p.sine ? q + 0.85 * dd + 0.4 * sl : Math.max(q + QT - 2.45 * sr, J + (p.tSym ? 3.4 * sl + 0.035 : dd >= 0.11 ? 2.45 * sl + 0.04 : 2.0 * sl + 0.02));
       const te = tp + 2.45 * sr;
@@ -370,15 +392,7 @@
       const comps = [0, 1, 2, 3].map(() => ({ f: U(r, [3.5, 7.5]), ph: r() * 6.283, v: [r() - 0.5, r() - 0.3, r() - 0.5].map(x => x * 0.9), m: U(r, [0.15, 0.5]) }));
       for (let i = 0; i < n; i++) { const t = i / fs; let v = [0, 0, 0]; for (const c of comps) v = add(v, mul(c.v, Math.sin(6.283 * c.f * t + c.ph) * (0.75 + 0.25 * Math.sin(6.283 * c.m * t + c.ph)))); for (const l of ALL) out[l][i] += proj(v, LV[l]); }
     }
-    if (rh.fAmp > 0) {
-      const W = { V1: 1, II: 0.6, III: 0.6, aVF: 0.6, V4R: 0.8 }, f = [U(r, [5, 7.5]), U(r, [4, 6]), U(r, [7, 9])], ph = [r(), r(), r()].map(x => x * 6.283);
-      for (let i = 0; i < n; i++) {
-        const t = i / fs, mod = 0.75 + 0.25 * Math.sin(6.283 * 0.4 * t + ph[0]);
-        const v = rh.fAmp * mod * (0.6 * Math.sin(6.283 * f[0] * t + ph[0]) + 0.3 * Math.sin(6.283 * f[1] * t + ph[1]) + 0.1 * Math.sin(6.283 * f[2] * t + ph[2]));
-        const g = rh.fEnd ? 1 - smooth((t - rh.fEnd) / 0.05) : 1;
-        for (const l of ALL) out[l][i] += v * g * (W[l] ?? 0.35);
-      }
-    }
+    if (rh.fAmp > 0) { const F = fWaves(r, n, fs, rh.fAmp); for (const l of ALL) { const x = F[l], o2 = out[l]; for (let i = 0; i < n; i++) o2[i] += x[i] * (rh.fEnd ? 1 - smooth((i / fs - rh.fEnd) / 0.05) : 1); } }
     return out;
   }
 
@@ -538,6 +552,6 @@
     return Object.assign(A, { leads, mi: { minutes: min, from: a, to: b, f } });
   }
 
-  const api = { FS, LEADS12, EXTRA, ALL, LV, proj, rng, generate, registerPresets, PRESETS, schedule, avModel, generateMI, MI_AT };
+  const api = { FS, LEADS12, EXTRA, ALL, LV, proj, rng, generate, registerPresets, PRESETS, schedule, avModel, generateMI, MI_AT, fWaves };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGEngine = api;
 })(typeof self !== 'undefined' ? self : this);

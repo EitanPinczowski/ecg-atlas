@@ -30,7 +30,7 @@ Read this first in every new session. Then read only the files the current phase
 - QRS detection: `M.detectQRS` is a real detector (group C); `measure()` still anchors its fiducial search on the beat marks (the detector agrees within ±20 ms on the tested presets).
 - Buried-P search learns its template from isolated P waves; 2:1 / AV dissociation now use a whole-record scan (fixed in Phase 2).
 - LBBB QTc reads long by Bazett; JT/JTc/modified QTc are now shown for wide QRS (Phase 2).
-- f waves are 3 summed sinusoids (no spatial wavefront model). Ashman beats use one fixed RBBB-type terminal vector.
+- (fixed in group C) f waves = 4 drifting 3-D wavelets with wandering frequency (`E.fWaves`), coarsest in V1, lead-dependent; Ashman beats are graded (incomplete → complete) and mostly RBBB-type, 15% LBBB-type.
 - (fixed in group C) MI evolution has a continuous time axis (`E.generateMI`, Atlas slider "Continuous time"), still built from the staged presets.
 - Fonts are system stacks (offline).
 
@@ -81,11 +81,11 @@ About 30 cardiology questions; about 10 of the questions overall are ECG tracing
 - (fixed in group B) Every dx step has an Atlas look-alike distractor; the bank lint has no warnings.
 
 ## Phase 4 simplifications (nothing cut)
-- Heart animation is a schematic SVG lit by phase (atria / AV delay / blocked / ventricles / repolarisation) from the beat schedule, not a propagating wavefront.
+- (improved in group C) Heart animation adds an activation front that travels SA → atria → AV node → His → bundles → ventricles in time with the beat; the chambers are still lit as whole regions.
 - VCG loops are derived from the synthetic leads (I, aVF, V6, V2), so they are as planar as the engine's dipole model.
-- AP curves are piecewise-linear schematics with lecture values (RMP −90/−100/−70…), not an ionic model.
-- Artifact Lab models only arm-lead reversal (not the other reversals), tremor, 50 Hz and baseline wander.
-- Draw-it scores shape only (z-scored correlation), not amplitude or timing in absolute mm.
+- (improved in group C) AP is a parametric 5-phase model driven by K⁺ and ischaemia sliders (`ECGLab.apModel`: Nernst RMP shift, Na-availability upstroke, K⁺/IKATP-dependent duration) reproducing the lecture values; still not an ionic (Hodgkin–Huxley) model.
+- (fixed in group C) Artifact Lab: all limb-electrode reversals incl. neutral (RL) swaps, V1↔V3 misplacement, 50 mm/s speed, 20 mm/mV gain (calibration pulse drawn to match), tremor, 50 Hz, wander.
+- (fixed in group C) Draw-it scores shape + amplitude + timing (`ECGLab.drawScore`).
 - (fixed in group C) Readiness = SR retrievability × unaided accuracy × calibration (`QC.readiness`); the 60% ready line is a heuristic.
 
 ## Final summary (cloud session, 2026-11-29)
@@ -124,6 +124,12 @@ About 30 cardiology questions; about 10 of the questions overall are ECG tracing
 - Option texts and their "why" explanations and the hints are English only (Hebrew: stem, question, causal chain, Do/Never-do). Translating ~400 explanations is left as future work.
 - Reading parser is regex-based: it understands common English/Hebrew phrasings, not free prose; a field that is not written shows "–" and counts as not scored-correct.
 
-## Fix pass, group C: engine & Lab (2026-11-29, in progress)
+## Fix pass, group C: engine & Lab (2026-11-29, done)
 - Done with tests (`test/engine-c.test.js`): #13 parameter morph (`generate({conditions:[A], blend:{conditions:[B], f}})`, used by the Look-alike traps slider); #14 AV-node model (`E.avModel`: AV-node recovery curve AH(RP) with vagal/atropine-dependent ERP; His–Purkinje all-or-none with rate-dependent refractoriness and fatigue; avb21 type 2 now has site his-purkinje); adenosine already blocks the AV node transiently (terminates AVNRT/AVRT, unmasks flutter / atrial tachycardia: existing checks); #15 `E.generateMI({id, miTime minutes, aneurysm})` blends the two bracketing stages on a log-time scale (anchors 10 min, 1 h, 6 h, 3 d, 3 wk); aneurysm adds the old_mi aneurysm stage at the late end (anterior pages only in the UI); #18 readiness; #19 `M.detectQRS` (spatial slope → 80 ms integration → adaptive threshold, T-wave rejection, search-back; onset at 28% of the local slope max), within ±20 ms with no extra beats for sinus, noisy sinus/tachy/AF, AF, VT, paced, LBBB, CAVB, hyperK, WPW, STEMI.
+- #16 f waves + graded Ashman; #17 Lab (`src/labmath.js`, `test/lab.test.js`): reversals/misplacement/speed/gain, Draw-it amplitude + timing, parametric AP with K⁺ / ischaemia sliders, moving activation front.
 - Simplifications: the MI axis and the morph blend whole presets, so intermediate tracings are interpolations, not new physiology; the detector is not used for TdP/VF (polymorphic, tested only to not over-detect VF).
+
+## Final summary (fix pass, 2026-11-29)
+- All of FIX_BRIEF.md groups A, B and C is implemented; each group was built, tested, committed, pushed to main and republished to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr (capability downloads kept).
+- Tests: `node --test test/` → 114 tests, 114 pass (incl. the headless-Chromium checks: every route, both languages, iPad 1024×768 / 768×1024 / 1366×1024 and phone 390×844 / 844×390, extra-large text, no console errors, no horizontal page scroll).
+- Still left (simplifications, see the per-group lists): quiz option explanations and hints are English only; Atlas teaching text stays English with its Hebrew fields; heart animation lights whole chambers; AP is parametric, not ionic; the MI axis and the look-alike morph interpolate between presets.

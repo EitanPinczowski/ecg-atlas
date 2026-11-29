@@ -307,3 +307,4 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
 .tourhl { outline: 3px solid var(--inspect) !important; outline-offset: 3px; border-radius: var(--r); }
 .rk { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; font-weight: 700; } .rk.ok { background: var(--ok-bg); color: var(--ok); } .rk.bad { background: var(--danger-bg); color: var(--danger); } .rk.na { color: var(--muted); }
 .qspconf { align-items: center; margin-top: 6px; }
+.hfront { fill: #f6c84c; stroke: var(--danger); stroke-width: 2; }

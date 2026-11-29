@@ -65,3 +65,17 @@ test('continuous MI time axis: STE peaks in the first hour, resolves over days; 
   assert.ok(post(60) < -1 && post(30240) > post(60) + 1, 'posterior: V1–V3 depression resolves');
   assert.ok(M.measure(E.generateMI({ id: 'stemi_antsep', seed: 4, miTime: 40000, aneurysm: true })).stMm.V2 > 1, 'aneurysm: persistent STE');
 });
+
+test('AF f waves: several drifting wavelets, coarsest in V1, lead-dependent and non-repeating; Ashman beats vary', () => {
+  const rms = x => Math.sqrt(x.reduce((a, v) => a + v * v, 0) / x.length);
+  const cor = (a, b) => { let sa = 0, sb = 0, sab = 0; for (let i = 0; i < a.length; i++) { sa += a[i] * a[i]; sb += b[i] * b[i]; sab += a[i] * b[i]; } return sab / Math.sqrt(sa * sb); };
+  for (let s = 1; s <= 8; s++) {
+    const F = E.fWaves(E.rng(s), 5000, 500, 0.06);
+    assert.ok(rms(F.V1) >= rms(F.V6) && rms(F.V1) >= rms(F.I), 'V1 coarsest, seed ' + s);
+    assert.ok(cor(F.V1, F.II) < 0.97 && cor(F.V1, F.V6) < 0.97, 'different waveform in different leads, seed ' + s);
+    const x = F.V1, lagCor = L => cor(x.slice(0, 4000), x.slice(L, 4000 + L));
+    assert.ok(Math.max(...[60, 70, 80, 90, 100, 110, 120].map(lagCor)) < 0.9, 'not a fixed periodic wave, seed ' + s);
+  }
+  const ab = []; for (let s = 1; s <= 200 && ab.length < 6; s++) E.generate({ seed: s, conditions: ['af'] }).beats.filter(b => b.aberrant).forEach(b => ab.push(b));
+  assert.ok(ab.length >= 3 && new Set(ab.map(b => b.abDeg.toFixed(2))).size >= 3, 'graded aberrancy');
+});
