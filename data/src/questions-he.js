@@ -43,6 +43,7 @@ function apply(q) {
   q.steps.forEach(s => { if (!s.ask.he && ASK[s.ask.en]) s.ask.he = ASK[s.ask.en]; });
   const t = HE[q.id];
   if (!t) return q;
+  if (t.a) q.steps.forEach((s, i) => { if (!s.ask.he && t.a[i]) s.ask.he = t.a[i]; });
   q.steps.forEach((s, i) => s.options.forEach((o, j) => { const x = t.o[i] && t.o[i][j]; if (x) { o.text_he = x[0]; o.why_he = x[1]; } }));
   q.hints.forEach((h, i) => { if (t.h[i]) h.he = t.h[i]; });
   const m = q.management;
