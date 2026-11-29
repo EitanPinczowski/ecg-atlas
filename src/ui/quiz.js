@@ -15,10 +15,11 @@
   const rnd = () => 1 + Math.floor(Math.random() * 999999);
 
   // ---------------- storage ----------------
-  function load() { let db = null; try { db = JSON.parse(localStorage.getItem('ecg.quiz') || 'null'); } catch (e) { db = null; } return QC.validDb(db) ? db : { v: 1, attempts: [], sr: {}, examDate: store.get('examDate', '2026-12-12') }; }
+  function load() { let db = null; try { db = JSON.parse(localStorage.getItem('ecg.quiz') || 'null'); } catch (e) { db = null; } return QC.validDb(db) ? db : { v: 1, attempts: [], sr: {}, examDate: store.get('examDate', ECGQuizCore.EXAM_DEFAULT) }; }
   function save(db) { try { localStorage.setItem('ecg.quiz', JSON.stringify(db)); } catch (e) { /* storage full or blocked: keep in memory */ } }
   let DB = load();
-  const examDate = () => DB.examDate || store.get('examDate', '2026-12-12');
+  const examDate = () => DB.examDate || store.get('examDate', ECGQuizCore.EXAM_DEFAULT);
+  if (!store.get('examDateSet', false) && (DB.examDate === '2026-12-12' || store.get('examDate', null) === '2026-12-12')) { DB.examDate = ECGQuizCore.EXAM_DEFAULT; store.set('examDate', ECGQuizCore.EXAM_DEFAULT); save(DB); setTimeout(A.countdown, 0); } // old default → 13 Dec
   const dLeft = () => QC.daysLeft(examDate(), Date.now());
 
   // ---------------- session ----------------
@@ -63,7 +64,7 @@
     let ids;
     if (mode === 'practice') ids = QC.shuffle(QS.filter(q => (!cat || q.category === cat) && (!tier || q.tier === +tier)).map(q => q.id), Math.random);
     else if (mode === 'drill') { ids = QC.queue(QS, DB, { yieldOf, n: 20, r: Math.random }); if (!ids.length) ids = QC.shuffle(QS.map(q => q.id), Math.random).slice(0, 10); }
-    else if (mode === 'today') ids = QC.todayQueue(QS, DB, { yieldOf, n: 8, r: Math.random });
+    else if (mode === 'today') ids = QC.todayQueue(QS, DB, { yieldOf, n: 8, r: Math.random, daysLeft: dLeft() });
     else if (mode === 'exam') { const pick = (t, n) => QC.shuffle(QS.filter(q => q.tier === t), Math.random).slice(0, n).map(q => q.id); ids = QC.shuffle([...pick(1, 5), ...pick(2, 4), ...pick(3, 3)], Math.random); }
     else ids = QC.shuffle(QS.filter(q => q.tier === 1).map(q => q.id), Math.random);
     SS = { mode, ids, i: 0, results: [], readAll, t0: Date.now(), score: 0, n: 0 };
@@ -147,7 +148,7 @@
   function record(cur) {
     const f = QC.frac(cur.steps);
     const a = { qid: cur.q.id, t: Date.now(), mode: SS.mode, steps: cur.steps, frac: f, hints: cur.hints, reading: cur.reading || undefined, tags: [], seed: cur.seed };
-    DB.attempts.push(a); DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], f, Date.now(), dLeft()); save(DB);
+    DB.attempts.push(a); DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], f, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); save(DB);
     SS.results.push(a); cur.attempt = a;
   }
   // full feedback after the last step: banner, visual diff, proof with measured values, Do/Never, Atlas link, error tags, reading compare
@@ -197,7 +198,7 @@
     const cur = SS.cur; if (cur.pick) return; cur.pick = id; const st = cur.q.steps[0], o = st.options.find(x => x.id === id), cor = st.options.find(x => x.correct);
     SS.n++; if (o.correct) SS.score++;
     const a = { qid: cur.q.id, t: Date.now(), mode: SS.mode, steps: [{ ok: o.correct, chosen: id, chosenCond: o.cond, trueCond: cor.cond, kind: 'dx' }], frac: o.correct ? 1 : 0, hints: 0, tags: [] };
-    DB.attempts.push(a); if (!o.correct) DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], 0, Date.now(), dLeft()); save(DB);
+    DB.attempts.push(a); if (!o.correct) DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], 0, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); save(DB);
     cur.attempt = a; renderSpeed($('#quizView'));
   }
 
@@ -277,7 +278,7 @@
     if (e.target.id === 'qReading' && SS && SS.cur) { SS.cur.reading = e.target.value; const b = $('#qReadOk'); if (b) b.disabled = SS.cur.reading.trim().length < 15; }
   });
   document.addEventListener('change', e => {
-    if (e.target.id === 'qExam') { DB.examDate = e.target.value; store.set('examDate', e.target.value); save(DB); A.countdown(); home($('#quizView')); }
+    if (e.target.id === 'qExam') { store.set('examDateSet', true); DB.examDate = e.target.value; store.set('examDate', e.target.value); save(DB); A.countdown(); home($('#quizView')); }
     if (e.target.id === 'qImport' && e.target.files[0]) importDb(e.target.files[0]);
   });
   document.addEventListener('keydown', e => {

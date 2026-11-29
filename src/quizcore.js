@@ -31,14 +31,19 @@
   // reading keywords hit/miss (case-insensitive, word-ish match)
   function keywords(text, kw) { const t = ' ' + String(text || '').toLowerCase() + ' '; const hit = [], miss = []; for (const k of kw || []) (t.includes(String(k).toLowerCase()) ? hit : miss).push(k); return { hit, miss }; }
 
+  // exam date (user-confirmed): 13 Dec 2026, 08:00. The viewer can change it; old saved defaults (12 Dec) are migrated.
+  const EXAM_DEFAULT = '2026-12-13';
+  const examAt = d => new Date((d || EXAM_DEFAULT) + 'T08:00:00').getTime();
   function daysLeft(examDate, now) { const d = new Date(examDate + 'T08:00:00').getTime(); return Math.ceil((d - now) / DAY); }
   // spaced-repetition update. rec: {box, due, n, ok, last}
-  function srUpdate(rec, f, now, dLeft) {
+  // o.examAt (ms) + o.high: High-yield items get ≥ 3 reviews before the exam (interval ≤ time left ÷ (reviews still needed + 1))
+  function srUpdate(rec, f, now, dLeft, o) {
     rec = Object.assign({ box: 0, due: 0, n: 0, ok: 0 }, rec || {});
     rec.n++; rec.ok += f; rec.last = now;
     if (f >= 0.999) rec.box = Math.min(BOX.length - 1, rec.box + 1); else if (f >= 0.5) rec.box = Math.max(1, rec.box); else rec.box = 1;
     let iv = BOX[rec.box] * MIN;
     if (dLeft != null && dLeft >= 0) iv = Math.min(iv, Math.max(30 * MIN, dLeft * DAY / 3)); // never schedule past the exam
+    if (o && o.examAt && o.examAt > now) { const need = o.high ? Math.max(1, 3 - rec.n) : 1; iv = Math.min(iv, Math.max(10 * MIN, (o.examAt - now) / (need + 1))); }
     rec.due = now + iv;
     return rec;
   }
@@ -88,15 +93,18 @@
 
   // "Today's session" (~15 min): due reviews first, then the weakest category, then 1–2 new High-yield items; filled from the queue.
   function todayQueue(questions, db, o) {
-    o = o || {}; const n = o.n || 8, now = o.now || Date.now(), sr = (db && db.sr) || {}, yieldOf = o.yieldOf || (() => 'Med'), r = o.r || Math.random;
+    o = o || {}; const reviewOnly = o.daysLeft != null && o.daysLeft <= 2; /* last 2 days: review only, no new conditions */ const n = o.n || 8, now = o.now || Date.now(), sr = (db && db.sr) || {}, yieldOf = o.yieldOf || (() => 'Med'), r = o.r || Math.random;
     const out = [], add = id => { if (id && !out.includes(id) && out.length < n) out.push(id); };
     const reviews = queue(questions, db, Object.assign({}, o, { n: 999 })).filter(id => sr[id]);
-    reviews.slice(0, Math.ceil(n / 2)).forEach(add);
+    reviews.slice(0, reviewOnly ? n : Math.ceil(n / 2)).forEach(add);
+    if (reviewOnly) { const seen = new Set(Object.keys(sr)); const seenConds = new Set(questions.filter(q => seen.has(q.id)).flatMap(q => q.conditions)); shuffle(questions.filter(q => seen.has(q.id) || q.conditions.every(c => seenConds.has(c))), r).forEach(q => add(q.id)); return out; }
     const acc = {}; for (const q of questions) { const x = sr[q.id]; if (!x || !x.n) continue; const a = (acc[q.category] = acc[q.category] || [0, 0]); a[0] += x.ok; a[1] += x.n; }
     const weak = Object.entries(acc).map(([c, a]) => [c, a[0] / a[1]]).sort((a, b) => a[1] - b[1])[0];
     if (weak && weak[1] < 0.85) shuffle(questions.filter(q => q.category === weak[0] && !out.includes(q.id)), r).slice(0, 2).forEach(q => add(q.id));
     const fresh = shuffle(questions.filter(q => !sr[q.id] && yieldOf(q) === 'High'), r).sort((a, b) => a.tier - b.tier);
-    fresh.slice(0, Math.max(1, Math.min(2, n - out.length))).forEach(q => add(q.id));
+    // pace new High-yield items so each can still get 3 reviews: unseen ÷ (days left − 2) per day, 1–4
+    const perDay = o.daysLeft != null && o.daysLeft > 2 ? Math.ceil(fresh.length / (o.daysLeft - 2)) : 2;
+    fresh.slice(0, Math.max(1, Math.min(4, perDay, n - out.length))).forEach(q => add(q.id));
     queue(questions, db, Object.assign({}, o, { n: 999 })).forEach(add);
     shuffle(questions, r).forEach(q => add(q.id));
     return out;
@@ -158,6 +166,6 @@
     return { R, acc, cal, score: R * acc * cal, n: att.length };
   }
 
-  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge, todayQueue, encodeProgress, decodeProgress, scoreReading, rhythmOf, readiness };
+  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge, EXAM_DEFAULT, examAt, todayQueue, encodeProgress, decodeProgress, scoreReading, rhythmOf, readiness };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
 })(typeof self !== 'undefined' ? self : this);

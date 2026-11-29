@@ -53,3 +53,17 @@ test('dist: home + Hebrew/English + iPad/phone viewports + XL text, no errors, n
   await b.close();
   assert.deepEqual(errs, []); assert.deepEqual(wide, []);
 });
+
+test('dist: extension API — a registered route, home card and Hebrew strings render', { skip: !pw && 'playwright not installed' }, async () => {
+  const b = await pw.chromium.launch(), pg = await b.newPage(), errs = [];
+  pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await pg.addInitScript(() => { try { localStorage.setItem('ecg.tourDone', 'true'); localStorage.setItem('ecg.lang', '"he"'); } catch (e) {} });
+  await pg.goto('file://' + path.join(__dirname, '..', 'dist', 'ecg-study.html') + '#home'); await pg.waitForTimeout(200);
+  await pg.evaluate(() => { ECGUI.registerI18n('he', { 'Dummy page': 'דף בדיקה' }); ECGUI.registerRoute('dummy', el => { el.innerHTML = '<h1 id="dummyok">Dummy page</h1>'; }, { label: 'Dummy page' }); ECGUI.registerHomeCard('dc', () => '<p id="dummycard">card</p>', 5); });
+  await pg.waitForTimeout(100);
+  assert.ok(await pg.$('#dummycard'), 'home card rendered');
+  await pg.evaluate(() => { location.hash = 'dummy'; }); await pg.waitForTimeout(150);
+  assert.equal(await pg.textContent('#dummyok'), 'דף בדיקה');
+  assert.ok(await pg.$('#views [data-view="dummy"]'), 'nav entry added');
+  await b.close(); assert.deepEqual(errs, []);
+});

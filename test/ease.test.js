@@ -47,3 +47,19 @@ test('question bank: hand-written Tier 1 wired in, no lint warnings, coverage mi
   assert.ok(t1.length >= 12 && t1.every(q => !q.auto && q.hints.length === 3 && q.stem.he && q.steps.every(s => s.ask.he)), 'Tier 1 hand-written, 3 hints, bilingual stem/ask');
   assert.ok(G.all.filter(q => q.tier === 1).every(q => q.chain && q.chain.length === 3), 'causal chain on every Tier-1 item');
 });
+
+test('exam 13 Dec 2026: High-yield items get ≥ 3 reviews before the exam; last 2 days are review only', () => {
+  assert.equal(QC.EXAM_DEFAULT, '2026-12-13');
+  const exam = QC.examAt('2026-12-13'), H = 3600e3;
+  for (const start of [exam - 10 * 864e5, exam - 3 * 864e5, exam - 20 * H]) {
+    let r = null, t = start, n = 0;
+    while (t < exam) { r = QC.srUpdate(r, 1, t, QC.daysLeft('2026-12-13', t), { examAt: exam, high: true }); n++; if (r.due >= exam) break; t = r.due; }
+    assert.ok(n >= 3, `only ${n} reviews when first seen ${(exam - start) / H} h before`);
+  }
+  const yieldOf = () => 'High', sr = { [QS[0].id]: { box: 2, due: 0, n: 1, ok: 1, last: 1 }, [QS[1].id]: { box: 2, due: 0, n: 1, ok: 0, last: 1 } };
+  const seenConds = new Set([...QS[0].conditions, ...QS[1].conditions]);
+  const t2 = QC.todayQueue(QS, { attempts: [], sr }, { yieldOf, daysLeft: 2, r: QC.rng(3) });
+  assert.ok(t2.length > 0 && t2.every(id => sr[id] || QS.find(q => q.id === id).conditions.every(c => seenConds.has(c))), 'no new conditions in the last 2 days');
+  const t9 = QC.todayQueue(QS, { attempts: [], sr }, { yieldOf, daysLeft: 9, r: QC.rng(3) });
+  assert.ok(t9.some(id => !sr[id]), 'new items earlier on');
+});

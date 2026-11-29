@@ -1,5 +1,16 @@
 # ECG Study Tool — project handoff
 
+## State at hand-off (2026-11-29, 19:00)
+- FIX_BRIEF groups A, B and C are ALL done, pushed to main, and live at https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr (capability downloads). `node --test test/` is fully green.
+- A: Hebrew UI (i18n.js + i18n-he.js), Start-here home + Today's session, tour + help, Advanced toggle, touch/phone layout + bottom nav, Aa text size, copy/paste progress code, in-page notices.
+- B: 62 hand-written Tier-1 questions wired in (100 total, lint has no warnings), structured reading scoring, Sprint/Flash confidence, Hebrew causal chain + Do/Never-do in feedback.
+- C: parameter morph, AV-node model, continuous MI axis + aneurysm, drifting f waves + graded Ashman, Lab (all reversals/misplacement/speed/gain, Draw-it amplitude + timing, K⁺/ischaemia AP, activation front), readiness = retrievability × accuracy × calibration, real QRS detector.
+- Exam date: 13 Dec 2026 (default; old 12 Dec defaults are migrated). SR gives every High-yield item ≥ 3 reviews before it; in the last 2 days Today's session is review only.
+- Extension points (Step 0): build.js also loads `src/ui/i18n/*.js`, any other `src/ui/*.js` (sorted) and `src/ui/css/*.css`; `ECGUI.registerRoute(name, render, {label, advanced})`, `ECGUI.registerHomeCard(id, render, order)`, `ECGUI.registerI18n('he', table)`.
+- Left: quiz option explanations + hints in Hebrew (~400 strings); Atlas teaching text is English with its Hebrew fields; heart animation lights whole chambers; AP is parametric, not ionic.
+- Watch out: Windows python/heredocs mangle `$&` and CRLF; edit with node scripts written via the Write tool.
+
+
 Read this first in every new session. Then read only the files the current phase needs. Never re-open the PDFs: `extracted/` holds everything that was in them.
 
 ## Status

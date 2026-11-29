@@ -25,7 +25,7 @@
     const h = decodeURIComponent(location.hash.slice(1));
     if (/^quiz/.test(h)) return { mode: 'quiz', sub: h.slice(5) };
     if (!h || /^home/.test(h)) return { mode: 'page', view: 'home', sub: '' };
-    if (/^(traps|trees|sandbox|ref|terms|lab|help)/.test(h)) { const [v, ...rest] = h.split('-'); return { mode: 'page', view: v, sub: rest.join('-') }; }
+    if (/^(traps|trees|sandbox|ref|terms|lab|help)/.test(h) || (API.views[h.split('-')[0]] && API.views[h.split('-')[0]].custom)) { const [v, ...rest] = h.split('-'); return { mode: 'page', view: v, sub: rest.join('-') }; }
     const m = h.match(/^atlas[-/]([a-z0-9_]+)(?:[-?](?:view=)?([a-z0-9_]+))?/i);
     return m && COND[m[1]] ? { mode: 'atlas', id: m[1], sub: m[2] } : { mode: 'atlas' };
   }
@@ -448,8 +448,20 @@
     go(id) { location.hash = 'atlas-' + id; }, route: () => route(), drawAll: () => drawAll(),
     setLang(l) { S.lang = l === 'he' ? 'he' : 'en'; store.set('lang', S.lang); if (window.ECGI18n) ECGI18n.set(S.lang); route(); countdown(); } };
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
-  function countdown() { const ex = new Date(store.get('examDate', '2026-12-12') + 'T08:00:00'), d = Math.ceil((ex - new Date()) / 864e5); const el = $('#countdown'); if (el) { el.textContent = d >= 0 ? `Exam in ${d} d` : 'Exam passed'; el.title = 'Exam date (set in Quiz → Tracker): ' + store.get('examDate', '2026-12-12'); } }
+  function countdown() { const ex = new Date(store.get('examDate', ECGQuizCore.EXAM_DEFAULT) + 'T08:00:00'), d = Math.ceil((ex - new Date()) / 864e5); const el = $('#countdown'); if (el) { el.textContent = d >= 0 ? `Exam in ${d} d` : 'Exam passed'; el.title = 'Exam date (set in Quiz → Tracker): ' + store.get('examDate', ECGQuizCore.EXAM_DEFAULT); } }
   API.countdown = countdown;
+  // ---------- extension API for later modules (src/ui/*.js, src/ui/i18n/*.js) ----------
+  window.ECGUI = Object.assign(window.ECGUI || {}, {
+    homeCards: [],
+    // new hash route #name[-sub] rendered into #pageView, plus a tab in the Atlas sections bar
+    registerRoute(name, renderFn, o) { o = o || {}; API.views[name] = { custom: true, render: renderFn, click: o.click || (() => false), key: o.key };
+      const nav = $('#views'); if (nav && !nav.querySelector('[data-view="' + name + '"]')) { const b = document.createElement('button'); b.className = 'vtab' + (o.advanced ? ' advonly' : ''); b.dataset.view = name; b.textContent = o.label || name; nav.appendChild(b); }
+      if (parseHash().view === name) route(); },
+    // extra card on the home screen: renderFn() returns HTML; lower order first
+    registerHomeCard(id, renderFn, order) { const L = window.ECGUI.homeCards.filter(c => c.id !== id); L.push({ id, render: renderFn, order: order || 0 }); L.sort((a, b) => a.order - b.order); window.ECGUI.homeCards = L; if (S.view === 'home') route(); },
+    // merge UI strings: lang 'he' → the Hebrew dictionary (English source string → Hebrew)
+    registerI18n(lang, table) { if (lang === 'he' && window.ECG_HE) { Object.assign(window.ECG_HE, table); if (window.ECGI18n && ECGI18n.lang === 'he') ECGI18n.apply(document.body); } }
+  });
   if (window.ECGI18n) ECGI18n.set(S.lang);
   bind(); countdown(); setTimeout(route, 0);
 })();
