@@ -145,6 +145,19 @@
     return out;
   }
 
-  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge, todayQueue, encodeProgress, decodeProgress, scoreReading, rhythmOf };
+  // readiness of one condition = retrievability now (SR memory model) × unaided accuracy × calibration (1 − Brier score of the confidence tags)
+  const CONF_P = { sure: 0.9, think: 0.7, guess: 0.35 };
+  function readiness(db, questions, condId, now) {
+    now = now || Date.now(); const qs = questions.filter(q => q.conditions.includes(condId)), ids = new Set(qs.map(q => q.id)), sr = (db && db.sr) || {};
+    const recs = qs.map(q => sr[q.id]).filter(r => r && r.last);
+    if (!recs.length) return { R: 0, acc: null, cal: null, score: 0, n: 0 };
+    const R = recs.reduce((a, r) => { const S = Math.max(10 * MIN, (r.due || r.last) - r.last); return a + Math.exp(Math.log(0.9) * Math.max(0, now - r.last) / S); }, 0) / recs.length;
+    const att = ((db && db.attempts) || []).filter(a => ids.has(a.qid) && !a.hints).slice(-6), acc = att.length ? att.reduce((a, x) => a + x.frac, 0) / att.length : 0;
+    const steps = ((db && db.attempts) || []).filter(a => ids.has(a.qid)).flatMap(a => a.steps || []).filter(x => CONF_P[x.conf]).slice(-12);
+    const cal = steps.length ? 1 - steps.reduce((a, x) => a + (CONF_P[x.conf] - (x.ok ? 1 : 0)) ** 2, 0) / steps.length : 0.75;
+    return { R, acc, cal, score: R * acc * cal, n: att.length };
+  }
+
+  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge, todayQueue, encodeProgress, decodeProgress, scoreReading, rhythmOf, readiness };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
 })(typeof self !== 'undefined' ? self : this);

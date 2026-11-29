@@ -256,6 +256,7 @@
       let pr = null, cond = true, focus;
       if (mat) focus = Math.floor(r() * foci);
       if (skipNext) { cond = false; skipNext = false; }
+      else if (rh.avModel) { const x = rh.avModel.step(t); cond = x.cond; pr = x.pr; }
       else if (av.mode === 'wenckebach') { const k = phase % n; if (k === n - 1) cond = false; else { pr = av.pr0; for (let i = 0; i < k; i++) pr += av.inc[Math.min(i, av.inc.length - 1)]; } phase++; }
       else if (av.mode === 'mobitz2') { if (phase % n >= nc) cond = false; else pr = av.pr; phase++; }
       else if (av.mode === 'dissociation') cond = false;
@@ -395,7 +396,36 @@
 
   /* Autonomic interventions (BR p.3, HS p.78–80): exercise / atropine speed the sinus and improve AV-NODE conduction
      but WORSEN infra-nodal block (more impulses reach refractory His–Purkinje); vagal manoeuvres do the opposite. */
+  /* Physiological AV conduction under autonomic tone (used when generate({autonomic}) is set).
+     AV node: recovery curve AH(RP) = AHmin + A·e^(−(RP−ERP)/τ), blocked if RP < ERP; vagal tone lengthens ERP/AH, atropine/exercise shorten them.
+     His–Purkinje (infra-nodal): all-or-none; refractoriness is NOT under vagal control but rises with rate (diseased tissue) and with
+     consecutive conducted beats (fatigue), so a faster sinus rate (atropine/exercise) means MORE block and a slower one (vagal) less. */
+  function avModel(rh, tone, basePP) {
+    const av = rh.av, infra = av.site === 'his-purkinje', PP = 60 / rh.atrial.rate, PA = 0.04, HV = infra ? 0.06 : 0.045;
+    const n = av.mode === 'wenckebach' || av.mode === 'mobitz2' ? parseInt(av.ratio, 10) || 3 : 0;
+    const prB = (av.mode === 'wenckebach' ? av.pr0 : av.pr) || 170;
+    const nodeErp0 = infra || !n ? 0.3 * basePP : n === 2 ? 1.15 * basePP : 0.75 * basePP;
+    const ah0 = Math.max(0.05, prB / 1000 - PA - HV - (n && !infra ? 0.02 : 0));
+    const node = { erp: nodeErp0 * (tone < 0 ? 0.35 : tone > 0 ? 1.7 : 1), ahMin: ah0 * (1 + 0.3 * tone), A: (n && !infra ? 0.25 : 0.04) * (1 + 0.5 * tone), tau: 0.1 };
+    const d = 0.06 * basePP, hpE0 = infra ? (basePP - d * (Math.max(2, n) - 1) + d / 2) * Math.pow(basePP / PP, 1.2) : 0;
+    let lastExit = -9, lastHis = -9, consec = 0;
+    return { tone, infra, node, step(t) {
+      const arrive = t + PA, RP = arrive - lastExit;
+      if (RP < node.erp) return { cond: false, pr: null, site: 'node' };
+      const AH = node.ahMin + node.A * Math.exp(-(RP - node.erp) / node.tau), his = arrive + AH;
+      if (infra) { const erp = hpE0 + d * consec * Math.pow(basePP / PP, 2); if (his - lastHis < erp) { lastExit = his; consec = 0; return { cond: false, pr: null, site: 'his' }; } consec++; lastHis = his; }
+      lastExit = his; return { cond: true, pr: Math.round((PA + AH + HV) * 1000) };
+    } };
+  }
   function autonomic(rh, kind) {
+    if (['wenckebach', 'mobitz2', 'normal'].includes(rh.av.mode)) {
+      const basePP = 60 / rh.atrial.rate, up = kind === 'exercise' || kind === 'atropine';
+      rh.atrial.rate = up ? Math.min(135, Math.max(100, rh.atrial.rate * 1.45)) : Math.max(42, rh.atrial.rate * 0.75);
+      rh.avModel = avModel(rh, up ? -1 : 1, basePP); return;
+    }
+    return autonomicRules(rh, kind);
+  }
+  function autonomicRules(rh, kind) {
     const up = kind === 'exercise' || kind === 'atropine', av = rh.av;
     rh.atrial.rate = up ? Math.min(135, Math.max(100, rh.atrial.rate * 1.45)) : Math.max(42, rh.atrial.rate * 0.75);
     const infra = av.site === 'his-purkinje';
@@ -415,7 +445,42 @@
   /* generate({conditions:[id|{id,stage,variant}], seed, dur, morph(0..1), noise(0..1), normalMorph, beats, segs}) */
   function generate(o) {
     o = o || {};
-    const seed = o.seed == null ? 1 : o.seed, dur = o.dur || 10, t = o.morph == null ? 1 : o.morph, fs = FS;
+    const seed = o.seed == null ? 1 : o.seed, dur = o.dur || 10, fs = FS;
+    let { p, rh, conds, list } = build(o);
+    if (o.blend && o.blend.conditions) { const B = build(Object.assign({}, o, { conditions: o.blend.conditions, blend: null })), f = Math.max(0, Math.min(1, o.blend.f || 0)); p = blendP(p, B.p, f); rh = blendRh(rh, B.rh, f); }
+    const sch = o.beats ? { beats: o.beats, segs: o.segs || [] } : schedule(rh, rng(seed * 7 + 3), dur);
+    const leads = synth(p, sch.beats, rh, dur, fs, rng(seed * 13 + 5));
+    if (o.noise) addNoise(leads, o.noise, rng(seed * 17 + 11), fs);
+    return { fs, dur, leads, beats: sch.beats, ladder: { rows: ['SA', 'A', 'AV', 'V'], segs: sch.segs }, params: p, rhythm: rh, conditions: conds, expanded: list, seed };
+  }
+  /* Look-alike morph: interpolate every morphology parameter (numbers, dipole vectors, ST/T offsets, necrosis) and the rhythm
+     (rates, PR; the rhythm type switches at f = 0.5), then regenerate on the same synthetic patient. */
+  const lerpNum = (a, b, f) => a + (b - a) * f;
+  function blendObj(a, b, f, dflt) { const o = {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) o[k] = lerpNum((a || {})[k] ?? dflt, (b || {})[k] ?? dflt, f); return o; }
+  const scaleList = (L, k) => L.map(v => { const w = mul(v, k); if (v.limb) w.limb = true; return w; });
+  function blendP(A, B, f) {
+    const p = Object.assign({}, f < 0.5 ? A : B);
+    for (const k of NUM.concat(['axis', 'qMag', 'tSigma'])) if (typeof A[k] === 'number' && typeof B[k] === 'number') p[k] = lerpNum(A[k], B[k], f);
+    p.vec = {}; for (const k of new Set([...Object.keys(A.vec), ...Object.keys(B.vec)])) p.vec[k] = A.vec[k] && B.vec[k] ? lerpV(A.vec[k], B.vec[k], f) : (A.vec[k] || B.vec[k]);
+    p.qShape = blendObj(A.qShape, B.qShape, f, 0);
+    p.st = scaleList(A.st, 1 - f).concat(scaleList(B.st, f)); p.tAdd = scaleList(A.tAdd, 1 - f).concat(scaleList(B.tAdd, f));
+    for (const k of ['stLead', 'coved', 'jWave', 'tPlus', 'tBi']) p[k] = blendObj(A[k], B[k], f, 0);
+    p.tLead = blendObj(A.tLead, B.tLead, f, 1);
+    const na = A.nec, nb = B.nec;
+    p.nec = na || nb ? { dir: (f < 0.5 ? na || nb : nb || na).dir, q: lerpNum(na ? na.q : 0, nb ? nb.q : 0, f), rLoss: lerpNum(na ? na.rLoss : 0, nb ? nb.rLoss : 0, f), w: lerpNum((na || nb).w, (nb || na).w, f), c: lerpNum((na || nb).c, (nb || na).c, f) } : null;
+    p.tSym = f < 0.5 ? A.tSym : B.tSym; p.sine = f < 0.5 ? A.sine : B.sine;
+    return p;
+  }
+  function blendRh(A, B, f) {
+    const r = JSON.parse(JSON.stringify(f < 0.5 ? A : B)), o = f < 0.5 ? B : A;
+    if (A.atrial.rate && B.atrial.rate) r.atrial.rate = lerpNum(A.atrial.rate, B.atrial.rate, f);
+    if (A.av.pr && B.av.pr && A.av.mode === B.av.mode) r.av.pr = lerpNum(A.av.pr, B.av.pr, f);
+    r.fAmp = lerpNum(A.fAmp || 0, B.fAmp || 0, f);
+    if (r.pace && o.pace && r.pace.rate && o.pace.rate) r.pace.rate = lerpNum(A.pace ? A.pace.rate : r.pace.rate, B.pace ? B.pace.rate : r.pace.rate, f);
+    return r;
+  }
+  function build(o) {
+    const seed = o.seed == null ? 1 : o.seed, t = o.morph == null ? 1 : o.morph;
     const p = sampleNormal(rng(seed));
     const rh = { atrial: { type: 'sinus', rate: p.rate }, av: { mode: 'normal', pr: p.pr }, fAmp: 0 };
     let rhythmSet = false;
@@ -451,12 +516,28 @@
     if (!rhythmSet && rh.atrial.type === 'sinus') rh.atrial.rate = p.rate;
     if (o.autonomic && rh.atrial.type === 'sinus') autonomic(rh, o.autonomic);
     if (o.rate) { rh.atrial.rate = o.rate; if (rh.pace) rh.pace.rate = o.rate; }
-    const sch = o.beats ? { beats: o.beats, segs: o.segs || [] } : schedule(rh, rng(seed * 7 + 3), dur);
-    const leads = synth(p, sch.beats, rh, dur, fs, rng(seed * 13 + 5));
-    if (o.noise) addNoise(leads, o.noise, rng(seed * 17 + 11), fs);
-    return { fs, dur, leads, beats: sch.beats, ladder: { rows: ['SA', 'A', 'AV', 'V'], segs: sch.segs }, params: p, rhythm: rh, conditions: conds, expanded: list, seed };
+    return { p, rh, conds, list };
   }
 
-  const api = { FS, LEADS12, EXTRA, ALL, LV, proj, rng, generate, registerPresets, PRESETS, schedule };
+  /* Continuous MI time axis: minutes after occlusion → the two bracketing evolution stages are generated on the same synthetic patient
+     and beat schedule and blended sample by sample on a log-time scale. Anchors: hyperacute 10 min, acute 60 min, hours 6 h, days 3 d,
+     weeks 3 wk. aneurysm: the late (weeks) end keeps a persistent STE with Q waves (old_mi aneurysm stage; anterior wall). */
+  const MI_AT = { hyperacute: 10, acute: 60, hours: 360, days: 4320, weeks: 30240 };
+  function generateMI(o) {
+    const id = o.id, pre = PRESETS[id], order = ((pre && pre.stageOrder) || []).filter(k => MI_AT[k] != null), min = Math.max(1, o.miTime || 60);
+    if (!order.length) throw new Error('No MI evolution stages for ' + id);
+    const lt = Math.log(min); let a = order[0], b = order[0], f = 0;
+    if (min >= MI_AT[order[order.length - 1]]) a = b = order[order.length - 1];
+    else if (min > MI_AT[order[0]]) for (let i = 0; i < order.length - 1; i++) if (min <= MI_AT[order[i + 1]]) { a = order[i]; b = order[i + 1]; f = (lt - Math.log(MI_AT[a])) / (Math.log(MI_AT[b]) - Math.log(MI_AT[a])); break; }
+    const base = Object.assign({}, o); delete base.id; delete base.miTime; delete base.aneurysm;
+    const late = c => (o.aneurysm && c === 'weeks' ? [{ id, stage: c, variant: o.variant }, { id: 'old_mi', stage: 'aneurysm' }] : [{ id, stage: c, variant: o.variant }]);
+    const A = generate(Object.assign({}, base, { conditions: late(a) }));
+    if (b === a || f <= 0) return Object.assign(A, { mi: { minutes: min, from: a, to: a, f: 0 } });
+    const B = generate(Object.assign({}, base, { conditions: late(b), beats: A.beats, segs: A.ladder.segs }));
+    const leads = {}; for (const l of ALL) { const x = A.leads[l], y = B.leads[l], z = new Float32Array(x.length); for (let i = 0; i < x.length; i++) z[i] = x[i] * (1 - f) + y[i] * f; leads[l] = z; }
+    return Object.assign(A, { leads, mi: { minutes: min, from: a, to: b, f } });
+  }
+
+  const api = { FS, LEADS12, EXTRA, ALL, LV, proj, rng, generate, registerPresets, PRESETS, schedule, avModel, generateMI, MI_AT };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGEngine = api;
 })(typeof self !== 'undefined' ? self : this);

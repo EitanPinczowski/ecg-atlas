@@ -71,9 +71,8 @@
   // ---------------- home ----------------
   const HY = ORDER.filter(id => COND[id].examYield.level === 'High');
   function mastery(db) {
-    const qs = (window.ECG_DATA.questions || []), best = {};
-    for (const q of qs) { const r = db.sr[q.id]; if (!r || !r.n) continue; for (const c of q.conditions) best[c] = Math.max(best[c] || 0, r.ok / r.n); }
-    const done = HY.filter(id => (best[id] || 0) >= 0.75).length; return { done, n: HY.length, p: HY.length ? done / HY.length : 0 };
+    const qs = (window.ECG_DATA.questions || []), now = Date.now();
+    const done = HY.filter(id => QC.readiness(db, qs, id, now).score >= 0.6).length; return { done, n: HY.length, p: HY.length ? done / HY.length : 0 };
   }
   function ring(p) { const r = 34, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 80 80" role="img" aria-label="${Math.round(p * 100)}%"><circle cx="40" cy="40" r="${r}" class="rbg"/><circle cx="40" cy="40" r="${r}" class="rfg" stroke-dasharray="${(p * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle">${Math.round(p * 100)}%</text></svg>`; }
   function home(el) {
@@ -89,7 +88,7 @@
         <button class="hcard" data-home="exam"><span class="hico" aria-hidden="true">⏱</span><b>${P2('Exam simulation', 'סימולציית מבחן')}</b><small>${P2('12 questions, 18 minutes, no hints.', '12 שאלות, 18 דקות, בלי רמזים.')}</small></button>
       </div>
       <div class="hside">
-        <section class="hprog">${ring(m.p)}<div><b>${P2('High-yield mastered', 'נושאים בתשואה גבוהה שנשלטו')}</b><p class="note">${P2(`${m.done} of ${m.n} conditions (≥75% correct). ${db.attempts.length} answers so far.`, `${m.done} מתוך ${m.n} מצבים (≥75% נכון). ${db.attempts.length} תשובות עד עכשיו.`)}</p></div></section>
+        <section class="hprog">${ring(m.p)}<div><b>${P2('High-yield mastered', 'נושאים בתשואה גבוהה שנשלטו')}</b><p class="note">${P2(`${m.done} of ${m.n} conditions ready (memory × accuracy × calibration ≥ 60%). ${db.attempts.length} answers so far.`, `${m.done} מתוך ${m.n} מצבים מוכנים (זיכרון × דיוק × כיול ≥ 60%). ${db.attempts.length} תשובות עד עכשיו.`)}</p></div></section>
         <section class="hexam"><label for="hExam"><b>${P2('Exam date', 'תאריך המבחן')}</b></label><input type="date" id="hExam" value="${esc(store.get('examDate', db.examDate || '2026-12-12'))}"><span class="chip big">${d >= 0 ? P2(d + ' days left', 'נותרו ' + d + ' ימים') : P2('Exam date passed', 'תאריך המבחן עבר')}</span></section>
         <section class="hts"><b>${P2('Text size', 'גודל טקסט')}</b><div class="seg" role="group" aria-label="${P2('Text size', 'גודל טקסט')}">${['A', 'A+', 'A++'].map((l, i) => `<button class="btn" data-ts="${i}" style="font-size:${14 + i * 3}px">${l}</button>`).join('')}</div></section>
       </div>

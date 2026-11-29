@@ -183,15 +183,15 @@
       const a = att.filter(x => QI[x.qid] && QI[x.qid].conditions.includes(id) && !x.hints).slice(-6), acc = a.length ? a.reduce((s, x) => s + x.frac, 0) / a.length : null;
       const cards = (COND[id].flashcards || []).length, known = (COND[id].flashcards || []).filter((f, i) => terms[id + ':' + i] && terms[id + ':' + i].box >= 3).length;
       const tb = teachS[id] ? 1 : 0;
-      const score = acc == null ? 0 : acc * 0.75 + (known / Math.max(1, cards)) * 0.15 + tb * 0.1;
-      return { id, acc, n: a.length, known, cards, tb, score };
+      const rd = QC.readiness(db, QS, id, Date.now()), score = rd.score;
+      return { id, acc, n: a.length, known, cards, tb, score, rd };
     }).sort((x, y) => (COND[y.id].examYield.level === 'High') - (COND[x.id].examYield.level === 'High') || x.score - y.score);
-    const high = rows.filter(r => COND[r.id].examYield.level === 'High'), ready = high.filter(r => r.score >= 0.7).length;
-    const dl = QC.daysLeft(store.get('examDate', '2026-12-12'), Date.now()), weak = high.filter(r => r.score < 0.7).slice(0, 5);
-    el.innerHTML = `<h1>Readiness</h1><p class="qbig">${Math.round(100 * ready / Math.max(1, high.length))}% <span class="legend">of High-yield conditions ready (score ≥ 70%) · exam in ${dl} days</span></p>
+    const high = rows.filter(r => COND[r.id].examYield.level === 'High'), ready = high.filter(r => r.score >= 0.6).length;
+    const dl = QC.daysLeft(store.get('examDate', '2026-12-12'), Date.now()), weak = high.filter(r => r.score < 0.6).slice(0, 5);
+    el.innerHTML = `<h1>Readiness</h1><p class="qbig">${Math.round(100 * ready / Math.max(1, high.length))}% <span class="legend">of High-yield conditions ready (readiness ≥ 60%) · exam in ${dl} days</span></p>
       <p>${weak.length ? `Today: ${weak.map(r => `<button class="linkbtn" data-cond="${r.id}">${esc(name(r.id))}</button>`).join(', ')}. Then run <a href="#quiz">Drill my weakest</a>.` : 'All High-yield conditions look ready. Keep the drill queue empty and do one exam simulation a day.'}</p>
-      <table class="meas ready"><thead><tr><th>Condition</th><th>Yield</th><th>Unaided quiz (last 6)</th><th>Hebrew terms</th><th>Teach-back</th><th>Readiness</th></tr></thead><tbody>${rows.map(r => `<tr><td><button class="linkbtn" data-cond="${r.id}">${esc(name(r.id))}</button></td><td>${esc(COND[r.id].examYield.level)}</td><td>${r.acc == null ? '–' : Math.round(r.acc * 100) + '% (' + r.n + ')'}</td><td>${r.known}/${r.cards}</td><td>${r.tb ? '✓' : '–'}</td><td><span class="rbar" style="--v:${r.score.toFixed(2)}"></span>${Math.round(r.score * 100)}%</td></tr>`).join('')}</tbody></table>
-      <p class="legend">Readiness = 75% unaided quiz accuracy (questions involving the condition) + 15% Hebrew terms learned + 10% teach-back written. Hinted attempts don't count.</p>`;
+      <table class="meas ready"><thead><tr><th>Condition</th><th>Yield</th><th>Unaided quiz (last 6)</th><th>Hebrew terms</th><th>Teach-back</th><th>Memory now</th><th>Calibration</th><th>Readiness</th></tr></thead><tbody>${rows.map(r => `<tr><td><button class="linkbtn" data-cond="${r.id}">${esc(name(r.id))}</button></td><td>${esc(COND[r.id].examYield.level)}</td><td>${r.acc == null ? '–' : Math.round(r.acc * 100) + '% (' + r.n + ')'}</td><td>${r.known}/${r.cards}</td><td>${r.tb ? '✓' : '–'}</td><td>${r.rd.n || r.rd.R ? Math.round(r.rd.R * 100) + '%' : '–'}</td><td>${r.rd.cal == null ? '–' : Math.round(r.rd.cal * 100) + '%'}</td><td><span class="rbar" style="--v:${r.score.toFixed(2)}"></span>${Math.round(r.score * 100)}%</td></tr>`).join('')}</tbody></table>
+      <p class="legend">Readiness = memory now (spaced-repetition retrievability: 90% at the due time, fading after it) × unaided accuracy (last 6) × calibration (how well your Sure / Think so / Guess tags match your results). Hinted attempts don't count. Hebrew terms and teach-back are shown for reference.</p>`;
   }
 
   // ===================== Anki CSV export =====================

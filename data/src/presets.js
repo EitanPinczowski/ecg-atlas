@@ -48,7 +48,7 @@ module.exports = {
       interventions: { exercise: { type1: 'type1_exercise', type2: 'type2_exercise' }, vagal: { type1: 'type1_vagal', type2: 'type2_vagal' } },
       stages: {
         type1: { rhythm: { av: { mode: 'mobitz2', ratio: '2:1', pr: [230, 300] } } },
-        type2: { include: ['rbbb'], rhythm: { av: { mode: 'mobitz2', ratio: '2:1', pr: [150, 185] } } },
+        type2: { include: ['rbbb'], rhythm: { av: { mode: 'mobitz2', ratio: '2:1', pr: [150, 185], site: 'his-purkinje' } } },
         type1_exercise: { pr: [210, 250], rhythm: { atrial: { type: 'sinus', rate: [105, 120] }, av: { mode: 'normal' } } },
         type1_vagal: { rhythm: { atrial: { type: 'sinus', rate: [58, 66] }, av: { mode: 'mobitz2', ratio: '3:1', pr: [290, 340] } } },
         type2_exercise: { include: ['rbbb'], rhythm: { atrial: { type: 'sinus', rate: [105, 120] }, av: { mode: 'mobitz2', ratio: '3:1', pr: [150, 185] } } },

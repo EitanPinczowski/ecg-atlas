@@ -47,7 +47,7 @@
   }
 
   function selectCond(id, noHash) {
-    S.id = id; S.zoom = null; S.auto = null; S.adeno = false; S.kSlider = null; if (!S.q) S.cat = COND[id].category; S.stage = COND[id].preset.defaultStage || null; S.variant = null; S.morph = 1; S.revealed = {}; S.pred = {}; S.cur = -1; S.axisPred = null; S.blindGuess = null; S.lecturer = false;
+    S.id = id; S.zoom = null; S.auto = null; S.adeno = false; S.kSlider = null; S.miT = null; S.miAn = false; if (!S.q) S.cat = COND[id].category; S.stage = COND[id].preset.defaultStage || null; S.variant = null; S.morph = 1; S.revealed = {}; S.pred = {}; S.cur = -1; S.axisPred = null; S.blindGuess = null; S.lecturer = false;
     if (!noHash) setHash();
   }
 
@@ -56,8 +56,8 @@
     const c = { id: S.id, stage: S.stage || undefined, variant: S.variant || undefined };
     const o = { seed: S.seed, conditions: [c], morph: S.morph };
     if (S.auto) o.autonomic = S.auto; if (S.adeno) o.adenosine = [3.5, 7];
-    clean = E.generate(o);
-    ecg = S.noise ? E.generate(Object.assign({ noise: S.noise }, o)) : clean;
+    clean = S.miT != null && E.generateMI ? E.generateMI(Object.assign({ id: S.id, miTime: S.miT, aneurysm: S.miAn, variant: S.variant || undefined }, o, { conditions: undefined })) : E.generate(o);
+    ecg = S.noise && S.miT == null ? E.generate(Object.assign({ noise: S.noise }, o)) : clean;
     normal = E.generate({ seed: S.seed, conditions: [c], morph: S.morph, normalMorph: true, beats: clean.beats, segs: clean.ladder.segs });
     meas = M.measure(clean, { sex: S.sex });
     try { measN = M.measure(normal, { sex: S.sex }); } catch (e) { measN = null; }
@@ -261,13 +261,15 @@
     const known = c.flashcards.filter((f, i) => S.flip[c.id + i]).length;
     return `<div><h2 class="sec">Hebrew lecture terms · ${known}/${c.flashcards.length} flipped</h2><div class="cards">${c.flashcards.map((f, i) => { const on = S.flip[c.id + i]; return `<button class="card${on ? ' on' : ''}" data-flip="${i}" aria-pressed="${!!on}"><span class="he" lang="he" dir="rtl">${esc(f.he)}</span>${on ? `<span class="en">${esc(f.en)}</span><span class="chips">${srcChips(f.src)}</span>` : '<span class="legend">Say the English, then flip</span>'}</button>`; }).join('')}</div></div>`;
   }
+  const miLbl = m => (m < 60 ? Math.round(m) + ' min' : m < 1440 ? (m / 60).toFixed(m < 600 ? 1 : 0) + ' h' : m < 10080 ? (m / 1440).toFixed(1) + ' d' : (m / 10080).toFixed(1) + ' wk');
   // ---------- interventions: exercise/atropine vs vagal, adenosine, MI evolution time axis, K⁺ slider ----------
   const KS = [[1.5, 'hypok', 'severe'], [2.0, 'hypok', 'severe'], [2.5, 'hypok', 'moderate'], [3.0, 'hypok', 'mild'], [4.5, 'normal', null], [6.5, 'hyperk', 'mild'], [7.5, 'hyperk', 'moderate'], [8.5, 'hyperk', 'severe'], [10, 'hyperk', 'sine']];
   function ivHtml(c) {
     const pre = c.preset, out = [], sinus = clean.rhythm.atrial.type === 'sinus' && !clean.rhythm.pace;
     if (sinus || (pre.interventions && pre.interventions.exercise)) out.push(`<div class="seg"><span class="legend">Autonomic:</span>${[['', 'Baseline'], ['exercise', 'Exercise'], ['atropine', 'Atropine'], ['vagal', 'Vagal manoeuvre']].map(([k, l]) => `<button class="btn ${(S.auto || '') === k ? 'on' : ''}" data-auto="${k}">${l}</button>`).join('')}</div>`);
     if (c.category === 'tachy' || /flutter|avnrt|avrt|atrial_tach/.test(c.id)) out.push(`<div class="seg"><button class="btn ${S.adeno ? 'on' : ''}" id="bAdeno" aria-pressed="${S.adeno}">Adenosine IV (AV-node block 3.5–7 s)</button><span class="legend">AV-node–dependent re-entry stops; atrial rhythms keep going and are unmasked. HS p.90</span></div>`);
-    if (pre.stageLabel === 'Evolution' && pre.stageOrder) { const i = Math.max(0, pre.stageOrder.indexOf(S.stage)); out.push(`<label class="morph"><span>Time since occlusion</span><input type="range" id="evo" min="0" max="${pre.stageOrder.length - 1}" step="1" value="${i}" aria-label="MI evolution time"><span>${esc(pre.stageTimes ? pre.stageTimes[pre.stageOrder[i]] : pre.stageOrder[i])}</span></label>`); }
+    if (pre.stageLabel === 'Evolution' && pre.stageOrder) { const i = Math.max(0, pre.stageOrder.indexOf(S.stage)); out.push(`<label class="morph"><span>Time since occlusion</span><input type="range" id="evo" min="0" max="${pre.stageOrder.length - 1}" step="1" value="${i}" aria-label="MI evolution time"><span>${esc(pre.stageTimes ? pre.stageTimes[pre.stageOrder[i]] : pre.stageOrder[i])}</span></label>`);
+      if (pre.stageOrder.some(k => E.MI_AT && E.MI_AT[k] != null)) { const v = S.miT == null ? null : Math.round(100 * Math.log(S.miT / 5) / Math.log(60480 / 5)); out.push(`<label class="morph"><span>Continuous time</span><input type="range" id="miT" min="0" max="100" step="1" value="${v == null ? 30 : v}" aria-label="Minutes since occlusion (continuous)"><span data-noi18n>${S.miT == null ? 'off' : miLbl(S.miT)}</span></label>${/ant/.test(S.id) ? `<label class="chk"><input type="checkbox" id="miAn" ${S.miAn ? 'checked' : ''}> LV aneurysm (persistent STE weeks later)</label>` : ''}`); } }
     if (['hyperk', 'hypok'].includes(c.id) || (c.id === 'normal' && S.kSlider != null)) { const cur = S.kSlider != null ? S.kSlider : KS.findIndex(k => k[1] === c.id && k[2] === S.stage); out.push(`<label class="morph"><span>K⁺ ${KS[Math.max(0, cur)][0].toFixed(1)} mEq/L</span><input type="range" id="kSl" min="0" max="${KS.length - 1}" step="1" value="${Math.max(0, cur)}" aria-label="Serum potassium"><span>1.5 → 10</span></label><div class="legend">Normal 3.5–5.5 (AB p.20). Low: T flattens, U grows, ST sags. High: peaked T → P lost, PR↑ → wide QRS → sine wave (AB p.24–26).</div>`); }
     if (S.auto && pre.interventions && pre.interventions.exercise) out.push('<div class="legend">2:1 block: exercise/atropine makes an AV-node block better (1:1) and an infra-Hisian block worse (3:1); vagal does the opposite. HS p.78–80</div>');
     else if (S.auto) out.push('<div class="legend">Exercise/atropine speed the sinus node and AV-node conduction (Mobitz I improves) but worsen infra-nodal block (Mobitz II: more impulses hit refractory His–Purkinje). Vagal: the opposite. BR p.3, HS p.78–80</div>');
@@ -407,7 +409,9 @@
       if (e.target.id === 'morph') { S.morph = +e.target.value; gen(); drawAll(); }
       if (e.target.id === 'noise') { S.noise = +e.target.value; gen(); drawAll(); }
       if (e.target.id === 'search') { S.q = e.target.value; renderTabs(); }
-      if (e.target.id === 'evo') { const pre = COND[S.id].preset; S.stage = pre.stageOrder[+e.target.value]; setHash(); gen(); drawAll(); const sp = e.target.parentNode.lastElementChild; if (sp) sp.textContent = pre.stageTimes ? pre.stageTimes[S.stage] : S.stage; }
+      if (e.target.id === 'miT') { S.miT = 5 * Math.pow(60480 / 5, +e.target.value / 100); gen(); drawAll(); const sp = e.target.parentNode.lastElementChild; if (sp) sp.textContent = miLbl(S.miT); }
+      if (e.target.id === 'miAn') { S.miAn = e.target.checked; if (S.miT == null) S.miT = 40000; gen(); drawAll(); }
+      if (e.target.id === 'evo') { S.miT = null; const pre = COND[S.id].preset; S.stage = pre.stageOrder[+e.target.value]; setHash(); gen(); drawAll(); const sp = e.target.parentNode.lastElementChild; if (sp) sp.textContent = pre.stageTimes ? pre.stageTimes[S.stage] : S.stage; }
       if (e.target.id === 'kSl') { const k = KS[+e.target.value], v = +e.target.value; if (S.id !== k[1]) selectCond(k[1]); S.stage = k[2] || COND[k[1]].preset.defaultStage || null; S.kSlider = v; setHash(); gen(); drawAll(); const sp = e.target.parentNode.firstElementChild; if (sp) sp.textContent = `K⁺ ${k[0].toFixed(1)} mEq/L`; }
     });
     document.addEventListener('change', e => { if (['morph', 'evo', 'kSl'].includes(e.target.id)) { renderTabs(); renderPanel(); } });

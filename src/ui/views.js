@@ -35,15 +35,14 @@
       <section class="pmain"><div class="seg"><button class="btn" id="trapNew">New example</button><button class="btn ${st.test ? 'on' : ''}" id="trapTest">${st.test ? 'Testing…' : 'Spot the trap (test me)'}</button></div>
       ${st.test ? trapTestHtml(p) : `<div class="twocol">${[p.a, p.b].map((id, k) => `<div><h2 class="sec">${k ? 'B' : 'A'} · ${esc(name(id))}</h2><div class="paperwrap"><canvas id="trapCv${k}"></canvas></div><div class="tell"><b>${p.tells[id] ? 'Tell (from this page)' : 'Tell'}:</b> ${esc(p.tells[id] || p.tells[k ? p.a : p.b] || '')}</div><button class="linkbtn" data-cond="${id}">Open in Atlas →</button></div>`).join('')}</div>
       <label class="morph"><span>A</span><input type="range" id="trapMix" min="0" max="1" step="0.05" value="${st.mix}" aria-label="Look-alike morph A to B"><span>B</span></label>
-      <div class="paperwrap"><canvas id="trapMixCv"></canvas></div><p class="legend">Look-alike morph: the bottom tracing blends A into B sample by sample (same synthetic patient). Watch which feature appears first: that feature is the tell.</p>`}</section></div>`;
+      <div class="paperwrap"><canvas id="trapMixCv"></canvas></div><p class="legend">Look-alike morph: the bottom tracing is regenerated with every rhythm and shape parameter moved from A toward B (same synthetic patient; the rhythm type switches halfway). Watch which feature appears first: that feature is the tell.</p>`}</section></div>`;
     if (!st.test) traps.draw();
   };
   traps.draw = function () {
     const st = traps.st, p = PAIRS[st.i], eA = gen([p.a], st.seed), eB = gen([p.b], st.seed);
     const w = Math.max(320, ($('.twocol > div') || document.body).clientWidth);
     A.sheet($('#trapCv0'), eA, { maxW: w, ladder: false }); A.sheet($('#trapCv1'), eB, { maxW: w, ladder: false });
-    const a = st.mix, mix = { fs: eA.fs, leads: {}, ladder: a < 0.5 ? eA.ladder : eB.ladder };
-    for (const l of Object.keys(eA.leads)) { const x = eA.leads[l], y = eB.leads[l], n = Math.min(x.length, y.length), z = new Float32Array(n); for (let i = 0; i < n; i++) z[i] = (1 - a) * x[i] + a * y[i]; mix.leads[l] = z; }
+    const mix = gen([p.a], st.seed, { blend: { conditions: [p.b], f: st.mix } });
     A.sheet($('#trapMixCv'), mix, { maxW: Math.min(980, $('.pmain').clientWidth), ladder: false });
   };
   function trapTestHtml(p) {

@@ -240,6 +240,37 @@
     return { met, elevated, depressed, pairs };
   }
 
-  const api = { measure, steCriteria, TH, GROUPS };
+
+  /* Real QRS detector (independent of the engine's beat marks): 12-lead spatial slope (pacing spikes blanked) → 80 ms moving
+     integration → peaks above an adaptive threshold (signal / noise levels, Pan–Tompkins style) with a 200 ms refractory period and
+     search-back at half threshold when an R–R gap exceeds 1.66 × the running mean → onset = first sample before the peak where the
+     spatial slope falls under 12% of its local maximum. Returns [{t: onset s, peak: s}]. */
+  function detectQRS(ecg) {
+    const fs = ecg.fs, L = ecg.leads, n = L.II.length, sp = new Float32Array(n);
+    for (const l of L12) { const x = L[l]; for (let i = 1; i < n - 1; i++) sp[i] += Math.abs(x[i + 1] - x[i - 1]) * fs / 2; }
+    { const x = L.II, y = L.aVF; for (let i = 2; i < n - 2; i++) { const d = Math.abs(x[i] - (x[i - 2] + x[i + 2]) / 2) + Math.abs(y[i] - (y[i - 2] + y[i + 2]) / 2); if (d > 0.5) for (let j = Math.max(0, i - 5); j <= Math.min(n - 1, i + 5); j++) sp[j] = 0; } }
+    { const h = 5, f = new Float32Array(n); for (let i = 0; i < n; i++) { let m = 0; for (let j = Math.max(0, i - h); j <= Math.min(n - 1, i + h); j++) if (sp[j] > m) m = sp[j]; f[i] = m; } sp.set(f); }
+    const w = Math.round(0.08 * fs), mi = new Float32Array(n); let acc = 0;
+    for (let i = 0; i < n; i++) { acc += sp[i] - (i >= w ? sp[i - w] : 0); mi[Math.max(0, i - (w >> 1))] = acc / w; }
+    const srt = Array.from(mi).sort((a, b) => a - b), hi = srt[Math.floor(n * 0.98)], lo = srt[Math.floor(n * 0.5)];
+    if (!(hi > 0) || hi < 3 * lo + 1e-9 && hi < 0.5) return [];
+    let SPK = 0.6 * hi, NPK = lo; const thr = () => NPK + 0.3 * (SPK - NPK), ref = Math.round(0.2 * fs), peaks = [];
+    const cand = []; for (let i = 1; i < n - 1; i++) if (mi[i] >= mi[i - 1] && mi[i] > mi[i + 1] && mi[i] > lo) cand.push(i);
+    for (const i of cand) {
+      const last = peaks[peaks.length - 1];
+      if (last != null && i - last < ref) { if (mi[i] > mi[last]) peaks[peaks.length - 1] = i; continue; }
+      if (last != null && i - last < 0.36 * fs && mi[i] < 0.5 * mi[last]) { NPK = 0.125 * mi[i] + 0.875 * NPK; continue; } // T wave, not a QRS
+      if (mi[i] > thr()) { peaks.push(i); SPK = 0.125 * mi[i] + 0.875 * SPK; }
+      else NPK = 0.125 * mi[i] + 0.875 * NPK;
+    }
+    // search-back for missed beats
+    for (let k = 2; k < peaks.length; k++) {
+      const rr = (peaks[k - 1] - peaks[0]) / (k - 1), gap = peaks[k] - peaks[k - 1];
+      if (gap > 1.66 * rr) { let best = -1; for (const i of cand) if (i > peaks[k - 1] + ref && i < peaks[k] - ref && mi[i] > thr() / 2 && (best < 0 || mi[i] > mi[best])) best = i; if (best > 0) { peaks.splice(k, 0, best); k--; } }
+    }
+    return peaks.map((pk, k) => { let m = 0; for (let j = Math.max(0, pk - w); j <= Math.min(n - 1, pk + w); j++) m = Math.max(m, sp[j]);
+      let j = pk; const lim = Math.max(0, pk - Math.round(Math.min(0.16, k ? 0.3 * (pk - peaks[k - 1]) / fs : 0.16) * fs)); /* fast VT: never walk back into the previous T */ while (j > lim && !(sp[j] < 0.28 * m && sp[j - 1] < 0.28 * m)) j--; return { t: j / fs, peak: pk / fs }; });
+  }
+  const api = { measure, steCriteria, TH, GROUPS, detectQRS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGMeasure = api;
 })(typeof self !== 'undefined' ? self : this);
