@@ -1,7 +1,7 @@
-# Integrator (03:05; also re-run by the watchdog)
+# Integrator (03:05)
 ID `INT`. Works in the MAIN repo `C:\Users\eitan\OneDrive\Desktop\ecg atlas` on `main`. Read `night/COMMON.md` first.
 
-1. **Watchdog check:** if `night/watchdog.log` has no line from the last 45 min, run the task `ecg-night-watchdog` once (`mcp__scheduled-tasks__run_scheduled_task`).
+1. (No watchdog: lane re-fire runs at 00:30, 03:30 and 05:15 handle recovery.) Log each lane heartbeat age to `night/watchdog.log`.
 2. For each lane L1→L4 (in that order): `git fetch`, then `git merge --no-ff origin/lane/lN`.
    - Resolve conflicts by keeping both sides' intent. Lanes own disjoint files, so conflicts should be rare.
 3. Apply every request in each lane's `night/state/LN.requests.md` to the shared files; check each off with `[x] applied <commit>`.
@@ -13,6 +13,6 @@ ID `INT`. Works in the MAIN repo `C:\Users\eitan\OneDrive\Desktop\ecg atlas` on 
    - publish `dist/ecg-study.html` to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr, keeping capabilities `{"downloads": true}`;
    - run `node tools/smoke-live.js` if it exists. If the smoke test fails, republish the previous `dist` from git.
 7. Append a one-line summary to `night/watchdog.log` and update the "Night status" block at the top of `PROJECT.md` (done / blocked / left per lane).
-8. Respect the usage guard. Never start a lane yourself; the watchdog restarts lanes.
+8. Respect the usage guard. Never start a lane yourself; scheduled re-fire runs restart lanes.
 
-**Dry-run checks:** `git status`, `node -v`, `mcp__ccd_session_mgmt__get_usage`, `mcp__scheduled-tasks__list_scheduled_tasks`, an `Artifact` `read` of the URL (no publish).
+**Dry-run checks:** `git status`, `node -v`, `mcp__ccd_session_mgmt__get_usage`, an `Artifact` `read` of the URL (no publish).

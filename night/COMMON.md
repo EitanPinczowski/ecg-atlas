@@ -23,7 +23,15 @@ Use only these tools: Read / Edit / Write / Grep / Glob; Bash with `node`, `npm`
 - Tests: `node --test --test-reporter=dot <your tests>`; only failures matter.
 - `node tools/build.js` prints one line.
 
-## State & heartbeat (makes every run resumable and lets the watchdog see staleness)
+## Start-of-run gate (do this FIRST in every lane run; re-fire runs are scheduled at 00:30, 03:30 and 05:15)
+1. If your worktree's `night/state/<ID>.md` exists and has no `- [ ]` left → write "done" in the heartbeat and EXIT.
+2. If `night/state/<ID>.heartbeat.json` has a `t` less than **20 minutes** old → another run of your lane is still active → EXIT without changes.
+   If it's older, the previous run died or stalled: continue from the checklist. If its `item` is the same as in the last heartbeat note, mark that item `[!] blocked: stalled` and move on.
+3. If usage is ≥85% of the 5-hour window, or weekly ≥45% → EXIT (a later re-fire continues).
+4. Re-fire runs at 03:30 and 05:15 first run `git pull --rebase origin main` (the integrator merged at 03:05).
+- **Heartbeat at least every 10 minutes** while you work (not only after items), so rule 2 is reliable.
+
+## State & heartbeat (makes every run resumable and lets re-fire runs detect a dead or stalled run)
 - Your checklist is `night/state/<ID>.md` in YOUR worktree: `- [ ]` / `- [x]` / `- [!] blocked: reason`. Create it from your brief on the first run.
 - After every finished item, write `night/state/<ID>.heartbeat.json` = `{"t": ISO time, "done": n, "total": m, "lastTest": "pass|fail:<name>", "item": "<current>"}`, then commit.
 - The same test failing 3 times → mark the item `[!] blocked` and move on.
