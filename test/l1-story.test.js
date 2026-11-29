@@ -73,6 +73,20 @@ test('tap-to-explain: P, PR, QRS/delta, ST, T/QTc, TP from the measured tracing'
   assert.strictEqual(ST.explainAt({ beats: [] }, 'II', 1), null);
 });
 
+test('F7 replay: same-seed morph, differing leads, look-alike tell, registered on ECGUI', () => {
+  const { win, ST } = setup();
+  assert.strictEqual(win.ECGUI.replayWrong, ST.replayWrong);
+  const a = E.generate(ST.morphSpec('stemi_inf_rv', 'stemi_antsep', 0, 5)), b = E.generate(ST.morphSpec('stemi_inf_rv', 'stemi_antsep', 1, 5));
+  const top = ST.diffLeads(a, b).slice(0, 6).map(o => o.lead);
+  assert.ok(top.length > 0);
+  assert.ok(top.some(l => /^V[1-4]$/.test(l)) && top.some(l => /^(II|III|aVF)$/.test(l)), 'inferior vs anteroseptal differ in V1–V4 and II/III/aVF: ' + top);
+  const same = ST.diffLeads(a, E.generate(ST.morphSpec('stemi_inf_rv', 'stemi_antsep', 0, 5)));
+  assert.strictEqual(same.length, 0, 'deterministic');
+  assert.match(ST.pairTell(conditions, 'mobitz2', 'mobitz1'), /constant/);
+  assert.strictEqual(ST.pairTell(conditions, 'normal', 'vf'), null);
+  assert.strictEqual(ST.replayWrong('x', 'y'), null);
+});
+
 test('resolve: explicit time window and missing beats are safe', () => {
   const { ST } = setup();
   assert.strictEqual(JSON.stringify(ST.resolve({ upto: { t: 3 } }, [])), JSON.stringify({ t1: 3, marks: [] }));
