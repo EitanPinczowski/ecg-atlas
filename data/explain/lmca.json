@@ -1,0 +1,164 @@
+{
+ "id": "lmca",
+ "analogy": {
+  "he": "לא חדר אחד בלי מים אלא כל השכבה הפנימית של הבית: מצלמה אחת, aVR, מסתכלת מבפנים ומדליקה אזעקה.",
+  "en": "Not one room without water but the whole inner lining of the house: one camera, aVR, looks from inside and sounds the alarm."
+ },
+ "quick": {
+  "he": [
+   "עליית ST ב-aVR מעל 1 מ\"מ + שקיעה מפושטת = איסכמיה גלובלית.",
+   "סיבות: חסימת גזע שמאלי, מחלת 3 כלים, אספקה–דרישה.",
+   "RBBB + LAHB חדשים עם הדפוס = סיכון גבוה מאוד."
+  ],
+  "en": [
+   "aVR STE > 1 mm + diffuse STD (not one territory) = global ischaemia.",
+   "Causes: LMCA occlusion (worst), 3-vessel disease, supply–demand (MI type 2).",
+   "New RBBB + LAHB with this pattern (case 2) = very high risk."
+  ],
+  "src": [
+   "AB p.18",
+   "HS p.63",
+   "AB p.19",
+   "HS p.211",
+   "HS p.212"
+  ]
+ },
+ "exam": {
+  "he": "aVR: כשיש שקיעת ST מפושטת — לחפש עליית ST ב-aVR; עלייה ב-aVR + שקיעה מפושטת = סימן בולט לאיסכמיה גלובלית.\nערכי סף: aVR STE: > 1 mm; Diffuse STD: > 0.5 mm, beyond one territory",
+  "en": "STE in aVR (≥ 1 mm, ± V1) + diffuse STD in I, II, V3–V6.\nThresholds: aVR STE: > 1 mm; Diffuse STD: > 0.5 mm, beyond one territory",
+  "src": [
+   "AB p.18",
+   "AB p.12"
+  ]
+ },
+ "deep": {
+  "he": "כשכל תת-האנדוקרד איסכמי, סכום וקטורי ה-ST פונה אל תוך חלל חדר שמאל, כלומר לכיוון הכתף הימנית. לכן רוב החיבורים מראים צניחה ו-aVR, שמסתכל פנימה, מראה הרמה. הסיבה יכולה להיות חסימת left main, מחלת שלושה כלים, או חוסר התאמה בין אספקה לדרישה כמו אנמיה קשה, ספסיס או היפוקסמיה.",
+  "en": "When the whole subendocardium is ischaemic, the summed ST vector points into the left ventricular cavity, towards the right shoulder. So most leads show depression and aVR, looking inward, shows elevation. The cause may be left main occlusion, three-vessel disease, or supply–demand mismatch such as severe anaemia, sepsis or hypoxaemia.",
+  "src": [
+   "AB p.18",
+   "AB p.19",
+   "HS p.63"
+  ]
+ },
+ "trap": {
+  "he": "להניח שהתבנית תמיד אומרת חסימה של left main. צריך לחפש גם סיבות של היצע וביקוש ולטפל בהן.",
+  "en": "Assuming the pattern always means left main occlusion. Look for supply–demand causes too and treat them.",
+  "src": [
+   "AB p.19",
+   "HS p.63"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "subendo",
+    "territory": "global",
+    "step": "occlude"
+   },
+   "cap": {
+    "he": "איסכמיה של כל השכבה הפנימית.",
+    "en": "The whole inner layer becomes ischaemic."
+   },
+   "src": [
+    "AB p.18"
+   ]
+  },
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "subendo",
+    "territory": "global",
+    "step": "vector"
+   },
+   "cap": {
+    "he": "וקטור ה-ST פונה אל החלל, לכתף ימין.",
+    "en": "The ST vector points into the cavity, to the right shoulder."
+   },
+   "src": [
+    "AB p.18",
+    "HS p.63"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "diffuse-std"
+   },
+   "cap": {
+    "he": "צניחת ST מפושטת, לא באזור אחד.",
+    "en": "Diffuse ST depression, not one territory."
+   },
+   "src": [
+    "AB p.18"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "avr-ste",
+    "leads": [
+     "aVR"
+    ]
+   },
+   "cap": {
+    "he": "הרמה מעל 1 מ\"מ ב-aVR.",
+    "en": "Elevation over 1 mm in aVR."
+   },
+   "src": [
+    "AB p.18"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "causes"
+   },
+   "cap": {
+    "he": "סיבות: left main, שלושה כלים, או דרישה מוגברת.",
+    "en": "Causes: left main, three vessels, or demand."
+   },
+   "src": [
+    "AB p.19",
+    "HS p.63"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "צניחת ST מפושטת והרמה ב-aVR אצל חולה עם המוגלובין 5. מה קודם?",
+   "en": "Diffuse ST depression and aVR elevation in a patient with Hb 5. What comes first?"
+  },
+  "options": [
+   {
+    "he": "לטפל באנמיה",
+    "en": "Treat the anaemia"
+   },
+   {
+    "he": "טרומבוליזה",
+    "en": "Thrombolysis"
+   },
+   {
+    "he": "אדנוזין",
+    "en": "Adenosine"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "איסכמיה גלובלית: צניחת ST מפושטת והרמה בחיבור {{c1::aVR}}",
+   "en": "Global ischaemia: diffuse ST depression with elevation in {{c1::aVR}}",
+   "src": [
+    "AB p.18"
+   ]
+  },
+  {
+   "he": "הרמה משמעותית ב-aVR: מעל {{c1::1}} מ\"מ",
+   "en": "Significant aVR elevation: over {{c1::1}} mm",
+   "src": [
+    "AB p.18"
+   ]
+  }
+ ]
+}

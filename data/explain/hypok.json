@@ -1,0 +1,175 @@
+{
+ "id": "hypok",
+ "analogy": {
+  "he": "סוללה שנטענת לאט מדי: ההתאוששות נמרחת, ומופיע \"הד\" נוסף אחרי גל T.",
+  "en": "A battery recharging far too slowly: recovery smears out and an extra \"echo\" appears after the T wave."
+ },
+ "quick": {
+  "he": [
+   "T שטוח + ‏U בולט + שקיעת ST + ‏QT (QU) ארוך.",
+   "השקיעה מפושטת עם U (איסכמיה טריטוריאלית).",
+   "לתקן אשלגן (± מגנזיום) לאט לפי פרוטוקול."
+  ],
+  "en": [
+   "Flat broad T + prominent U + STD (V4–V6, also V2–V3) + long QT (really QU).",
+   "STD is diffuse with U waves (ischaemia is territorial).",
+   "Replace K (± Mg) slowly per protocol; rapid K is lethal."
+  ],
+  "src": [
+   "AB p.23",
+   "HS p.65",
+   "AB p.26"
+  ]
+ },
+ "exam": {
+  "he": "היפוקלמיה: T שטוח ורחב, גל U בולט מיד אחרי ה-T, שקיעת ST (בעיקר V4–V6), הארכת QT (בעצם QU), ‏QRS רחב בחסר קשה.\nערכי סף: Normal K⁺: 3.5–5.5 mEq/L; Stages (lead II figure): ~3.0 flat T, ~2.0 U > T + STD, ~1.0 severe; ST depression: > 0.5 mm, concave or horizontal, diffuse",
+  "en": "Broad flat T, prominent U (U > T), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.\nThresholds: Normal K⁺: 3.5–5.5 mEq/L; Stages (lead II figure): ~3.0 flat T, ~2.0 U > T + STD, ~1.0 severe; ST depression: > 0.5 mm, concave or horizontal, diffuse",
+  "src": [
+   "AB p.23",
+   "HS p.65",
+   "AB p.20",
+   "HS p.49",
+   "AB p.24"
+  ]
+ },
+ "deep": {
+  "he": "אשלגן נמוך מחוץ לתא מעמיק את פוטנציאל המנוחה, אבל באופן פרדוקסלי מקטין את ההולכה בתעלות IKr. הרפולריזציה (פאזה 3) מתארכת ואינה אחידה: T נעשה שטוח ורחב, ותאים שמתאוששים מאוחר יוצרים גל U. כך ה-QT הנמדד הוא למעשה QU. התאוששות לא אחידה ו-EADs מכינים את הקרקע ל-PVC ול-TdP.",
+  "en": "Low outside potassium deepens the resting potential but paradoxically reduces IKr conductance. Repolarisation (phase 3) lengthens and becomes uneven: the T flattens and widens, and late-recovering cells form a U wave, so the measured QT is really a QU. Uneven recovery and EADs set up PVCs and torsades.",
+  "src": [
+   "AB p.21",
+   "AB p.22",
+   "AB p.23"
+  ]
+ },
+ "trap": {
+  "he": "למדוד את ה-U כאילו הוא ה-T, או לתת אשלגן מהר. מחליפים לאט לפי פרוטוקול, ובודקים גם מגנזיום.",
+  "en": "Measuring the U as if it were the T, or giving potassium fast. Replace slowly by protocol, and check magnesium.",
+  "src": [
+   "AB p.26",
+   "HS p.65"
+  ]
+ },
+ "story": [
+  {
+   "anim": "k-ap",
+   "params": {
+    "k": 4
+   },
+   "cap": {
+    "he": "אשלגן תקין: 3.5–5.5.",
+    "en": "Normal potassium: 3.5–5.5."
+   },
+   "src": [
+    "AB p.20",
+    "HS p.49"
+   ]
+  },
+  {
+   "anim": "k-ap",
+   "params": {
+    "k": 3
+   },
+   "cap": {
+    "he": "כ-3.0: פאזה 3 מתארכת וה-T משתטח.",
+    "en": "About 3.0: phase 3 lengthens and the T flattens."
+   },
+   "src": [
+    "AB p.23",
+    "AB p.24"
+   ]
+  },
+  {
+   "anim": "k-ap",
+   "params": {
+    "k": 2
+   },
+   "cap": {
+    "he": "כ-2.0: גל U גבוה מה-T, וצניחת ST.",
+    "en": "About 2.0: the U is taller than the T, with ST depression."
+   },
+   "src": [
+    "AB p.24"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "qu"
+   },
+   "cap": {
+    "he": "QT ארוך לכאורה (בעצם QU).",
+    "en": "An apparently long QT (really QU)."
+   },
+   "src": [
+    "AB p.23"
+   ]
+  },
+  {
+   "anim": "k-ap",
+   "params": {
+    "k": 1,
+    "ead": true
+   },
+   "cap": {
+    "he": "סכנה: EADs, ‏PVC ו-TdP.",
+    "en": "Danger: EADs, PVCs and torsades."
+   },
+   "src": [
+    "AB p.22",
+    "AB p.24"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "treatment"
+   },
+   "cap": {
+    "he": "מחליפים אשלגן (ומגנזיום) לאט.",
+    "en": "Replace potassium (and magnesium) slowly."
+   },
+   "src": [
+    "AB p.26",
+    "HS p.65"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "האשלגן יורד מ-3 ל-2. מה צפוי באק\"ג?",
+   "en": "Potassium falls from 3 to 2. What do you expect?"
+  },
+  "options": [
+   {
+    "he": "T צר ומחודד",
+    "en": "A narrow peaked T"
+   },
+   {
+    "he": "גל U בולט יותר וצניחת ST",
+    "en": "A bigger U wave and ST depression"
+   },
+   {
+    "he": "קיצור QT",
+    "en": "A short QT"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "אשלגן תקין: {{c1::3.5–5.5}} mEq/L",
+   "en": "Normal potassium: {{c1::3.5–5.5}} mEq/L",
+   "src": [
+    "AB p.20",
+    "HS p.49"
+   ]
+  },
+  {
+   "he": "היפוקלמיה: T שטוח וגל {{c1::U}} בולט",
+   "en": "Hypokalaemia: flat T and a prominent {{c1::U}} wave",
+   "src": [
+    "AB p.23"
+   ]
+  }
+ ]
+}

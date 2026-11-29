@@ -1,0 +1,198 @@
+{
+ "id": "normal",
+ "analogy": {
+  "he": "תזמורת עם מנצח: כל כלי נכנס בזמנו, באותו סדר, בכל תיבה.",
+  "en": "An orchestra with a conductor: every instrument comes in on time, in the same order, every bar."
+ },
+ "quick": {
+  "he": [
+   "מספרים לזכור: PR ‏120–200 (3–5 משבצות קטנות), QRS מתחת ל-120 (פחות מ-3 משבצות), QTc עד 440 בגברים / 460 בנשים.",
+   "דופק = 300 חלקי מספר המשבצות הגדולות בין גלי R; קצב לא סדיר ← ספירת QRS ב-10 שניות כפול 6.",
+   "סינוס = P לפני כל QRS, ‏QRS אחרי כל P, ‏P חיובי ב-I ו-II."
+  ],
+  "en": [
+   "Numbers to know: PR 120–200 ms (3–5 small boxes), QRS < 120 ms (< 3 small boxes), QTc ≤ 440 men / 460 women.",
+   "Rate = 300 ÷ big boxes between R waves (300-150-100-75-60-50); irregular → QRS count in 10 s × 6.",
+   "Sinus = P before every QRS, QRS after every P, P upright in I and II."
+  ],
+  "src": [
+   "BR p.2",
+   "HS p.37",
+   "HS p.43",
+   "HS p.42",
+   "HS p.51",
+   "HS p.41"
+  ]
+ },
+ "exam": {
+  "he": "P לפני כל QRS, ‏QRS אחרי כל P, ‏P חיובי ב-II ‏ו-I — זה סינוס.\nערכי סף: PR: 120–200 ms; QRS: < 120 ms (most < 100–110); QTc: ≤ 440 ms men / ≤ 460 ms women (BR p.2 and HS p.51 use 450 for men); P wave: ≤ 120 ms and ≤ 2.5 mm; Axis: −30° to +90°; T amplitude: ≤ 5 mm limb, ≤ 10 mm chest",
+  "en": "Upright P before every QRS, PR 120–200 ms, QRS < 120 (mostly < 100), QTc ≤ 440 M / 460 F, R progression V1→V5, ST isoelectric, T concordant.\nThresholds: PR: 120–200 ms; QRS: < 120 ms (most < 100–110); QTc: ≤ 440 ms men / ≤ 460 ms women (BR p.2 and HS p.51 use 450 for men); P wave: ≤ 120 ms and ≤ 2.5 mm; Axis: −30° to +90°; T amplitude: ≤ 5 mm limb, ≤ 10 mm chest",
+  "src": [
+   "HS p.41",
+   "BR p.2",
+   "HS p.37",
+   "HS p.43",
+   "HS p.44",
+   "AB p.2",
+   "AB p.27",
+   "HS p.71",
+   "HS p.39",
+   "HS p.45"
+  ]
+ },
+ "deep": {
+  "he": "כל מקטע מתאים לאנטומיה. P הוא עירור העליות; PR הוא בעיקר ההשהיה בצומת ה-AV; QRS הוא ההתפשטות המהירה דרך His–Purkinje; QT הוא משך פוטנציאל הפעולה של החדרים ולכן מתקצר בקצב מהיר ומתקנים אותו. המחיצה מופעלת ראשונה משמאל לימין, ואחר כך חדר שמאל שולט בווקטור.",
+  "en": "Each interval maps to anatomy. P is atrial activation; PR is mostly the AV-node delay; QRS is the fast spread through His–Purkinje; QT is the ventricular action potential, so it shortens at fast rates and is corrected. The septum fires first, left to right, then the left ventricle dominates the vector.",
+  "src": [
+   "HS p.36",
+   "HS p.37",
+   "AB p.1",
+   "AB p.2"
+  ]
+ },
+ "trap": {
+  "he": "להשתמש בסף QTc של 450 לגברים. כאן הסף הוא 440 לגברים ו-460 לנשים (בחלק מהשקפים מופיע 450).",
+  "en": "Using a QTc cut-off of 450 for men. Here it is 440 for men and 460 for women (some slides print 450).",
+  "src": [
+   "HS p.37",
+   "HS p.43"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "p"
+   },
+   "cap": {
+    "he": "צומת הסינוס יורה 60–100 בדקה: גל P זקוף ב-I ו-II.",
+    "en": "The sinus node fires 60–100/min: upright P in I and II."
+   },
+   "src": [
+    "HS p.41"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pr"
+   },
+   "cap": {
+    "he": "השהיה בצומת: PR של 120–200 מ\"ש.",
+    "en": "Delay at the node: PR 120–200 ms."
+   },
+   "src": [
+    "BR p.2",
+    "HS p.37"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "septal-q"
+   },
+   "cap": {
+    "he": "המחיצה משמאל לימין: r קטן ב-V1 ו-q קטן ב-V6.",
+    "en": "Septum left to right: small r in V1, small q in V6."
+   },
+   "src": [
+    "AB p.1",
+    "AB p.2"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "qrs"
+   },
+   "cap": {
+    "he": "התפשטות מהירה בחדרים: QRS קצר מ-120 מ\"ש.",
+    "en": "Fast ventricular spread: QRS under 120 ms."
+   },
+   "src": [
+    "AB p.2",
+    "HS p.37"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "st-t"
+   },
+   "cap": {
+    "he": "ST על קו הבסיס, ו-T בכיוון ה-QRS ברוב החיבורים.",
+    "en": "ST on the baseline, T following the QRS in most leads."
+   },
+   "src": [
+    "HS p.44",
+    "HS p.45"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "qt"
+   },
+   "cap": {
+    "he": "QTc עד 440 בגברים ו-460 בנשים.",
+    "en": "QTc up to 440 in men and 460 in women."
+   },
+   "src": [
+    "HS p.37",
+    "HS p.43"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "בין שני גלי R יש 4 משבצות גדולות, קצב סדיר. מה הקצב?",
+   "en": "Four big boxes between R waves, regular rhythm. What is the rate?"
+  },
+  "options": [
+   {
+    "he": "75 לדקה",
+    "en": "75/min"
+   },
+   {
+    "he": "60 לדקה",
+    "en": "60/min"
+   },
+   {
+    "he": "100 לדקה",
+    "en": "100/min"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "PR תקין: {{c1::120–200}} מ\"ש",
+   "en": "Normal PR: {{c1::120–200}} ms",
+   "src": [
+    "BR p.2",
+    "HS p.37"
+   ]
+  },
+  {
+   "he": "QRS תקין: קצר מ-{{c1::120}} מ\"ש",
+   "en": "Normal QRS: under {{c1::120}} ms",
+   "src": [
+    "AB p.2"
+   ]
+  },
+  {
+   "he": "QTc תקין בגברים: עד {{c1::440}} מ\"ש",
+   "en": "Normal QTc in men: up to {{c1::440}} ms",
+   "src": [
+    "HS p.37"
+   ]
+  },
+  {
+   "he": "QTc תקין בנשים: עד {{c1::460}} מ\"ש",
+   "en": "Normal QTc in women: up to {{c1::460}} ms",
+   "src": [
+    "HS p.37"
+   ]
+  }
+ ]
+}
