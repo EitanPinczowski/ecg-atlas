@@ -32,7 +32,7 @@
   function pick(st, now) {
     const o = settings(st), cs = allCards(st);
     if (deck === 'cram') {
-      const c = window.SRS.cramQueue(cs.map(x => x.id), st.cards, now, id => byId[id] && byId[id].hy);
+      const c = window.SRS.cramQueue(cs.filter(x => x.hy).map(x => x.id), st.cards, now, id => byId[id] && byId[id].hy); // PLAN suggestion 4: High-yield only
       return { q: { learning: [], review: c, new: [], next: c[0] || null, counts: { new: 0, learning: 0, review: c.length } }, o };
     }
     const ids = window.SRS.deckIds(cs, deck, st.cards, now, o).filter(id => !(st.cards[id] && st.cards[id].suspended));

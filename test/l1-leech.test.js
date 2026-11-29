@@ -38,4 +38,6 @@ test('cram: only the last 3 days; weakest and high-yield first', () => {
   const st = { a: mk(10, 1), b: mk(1, 5), c: mk(5, 2), n: SRS.newCard(), s: Object.assign(mk(1, 9), { suspended: true }) };
   assert.deepStrictEqual(SRS.cramQueue(Object.keys(st), st, now), ['b', 'c', 'a']);
   assert.deepStrictEqual(SRS.cramQueue(Object.keys(st), st, now, id => id === 'a'), ['a', 'b', 'c']);
+  st.c.lapses = 2; // missed cards first
+  assert.deepStrictEqual(SRS.cramQueue(Object.keys(st), st, now, id => id === 'a'), ['c', 'a', 'b']);
 });

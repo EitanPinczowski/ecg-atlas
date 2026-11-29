@@ -279,12 +279,12 @@
     for (let i = opt.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [opt[i], opt[j]] = [opt[j], opt[i]]; }
     return { target: condId, options: opt, tells };
   }
-  // --- cram mode (last 3 days before the exam): everything already seen, weakest first, high-yield first ---
+  // --- cram mode (last 3 days before the exam): ignore intervals; missed cards (lapses) first, then high-yield, then weakest ---
   const isCram = (now, o) => { o = opts(o); return !!(o.examAt && o.examAt > now && o.examAt - now <= 3 * DAY); };
   function cramQueue(ids, state, now, hy) {
     const R = id => { const c = state[id]; return c && c.S ? retrievability(Math.max(0, (now - (c.last || now)) / DAY), c.S) : 0; };
     return ids.filter(id => state[id] && state[id].state !== 'new' && !state[id].suspended && (state[id].last || 0) < now - 10 * MIN)
-      .sort((a, b) => ((hy && hy(b)) ? 1 : 0) - ((hy && hy(a)) ? 1 : 0) || R(a) - R(b) || (a < b ? -1 : 1));
+      .sort((a, b) => (state[b].lapses > 0) - (state[a].lapses > 0) || ((hy && hy(b)) ? 1 : 0) - ((hy && hy(a)) ? 1 : 0) || R(a) - R(b) || (a < b ? -1 : 1));
   }
 
   // --- stats: reviews per day, streak (1 freeze per week), true retention ---

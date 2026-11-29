@@ -47,6 +47,16 @@
 .br-txt { flex: 1; min-width: 0; overflow-wrap: anywhere; } .br-back { opacity: .75; font-size: .9rem; }
 .br-act { display: flex; flex-direction: column; gap: 4px; } .br-act .btn.on { outline: 2px solid #d64541; }
 .br-add { display: flex; flex-direction: column; gap: 6px; }
+.st-stage { overflow-x: auto; touch-action: pan-y; margin: 8px 0; }
+.st-stage canvas { display: block; max-width: none; }
+.st-cap { font-size: 1.1rem; line-height: 1.5; min-height: 3em; }
+.st-dots { display: flex; gap: 6px; align-items: center; }
+.st-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line, #ccc); font-style: normal; font-size: 8px; line-height: 10px; text-align: center; }
+.st-dot.on { background: var(--trace, #2f7de1); color: #fff; }
+.st-q { display: flex; flex-direction: column; gap: 6px; }
+.st-opt { min-height: 48px; text-align: start; } .st-opt.ok { border-color: #2e9d4f; border-width: 2px; } .st-opt.bad { border-color: #d64541; border-width: 2px; }
+.st-why { font-weight: 600; }
+.st-ctl { display: flex; gap: 6px; } .st-ctl .btn { flex: 1; }
 .rv-done { display: flex; flex-direction: column; justify-content: center; text-align: center; }
 @media (max-width: 420px) { .rv { padding: 6px 16px 96px; } .rv-big { font-size: 1.2rem; } .rv-card { padding: 12px; } }
 @media (prefers-reduced-motion: no-preference) { .rv-card { transition: transform .15s; } }
