@@ -1,0 +1,158 @@
+{
+ "id": "mobitz1",
+ "analogy": {
+  "he": "שומר סף עייף: כל פונה מקבל תשובה קצת יותר לאט, עד שאחד לא נענה בכלל. אחרי מנוחה קצרה הוא שוב מהיר.",
+  "en": "A tired gatekeeper: each visitor is let in a little more slowly, until one is not answered at all. After a short rest the gatekeeper is quick again."
+ },
+ "quick": {
+  "he": [
+   "הארכה הדרגתית של PR עד גל P שלא מולך; המחזור מתחיל מחדש עם PR קצר.",
+   "החסימה כמעט תמיד בצומת ה-AV ← QRS צר, לרוב פיזיולוגי (ספורטאים, טונוס וגאלי גבוה, שינה).",
+   "שפיר: קוצב רק אם יש תסמינים; לעיתים רחוקות מתקדם לחסם מלא."
+  ],
+  "en": [
+   "Progressive PR prolongation until a P wave is not conducted; the cycle restarts with a short PR.",
+   "Block is almost always in the AV node → narrow QRS, usually physiologic (athletes, high vagal tone, sleep).",
+   "Benign: pacemaker only if symptomatic; it rarely progresses to complete block."
+  ],
+  "src": [
+   "BR p.3",
+   "BR p.4",
+   "BR p.5",
+   "HS p.75",
+   "BR p.7",
+   "HS p.76"
+  ]
+ },
+ "exam": {
+  "he": "מקטע PR שהולך ומתארך, בשלב מסוים, לאחר גל P לא יופיע QRS, ומיד לאחר מכן יהיה מקטע PR קצר, וחוזר חלילה. לרוב בעיה פיזיולוגית (כמעט תמיד של ה-AV node), נפוצה באוכלוסייה ולרוב שפירה, ללא מופע קליני.\nערכי סף: PR, normal: 120–200 ms (3–5 small boxes); PR in Mobitz I: increases each beat, can exceed 200 ms before the drop; shortest after the drop; QRS: narrow, <110–120 ms",
+  "en": "PR gets longer beat by beat → a P wave with no QRS → the next PR is short again. QRS stays narrow.\nThresholds: PR, normal: 120–200 ms (3–5 small boxes); PR in Mobitz I: increases each beat, can exceed 200 ms before the drop; shortest after the drop; QRS: narrow, <110–120 ms",
+  "src": [
+   "BR p.3",
+   "HS p.46",
+   "BR p.2",
+   "HS p.37",
+   "BR p.5"
+  ]
+ },
+ "deep": {
+  "he": "כל דחף סינוס מגיע לצומת ה-AV מוקדם יותר בתוך התקופה הרפרקטורית היחסית, כי הדחף הקודם עבר לאט יותר. רקמה שהתאוששה חלקית מוליכה לאט יותר ולכן PR מתארך, עד שדחף פוגע בתקופה הרפרקטורית המוחלטת ונחסם. ההפסקה נותנת לצומת להתאושש, ולכן ה-PR הבא הוא הקצר ביותר. טונוס וגאלי מאריך את הרפרקטוריות; סימפתטי ואטרופין מקצרים.",
+  "en": "Each sinus impulse reaches the AV node earlier in its relative refractory period because the previous one took longer. Partly recovered tissue conducts more slowly, so PR lengthens until an impulse meets the absolute refractory period and is blocked. The pause lets the node recover, so the next PR is the shortest. Vagal tone lengthens refractoriness; sympathetic tone and atropine shorten it.",
+  "src": [
+   "HS p.77"
+  ]
+ },
+ "trap": {
+  "he": "להחליט לפי הפעימה שנפלה בלבד. צריך להשוות את ה-PR שלפני הנפילה ל-PR שאחריה.",
+  "en": "Deciding from the dropped beat alone. Compare the PR before the drop with the PR after it.",
+  "src": [
+   "BR p.4"
+  ]
+ },
+ "story": [
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "beat": 1
+   },
+   "cap": {
+    "he": "פעימה ראשונה אחרי מנוחה: הצומת רענן וה-PR קצר.",
+    "en": "First beat after a rest: the node is fresh, PR is short."
+   },
+   "src": [
+    "BR p.3"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "beat": 2
+   },
+   "cap": {
+    "he": "הדחף הבא מוצא צומת שטרם התאושש: ה-PR מתארך.",
+    "en": "The next impulse finds a node not yet recovered: PR lengthens."
+   },
+   "src": [
+    "HS p.77"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "beat": 3
+   },
+   "cap": {
+    "he": "ה\"עייפות\" מצטברת וה-PR ממשיך להתארך.",
+    "en": "The \"fatigue\" builds and PR keeps growing."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.46"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "beat": 4,
+    "blocked": true
+   },
+   "cap": {
+    "he": "הדחף פוגע בתקופה הרפרקטורית: יש P ואין QRS.",
+    "en": "The impulse hits the refractory period: a P with no QRS."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.77"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pause"
+   },
+   "cap": {
+    "he": "הצומת נח, והמחזור מתחיל שוב עם PR קצר. ה-QRS נשאר צר.",
+    "en": "The node rests and the cycle restarts with a short PR. QRS stays narrow."
+   },
+   "src": [
+    "BR p.3",
+    "BR p.5"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "patient"
+   },
+   "cap": {
+    "he": "לרוב שפיר: קוצב רק אם יש תסמינים.",
+    "en": "Usually benign: pacemaker only if symptomatic."
+   },
+   "src": [
+    "BR p.5",
+    "BR p.7"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "ה-PR היה 180, אחר כך 260, אחר כך 300 מ\"ש. מה הפעימה הבאה?",
+   "en": "PR went 180, then 260, then 300 ms. What comes next?"
+  },
+  "options": [
+   {
+    "he": "PR של 300 מ\"ש קבוע לתמיד",
+    "en": "PR stays at 300 ms for good"
+   },
+   {
+    "he": "P ללא QRS, ואז PR קצר",
+    "en": "A P with no QRS, then a short PR"
+   },
+   {
+    "he": "QRS רחב מוקדם",
+    "en": "An early wide QRS"
+   }
+  ],
+  "answer": 1
+ }
+}

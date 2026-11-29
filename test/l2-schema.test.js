@@ -10,13 +10,13 @@ const ANIMS = ['avnode-fatigue', 'reentry', 'kent', 'flutter-loop', 'af-wavelets
   'injury-current', 'concordance', 'k-ap', 'pen'];
 const NOTES = { BR: ['brady'], TA: ['tachy'], AB: ['abnormal', 'abnormal_b'], HS: ['heart'] };
 
-// Pages that exist in extracted/ ("## p.12", "## p.21–23 — …").
+// Pages that exist in extracted/ ("## p.12", "## p.21–23 — …", or a "- p.80 …" note bullet).
 const pages = {};
 for (const [tag, files] of Object.entries(NOTES)) {
   pages[tag] = new Set();
   for (const f of files) {
     const text = fs.readFileSync(path.join(ROOT, 'extracted', f + '.md'), 'utf8');
-    for (const m of text.matchAll(/^## pp?\.(\d+)(?:[–-](\d+))?/gm)) {
+    for (const m of text.matchAll(/^(?:## pp?|- p)\.(\d+)(?:[–-](\d+))?/gm)) {
       for (let p = +m[1]; p <= +(m[2] || m[1]); p++) pages[tag].add(p);
     }
   }
