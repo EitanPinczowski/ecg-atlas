@@ -12,13 +12,13 @@ const conditions = fs.readdirSync(path.join(ROOT, 'data/conditions')).filter(f =
 const questions = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/questions.json'), 'utf8')).questions;
 
 function setup() {
-  const mem = {}, routes = {};
+  const mem = { examDate: '"2099-01-01"' }, routes = {}; // far exam date: new cards always allowed in these tests
   const el = { innerHTML: '', clientWidth: 390, querySelector: () => null };
   const win = {
     ECG_DATA: { conditions, questions },
-    ECGApp: { S: { lang: 'en' }, esc: s => s, theme: () => ({}), sheet: () => null, go() {},
+    ECGApp: { S: { lang: 'en' }, CATS: [['brady', 'Brady / AV block', 'ברדי'], ['ischemia', 'Ischaemia & mimics', 'איסכמיה']], esc: s => s, theme: () => ({}), sheet: () => null, go() {},
       store: { get: (k, d) => (k in mem ? JSON.parse(mem[k]) : d), set: (k, v) => { mem[k] = JSON.stringify(v); } } },
-    ECGUI: { registerRoute: (n, r, o) => { routes[n] = Object.assign({ render: r }, o); } }
+    ECGUI: { registerRoute: (n, r, o) => { routes[n] = Object.assign({ render: r }, o); }, registerHomeCard: (id, r) => { routes['home:' + id] = r; } }
   };
   win.SRS = require('../src/srs.js');
   const ctx = vm.createContext({ window: win, location: { hash: '' }, Math, Date, JSON, Object, Array, Set, String, document: {} });
@@ -41,6 +41,16 @@ test('review route registers and runs the Anki loop with undo', () => {
   const st2 = JSON.parse(mem.srs);
   assert.strictEqual(st2.log.length, 0); assert.strictEqual(Object.keys(st2.cards).length, 0);
   assert.match(el.innerHTML, /Show answer/);
+});
+
+test('decks page and home card show New/Learning/Due counts', () => {
+  const { el, routes } = setup();
+  assert.ok(routes.decks && routes['home:l1-today']);
+  routes.decks.render(el, '');
+  for (const d of ['all', 'hy', 'mistakes', 'exam', 'brady', 'ischemia']) assert.match(el.innerHTML, new RegExp('#review-' + d + '"'));
+  assert.match(el.innerHTML, /class="n-new">20</);
+  const h = routes['home:l1-today']();
+  assert.match(h, /Today's study/); assert.match(h, /#review-all/);
 });
 
 test('grade buttons go through click()', () => {

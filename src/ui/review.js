@@ -33,7 +33,7 @@
     const o = settings(st), cs = allCards(st), ids = window.SRS.deckIds(cs, deck, st.cards, now, o).filter(id => !(st.cards[id] && st.cards[id].suspended));
     return { q: window.SRS.queue(ids, st.cards, st.log, now, o), o };
   }
-  R.counts = (dk, now) => { const st = load(), save = deck; deck = dk || 'all'; const r = pick(st, now || Date.now()).q.counts; deck = save; return r; };
+  R.counts = (dk, now) => { const st = load(), keep = deck; deck = dk || 'all'; const r = pick(st, now || Date.now()).q.counts; deck = keep; return r; };
 
   // ---------- drawing the tracing (ECG / occlusion cards) ----------
   function drawEcg(card, back) {
@@ -134,9 +134,39 @@
   }
   R.render = render; R.click = click; R.key = key;
 
+  // ---------- decks: #decks (per category + High-yield / My mistakes / Due before exam) ----------
+  const FILTERED = [['all', "Today's study", 'הלימוד של היום'], ['hy', 'High-yield', 'תשואה גבוהה'], ['mistakes', 'My mistakes', 'הטעויות שלי'], ['exam', 'Due before exam', 'לחזרה לפני המבחן']];
+  function deckList() {
+    const cats = (A.CATS || []).map(c => [c[0], c[1], c[2]]);
+    const st = load(); if ((st.mine || []).length) cats.push(['mine', 'My cards', 'הכרטיסים שלי']);
+    return { filtered: FILTERED, cats };
+  }
+  R.deckList = () => deckList();
+  const cnt = c => '<span class="rv-counts"><span class="n-new">' + c.new + '</span> <span class="n-lrn">' + c.learning + '</span> <span class="n-due">' + c.review + '</span></span>';
+  const label = d => (lang() === 'he' ? '<span class="he" lang="he">' + esc(d[2]) + '</span>' : esc(d[1]));
+  function renderDecks(target) {
+    el = target || el; if (!el) return;
+    if (!window.SRS) { el.innerHTML = '<section class="rv"><p>Study engine not loaded.</p></section>'; return; }
+    const now = Date.now(), L = deckList();
+    const row = d => { const c = R.counts(d[0], now); return '<a class="dk-row" href="#review-' + d[0] + '"><span class="dk-name">' + label(d) + '</span>' + cnt(c) + '</a>'; };
+    const noNew = !window.SRS.isNewAllowed(now, settings(load()));
+    el.innerHTML = '<section class="rv dk"><h2>Decks</h2><div class="dk-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div>' +
+      (noNew ? '<p class="dk-note">Last days before the exam: reviews only, no new cards.</p>' : '') +
+      '<div class="dk-list">' + L.filtered.map(row).join('') + '</div><h3>By category</h3><div class="dk-list">' + L.cats.map(row).join('') + '</div></section>';
+  }
+  function homeCard() {
+    if (!window.SRS) return '';
+    const c = R.counts('all', Date.now()), total = c.new + c.learning + c.review;
+    return '<h3>Today\'s study</h3><p>' + cnt(c) + '</p>' +
+      (total ? '<a class="btn primary" href="#review-all">Study now</a>' : '<p>All done for today.</p>') + ' <a class="btn" href="#decks">Decks</a>';
+  }
+  R.renderDecks = renderDecks; R.homeCard = homeCard;
+
   R.init = function () {
     A = window.ECGApp; const U = window.ECGUI; if (!A || !U || !U.registerRoute) return false;
     U.registerRoute('review', render, { click, key, label: 'Review', advanced: true });
+    U.registerRoute('decks', renderDecks, { label: 'Decks' });
+    if (U.registerHomeCard) U.registerHomeCard('l1-today', homeCard, 5);
     return true;
   };
   if (window.ECGApp && window.ECGUI && window.ECGUI.registerRoute) R.init();
