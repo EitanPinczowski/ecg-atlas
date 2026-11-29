@@ -34,3 +34,25 @@ test('mock exam + exam eve in the built app', { skip: !pw && 'playwright not ins
   } finally { await b.close(); }
   assert.deepEqual(errs, []);
 });
+
+test('anki page: text copy, and a real .apkg built in the browser from the offline file', { skip: !pw && 'playwright not installed' }, async () => {
+  const fs = require('fs'), V = f => path.join(__dirname, '..', 'vendor', f);
+  const b = await pw.chromium.launch(), errs = [];
+  try {
+    const pg = await b.newPage({ viewport: { width: 390, height: 844 } }); pg.on('pageerror', e => errs.push(e.message));
+    await pg.addInitScript(() => { try { localStorage.setItem('ecg.tourDone', 'true'); localStorage.setItem('ecg.lang', '"he"'); } catch (e) {} });
+    await pg.goto('file://' + path.join(__dirname, '..', 'dist', 'ecg-study.html') + '#anki'); await pg.waitForTimeout(250);
+    await pg.click('[data-ak="copy"]');
+    assert.ok((await pg.inputValue('#akText')).startsWith('#separator:tab'));
+    assert.ok(await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 1);
+    // same inert elements as the build.js hook in night/state/L4.requests.md (added here if the build does not have them yet)
+    await pg.evaluate(([js, wasm]) => {
+      for (const [id, body] of [['vSqlJs', js], ['vSqlWasm', wasm]]) if (!document.getElementById(id)) { const s = document.createElement('script'); s.type = 'text/plain'; s.id = id; s.textContent = body; document.body.appendChild(s); }
+    }, [fs.readFileSync(V('sql-wasm.js'), 'utf8'), fs.readFileSync(V('sql-wasm.wasm')).toString('base64')]);
+    const r = await pg.evaluate(async () => { const x = await ECGAnki.makeApkg(); return { n: x.n, size: x.bytes.length, magic: x.bytes[0] + x.bytes[1] * 256, imgs: Object.keys(window.ECG_DATA.conditions).length }; });
+    assert.equal(r.magic, 0x4b50);
+    assert.ok(r.n > 250, 'cards ' + r.n);
+    console.log(`apkg: ${r.n} cards, ${(r.size / 1048576).toFixed(1)} MB`);
+  } finally { await b.close(); }
+  assert.deepEqual(errs, []);
+});
