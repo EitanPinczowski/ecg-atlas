@@ -208,7 +208,7 @@
       <div class="seg"><button class="btn on" data-lanki="terms">Hebrew terms (${n1} cards)</button><button class="btn on" data-lanki="cond">Condition cards (${ORDER.length})</button><button class="btn" data-lanki="all">Both</button></div>
       <p class="legend">Front/back/tags. Hebrew cards: Hebrew → English with the source page. Condition cards: name → what it looks like on paper + the 3 key bullets.</p>`;
   }
-  function download(name_, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name_; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function download(name_, text) { window.ECGSave(name_, text, "text/csv;charset=utf-8"); }
 
   const TOOL = { heart, vector, ap, artifact, draw: drawIt, serial, teach, ready: readiness, anki };
   const lab = { render, st };

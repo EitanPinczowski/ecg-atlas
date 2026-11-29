@@ -217,8 +217,7 @@
 
   // ---------------- export / import ----------------
   function exportDb() {
-    const blob = new Blob([JSON.stringify(DB, null, 1)], { type: 'application/json' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `ecg-quiz-progress-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    window.ECGSave(`ecg-quiz-progress-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(DB, null, 1), "application/json");
   }
   function importDb(file) {
     const r = new FileReader();

@@ -1140,6 +1140,31 @@ table.ready th { font: 600 11px var(--f-display); color: var(--muted); text-alig
 })(typeof self !== 'undefined' ? self : this);
 
 ;
+// File export that works both offline (plain file) and inside a claude.ai artifact (downloads capability).
+window.ECGSave = (function () {
+  const inArtifact = !!(window.claude && typeof window.claude.use === 'function');
+  const dlP = inArtifact ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+  function anchor(name, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  return async function save(name, text, type) {
+    if (!inArtifact) return anchor(name, text, type);
+    const dl = await dlP;
+    if (!dl) { alert('Saving files is not available in this view. Open the page in a browser to export.'); return; }
+    try { await dl.save({ filename: name, data: new Blob([text], { type }) }); }
+    catch (e) {
+      const c = e && e.code;
+      if (c === 'declined') return;
+      if (c === 'rate_limited') { alert('Another save is in progress. Try again in a moment.'); return; }
+      alert('Could not save the file' + (e && e.message ? ': ' + e.message : '.'));
+    }
+  };
+})();
+
+;
 /* Atlas UI. Globals: ECGEngine, ECGMeasure, ECGPaper, ECG_DATA {conditions:[], index:{id:{en,he}}} */
 (function () {
   'use strict';
@@ -2029,8 +2054,7 @@ table.ready th { font: 600 11px var(--f-display); color: var(--muted); text-alig
 
   // ---------------- export / import ----------------
   function exportDb() {
-    const blob = new Blob([JSON.stringify(DB, null, 1)], { type: 'application/json' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `ecg-quiz-progress-${new Date().toISOString().slice(0, 10)}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    window.ECGSave(`ecg-quiz-progress-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(DB, null, 1), "application/json");
   }
   function importDb(file) {
     const r = new FileReader();
@@ -2300,7 +2324,7 @@ table.ready th { font: 600 11px var(--f-display); color: var(--muted); text-alig
       <div class="seg"><button class="btn on" data-lanki="terms">Hebrew terms (${n1} cards)</button><button class="btn on" data-lanki="cond">Condition cards (${ORDER.length})</button><button class="btn" data-lanki="all">Both</button></div>
       <p class="legend">Front/back/tags. Hebrew cards: Hebrew → English with the source page. Condition cards: name → what it looks like on paper + the 3 key bullets.</p>`;
   }
-  function download(name_, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); a.download = name_; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function download(name_, text) { window.ECGSave(name_, text, "text/csv;charset=utf-8"); }
 
   const TOOL = { heart, vector, ap, artifact, draw: drawIt, serial, teach, ready: readiness, anki };
   const lab = { render, st };
