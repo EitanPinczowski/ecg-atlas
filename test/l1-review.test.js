@@ -13,7 +13,7 @@ const questions = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/questions.jso
 
 function setup() {
   const mem = { examDate: '"2099-01-01"' }, routes = {}; // far exam date: new cards always allowed in these tests
-  const el = { innerHTML: '', clientWidth: 390, querySelector: () => null };
+  const el = { innerHTML: '', clientWidth: 390, querySelector: () => null, querySelectorAll: () => [] };
   const win = {
     ECG_DATA: { conditions, questions },
     ECGApp: { S: { lang: 'en' }, CATS: [['brady', 'Brady / AV block', 'ברדי'], ['ischemia', 'Ischaemia & mimics', 'איסכמיה']], esc: s => s, theme: () => ({}), sheet: () => null, go() {},
@@ -51,6 +51,15 @@ test('decks page and home card show New/Learning/Due counts', () => {
   assert.match(el.innerHTML, /class="n-new">20</);
   const h = routes['home:l1-today']();
   assert.match(h, /Today's study/); assert.match(h, /#review-all/);
+});
+
+test('drill route renders 4 options and reveals after a pick', () => {
+  const { win, el, routes } = setup();
+  win.ECGApp.COND = Object.fromEntries(conditions.map(c => [c.id, c]));
+  routes.drill.render(el, 'mobitz1');
+  assert.strictEqual((el.innerHTML.match(/data-rv="dpick"/g) || []).length, 4);
+  assert.ok(routes.drill.click({}, { rv: 'dpick', i: '0' }));
+  assert.match(el.innerHTML, /New tracings/); assert.match(el.innerHTML, /dr-item ok/);
 });
 
 test('grade buttons go through click()', () => {

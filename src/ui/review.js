@@ -30,9 +30,15 @@
   R.byId = id => byId[id];
 
   function pick(st, now) {
-    const o = settings(st), cs = allCards(st), ids = window.SRS.deckIds(cs, deck, st.cards, now, o).filter(id => !(st.cards[id] && st.cards[id].suspended));
+    const o = settings(st), cs = allCards(st);
+    if (deck === 'cram') {
+      const c = window.SRS.cramQueue(cs.map(x => x.id), st.cards, now, id => byId[id] && byId[id].hy);
+      return { q: { learning: [], review: c, new: [], next: c[0] || null, counts: { new: 0, learning: 0, review: c.length } }, o };
+    }
+    const ids = window.SRS.deckIds(cs, deck, st.cards, now, o).filter(id => !(st.cards[id] && st.cards[id].suspended));
     return { q: window.SRS.queue(ids, st.cards, st.log, now, o), o };
   }
+  let leechNote = null;
   R.counts = (dk, now) => { const st = load(), keep = deck; deck = dk || 'all'; const r = pick(st, now || Date.now()).q.counts; deck = keep; return r; };
 
   // ---------- drawing the tracing (ECG / occlusion cards) ----------
@@ -66,7 +72,13 @@
     const id = shown && cur && byId[cur] ? cur : q.next;
     if (id !== cur) { cur = id; shown = false; seed = (Math.random() * 1e9) | 0; }
     const counts = '<div class="rv-counts"><span class="n-new" title="New">' + q.counts.new + '</span> <span class="n-lrn" title="Learning">' + q.counts.learning + '</span> <span class="n-due" title="Due">' + q.counts.review + '</span></div>';
-    const head = '<header class="rv-head"><button class="btn" data-rv="decks">← Decks</button>' + counts + '<button class="btn" data-rv="undo"' + (st.undo.length ? '' : ' disabled') + ' title="Undo (Z)">↶ Undo</button></header>';
+    let head = '<header class="rv-head"><button class="btn" data-rv="decks">← Decks</button>' + counts + '<button class="btn" data-rv="undo"' + (st.undo.length ? '' : ' disabled') + ' title="Undo (Z)">↶ Undo</button></header>';
+    if (deck === 'cram') head += '<p class="dk-note">Cram mode: everything you have seen, weakest first. Answers still update the schedule.</p>';
+    if (leechNote && byId[leechNote]) {
+      const lc = byId[leechNote];
+      head += '<div class="rv-leech" role="status"><b>Leech:</b> <span>this card has been forgotten 6 times. Re-read the Atlas page, then contrast it with its look-alikes.</span><div>' +
+        (lc.cond ? '<button class="btn" data-rv="leechAtlas">Open Atlas page</button> <button class="btn primary" data-rv="drill">Contrast drill (4)</button> ' : '') + '<button class="btn" data-rv="leechOk">Continue</button></div></div>';
+    }
     if (!cur) {
       const later = q.learning.length ? '<p>Learning cards are waiting; come back in a few minutes.</p>' : '';
       el.innerHTML = '<section class="rv">' + head + '<div class="rv-card rv-done"><h2>Congratulations! You have finished this deck for now.</h2>' + later + '</div></section>'; return;
@@ -98,6 +110,7 @@
     const r = window.SRS.answer(st.cards[cur], g, now, Object.assign({ id: cur, high: card && card.hy, load: load_ }, o));
     st.undo = window.SRS.pushUndo(st.undo, cur, r.prev, st.log.length);
     st.cards[cur] = r.card; st.log = st.log.concat([r.log]).slice(-20000); save(st);
+    if (r.card.leech && !r.prev.leech) leechNote = cur;
     if (R.onAnswer) try { R.onAnswer(cur, g, r); } catch (e) { /* hook errors never block reviewing */ }
     cur = null; shown = false; render();
   }
@@ -124,6 +137,9 @@
     if (ds.rv === 'show') show(); else if (ds.rv === 'grade') grade(+ds.g); else if (ds.rv === 'undo') undo();
     else if (ds.rv === 'decks') location.hash = 'decks';
     else if (ds.rv === 'atlas' && cur && byId[cur]) A.go(byId[cur].cond);
+    else if (ds.rv === 'leechOk') { leechNote = null; render(); }
+    else if (ds.rv === 'leechAtlas' && leechNote) { const c = byId[leechNote].cond; leechNote = null; A.go(c); }
+    else if (ds.rv === 'drill' && leechNote) { const c = byId[leechNote].cond; leechNote = null; location.hash = 'drill-' + c; }
     return true;
   }
   function key(e) {
@@ -152,7 +168,7 @@
     const noNew = !window.SRS.isNewAllowed(now, settings(load()));
     el.innerHTML = '<section class="rv dk"><h2>Decks</h2><div class="dk-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div>' +
       (noNew ? '<p class="dk-note">Last days before the exam: reviews only, no new cards.</p>' : '') +
-      '<div class="dk-list">' + L.filtered.map(row).join('') + '</div><h3>By category</h3><div class="dk-list">' + L.cats.map(row).join('') + '</div></section>';
+      '<div class="dk-list">' + (window.SRS.isCram(now, settings(load())) ? [['cram', 'Cram (last 3 days)', 'שינון אחרון (3 ימים)']] : []).concat(L.filtered).map(row).join('') + '</div><h3>By category</h3><div class="dk-list">' + L.cats.map(row).join('') + '</div></section>';
   }
   function homeCard() {
     if (!window.SRS) return '';
@@ -162,10 +178,42 @@
   }
   R.renderDecks = renderDecks; R.homeCard = homeCard;
 
+  // ---------- contrast drill: #drill-<cond>: 4 fresh tracings, "which one is X?" ----------
+  let drill = null;
+  function confusion() {
+    try { const db = A.store.get('quiz', null), Q = window.ECGQuizCore, D = window.ECG_DATA || {}; return db && Q && Q.stats ? Q.stats(db.attempts || [], D.questions || []).confusion || {} : {}; } catch (e) { return {}; }
+  }
+  const cname = id => { const c = (A.COND || {})[id]; return c ? (lang() === 'he' ? c.names.he : c.names.en) : id; };
+  function renderDrill(target, sub) {
+    el = target || el; if (!el) return;
+    if (sub === undefined && drill) sub = drill.target;
+    if (!drill || drill.target !== sub) { drill = window.SRS && window.SRS.contrastDrill(sub, (window.ECG_DATA || {}).conditions, confusion()); if (drill) { drill.picked = null; drill.seeds = drill.options.map(() => (Math.random() * 1e9) | 0); } }
+    if (!drill) { el.innerHTML = '<section class="rv"><p>Unknown condition.</p><a class="btn" href="#decks">Decks</a></section>'; return; }
+    const L = 'ABCD', done = drill.picked != null;
+    const items = drill.options.map((id, i) => {
+      const ok = id === drill.target, cls = done ? (ok ? ' ok' : id === drill.picked ? ' bad' : '') : '';
+      const tell = done && !ok && drill.tells[id] ? '<p class="dr-tell">' + span(drill.tells[id]) + '</p>' : '';
+      return '<div class="dr-item' + cls + '"><button class="btn dr-pick" data-rv="dpick" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + L[i] + (done ? ' · ' + span(cname(id)) : '') + '</button><canvas class="rv-cv" data-dr="' + i + '"></canvas>' + tell + '</div>';
+    }).join('');
+    el.innerHTML = '<section class="rv dr"><header class="rv-head"><button class="btn" data-rv="decks">← Decks</button></header><h2>Which one is <span>' + span(cname(drill.target)) + '</span>?</h2>' +
+      '<div class="dr-grid">' + items + '</div>' + (done ? '<button class="btn primary" data-rv="dagain">New tracings</button> <button class="btn" data-rv="datlas">Open Atlas page</button>' : '') + '</section>';
+    el.querySelectorAll('canvas[data-dr]').forEach(cv => { const i = +cv.dataset.dr; try { A.sheet(cv, ECGEngine.generate({ seed: drill.seeds[i], conditions: [{ id: drill.options[i] }] }), { maxW: Math.min(el.clientWidth || 380, 1100), ladder: false }); } catch (e) { /* skip */ } });
+  }
+  function drillClick(t, ds) {
+    if (!drill) return false;
+    if (ds.rv === 'dpick') { drill.picked = drill.options[+ds.i]; renderDrill(); return true; }
+    if (ds.rv === 'dagain') { const tg = drill.target; drill = null; renderDrill(el, tg); return true; }
+    if (ds.rv === 'datlas') { A.go(drill.target); return true; }
+    if (ds.rv === 'decks') { location.hash = 'decks'; return true; }
+    return false;
+  }
+  R.renderDrill = renderDrill; R.drillClick = drillClick;
+
   R.init = function () {
     A = window.ECGApp; const U = window.ECGUI; if (!A || !U || !U.registerRoute) return false;
     U.registerRoute('review', render, { click, key, label: 'Review', advanced: true });
     U.registerRoute('decks', renderDecks, { label: 'Decks' });
+    U.registerRoute('drill', renderDrill, { click: drillClick, label: 'Drill', advanced: true });
     if (U.registerHomeCard) U.registerHomeCard('l1-today', homeCard, 5);
     return true;
   };

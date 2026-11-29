@@ -263,7 +263,31 @@
     return list.filter(c => c.cat === deck).map(c => c.id);
   }
 
-  const api = { cards, clozeOf, deckIds, W, DEFAULTS, EXAM_AT, MIN, DAY, opts, retrievability, ivlFor, initS, initD, nextD, newCard, answer, preview, fmt,
+  // --- leeches & contrast drill ---
+  const leeches = (state, o) => { o = opts(o); return Object.keys(state || {}).filter(id => state[id] && (state[id].leech || state[id].lapses >= o.leechLapses)); };
+  // 4-item contrast drill for a condition: the target + 3 look-alikes, the ones confused most often first (confusion = {true:{chosen:n}})
+  function contrastDrill(condId, conditions, confusion, rnd) {
+    const C = {}; (conditions || []).forEach(c => (C[c.id] = c)); const t = C[condId]; if (!t) return null;
+    const score = {}, tells = {}; confusion = confusion || {};
+    const bump = (id, n) => { if (id !== condId && C[id]) score[id] = (score[id] || 0) + n; };
+    for (const [id, n] of Object.entries(confusion[condId] || {})) bump(id, 100 * n);
+    for (const [tr, row] of Object.entries(confusion)) if (row && row[condId]) bump(tr, 100 * row[condId]);
+    (t.lookAlikes || []).forEach((l, i) => { bump(l.id, 10 - i); if (l.tell) tells[l.id] = l.tell; });
+    for (const c of conditions) if (c.category === t.category) bump(c.id, 0.5);
+    const others = Object.keys(score).sort((a, b) => score[b] - score[a] || (a < b ? -1 : 1)).slice(0, 3);
+    const opt = [condId].concat(others); rnd = rnd || Math.random;
+    for (let i = opt.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [opt[i], opt[j]] = [opt[j], opt[i]]; }
+    return { target: condId, options: opt, tells };
+  }
+  // --- cram mode (last 3 days before the exam): everything already seen, weakest first, high-yield first ---
+  const isCram = (now, o) => { o = opts(o); return !!(o.examAt && o.examAt > now && o.examAt - now <= 3 * DAY); };
+  function cramQueue(ids, state, now, hy) {
+    const R = id => { const c = state[id]; return c && c.S ? retrievability(Math.max(0, (now - (c.last || now)) / DAY), c.S) : 0; };
+    return ids.filter(id => state[id] && state[id].state !== 'new' && !state[id].suspended && (state[id].last || 0) < now - 10 * MIN)
+      .sort((a, b) => ((hy && hy(b)) ? 1 : 0) - ((hy && hy(a)) ? 1 : 0) || R(a) - R(b) || (a < b ? -1 : 1));
+  }
+
+  const api = { cards, clozeOf, deckIds, leeches, contrastDrill, isCram, cramQueue, W, DEFAULTS, EXAM_AT, MIN, DAY, opts, retrievability, ivlFor, initS, initD, nextD, newCard, answer, preview, fmt,
     pushUndo, undo, queue, isNewAllowed, doneToday, loadMap, forecast, balance, dayKey, dayStart, fromLeitner, migrate, gradeFromQuiz, rng, hash };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SRS = Object.assign(root.SRS || {}, api);
 })(typeof window !== 'undefined' ? window : globalThis);

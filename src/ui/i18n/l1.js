@@ -30,6 +30,17 @@
     'My mistakes': 'הטעויות שלי',
     'Due before exam': 'לחזרה לפני המבחן',
     'My cards': 'הכרטיסים שלי',
+    'Leech:': 'עלוקה:',
+    'this card has been forgotten 6 times. Re-read the Atlas page, then contrast it with its look-alikes.': 'שכחת את הכרטיס הזה 6 פעמים. קראי שוב את דף האטלס ואז השווי אותו לדומים לו.',
+    'Open Atlas page': 'פתח את דף האטלס',
+    'Contrast drill (4)': 'תרגול השוואה (4)',
+    'Continue': 'המשך',
+    'Drill': 'תרגול',
+    'Which one is': 'איזה מהם הוא',
+    'New tracings': 'תרשימים חדשים',
+    'Unknown condition.': 'מצב לא מוכר.',
+    'Cram (last 3 days)': 'שינון אחרון (3 ימים)',
+    'Cram mode: everything you have seen, weakest first. Answers still update the schedule.': 'מצב שינון: כל מה שראית, החלש קודם. התשובות עדיין מעדכנות את התזמון.',
     'Last days before the exam: reviews only, no new cards.': 'הימים האחרונים לפני המבחן: חזרות בלבד, בלי כרטיסים חדשים.'
   };
   if (window.ECGUI && ECGUI.registerI18n) ECGUI.registerI18n('he', HE);
