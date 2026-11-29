@@ -1,0 +1,27 @@
+{
+  "name": "ecg-atlas",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EitanPinczowski/ecg-atlas.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/EitanPinczowski/ecg-atlas/issues"
+  },
+  "homepage": "https://github.com/EitanPinczowski/ecg-atlas#readme",
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}
