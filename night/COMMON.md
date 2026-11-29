@@ -15,7 +15,7 @@ Use only these tools: Read / Edit / Write / Grep / Glob; Bash with `node`, `npm`
 
 ## Usage guard (check with `mcp__ccd_session_mgmt__get_usage` after EVERY commit)
 - 5-hour window ≥88% used, or weekly ≥45% → commit a green state, update your state file and END the turn.
-- Your own context ≥120k tokens → same: commit, note "next", end. A fresh run continues.
+- Your own context ≥400k tokens (check with get_usage session_id "self"; the base prompt alone is ~60k, so do NOT stop early) → same: commit, note "next", end. A fresh run continues.
 
 ## If the Step-0 scaffold is missing on main
 If `ECGUI.registerRoute` / `registerHomeCard` / `registerI18n` don't exist in `src/ui/app.js`, build your module so it exposes an `init()` and registers itself if those functions exist. Add a request in your requests file ("wire <module> into the app"); the integrator wires it.
