@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(git *)",
+      "Bash(gh *)",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Artifact",
+      "mcp__scheduled-tasks",
+      "mcp__ccd_session_mgmt__get_usage",
+      "mcp__ccd_session_mgmt__list_events",
+      "mcp__ccd_session_mgmt__stop_session",
+      "mcp__ccd_session_mgmt__get_session",
+      "mcp__ccd_host__request_keep_awake"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\eitan\\OneDrive\\Desktop\\ecg-l1",
+      "C:\\Users\\eitan\\OneDrive\\Desktop\\ecg-l2",
+      "C:\\Users\\eitan\\OneDrive\\Desktop\\ecg-l3",
+      "C:\\Users\\eitan\\OneDrive\\Desktop\\ecg-l4"
+    ]
+  }
+}
