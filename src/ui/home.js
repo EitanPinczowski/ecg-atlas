@@ -166,5 +166,15 @@
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && tourI >= 0) tour(-1); });
   if (!store.get('tourDone', false)) setTimeout(() => { if (!/^#(quiz|lab|atlas)/.test(location.hash) || location.hash === '' ) tour(0); }, 400);
+  // pinch-zoom on every other ECG paper (quiz, pages): scales the canvases inside their own scroll box
+  let pz = null;
+  const dist2 = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  document.addEventListener('touchstart', e => { const w = e.target.closest && e.target.closest('.paperwrap'); if (!w || w.id === 'paperwrap' || e.touches.length !== 2) return; e.preventDefault();
+    const cs = [...w.querySelectorAll('canvas')]; cs.forEach(c => { if (!c.dataset.bw || c.dataset.src !== c.width + 'x' + c.height) { c.dataset.bw = parseFloat(c.style.width) || c.clientWidth; c.dataset.bh = parseFloat(c.style.height) || c.clientHeight; c.dataset.src = c.width + 'x' + c.height; c.dataset.z = 1; } });
+    pz = { w, cs, d: dist2(e), z: +(cs[0] && cs[0].dataset.z) || 1 }; }, { passive: false });
+  document.addEventListener('touchmove', e => { if (!pz || e.touches.length < 2) return; e.preventDefault(); const z = Math.max(1, Math.min(4, pz.z * dist2(e) / pz.d));
+    pz.cs.forEach(c => { c.style.width = (c.dataset.bw * z) + 'px'; c.style.height = (c.dataset.bh * z) + 'px'; c.dataset.z = z; }); }, { passive: false });
+  document.addEventListener('touchend', e => { if (e.touches.length < 2) pz = null; });
+  document.addEventListener('gesturestart', e => { if (e.target.closest && e.target.closest('.paperwrap')) e.preventDefault(); });
   A.syncHtml = syncHtml;
 })();

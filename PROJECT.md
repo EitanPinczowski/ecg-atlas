@@ -111,5 +111,5 @@ About 30 cardiology questions; about 10 of the questions overall are ECG tracing
 
 ### Group A simplifications
 - Translation is dictionary-based on rendered text; rare dynamic strings that are not in the dictionary stay English. Atlas teaching text stays English (sourced lecture content); the Hebrew flashcards/names/vignettes are shown as before.
-- Pinch zoom redraws the Atlas paper; on other papers (quiz, pages) the ＋/− buttons are Atlas-only and pinch uses the browser's own zoom inside the box.
+- Pinch zoom redraws the Atlas paper crisply; on the other papers (quiz, pages) pinch scales the canvases inside their box (slightly soft at high zoom); the ＋/− buttons are Atlas-only.
 - Bottom sheets are sticky bottom panels, not draggable sheets.
