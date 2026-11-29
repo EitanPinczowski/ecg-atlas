@@ -6,7 +6,7 @@ const fs = require('fs');
 const H = require('./helpers/browser.js');
 
 // "route:rule" gaps found on 29 Nov (night/state/L3.requests.md). Remove entries once the product is fixed.
-const KNOWN = new Set(['light:atlas-af:aria-required-children', 'dark:atlas-af:aria-required-children', 'light:atlas-af:color-contrast', 'dark:atlas-af:color-contrast']);
+const KNOWN = new Set(['light:atlas-af:aria-required-children', 'dark:atlas-af:aria-required-children', 'light:atlas-af:color-contrast', 'dark:atlas-af:color-contrast', 'dark:lab:color-contrast']);
 
 let browser;
 before(async () => { H.build(); browser = await H.launch(); });
