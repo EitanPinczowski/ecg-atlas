@@ -11,7 +11,7 @@ If the file `C:\Users\eitan\OneDrive\Desktop\ecg atlas\night\DRY_RUN_ON` exists:
 3. Exit. No edits, no commits.
 
 ## Never wait on a prompt
-Use only these tools: Read / Edit / Write / Grep / Glob; Bash with `node`, `npm`, `npx`, `git`, `gh`; and the MCP tools named in your brief. Nothing else; no web, no browser pane, no subagents. If something would need another tool, skip it and note it.
+Use only these tools: Read / Edit / Write / Grep / Glob; Bash with `node`, `npm`, `npx`, `git`, `gh`; and the MCP tools named in your brief. In Bash, the FIRST word must be node, npm, npx, git or gh: no ls, cat, mkdir, rm, cp, sleep, cd chains or pipes into other programs (use `node -e` or the Read/Write/Glob tools instead), because anything else may need an approval that nobody can give at night. Nothing else; no web, no browser pane, no subagents. If something would need another tool, skip it and note it.
 
 ## Usage guard (check with `mcp__ccd_session_mgmt__get_usage` after EVERY commit)
 - 5-hour window ≥88% used, or weekly ≥45% → commit a green state, update your state file and END the turn.
