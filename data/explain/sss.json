@@ -1,0 +1,155 @@
+{
+ "id": "sss",
+ "analogy": {
+  "he": "מנצח עייף: אחרי שהתזמורת דהרה בלעדיו, לוקח לו שניות ארוכות להיזכר לחזור ולנצח.",
+  "en": "A tired conductor: after the orchestra has raced on without them, they take long seconds to pick up the beat again."
+ },
+ "quick": {
+  "he": [
+   "טכי-ברדי: AF מהיר, הפוגה של כ-3 שניות כשהוא נפסק, ואז סינוס איטי.",
+   "הפוגה ← אין התכווצות ← ירידה בתפוקה ← ירידה בזרימה למוח ← התעלפות.",
+   "טיפול: לטפל ב-AF (תרופות) ו/או בברדי (קוצב)."
+  ],
+  "en": [
+   "Tachy-brady: fast AF, then a ~3-s pause on termination, then slow sinus.",
+   "Pause → no ventricular contraction → ↓cardiac output → ↓cerebral perfusion → syncope.",
+   "Treatment: control the AF (drugs) and/or the brady (pacemaker); drugs for AF may need a pacemaker first."
+  ],
+  "src": [
+   "BR p.5",
+   "BR p.6",
+   "BR p.7"
+  ]
+ },
+ "exam": {
+  "he": "AF מהיר, הפוגה של 3 שניות כשהוא נפסק, ואז סינוס איטי — overdrive suppression וזמן התאוששות ארוך של הקוצב.\nערכי סף: Pause in the lecture figure: ≈ 3 s; Slow sinus after the pause: < 60 bpm",
+  "en": "Fast irregular AF → a long pause (~3 s) with a flat line → slow sinus beats.\nThresholds: Pause in the lecture figure: ≈ 3 s; Slow sinus after the pause: < 60 bpm",
+  "src": [
+   "BR p.6"
+  ]
+ },
+ "deep": {
+  "he": "בצומת SA תקין ההתאוששות אחרי פרץ של פעילות מהירה כמעט מיידית. בתסמונת הסינוס החולה הצומת עצמו חולה (לרוב בקשישים, פיברוזיס), ולכן אחרי דיכוי על ידי AF מהיר (overdrive suppression) זמן ההתאוששות שלו ארוך. הפער הזה הוא ההפוגה שגורמת לסינקופה. תרופות שמאטות את ה-AF מחמירות את צד הברדיקרדיה, ולכן רבים צריכים קוצב כדי שאפשר יהיה לטפל בטכיקרדיה בבטחה.",
+  "en": "A healthy SA node recovers almost at once after a burst of fast activity. In sick sinus syndrome the node itself is diseased (often elderly, fibrosis), so after overdrive suppression by fast AF its recovery time is long. That gap is the pause that causes syncope. Rate-slowing drugs for the AF make the slow side worse, so many patients need a pacemaker before the fast side can be treated safely.",
+  "src": [
+   "BR p.5",
+   "BR p.6",
+   "BR p.7",
+   "HS p.74"
+  ]
+ },
+ "trap": {
+  "he": "לתת תרופות להאטת ה-AF לפני שמגנים על צד הברדיקרדיה.",
+  "en": "Giving rate-slowing drugs for the AF before the brady side is protected.",
+  "src": [
+   "BR p.5"
+  ]
+ },
+ "story": [
+  {
+   "anim": "af-wavelets",
+   "params": {
+    "rate": 140
+   },
+   "cap": {
+    "he": "מתחילים ב-AF מהיר ולא סדיר.",
+    "en": "It starts with fast, irregular AF."
+   },
+   "src": [
+    "BR p.5",
+    "BR p.6"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "sa",
+    "state": "suppressed"
+   },
+   "cap": {
+    "he": "בזמן ה-AF צומת ה-SA החולה מדוכא: overdrive suppression.",
+    "en": "During the AF the sick SA node is suppressed (overdrive suppression)."
+   },
+   "src": [
+    "BR p.6"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pause",
+    "seconds": 3
+   },
+   "cap": {
+    "he": "ה-AF נפסק, והצומת לא מתעורר: הפוגה של כ-3 שניות.",
+    "en": "The AF stops and the node does not wake: a pause of about 3 seconds."
+   },
+   "src": [
+    "BR p.6"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pause",
+    "state": "syncope"
+   },
+   "cap": {
+    "he": "אין התכווצות חדרים ← תפוקה יורדת ← פחות דם למוח ← סינקופה.",
+    "en": "No ventricular contraction → low output → less brain perfusion → syncope."
+   },
+   "src": [
+    "BR p.6"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "rate": 46,
+    "focus": "sa"
+   },
+   "cap": {
+    "he": "לבסוף חוזר סינוס איטי, מתחת ל-60.",
+    "en": "Finally a slow sinus rhythm returns, under 60."
+   },
+   "src": [
+    "BR p.6"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pacer"
+   },
+   "cap": {
+    "he": "טיפול: קוצב קבוע לחולה סימפטומטי, ואז טיפול ב-AF.",
+    "en": "Treatment: a permanent pacemaker if symptomatic, then treat the AF."
+   },
+   "src": [
+    "BR p.5",
+    "BR p.7"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "ה-AF המהיר נפסק פתאום. מה תראי ברצועה?",
+   "en": "The fast AF stops suddenly. What appears on the strip?"
+  },
+  "options": [
+   {
+    "he": "חזרה מיידית לסינוס תקין",
+    "en": "Immediate normal sinus rhythm"
+   },
+   {
+    "he": "פרפור חדרים",
+    "en": "Ventricular fibrillation"
+   },
+   {
+    "he": "הפוגה של כ-3 שניות ואז סינוס איטי",
+    "en": "A pause of about 3 s, then slow sinus"
+   }
+  ],
+  "answer": 2
+ }
+}

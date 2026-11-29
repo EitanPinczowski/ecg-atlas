@@ -1,0 +1,146 @@
+{
+ "id": "sinus_brady",
+ "analogy": {
+  "he": "מטרונום תקין לגמרי שפשוט כוון לקצב איטי: כל תו נשמע נכון, רק הרווחים ארוכים.",
+  "en": "A perfectly good metronome set to a slow tempo: every note is right, only the gaps are longer."
+ },
+ "quick": {
+  "he": [
+   "P סינוסי לפני כל QRS בקצב מתחת ל-60; מרווחים תקינים.",
+   "סיבות: ספורטאים/שינה, חוסמי β, ורפמיל/דילטיאזם, דיגוקסין, איבברדין, אמיודרון, תת-פעילות התריס, היפותרמיה, לחץ תוך-גולגולתי, אוטם תחתון.",
+   "מטפלים בתסמינים ולא במספר: 40 בספורטאי בן 30 תקין, בן 85 — פתולוגי."
+  ],
+  "en": [
+   "Sinus P before every QRS at < 60/min; intervals normal.",
+   "Causes: athletes/sleep, β-blockers, verapamil/diltiazem, digoxin, ivabradine, amiodarone, hypothyroid, hypothermia, ↑ICP, inferior MI.",
+   "Treat symptoms, not the number: HR 40 in a 30-year-old athlete is normal, in an 85-year-old it is pathologic."
+  ],
+  "src": [
+   "BR p.5",
+   "HS p.41",
+   "BR p.7"
+  ]
+ },
+ "exam": {
+  "he": "לטפל במטופל, לא במספר: ספורטאי בן 30 עם דופק 40 — תקין.\nערכי סף: Rate: < 60 bpm; Athlete resting rate: can be ~40 and normal; Junctional escape: 40–60 bpm (if the SA node fails)",
+  "en": "Normal P–QRS–T 1:1 with a long TP segment; rate < 60.\nThresholds: Rate: < 60 bpm; Athlete resting rate: can be ~40 and normal; Junctional escape: 40–60 bpm (if the SA node fails)",
+  "src": [
+   "BR p.5",
+   "HS p.41",
+   "BR p.2"
+  ]
+ },
+ "deep": {
+  "he": "הבעיה היא רק בקצב של קוצב הלב העליון: צומת ה-SA יורה פחות מ-60 בדקה (טונוס וגאלי גבוה, תרופות שמאטות אוטומטיות, או מחלה של הצומת). כל ההולכה שאחריו תקינה, ולכן P, ‏PR ו-QRS נראים רגילים. לפני שחושבים על קוצב עוברים על הסיבות ההפיכות: תרופות, היפרקלמיה, איסכמיה, תת-פעילות של בלוטת התריס.",
+  "en": "Only the top pacemaker is slow: the SA node fires under 60/min (high vagal tone, drugs that slow automaticity, or nodal disease). Everything downstream conducts normally, so P, PR and QRS look ordinary. Before thinking of a pacemaker, work through the reversible causes: drugs, hyperkalaemia, ischaemia, hypothyroidism.",
+  "src": [
+   "BR p.5",
+   "HS p.74",
+   "HS p.75"
+  ]
+ },
+ "trap": {
+  "he": "לטפל במספר במקום במטופל: דופק 40 אצל ספורטאי בן 30 תקין, אצל בן 85 הוא פתולוגי.",
+  "en": "Treating the number, not the patient: 40 bpm is normal in a 30-year-old athlete and pathological at 85.",
+  "src": [
+   "BR p.5",
+   "BR p.7"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "rate": 75,
+    "focus": "sa"
+   },
+   "cap": {
+    "he": "צומת ה-SA הוא הקוצב: בדרך כלל 60–100 בדקה.",
+    "en": "The SA node is the pacemaker: normally 60–100 per minute."
+   },
+   "src": [
+    "BR p.2",
+    "HS p.41"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "rate": 46,
+    "focus": "sa"
+   },
+   "cap": {
+    "he": "הצומת מאט: טונוס וגאלי, תרופות או מחלה של הצומת.",
+    "en": "The node slows: vagal tone, drugs or nodal disease."
+   },
+   "src": [
+    "BR p.5",
+    "HS p.74"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "rate": 46,
+    "focus": "p"
+   },
+   "cap": {
+    "he": "כל גל P נראה רגיל ואחריו QRS אחד: יחס 1:1.",
+    "en": "Every P looks normal and is followed by one QRS: 1:1."
+   },
+   "src": [
+    "BR p.5",
+    "HS p.41"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "rate": 46,
+    "focus": "tp"
+   },
+   "cap": {
+    "he": "רק מקטע ה-TP מתארך, והקצב מתחת ל-60.",
+    "en": "Only the TP segment stretches; the rate is under 60."
+   },
+   "src": [
+    "BR p.5"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "rate": 46,
+    "focus": "patient"
+   },
+   "cap": {
+    "he": "שואלים: יש תסמינים? יש סיבה הפיכה? לא יציב: דופמין או אדרנלין, ואז קיצוב.",
+    "en": "Ask: symptoms? a reversible cause? Unstable: dopamine or adrenaline, then pacing."
+   },
+   "src": [
+    "BR p.7"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "ספורטאי אסימפטומטי עם דופק 42 ו-P לפני כל QRS. מה הצעד?",
+   "en": "An asymptomatic athlete: 42 bpm, a P before every QRS. Next step?"
+  },
+  "options": [
+   {
+    "he": "קוצב קבוע",
+    "en": "Permanent pacemaker"
+   },
+   {
+    "he": "מעקב בלבד, בלי קוצב",
+    "en": "Observe only, no pacemaker"
+   },
+   {
+    "he": "אטרופין ואשפוז",
+    "en": "Atropine and admission"
+   }
+  ],
+  "answer": 1
+ }
+}
