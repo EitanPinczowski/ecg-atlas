@@ -269,6 +269,21 @@
     else return false;
     save(st); renderBrowse(); return true;
   }
+  // ---------- quiz → SRS (one grade everywhere). steps = quiz.js cur.steps [{ok, conf}] ----------
+  // any wrong step → Again; all right → the least confident step decides (guess/think → Hard, sure → Easy, else Good)
+  R.quizGrade = steps => {
+    steps = steps || []; if (!steps.length || steps.some(s => !s.ok)) return 1;
+    const rank = { guess: 0, think: 1, sure: 2 }, low = steps.reduce((m, s) => (rank[s.conf] != null && rank[s.conf] < rank[m] ? s.conf : m), 'sure');
+    return window.SRS.gradeFromQuiz(true, steps.some(s => !s.conf) ? null : low);
+  };
+  R.fromQuiz = function (qid, steps, now) {
+    if (!window.SRS || !A || !qid) return null;
+    const st = load(), id = 'q:' + qid; now = now || Date.now(); allCards(st);
+    const o = settings(st), g = R.quizGrade(steps), card = byId[id];
+    const r = window.SRS.answer(st.cards[id], g, now, Object.assign({ id, high: card && card.hy, load: window.SRS.loadMap(st.cards, o) }, o));
+    st.cards[id] = r.card; st.log = st.log.concat([Object.assign(r.log, { src: 'quiz' })]).slice(-20000); save(st);
+    return { grade: g, card: r.card };
+  };
   R.renderBrowse = renderBrowse; R.browseClick = browseClick;
   R.setQuery = q => { bq = q || ''; };
 

@@ -79,6 +79,18 @@ test('stats and browser: flag, suspend, note, add my own card', () => {
   assert.strictEqual(R.counts('all').new, 20);
 });
 
+test('quiz → SRS: wrong → Again, right → least confident step decides', () => {
+  const { mem, R } = setup();
+  assert.strictEqual(R.quizGrade([{ ok: true, conf: 'sure' }, { ok: false, conf: 'sure' }]), 1);
+  assert.strictEqual(R.quizGrade([{ ok: true, conf: 'sure' }]), 4);
+  assert.strictEqual(R.quizGrade([{ ok: true, conf: 'sure' }, { ok: true, conf: 'guess' }]), 2);
+  assert.strictEqual(R.quizGrade([{ ok: true, conf: 'think' }]), 2);
+  assert.strictEqual(R.quizGrade([{ ok: true }]), 3);
+  const r = R.fromQuiz(questions[0].id, [{ ok: false, conf: 'sure' }]);
+  assert.strictEqual(r.grade, 1);
+  const st = JSON.parse(mem.srs); assert.strictEqual(st.cards['q:' + questions[0].id].state, 'learning'); assert.strictEqual(st.log[0].src, 'quiz');
+});
+
 test('grade buttons go through click()', () => {
   const { el, routes, mem } = setup();
   routes.review.render(el, 'all');
