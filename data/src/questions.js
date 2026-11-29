@@ -255,7 +255,7 @@ add({ id: 'T3-ISCH-CBL2', cat: 'ischemia', tier: 3, conds: ['nstemi', 'lmca'], l
   steps: [
     { ask: 'Step 1 — First ECG?', kind: 'dx', opts: [
       ['NSTE-ACS: ischaemic ST/T changes without STEMI criteria', 1, 'Like the lecture ECG 1: abnormal ST/T in the lateral leads, but no STE criteria.', 'HS211 AB12', 'nstemi'],
-      ['Inferior STEMI', 0, 'No territorial STE.', 'AB16', 'stemi_inf_rv'],
+      ['LVH with strain', 0, 'The look-alike. Strain also gives lateral ST depression with asymmetric T inversion, but it needs LVH voltage and is fixed; here there is no voltage and the change came with the pain.', 'AB28', 'lvh'],
       ['Normal ECG', 0, 'The lateral ST/T changes are abnormal.', 'AB12'],
       ['Pericarditis', 0, 'No diffuse STE or PR depression.', 'AB20', 'pericarditis']] },
     { ask: 'Step 2 — Right-arm radiation means…', kind: 'mech', opts: [
@@ -267,7 +267,7 @@ add({ id: 'T3-ISCH-CBL2', cat: 'ischemia', tier: 3, conds: ['nstemi', 'lmca'], l
       ['New RBBB + LAHB (bifascicular), STE in aVR and diffuse STD: global ischaemia / LM / 3-vessel', 1, 'Exactly the case: new conduction block during ischaemia is a red flag; aVR STE + diffuse STD = global ischaemia.', 'HS211,212 AB18', 'lmca'],
       ['Old RBBB, no change', 0, 'It is new compared with ECG 1.', 'HS212', 'rbbb'],
       ['Anterior STEMI', 0, 'Elevation is in aVR, with diffuse depression elsewhere.', 'AB18', 'stemi_antsep'],
-      ['LVH with strain', 0, 'No voltage criteria; the change is acute.', 'AB28', 'lvh']] },
+      ['NSTE-ACS with diffuse ST depression only', 0, 'The look-alike (ECG 1 again). Diffuse STD alone is NSTE-ACS; STE in aVR with diffuse STD plus a NEW RBBB + LAHB points to left main / 3-vessel disease.', 'HS211,212 AB18', 'nstemi']] },
     { ask: 'Step 4 — Management?', kind: 'mgmt', opts: [
       ['Aspirin, heparin, statin, nitrates for pain; URGENT angiography; 3-vessel disease → heart team (CABG vs multivessel PCI)', 1, 'The case outcome: urgent cath because of ongoing pain/instability; 3-vessel → heart team.', 'HS212'],
       ['Discharge with outpatient stress test', 0, 'Ongoing pain + new block + aVR STE = high risk.', 'HS212'],
@@ -568,7 +568,7 @@ t2('T2-LYTES-SINE', 'electrolytes', ['hyperk'], { c: [{ id: 'hyperk', stage: 'si
   'What does this tracing mean?', 'dx', [
     ['Sine-wave pattern of severe hyperK: imminent VF/asystole', 1, 'QRS fuses with the T: pre-arrest.', 'AB26 HS50', 'hyperk'],
     ['Monomorphic VT', 0, 'Smooth sine with no separate QRS/T, metabolic context.', 'AB26', 'vt_mono'],
-    ['Atrial flutter', 0, 'No sawtooth atrial waves with narrow QRS.', 'HS89', 'flutter'],
+    ['LBBB', 0, 'The look-alike for a wide complex. LBBB keeps a distinct QRS, ST segment and T wave; in the sine wave the widened QRS merges with the T into one smooth wave, in a metabolic context.', 'AB5 AB26', 'lbbb'],
     ['Artefact', 0, 'Dangerous assumption.', 'X']], { kw: ['sine', 'hyperkalaemia', 'calcium'], atlas: 'hyperk-sine' });
 
 t2('T2-LYTES-ATRIA-FIRST', 'electrolytes', ['hyperk'], { c: [{ id: 'hyperk', stage: 'moderate' }] }, { he: 'בהיפרקלמיה בינונית גלי P נעלמים לפני שה-QRS נעצר.', en: 'In moderate hyperK the P waves vanish before the QRS stops.' },

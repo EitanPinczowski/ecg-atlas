@@ -75,10 +75,10 @@ About 30 cardiology questions; about 10 of the questions overall are ECG tracing
 - The artifact URL was not republished from the cloud session (no Artifact tool there): the local session should republish `dist/ecg-study.html` to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr.
 
 ## Phase 3 simplifications
-- Tier-1 items are generated from the Atlas text (one per condition), so their depth is lighter than the hand-written Tier 2/3.
-- Confidence is not asked in Sprint/Flash (speed modes); there only right/wrong is recorded (wrong answers do feed the SR queue).
-- Write-your-reading is scored by key-term matching, not by understanding.
-- 3 dx steps have no Atlas look-alike among distractors (generator warns): T3-ISCH-CBL2 steps 1/3, T2-LYTES-SINE.
+- (fixed in group B) Tier 1 is hand-written (`data/src/questions-t1.js`, 62 items); auto Tier-1 is only a fallback for conditions no hand-written question covers (currently none).
+- (fixed in group B) Sprint/Flash ask Guess / Shaky / Solid after each pick (one tap = next), feeding calibration.
+- (fixed in group B) Write-your-reading is scored field by field (`QC.scoreReading`).
+- (fixed in group B) Every dx step has an Atlas look-alike distractor; the bank lint has no warnings.
 
 ## Phase 4 simplifications (nothing cut)
 - Heart animation is a schematic SVG lit by phase (atria / AV delay / blocked / ventricles / repolarisation) from the beat schedule, not a propagating wavefront.
@@ -113,3 +113,13 @@ About 30 cardiology questions; about 10 of the questions overall are ECG tracing
 - Translation is dictionary-based on rendered text; rare dynamic strings that are not in the dictionary stay English. Atlas teaching text stays English (sourced lecture content); the Hebrew flashcards/names/vignettes are shown as before.
 - Pinch zoom redraws the Atlas paper crisply; on the other papers (quiz, pages) pinch scales the canvases inside their box (slightly soft at high zoom); the ＋/− buttons are Atlas-only.
 - Bottom sheets are sticky bottom panels, not draggable sheets.
+
+## Fix pass, group B: quiz quality (2026-11-29)
+- 100 questions (Tier 1/2/3 = 62/23/15; brady 13, tachy 25, conduction 13, ischaemia 27, electrolytes 11, chambers 11), lint ok, 0 warnings. Tier-1 items: 4 look-alike options with a why for each, 3 hints with spotlight leads, sources; the generator adds the causal chain (en + he) and Do/Never-do (en + he) from the primary condition's Atlas page. Thresholds: QTc 440 M / 460 F, STE ≥ 1 mm (V2–V3 ≥ 2 mm), Cornell > 24 M / > 20 F and Sgarbossa C ≥ 25% of S with the standard values as [external] notes.
+- Hebrew in the quiz follows the UI language: stems, step questions, causal chain and Do/Never-do. Full feedback now shows the causal chain.
+- `QC.scoreReading(text, truth)`: rate ±10%, rhythm category (`QC.rhythmOf`), axis ±30° (or LAD/RAD/normal words), PR/QRS/QTc ±20 ms or long/short/wide/narrow words, findings = question key terms with Hebrew synonyms, diagnosis = condition names (en/he/aliases). Feedback table ✓/✗/– per field. Tests in `test/ease.test.js`.
+- Distractors: T3-ISCH-CBL2 step 1 (LVH strain), step 3 (NSTE-ACS diffuse STD), T2-LYTES-SINE (LBBB).
+
+### Group B simplifications
+- Option texts and their "why" explanations and the hints are English only (Hebrew: stem, question, causal chain, Do/Never-do). Translating ~400 explanations is left as future work.
+- Reading parser is regex-based: it understands common English/Hebrew phrasings, not free prose; a field that is not written shows "–" and counts as not scored-correct.

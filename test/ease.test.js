@@ -27,3 +27,23 @@ test("today's session mixes reviews, weak topics and new High-yield items", () =
   assert.ok(t.filter(id => sr[id]).length >= 3, 'due reviews come first');
   assert.ok(t.some(id => !sr[id] && yieldOf(QS.find(q => q.id === id)) === 'High'), 'a new High-yield item is included');
 });
+
+test('write-your-reading: field-by-field scoring (rate ±10%, rhythm, axis ±30°, PR/QRS/QTc ±20 ms or category, findings, dx; Hebrew too)', () => {
+  const tr = { hr: 80, pr: 160, qrs: 150, qtc: 470, axis: -45, rhythm: 'sinus', kw: ['LBBB', 'STE', 'discordant'], dx: ['Left bundle branch block', 'LBBB', 'חסם ענף שמאלי'] };
+  const a = QC.scoreReading('sinus 84, PR 170, QRS 160 LBBB, axis -30, QTc 480, discordant STE V1-V3', tr);
+  assert.deepEqual([a.rate, a.rhythm, a.axis, a.pr, a.qrs, a.qtc, a.findings.ok, a.dx], [true, true, true, true, true, true, true, true]);
+  const b = QC.scoreReading('AF 120, PR 250, QRS 90, axis +120, QTc 400', tr);
+  assert.deepEqual([b.rate, b.rhythm, b.axis, b.pr, b.qrs, b.qtc, b.dx], [false, false, false, false, false, false, false]);
+  const h = QC.scoreReading('סינוס 76, QRS רחב, ציר שמאלי, QT ארוך, עליית ST דיסקורדנטית, חסם ענף שמאלי', tr);
+  assert.deepEqual([h.rate, h.rhythm, h.axis, h.qrs, h.qtc, h.findings.ok, h.dx, h.pr], [true, true, true, true, true, true, true, null]);
+  assert.equal(QC.rhythmOf(['lbbb', 'af']), 'af'); assert.equal(QC.rhythmOf(['stemi_antsep']), 'sinus');
+  assert.equal(QC.scoreReading('no P waves, irregular', { pr: null, kw: [] }).pr, true);
+});
+
+test('question bank: hand-written Tier 1 wired in, no lint warnings, coverage minimums', () => {
+  const G = require('../tools/gen-questions.js');
+  assert.deepEqual(G.problems, []); assert.deepEqual(G.warn, []);
+  const t1 = G.all.filter(q => q.tier === 1);
+  assert.ok(t1.length >= 12 && t1.every(q => !q.auto && q.hints.length === 3 && q.stem.he && q.steps.every(s => s.ask.he)), 'Tier 1 hand-written, 3 hints, bilingual stem/ask');
+  assert.ok(G.all.filter(q => q.tier === 1).every(q => q.chain && q.chain.length === 3), 'causal chain on every Tier-1 item');
+});

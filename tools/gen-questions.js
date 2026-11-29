@@ -32,6 +32,10 @@ function expand(q) {
     hints: (q.hints || []).map(([text, l], i) => ({ n: i + 1, text, spotlight: leadList(l) })),
     proof: q.proof || [], kw: q.kw || [], management: q.mg ? { do: q.mg.do, neverDo: q.mg.no, src: S(q.mg.src) } : null,
     atlas: q.atlas || q.conds[0], lecture: q.lecture || null, external: q.ext || [], gold: !!q.gold };
+  const c0 = C[q.conds[0]];
+  if (!out.management && c0 && c0.clinical && q.tier === 1) out.management = { do: c0.clinical.do.slice(0, 3).map(x => x.en), neverDo: c0.clinical.neverDo.slice(0, 2).map(x => x.en), doHe: c0.clinical.do.slice(0, 3).map(x => x.he), neverDoHe: c0.clinical.neverDo.slice(0, 2).map(x => x.he), src: [...new Set([...c0.clinical.do, ...c0.clinical.neverDo].flatMap(x => x.src || []))] };
+  const cc = q.chain || (c0 && c0.causalChain);
+  if (cc) out.chain = ['whatBreaks', 'vectorEffect', 'onPaper'].map(k => ({ en: cc[k].en, he: cc[k].he, src: cc[k].src || [] }));
   return out;
 }
 
@@ -57,8 +61,10 @@ function tier1(c) {
     atlas: c.id, lecture: null, external: [], gold: false };
 }
 
-const hand = require(R('data/src/questions.js')).map(expand);
-const auto = conds.filter(c => c.id !== 'normal').sort((a, b) => index.findIndex(x => x.id === a.id) - index.findIndex(x => x.id === b.id)).map(tier1);
+const hand = [...require(R('data/src/questions.js')), ...require(R('data/src/questions-t1.js'))].map(expand);
+const handConds = new Set(hand.flatMap(q => q.conditions));
+// auto Tier-1 only for conditions that no hand-written question covers
+const auto = conds.filter(c => c.id !== 'normal' && !handConds.has(c.id)).sort((a, b) => index.findIndex(x => x.id === a.id) - index.findIndex(x => x.id === b.id)).map(tier1);
 const all = [...hand, ...auto];
 
 // ---------- lint ----------

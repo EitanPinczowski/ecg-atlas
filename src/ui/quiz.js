@@ -8,6 +8,7 @@
   const $ = (s, el) => (el || document).querySelector(s);
   const CATS = [['brady', 'Brady / AV block'], ['tachy', 'Tachy'], ['conduction', 'Conduction'], ['ischemia', 'Ischaemia'], ['electrolytes', 'Electrolytes'], ['chambers', 'Chambers']];
   const CONF = [['sure', 'Sure', 'S'], ['think', 'Think so', 'T'], ['guess', 'Guess', 'G']];
+  const SPC = [['guess', 'Guess'], ['think', 'Shaky'], ['sure', 'Solid']];
   const MODES = { practice: 'Practice', drill: 'Drill my weakest', exam: 'Exam simulation', today: "Today's session", sprint: 'Spot-the-Trap Sprint', flash: 'Flash' };
   const TAGS = [['gap', 'Knowledge gap'], ['misread', 'Misread the tracing'], ['trap', 'Fell for a look-alike'], ['measure', 'Measurement error'], ['rushed', 'Rushed']];
   const yieldOf = q => { const ys = q.conditions.map(id => COND[id] && COND[id].examYield.level); return ys.includes('High') ? 'High' : ys.includes('Med') ? 'Med' : 'Low'; };
@@ -97,6 +98,18 @@
     drawQ(cur);
     if (SS.deadline) startTimer();
   }
+  const HE = () => A.S.lang === 'he';
+  function readingHtml(cur, model) {
+    const q = cur.q, m = cur.meas || {}, names = q.conditions.flatMap(id => COND[id] ? [COND[id].names.en, COND[id].names.he, ...(COND[id].names.aka || [])] : []);
+    const tr = { hr: m.hr, pr: m.pWaves && m.pWaves.present ? m.pr : null, qrs: m.qrs, qtc: m.qtc, axis: m.axis, rhythm: QC.rhythmOf(q.ecg.c.map(c => c.id || c)), kw: q.kw, dx: names };
+    const r = QC.scoreReading(cur.reading, tr), f0 = v => (v == null || !isFinite(v) ? '–' : Math.round(v));
+    const RN = { sinus: 'sinus', af: 'AF', flutter: 'flutter', vt: 'VT', vf: 'VF', paced: 'paced', cavb: 'complete AV block', block2: '2nd-degree AV block', svt: 'SVT (re-entry)', atrial: 'atrial tachycardia', junctional: 'junctional' };
+    const rows = [['Rate', r.rate, f0(tr.hr) + ' bpm (±10%)'], ['Rhythm', r.rhythm, RN[tr.rhythm]], ['Axis', r.axis, f0(tr.axis) + '° (±30°)'], ['PR', r.pr, tr.pr == null ? 'no measurable P' : f0(tr.pr) + ' ms (±20)'], ['QRS', r.qrs, f0(tr.qrs) + ' ms (±20)'], ['QTc', r.qtc, f0(tr.qtc) + ' ms (±20)'],
+      ['Findings', r.findings ? r.findings.ok : null, r.findings ? r.findings.hit.map(k => '✓ ' + k).concat(r.findings.miss.map(k => '✗ ' + k)).join(' · ') : ''], ['Diagnosis', r.dx, q.conditions.map(name).join(', ')]];
+    const mark = v => (v === true ? '<span class="rk ok">✓</span>' : v === false ? '<span class="rk bad">✗</span>' : '<span class="rk na" title="not written">–</span>');
+    return `<h2 class="sec">Your reading vs the model</h2><div class="twocol"><div><b>You wrote</b><p class="reading">${esc(cur.reading)}</p><p class="legend">Reading score: <b>${Math.round(r.score * 100)}%</b> (– = not written)</p></div>
+      <div><table class="meas"><tbody>${rows.map(([k, v, t]) => `<tr><td>${mark(v)}</td><td>${k}</td><td class="wrapcell" data-noi18n>${esc(t)}</td></tr>`).join('')}</tbody></table><p class="note">Model: ${esc(model)}</p></div></div>`;
+  }
   function stepFeedback(cur, st) {
     const pick = st.options.find(o => o.id === cur.pick), cor = st.options.find(o => o.correct), ok = pick === cor;
     return `<div class="qfb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct' : '✗ Not this one'}</b>
@@ -147,8 +160,9 @@
       <div class="qbanner ${f === 1 ? 'ok' : f >= 0.5 ? 'mid' : 'bad'}"><b>${f === 1 ? '✓ All steps correct' : f >= 0.5 ? '◐ Partly correct' : '✗ Missed'}</b> ${cur.steps.filter(s => s.ok).length}/${cur.steps.length} steps${cur.hints ? ` · ${cur.hints} hint(s) used` : ' · unaided'}</div>
       <h2 class="sec">Visual diff</h2>${wrongDx ? `<div class="twocol"><div><b>This ECG (${esc(name(q.ecg.c.map(c => c.id || c).slice(-1)[0]))})</b><div class="paperwrap"><canvas id="qDiffA"></canvas></div></div><div><b>What your answer (${esc(name(wrongDx.s.chosenCond))}) would look like</b><div class="paperwrap"><canvas id="qDiffB"></canvas></div></div></div>` : '<p class="legend">Green dashed = the same patient without the pathology. Red frames = the leads that carry the answer.</p><div class="paperwrap"><canvas id="qDiffA"></canvas></div>'}
       <h2 class="sec">Proof from this tracing (measured)</h2><ul class="bul">${q.proof.map(p => `<li>${esc(QC.fill(p, m))}</li>`).join('')}</ul>
-      ${q.management ? `<div class="twocol"><div><h2 class="sec">Do</h2><ul class="bul">${q.management.do.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h2 class="sec">Never do</h2><ul class="bul nev">${q.management.neverDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="chips">${srcChips(q.management.src)}</div>` : ''}
-      ${cur.reading ? `<h2 class="sec">Your reading vs the model</h2><div class="twocol"><div><b>You wrote</b><p class="reading">${esc(cur.reading)}</p></div><div><b>Model</b><p>${esc(model)}</p><p class="legend">Key terms: ${kw.hit.map(k => `<span class="chip okc">✓ ${esc(k)}</span>`).join('')}${kw.miss.map(k => `<span class="chip">✗ ${esc(k)}</span>`).join('')}</p></div></div>` : ''}
+      ${q.management ? `<div class="twocol"><div><h2 class="sec">Do</h2><ul class="bul">${(HE() && q.management.doHe ? q.management.doHe : q.management.do).map(x => `<li${HE() && q.management.doHe ? ' class="he" lang="he"' : ''}>${esc(x)}</li>`).join('')}</ul></div><div><h2 class="sec">Never do</h2><ul class="bul nev">${(HE() && q.management.neverDoHe ? q.management.neverDoHe : q.management.neverDo).map(x => `<li${HE() && q.management.neverDoHe ? ' class="he" lang="he"' : ''}>${esc(x)}</li>`).join('')}</ul></div></div><div class="chips">${srcChips(q.management.src)}</div>` : ''}
+      ${q.chain ? `<h2 class="sec">Causal chain</h2><div class="causal">${q.chain.map((c, i) => `${i ? '<span class="arr" aria-hidden="true">→</span>' : ''}<div class="box"><b>${['What breaks', 'Vector effect', 'On paper'][i]}</b>${HE() && c.he ? `<span class="he" lang="he">${esc(c.he)}</span>` : esc(c.en)}</div>`).join('')}</div>` : ''}
+      ${cur.reading ? readingHtml(cur, model) : ''}
       ${f < 1 ? `<h2 class="sec">What went wrong? (tag it, the tracker counts them)</h2><div class="seg">${TAGS.map(([k, l]) => `<button class="btn ${a.tags.includes(k) ? 'on' : ''}" data-qtag="${k}">${l}</button>`).join('')}</div>` : ''}
       ${q.external.length ? `<p class="legend">${q.external.map(x => `<span class="chip ext">${esc(x)}</span>`).join(' ')}</p>` : ''}
       <div class="seg"><button class="btn" data-qatlas="${esc(q.atlas)}">Open the Atlas page →</button><button class="btn on" id="qNextQ">Next question <kbd>↵</kbd></button></div></div>`;
@@ -173,7 +187,7 @@
     el.innerHTML = `<div class="qrun"><div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span class="chip">${SS.mode === 'sprint' ? 'Spot-the-Trap Sprint' : 'Flash'}</span><span>Score ${SS.score}/${SS.n}</span><span id="qTimer" class="qtimer"></span></div>
       <div class="paperwrap ${hidden ? 'flashhide' : ''}"><canvas id="qCv"></canvas></div>
       <div class="qopts">${cur.opts.map((id, k) => { const o = st.options.find(x => x.id === id); const cls = cur.pick ? (o.correct ? 'right' : cur.pick === id ? 'wrong' : '') : ''; return `<button class="qopt ${cls}" data-qsp="${id}" ${cur.pick ? 'disabled' : ''}><kbd>${k + 1}</kbd><span>${esc(o.text)}</span></button>`; }).join('')}</div>
-      ${cur.pick ? `<div class="qfb ${st.options.find(o => o.id === cur.pick).correct ? 'ok' : 'bad'}">${esc(st.options.find(o => o.correct).why)} <button class="btn on" id="qSpNext">Next <kbd>↵</kbd></button></div>` : ''}</div>`;
+      ${cur.pick ? `<div class="qfb ${st.options.find(o => o.id === cur.pick).correct ? 'ok' : 'bad'}"><b>${st.options.find(o => o.id === cur.pick).correct ? '✓ Correct' : '✗ Not this one'}</b> ${esc(st.options.find(o => o.correct).why)}<div class="seg qspconf"><span class="legend">How sure were you? (tap = next)</span>${SPC.map(([k, l]) => `<button class="btn" data-qspc="${k}">${l}</button>`).join('')}<button class="btn on" id="qSpNext">Next <kbd>↵</kbd></button></div></div>` : ''}</div>`;
     const e = E.generate({ seed: cur.seed, conditions: cur.q.ecg.c });
     A.sheet($('#qCv'), e, { maxW: Math.min(1100, $('.qrun').clientWidth), ladder: false });
     if (SS.deadline) startTimer();
@@ -184,7 +198,7 @@
     SS.n++; if (o.correct) SS.score++;
     const a = { qid: cur.q.id, t: Date.now(), mode: SS.mode, steps: [{ ok: o.correct, chosen: id, chosenCond: o.cond, trueCond: cor.cond, kind: 'dx' }], frac: o.correct ? 1 : 0, hints: 0, tags: [] };
     DB.attempts.push(a); if (!o.correct) DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], 0, Date.now(), dLeft()); save(DB);
-    if (SS.mode === 'sprint' && o.correct) { cur.done = true; SS.i++; render($('#quizView')); } else renderSpeed($('#quizView'));
+    cur.attempt = a; renderSpeed($('#quizView'));
   }
 
   function finish(el) {
@@ -249,6 +263,7 @@
     else if (t.id === 'qReadOk' && SS && SS.cur) { SS.cur.readingDone = true; render(el); }
     else if (ds.qtag && SS && SS.cur && SS.cur.attempt) { const a = SS.cur.attempt, i = a.tags.indexOf(ds.qtag); if (i >= 0) a.tags.splice(i, 1); else a.tags.push(ds.qtag); save(DB); t.classList.toggle('on'); }
     else if (ds.qsp && SS) speedPick(ds.qsp);
+    else if (ds.qspc && SS && SS.cur && SS.cur.attempt) { SS.cur.attempt.steps[0].conf = ds.qspc; save(DB); SS.cur.done = true; SS.i++; render(el); }
     else if (t.id === 'qSpNext' && SS) { SS.cur.done = true; SS.i++; render(el); }
     else if (t.id === 'qExport') exportDb();
     else if (t.id === 'qReset') { ECGUI.ask('Delete all quiz progress on this device? Copy your progress code first if you want a backup.', 'Delete', () => { DB = { v: 1, attempts: [], sr: {}, examDate: examDate() }; save(DB); tracker(el); }); }

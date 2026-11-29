@@ -305,3 +305,5 @@ table.cheat th { text-align: start; padding: 8px 6px; vertical-align: top; font-
 .tour { position: fixed; z-index: 70; left: 12px; right: 12px; bottom: calc(var(--bnav-h) + 12px + env(safe-area-inset-bottom, 0px)); margin-inline: auto; max-width: 480px; display: grid; gap: 8px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 2px solid var(--accent); box-shadow: 0 8px 30px rgb(0 0 0 / .25); }
 .tour p { margin: 0; } .tour .tstep { font: 600 calc(12px * var(--fz)) var(--f-mono); color: var(--muted); }
 .tourhl { outline: 3px solid var(--inspect) !important; outline-offset: 3px; border-radius: var(--r); }
+.rk { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; font-weight: 700; } .rk.ok { background: var(--ok-bg); color: var(--ok); } .rk.bad { background: var(--danger-bg); color: var(--danger); } .rk.na { color: var(--muted); }
+.qspconf { align-items: center; margin-top: 6px; }

@@ -56,6 +56,7 @@ window.ECG_HE = {
   'Imported: # attempts in total.': 'יובא: בסך הכול # ניסיונות.', 'This file is not a progress file. Try the progress code on the home screen instead.': 'הקובץ הזה אינו קובץ התקדמות. נסי במקום זה את קוד ההתקדמות במסך הבית.',
   'Delete all quiz progress on this device? Copy your progress code first if you want a backup.': 'למחוק את כל ההתקדמות בבוחן במכשיר הזה? כדאי קודם להעתיק את קוד ההתקדמות כגיבוי.',
   'This ECG (': 'האק"ג הזה (', 'Explain it': 'להסביר',
+  'Causal chain': 'שרשרת סיבתית', 'What breaks': 'מה נשבר', 'Vector effect': 'השפעה על הווקטור', 'On paper': 'על הנייר', 'Reading score:': 'ציון הפענוח:', '(– = not written)': '(– = לא נכתב)', 'Rate': 'דופק', 'Rhythm': 'קצב', 'Axis': 'ציר', 'Findings': 'ממצאים', 'Diagnosis': 'אבחנה', 'Model:': 'מודל:', 'How sure were you? (tap = next)': 'כמה היית בטוחה? (הקשה = הבא)', 'Shaky': 'מהססת', 'Solid': 'בטוחה', 'not written': 'לא נכתב',
   // pages
   'Filter pairs': 'סינון זוגות', 'Spot the trap (test me)': 'למצוא את המלכודת (בחני אותי)', 'Look-alike morph A to B': 'מעבר הדרגתי מ-A ל-B', '# pairs from the Atlas look-alike links, High-yield first.': '# זוגות מקישורי הדומים באטלס, תשואה גבוהה קודם.', 'Compare with the Atlas': 'להשוות לאטלס',
   'Narrow-complex tachycardia': 'טכיקרדיה עם QRS צר', 'Wide QRS at a normal rate': 'QRS רחב בדופק תקין', 'Slow heart (< #) / dropped beats': 'לב איטי (< #) / פעימות חסרות', 'Slow heart': 'לב איטי', 'ST elevation: STEMI or mimic?': 'עליות ST: STEMI או מחקה?', 'Frontal axis': 'ציר חזיתי', 'Regular or irregular?': 'סדיר או לא סדיר?',

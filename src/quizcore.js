@@ -19,7 +19,7 @@
       if (lead) { const L = m.leads[lead]; if (k === 'ST') return f(m.stMm[lead], 1); if (!L) return '–'; if (k === 'R') return f(L.R * 10, 1); if (k === 'S') return f(Math.abs(L.S) * 10, 1); if (k === 'T') return f(L.T * 10, 1); if (k === 'Q') return f(Math.abs(L.Q) * 10, 1); return all; }
       switch (k) {
         case 'HR': return f(m.hr, 0); case 'PR': return m.pWaves && m.pWaves.present ? f(m.pr, 0) : '–'; case 'QRS': return f(m.qrs, 0); case 'QT': return f(m.qt, 0); case 'QTC': return f(m.qtc, 0);
-        case 'AXIS': return f(m.axis, 0); case 'ATRIAL': return m.atrial ? f(m.atrial.rate, 0) : '–'; case 'RRCV': return f(m.rrCV, 2); case 'SOKOLOW': return f(m.sokolow, 0); case 'JTC': return f(m.jtc, 0);
+        case 'AXIS': return f(m.axis, 0); case 'ATRIAL': return m.atrial ? f(m.atrial.rate, 0) : '–'; case 'RRCV': return f(m.rrCV, 2); case 'SOKOLOW': return f(m.sokolow, 0); case 'CORNELL': return f(m.cornell, 0); case 'JTC': return f(m.jtc, 0);
         default: return all;
       }
     });
@@ -109,6 +109,42 @@
     const x = JSON.parse(new TextDecoder().decode(b)); if (!x || typeof x !== 'object' || !validDb(x.quiz)) throw new Error('bad-code'); return x;
   }
 
-  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge, todayQueue, encodeProgress, decodeProgress };
+  // ---------- structured write-your-reading scoring (English + Hebrew) ----------
+  const RHY = [ // checked in order; first match wins
+    ['vf', /\bvf\b|ventricular fib|פרפור חדרים/i], ['vt', /\bvt\b|torsade|ventricular tachy|טכיקרדיה חדרית/i], ['paced', /pac(ed|ing|emaker)|קוצב|קיצוב/i],
+    ['flutter', /flutter|רפרוף/i], ['af', /\ba\.?f\b|atrial fib|פרפור/i], ['cavb', /complete (heart |av )?block|\bcavb\b|third.degree|3rd.degree|dissociation|חסם מלא|דרגה שלישית|ניתוק/i],
+    ['block2', /mobitz|wenckebach|2:1|second.degree|2nd.degree|דרגה שנייה|ונקבך/i], ['svt', /\bsvt\b|avnrt|avrt|re.?entr|על.?חדרית/i], ['atrial', /atrial tach|\bmat\b|multifocal|טכיקרדיה עלייתית/i],
+    ['junctional', /junction|צומתי/i], ['sinus', /sinus|\bnsr\b|סינוס/i]];
+  const RHY_OF = { vf: ['vf'], vt: ['vt_mono', 'tdp'], paced: ['vpaced'], flutter: ['flutter'], af: ['af', 'af_wpw', 'af_bbb'], cavb: ['cavb'], block2: ['mobitz1', 'mobitz2', 'avb21'], svt: ['avnrt', 'avrt_ortho', 'avrt_anti', 'svt_aberr'], atrial: ['atrial_tach', 'mat'], junctional: [] };
+  function rhythmOf(ids) { for (const id of [].concat(ids).reverse()) for (const [k, v] of Object.entries(RHY_OF)) if (v.includes(id)) return k; return 'sinus'; }
+  const NORM = t => ' ' + String(t || '').toLowerCase().replace(/[֑-ׇ]/g, '').replace(/[−–—]/g, '-').replace(/\s+/g, ' ') + ' ';
+  const num = (t, re) => { const m = t.match(re); return m ? +m[1].replace('-', '-') : null; };
+  const SYN = { ste: ['st elevation', 'עליית st', 'עליות st', 'st↑'], std: ['st depression', 'שקיעת st', 'שקיעות st', 'ירידת st', 'st↓'], twi: ['t inversion', 'inverted t', 'היפוך t', 'גלי t הפוכים', 't הפוך'],
+    'u wave': ['גל u', 'גלי u'], u: ['גל u', 'גלי u'], peaked: ['מחודד', 'מחודדים'], wide: ['רחב'], narrow: ['צר'], irregular: ['לא סדיר'], regular: ['סדיר'], delta: ['דלתא'], q: ['גל q', 'גלי q'],
+    sawtooth: ['שן מסור', 'שיני מסור'], reciprocal: ['הדדי', 'הדדיות', 'מראה'], concave: ['קעור'], coved: ['כיפתי'], flat: ['שטוח'], 'long qt': ['qt ארוך', 'הארכת qt'], 'short pr': ['pr קצר'], pause: ['הפוגה'], drop: ['נפילה', 'פעימה חסרה'], lbbb: ['חסם ענף שמאלי'], rbbb: ['חסם ענף ימני'], discordant: ['דיסקורדנטי'], concordant: ['קונקורדנטי'], 'av block': ['חסם av'] };
+  const hasTerm = (t, k) => { const kk = String(k).toLowerCase(); return t.includes(kk) || (SYN[kk] || []).some(x => t.includes(x)); };
+  function scoreReading(text, truth) {
+    const t = NORM(text), out = {};
+    const hr = num(t, /(?:rate|hr|דופק|sinus|סינוס|af|קצב|tachy|brady)\D{0,6}(\d{2,3})/i) ?? num(t, /(\d{2,3})\s*(?:bpm|\/min|לדקה)/i);
+    out.rate = hr == null ? null : truth.hr != null && Math.abs(hr - truth.hr) <= Math.max(5, truth.hr * 0.1);
+    let rh = null; for (const [k, re] of RHY) if (re.test(t)) { rh = k; break; }
+    out.rhythm = rh == null ? null : rh === truth.rhythm || (truth.rhythm === 'junctional' && rh === 'sinus' && false);
+    const ax = num(t, /(?:axis|ציר)[^\d+-]{0,4}([+-]?\d{1,3})/i), axc = /\blad\b|left axis|סטייה שמאלית|ציר שמאלי/.test(t) ? 'L' : /\brad\b|right axis|סטייה ימנית|ציר ימני/.test(t) ? 'R' : /normal axis|ציר תקין/.test(t) ? 'N' : null;
+    const axCat = a => (a < -30 ? 'L' : a > 90 ? 'R' : 'N');
+    out.axis = ax != null ? truth.axis != null && Math.abs(((ax - truth.axis + 540) % 360) - 180) <= 30 : axc ? truth.axis != null && axc === axCat(truth.axis) : null;
+    const iv = (key, re, catRe, cat) => { const v = num(t, re); if (v != null) return truth[key] != null && Math.abs(v - truth[key]) <= 20; for (const [c, r] of catRe) if (r.test(t)) return truth[key] != null && c === cat(truth[key]); return null; };
+    out.pr = truth.pr == null ? (/no p\b|אין p|ללא p|no p wave/.test(t) ? true : null) : iv('pr', /\bpr\D{0,3}(\d{2,3})/i, [['L', /long pr|pr ארוך|prolonged pr|1st.degree|first.degree|דרגה ראשונה/], ['S', /short pr|pr קצר/], ['N', /normal pr|pr תקין/]], v => (v > 200 ? 'L' : v < 120 ? 'S' : 'N'));
+    out.qrs = iv('qrs', /\bqrs\D{0,3}(\d{2,3})/i, [['W', /wide|broad|רחב/], ['N', /narrow|צר/]], v => (v >= 120 ? 'W' : 'N'));
+    out.qtc = iv('qtc', /\bqtc?\D{0,3}(\d{3})/i, [['L', /long qt|qt ארוך|הארכת qt|prolonged qt/], ['S', /short qt|qt קצר/], ['N', /normal qt|qt תקין/]], v => (v > (truth.qtcMax || 440) ? 'L' : v < 350 ? 'S' : 'N'));
+    const kw = truth.kw || [], hit = kw.filter(k => hasTerm(t, k));
+    out.findings = kw.length ? { hit, miss: kw.filter(k => !hit.includes(k)), ok: hit.length >= Math.ceil(kw.length / 2) } : null;
+    const rx = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    out.dx = (truth.dx || []).some(d => { const x = NORM(d).trim(); return x.length >= 2 && (x.length <= 4 ? new RegExp('(^|[^a-zא-ת])' + rx(x) + '([^a-zא-ת]|$)').test(t) : t.includes(x)); });
+    const fields = ['rate', 'rhythm', 'axis', 'pr', 'qrs', 'qtc'].map(k => out[k]).concat([out.findings && out.findings.ok, out.dx]);
+    out.score = fields.filter(x => x === true).length / fields.length;
+    return out;
+  }
+
+  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge, todayQueue, encodeProgress, decodeProgress, scoreReading, rhythmOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
 })(typeof self !== 'undefined' ? self : this);
