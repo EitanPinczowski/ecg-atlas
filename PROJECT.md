@@ -1,5 +1,32 @@
 # ECG Study Tool — project handoff
 
+## Morning summary (release run, 2026-11-30 ~07:30)
+**The new build is ready and tested, but it is NOT live: the shared link still serves the 29 Nov version.** It was published (version 12), failed the live check, and was rolled back (version 13).
+- Live check this time: **WebKit iPhone passed** (the app loaded, a quiz question opened, version tag `2026-11-30-1586550` matched, no page errors). **Desktop Chromium failed** only on the host's "Just a moment..." bot check, so it never reached the app.
+- **To release (your call):** in the page's version history restore **version 12** (https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr), then open it on the laptop. Until `tools/smoke-live.js` stops treating the bot check as a failure, every automated release will roll back.
+
+**What the new build adds**
+- Spaced-repetition review (Anki-style Again / Hard / Good / Easy), decks, "Today's study", stats and card browser, leech drills.
+- "Watch it happen" step-by-step stories, tap a wave to have it explained, and "Why not?" replay after a wrong quiz answer.
+- Hebrew for the quiz, a mock exam and exam-eve mode, export to Anki (text, and .apkg from the offline file).
+- A report button, a security fix (a crafted progress code could run script), and a Hebrew guide section on Anki.
+
+**Test gates (this laptop)**
+- Full suite (`FULL=1 MATRIX=1`): 1471 tests, 1080 pass, 0 fail, 103 known gaps (todo), 288 skipped (all Firefox: not installed). Chromium and WebKit both ran.
+- Visual baselines: created (75 screens, `test/helpers/baselines/`), and they passed on a second run.
+- Coverage: 96.5% overall, core files 100%: pass.
+- **GitHub CI is red** (last run on main, 46333999987): the noisy-tracing preset files `e2-presets-r05` and `r1` fail on Linux although they pass here. Not fixed.
+
+**Blocked / cut**
+- Explanation text (analogy, 30-second, exam, deep, trap, cloze) is bundled but no screen shows it.
+- Touch targets under 44 px, sideways scroll on the phone Lab and on the Atlas at 150% text, Atlas accessibility issues, slow Atlas page switch (~0.6 s at 4× throttle), untranslated flashcard screen, some preset values off on a few seeds.
+- **Moving progress between two devices is incomplete:** the progress code carries review cards, but if the receiving device already has its own, it keeps those and drops the incoming ones (`mergeExtra` in `src/ui/home.js` merges one level only). Safe only onto a device with no review history.
+
+**For a human**
+- Medical check: `review/high-yield-check.html`, the new explanations, and the Hebrew quiz text.
+- Import the .apkg into real Anki (desktop + AnkiMobile) once.
+- Pilot with her.
+
 ## Night status (integrator, 2026-11-30 ~03:35)
 **main is merged, green and pushed. The live link is still the 29 Nov version:** the new build was published (version 10), then rolled back (version 11) because `node tools/smoke-live.js` failed.
 - Why it failed: neither run reached the app. Chromium got the host's "Just a moment..." bot check and WebKit did not start, so the new build was NOT tested live, and nothing shows it is broken. The script cannot pass against this link as written, so every night will roll back until that rule changes.
