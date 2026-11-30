@@ -11,7 +11,7 @@ ID `INT`. Works in the MAIN repo `C:\Users\eitan\OneDrive\Desktop\ecg atlas` on 
 6. **Publish (only if all is green):**
    - read the artifact (`Artifact` action `read`, url below);
    - publish `dist/ecg-study.html` to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr, keeping capabilities `{"downloads": true}`;
-   - run `node tools/smoke-live.js` if it exists. If the smoke test fails, republish the previous `dist` from git.
+   - run `node tools/smoke-live.js` if it exists. Exit 1 = real app failure: republish the previous `dist` from git. Exit 2 = inconclusive (host bot check): keep it, report it.
 7. Append a one-line summary to `night/watchdog.log` and update the "Night status" block at the top of `PROJECT.md` (done / blocked / left per lane).
 8. Respect the usage guard. Never start a lane yourself; scheduled re-fire runs restart lanes.
 
