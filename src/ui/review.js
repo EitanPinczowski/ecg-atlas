@@ -108,7 +108,7 @@
     const st = load(), now = Date.now(), o = settings(st), card = byId[cur];
     const load_ = window.SRS.loadMap(st.cards, o);
     const r = window.SRS.answer(st.cards[cur], g, now, Object.assign({ id: cur, high: card && card.hy, load: load_ }, o));
-    st.undo = window.SRS.pushUndo(st.undo, cur, r.prev, st.log.length);
+    st.undo = window.SRS.pushUndo(st.undo, cur, r.prev, r.log); // undo removes exactly this entry (C2)
     st.cards[cur] = r.card; st.log = st.log.concat([r.log]).slice(-20000); save(st);
     if (r.card.leech && !r.prev.leech) leechNote = cur;
     if (R.onAnswer) try { R.onAnswer(cur, g, r); } catch (e) { /* hook errors never block reviewing */ }
@@ -116,7 +116,9 @@
   }
   function undo() {
     const st = load(), u = window.SRS.undo(st.cards, st.log, st.undo); if (!u) return;
-    st.cards = u.cards; st.log = u.log; st.undo = u.stack; save(st); cur = u.id; shown = false; seed = (Math.random() * 1e9) | 0; render();
+    st.cards = u.cards; st.log = u.log; st.undo = u.stack; save(st);
+    if (u.stale) { render(); return; } // answered again since (quiz / other device): nothing to restore
+    cur = u.id; shown = false; seed = (Math.random() * 1e9) | 0; render();
   }
   R.grade = grade; R.undo = undo;
 
@@ -261,7 +263,7 @@
   function browseClick(t, ds) {
     const st = load(), id = ds.id, val = s => { const n = el.querySelector && el.querySelector(s); return n ? String(n.value || '').trim() : ''; };
     if (ds.rv === 'bflag') { st.flags = st.flags || {}; if (st.flags[id]) delete st.flags[id]; else st.flags[id] = 1; }
-    else if (ds.rv === 'bsusp') { const r = Object.assign(window.SRS.newCard(), st.cards[id] || {}); r.suspended = !r.suspended; st.cards[id] = r; }
+    else if (ds.rv === 'bsusp') { const r = Object.assign(window.SRS.newCard(), st.cards[id] || {}); r.suspended = !r.suspended; r.suspAt = Date.now(); st.cards[id] = r; } // suspAt: the later toggle wins a merge (C14)
     else if (ds.rv === 'bnote') { bnote = bnote === id ? null : id; renderBrowse(); return true; }
     else if (ds.rv === 'bnotesave') { const v = val('#brNote'); if (v) st.notes[id] = v.slice(0, 2000); else delete st.notes[id]; bnote = null; }
     else if (ds.rv === 'badd') { const f = val('#brF'), b = val('#brB'); if (!f || !b) return true; st.mine = (st.mine || []).concat([{ id: Date.now().toString(36), front: f.slice(0, 1000), back: b.slice(0, 2000) }]); }
