@@ -18,7 +18,7 @@
   "risk": {
     "level": "lethal",
     "en": "The most dangerous electrolyte disturbance: it can progress within minutes to a sine wave → VF/asystole. ECG changes = give calcium now.",
-    "he": "הפרעת האלקטרוליטים המסוכנת ביותר: עלולה להתקדם תוך דקות לגל סינוס ← VF/אסיסטולה. שינויים באק\"ג = לתת סידן מיד.",
+    "he": "הפרעת האלקטרוליטים המסוכנת ביותר: עלולה להתקדם תוך דקות לגל סינוסואידלי (sine wave) ← VF/אסיסטולה. שינויים באק\"ג = לתת סידן מיד.",
     "src": [
       "AB p.24",
       "AB p.26"
@@ -44,7 +44,7 @@
     },
     "onPaper": {
       "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.",
-      "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.",
+      "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
       "src": [
         "AB p.25",
         "AB p.26",
@@ -62,7 +62,7 @@
     },
     {
       "en": "Then the atria fail first: the P widens, flattens and disappears (sinoventricular rhythm), the PR lengthens and the QRS widens; finally a sine wave, then VF/asystole.",
-      "he": "אחר כך העליות נכשלות ראשונות: P מתרחב, משתטח ונעלם (קצב סינו-ונטריקולרי), PR מתארך ו-QRS מתרחב; לבסוף גל סינוס ← VF/אסיסטולה.",
+      "he": "אחר כך העליות נכשלות ראשונות: P מתרחב, משתטח ונעלם (קצב סינו-ונטריקולרי), PR מתארך ו-QRS מתרחב; לבסוף גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
       "src": [
         "AB p.25",
         "AB p.26",
@@ -79,8 +79,8 @@
     }
   ],
   "digDeeper": {
-    "en": "Resting potential follows the K⁺ gradient (Nernst), so raising extracellular K⁺ depolarizes the resting cell. At first this brings it closer to threshold (mild ↑ excitability); with sustained depolarization the Na⁺ channels' inactivation gates close and stay closed, so fewer channels are available: slower, smaller phase 0 and slower conduction everywhere. Paradoxically K⁺ conductance rises (IKr/IK1 are sensitive to extracellular K⁺), so repolarization is faster and more synchronous: a tall, narrow T and a short QT. 'Post-repolarization refractoriness' means the cell is repolarized but not negative enough to reset its Na⁺ channels, so refractoriness outlasts the AP. Atrial myocytes are the most sensitive: the P vanishes while the SA node still fires and drives the ventricles through internodal tracts (sinoventricular rhythm). The ECG correlates only loosely with the K⁺ level, so treat the ECG, not the number. Calcium raises the threshold potential back away from the resting potential; it does not lower K⁺.",
-    "he": "פוטנציאל המנוחה נקבע על פי שיפוע ה-K⁺, ולכן עליית K⁺ חוץ-תאי מקרבת אותו לסף. דה-פולריזציה מתמשכת סוגרת את שערי האינאקטיבציה של תעלות Na⁺ ← פאזה 0 איטית והולכה איטית. במקביל מוליכות K⁺ עולה ← רה-פולריזציה מהירה: T גבוה וצר ו-QT קצר. העליות הכי רגישות: ה-P נעלם בזמן שצומת הסינוס עדיין יורה ומפעיל את החדרים (קצב סינו-ונטריקולרי). סידן מרחיק את סף הפעולה ממצב המנוחה — אינו מוריד אשלגן.",
+    "en": "Resting potential follows the K⁺ gradient (Nernst), so raising extracellular K⁺ depolarizes the resting cell. At first this brings it closer to threshold (mild ↑ excitability); with sustained depolarization the Na⁺ channels' inactivation gates close and stay closed, so fewer channels are available: slower, smaller phase 0 and slower conduction everywhere. Paradoxically K⁺ conductance rises (IKr/IK1 are sensitive to extracellular K⁺), so repolarization is faster and more synchronous: a tall, narrow T and a short QT. 'Post-repolarization refractoriness' means the cell is repolarized but not negative enough to reset its Na⁺ channels, so refractoriness outlasts the AP. Atrial myocytes are the most sensitive: the P vanishes while the SA node still fires and drives the ventricles (sinoventricular rhythm). The ECG correlates only loosely with the K⁺ level [external], so treat the ECG, not the number [external]. Calcium raises the threshold potential back away from the resting potential; it does not lower K⁺ [external].",
+    "he": "פוטנציאל המנוחה נקבע על פי שיפוע ה-K⁺, ולכן עליית K⁺ חוץ-תאי מקרבת אותו לסף. דה-פולריזציה מתמשכת סוגרת את שערי האינאקטיבציה של תעלות Na⁺ ← פאזה 0 איטית והולכה איטית. במקביל מוליכות K⁺ עולה ← רה-פולריזציה מהירה: T גבוה וצר ו-QT קצר. התא כבר חזר לפוטנציאל המנוחה אך אינו שלילי מספיק כדי לאפס את תעלות ה-Na⁺, ולכן תקופת הרפרקטוריות (refractoriness) נמשכת אחרי סוף ה-AP. העליות הכי רגישות: ה-P נעלם בזמן שצומת הסינוס עדיין יורה ומפעיל את החדרים (קצב סינו-ונטריקולרי). הקשר בין ה-ECG לרמת ה-K⁺ רופף [חיצוני], ולכן מטפלים לפי ה-ECG ולא לפי המספר [חיצוני]. סידן מרחיק את סף הפעולה ממצב המנוחה — אינו מוריד אשלגן [חיצוני].",
     "src": [
       "AB p.24",
       "AB p.25",
@@ -377,7 +377,7 @@
     "external": true
   },
   "lecturerWords": {
-    "he": "הפרעת האלקטרוליטים המסוכנת ביותר. קל: גלי T גבוהים, צרים ומחודדים (המוקדם והקלאסי), בעיקר V2–V4, וקיצור QT. בינוני: השטחה והיעלמות של גלי P, הארכת PR, QRS מתחיל להתרחב. קשה: הרחבה קיצונית של QRS ← דפוס גל סינוס ← VF או אסיסטולה.",
+    "he": "הפרעת האלקטרוליטים המסוכנת ביותר. קל: גלי T גבוהים, צרים ומחודדים (המוקדם והקלאסי), בעיקר V2–V4, וקיצור QT. בינוני: השטחה והיעלמות של גלי P, הארכת PR, QRS מתחיל להתרחב. קשה: הרחבה קיצונית של QRS ← דפוס גל סינוסואידלי (sine wave) ← VF או אסיסטולה.",
     "src": [
       "AB p.24",
       "AB p.25",
@@ -533,7 +533,7 @@
       "note": "Hebrew term as phrased in the lecture summary; English gloss added."
     },
     {
-      "he": "דפוס גל סינוס",
+      "he": "דפוס גל סינוסואידלי (sine wave)",
       "en": "Sine-wave pattern",
       "src": [
         "AB p.26"

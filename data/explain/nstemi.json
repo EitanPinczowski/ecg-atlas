@@ -47,8 +47,8 @@
   "he": "להחליט שאק\"ג תקין שולל תסמונת כלילית חריפה, או להבדיל NSTEMI מתעוקה לא יציבה לפי האק\"ג. ההבדל הוא הטרופונין.",
   "en": "Deciding a normal ECG rules out ACS, or separating NSTEMI from unstable angina on the ECG. The difference is troponin.",
   "src": [
-   "HS p.58",
-   "HS p.211"
+   "HS p.130",
+   "HS p.131"
   ]
  },
  "story": [
@@ -78,7 +78,7 @@
     "en": "At rest the injury current lifts the TP baseline."
    },
    "src": [
-    "AB p.10"
+    "AB p.11"
    ]
   },
   {
@@ -92,7 +92,7 @@
     "en": "In the plateau there is no difference, so the ST looks depressed."
    },
    "src": [
-    "AB p.10"
+    "AB p.11"
    ]
   },
   {
@@ -119,8 +119,8 @@
     "en": "Positive troponin: NSTEMI. Negative: unstable angina."
    },
    "src": [
-    "HS p.58",
-    "HS p.211"
+    "HS p.130",
+    "HS p.131"
    ]
   }
  ],

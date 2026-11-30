@@ -16,7 +16,7 @@
   },
   "risk": {
     "level": "safe",
-    "en": "Chronic marker of pressure load (HTN, AS) with higher CV risk; strain is not an acute MI.",
+    "en": "Chronic marker of pressure load (HTN, AS) with higher CV risk [external]; strain is not an acute MI.",
     "he": "סמן כרוני לעומס לחץ; ‏strain אינו אוטם חריף.",
     "src": [
       "AB p.28",
@@ -168,7 +168,7 @@
       "nstemi",
       "hypok"
     ],
-    "rule": "Sokolow > 35 with lateral discordant STD/TWI → LVH with strain. Same STD without voltage → ischaemia. Giant TWI V3–V5 → apical HCM. Wide QRS ≥ 120 → LBBB (voltage criteria do not apply)."
+    "rule": "Sokolow > 35 with lateral discordant STD/TWI → LVH with strain. Same STD without voltage → ischaemia. Giant TWI V3–V5 → apical HCM. Wide QRS ≥ 120 → LBBB (voltage criteria do not apply) [external]."
   },
   "thresholds": [
     {

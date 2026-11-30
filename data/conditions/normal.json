@@ -38,6 +38,7 @@
       "src": [
         "HS p.38",
         "HS p.39",
+        "HS p.51",
         "AB p.1"
       ]
     },
@@ -315,6 +316,7 @@
   "interventions": {
     "note": "Exercise speeds the sinus rate and shortens QT; vagal manoeuvres slow it.",
     "src": [
+      "HS p.42",
       "HS p.82"
     ]
   },

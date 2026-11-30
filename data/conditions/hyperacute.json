@@ -73,9 +73,10 @@
     }
   ],
   "digDeeper": {
-    "en": "This page is the MI timeline in one place. Use the Evolution buttons: hyperacute (minutes), acute (tens of minutes), hours, days, weeks. The hyperacute T is the ischaemic version of a peaked T: local hyperkalaemia in the injured zone shortens repolarisation, but it is broader-based and asymmetric compared with the narrow tented T of systemic hyperK, and it sits in one territory. Repeat the ECG every 5–10 minutes: change confirms active ischaemia.",
+    "en": "This page is the MI timeline in one place. Use the Evolution buttons: hyperacute (minutes), acute (tens of minutes), hours, days, weeks. The hyperacute T is the ischaemic version of a peaked T: local hyperkalaemia in the injured zone shortens repolarisation, but it is broader-based (less sharply peaked) than the narrow tented T of systemic hyperK, and it is confined to one territory. Repeat the ECG every 5–10 minutes: change confirms active ischaemia.",
     "src": [
       "AB p.14",
+      "HS p.45",
       "HS p.49",
       "HS p.58"
     ]

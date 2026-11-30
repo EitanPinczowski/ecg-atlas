@@ -142,7 +142,7 @@
       ]
     },
     "stT": {
-      "finding": "Horizontal/downsloping STD ≥ 0.5 mm in V4–V6 (and I, II), T flattening or inversion; no STE criteria met.",
+      "finding": "Horizontal/downsloping STD > 0.5 mm in V4–V6 (and I, II), T flattening or inversion; no STE criteria met.",
       "leads": [
         "V4",
         "V5",

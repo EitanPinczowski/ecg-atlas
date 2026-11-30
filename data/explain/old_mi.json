@@ -6,12 +6,12 @@
  },
  "quick": {
   "he": [
-   "Q פתולוגי: מעל 40 מ\"ש או מעל 1 מ\"מ / מעל 25% מ-R, בחיבורים שבהם לא צפוי q.",
+   "Q פתולוגי: רחב מ-40 מ\"ש (משבצת קטנה) וגם עמוק מ-25% מה-R, או Q בחיבור שבו לא צפוי q; לפי HS עמ' 58 גם עומק מעל 1 מ\"מ.",
    "q ספטלי פיזיולוגי ב-I, aVL, V5–V6: מתחת ל-40 מ\"ש ומתחת ל-25% מ-R.",
    "עליית ST שנשארת שבועות אחרי אוטם = מפרצת חדר שמאל."
   ],
   "en": [
-   "Pathologic Q: > 40 ms (1 small box) or > 1 mm deep / > 25% of R, in leads where q is not expected.",
+   "Pathologic Q: > 40 ms (1 small box) wide and > 25% of R deep (AB p.15), or any Q in leads where q is not expected; HS p.58 also lists > 1 mm deep.",
    "Physiologic septal q in I, aVL, V5–V6 is < 40 ms and < 25% of R.",
    "STE persisting weeks after an MI = LV aneurysm."
   ],
@@ -23,8 +23,8 @@
   ]
  },
  "exam": {
-  "he": "Q פתולוגי בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.\nערכי סף: Q פתולוגי: רחב מ-40 ms או עמוק מ-1 מ\"מ, או מעל 25% מה-R (‏Q/R מתחת ל-15% ב-V4–V6 כפי שכתוב ב-HS p.58); מפרצת: ‏STE שנמשך שבועות אחרי MI",
-  "en": "Pathologic Q (> 40 ms, > 1 mm or > 25% of R) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.\nThresholds: Pathologic Q: > 40 ms or > 1 mm deep, or > 25% of R (Q/R < 15% V4–V6 as written HS p.58); Aneurysm: STE persisting weeks after MI",
+  "he": "Q פתולוגי (רחב מ-40 מ\"ש וגם עמוק מ-25% מה-R) בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.\nערכי סף: Q פתולוגי: רחב מ-40 ms וגם עמוק מ-25% מה-R ‏(AB p.15); ב-HS p.58 גם עומק מעל 1 מ\"מ (ו-Q/R מתחת ל-15% ב-V4–V6, כפי שכתוב שם); מפרצת: ‏STE שנמשך שבועות אחרי MI",
+  "en": "Pathologic Q (> 40 ms wide and > 25% of R; HS p.58 also lists > 1 mm deep) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.\nThresholds: Pathologic Q: > 40 ms wide and > 25% of R (AB p.15); HS p.58 also lists > 1 mm deep (and Q/R < 15% in V4–V6, as written); Aneurysm: STE persisting weeks after MI",
   "src": [
    "AB p.15",
    "HS p.58"
@@ -80,8 +80,8 @@
     "focus": "q-wave"
    },
    "cap": {
-    "he": "Q פתולוגי: רחב מ-40 מ\"ש או עמוק מ-25% מה-R.",
-    "en": "Pathologic Q: over 40 ms or over 25% of the R."
+    "he": "Q פתולוגי: רחב מ-40 מ\"ש וגם עמוק מ-25% מה-R.",
+    "en": "Pathologic Q: over 40 ms wide and over 25% of the R deep."
    },
    "src": [
     "AB p.15",

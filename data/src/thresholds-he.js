@@ -143,5 +143,10 @@ module.exports = {
   'V1–V3: horizontal STD + R/S > 1 in V1–V2 + upright T': 'V1–V3: ‏STD אופקי + ‏R/S מעל 1 ב-V1–V2 + ‏T חיובי',
   'Leads: V2–V3': 'לידים: V2–V3',
   'Type A: biphasic T, positive then negative terminal': 'סוג A: ‏T דו-פאזי, חיובי ואז שלילי בסופו',
-  'Type B: deep symmetric inverted T': 'סוג B: ‏T הפוך, עמוק וסימטרי'
+  'Type B: deep symmetric inverted T': 'סוג B: ‏T הפוך, עמוק וסימטרי',
+  // ---- added at the fix/f4 merge
+  'STE: usually modest and concave (≤ 2–3 mm [external])': 'STE: בדרך כלל מתון וקעור (עד 2–3 מ"מ [חיצוני])',
+  'Pathologic Q: > 40 ms wide and > 25% of R (AB p.15); HS p.58 also lists > 1 mm deep (and Q/R < 15% in V4–V6, as written)': 'Q פתולוגי: רחב מ-40 ms וגם עמוק מ-25% מה-R ‏(AB p.15); ב-HS p.58 גם עומק מעל 1 מ"מ (ו-Q/R מתחת ל-15% ב-V4–V6, כפי שכתוב שם)',
+  'Pathologic Q: > 40 ms wide and > 25% of R (AB p.15); HS p.58 also lists > 1 mm deep': 'Q פתולוגי: רחב מ-40 ms וגם עמוק מ-25% מה-R ‏(AB p.15); ב-HS p.58 גם עומק מעל 1 מ"מ',
+  'III > II: III > II (vs pericarditis II > III, HS p.64); III > II favours RCA over LCx [external]': 'III > II: ‏III גבוה מ-II (בפריקרדיטיס II גבוה מ-III, ‏HS p.64); III > II מכוון ל-RCA יותר מ-LCx ‏[חיצוני]'
 };

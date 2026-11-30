@@ -16,7 +16,7 @@
   },
   "risk": {
     "level": "urgent",
-    "en": "Critical proximal LAD stenosis: high risk of extensive anterior MI within days.",
+    "en": "Critical proximal LAD stenosis: high risk of extensive anterior MI within days [external].",
     "he": "היצרות קריטית של LAD פרוקסימלי: סיכון גבוה לאוטם קדמי נרחב.",
     "src": [
       "HS p.64"
@@ -39,8 +39,8 @@
       ]
     },
     "onPaper": {
-      "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved.",
-      "he": "V2–V3: סוג A ‏T דו-פאזי או סוג B ‏T הפוך עמוק וסימטרי; R נשמר.",
+      "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved [external].",
+      "he": "V2–V3: סוג A ‏T דו-פאזי או סוג B ‏T הפוך עמוק וסימטרי; R נשמר [חיצוני].",
       "src": [
         "HS p.64"
       ]
@@ -62,15 +62,15 @@
       ]
     },
     {
-      "en": "Means critical proximal LAD stenosis → angiography, not a stress test.",
-      "he": "משמעו היצרות קריטית ב-LAD ← צנתור, לא מבחן מאמץ.",
+      "en": "Means critical proximal LAD stenosis → angiography; avoid a stress test [external].",
+      "he": "משמעו היצרות קריטית ב-LAD ← צנתור; לא מבחן מאמץ [חיצוני].",
       "src": [
         "HS p.64"
       ]
     }
   ],
   "digDeeper": {
-    "en": "Wellens is a reperfusion pattern: the artery opened again, so the ECG shows T-wave changes instead of STE, and troponin may be normal or mildly raised. The danger is that the stenosis re-occludes; a stress test can provoke an extensive anterior MI [external]. R waves are preserved and there are no Q waves, which distinguishes it from an evolving completed infarct [external].",
+    "en": "Wellens is a reperfusion pattern: the artery opened again, so the ECG shows T-wave changes instead of STE, and troponin may be normal or mildly raised [external]. The danger is that the stenosis re-occludes; a stress test can provoke an extensive anterior MI [external]. R waves are preserved and there are no Q waves, which distinguishes it from an evolving completed infarct [external].",
     "src": [
       "HS p.58",
       "HS p.64"
@@ -230,7 +230,7 @@
     "neverDo": [
       {
         "en": "Do not send for a stress test [external].",
-        "he": "לא לשלוח למבחן מאמץ.",
+        "he": "לא לשלוח למבחן מאמץ [חיצוני].",
         "src": [],
         "external": true
       },
@@ -253,7 +253,7 @@
       "id": "WELLENS-v1",
       "he": "בן 55, כאב חזה אתמול שחלף. היום ללא כאב; גלי T הפוכים, עמוקים וסימטריים ב-V2–V3, ‏R שמור.",
       "en": "55-year-old, chest pain yesterday, now pain-free. Deep symmetric TWI in V2–V3, R preserved.",
-      "answer": "Wellens type B: critical proximal LAD stenosis → angiography (no stress test).",
+      "answer": "Wellens type B: critical proximal LAD stenosis → angiography (no stress test [external]).",
       "src": [
         "HS p.64"
       ],

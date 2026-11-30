@@ -7,38 +7,37 @@
  "quick": {
   "he": [
    "היפוך T ענק בחיבורי החזה, עמוק ביותר ב-V4.",
-   "בדרך כלל מתח LVH.",
-   "יציב לאורך זמן, ללא סיפור כאב (לעומת וולנס)."
+   "בדרך כלל יש גם מתח LVH [חיצוני].",
+   "יציב לאורך זמן [חיצוני], ללא סיפור כאב (לעומת וולנס)."
   ],
   "en": [
    "Giant TWI in the precordial leads, deepest around V4.",
-   "LVH voltage is usually present.",
-   "Stable over time, no chest-pain story (vs Wellens)."
+   "LVH voltage is usually present [external].",
+   "Stable over time [external], no chest-pain story (vs Wellens)."
   ],
   "src": [
    "HS p.73",
-   "HS p.71",
    "HS p.64"
   ]
  },
  "exam": {
-  "he": "היפוך T ענק וסימטרי ב-V2–V6, עמוק ביותר ב-V4, עם מתח LVH.\nערכי סף: העומק המרבי: סביב V4",
-  "en": "Giant symmetric TWI in V2–V6, deepest at V4 (> 10 mm [external]), with LVH voltage.\nThresholds: Max depth: around V4",
+  "he": "היפוך T ענק וסימטרי ב-V2–V6, עמוק ביותר ב-V4; לרוב גם מתח LVH [חיצוני].\nערכי סף: העומק המרבי: סביב V4",
+  "en": "Giant symmetric TWI in V2–V6, deepest at V4 (> 10 mm [external]); LVH voltage is common [external].\nThresholds: Max depth: around V4",
   "src": [
    "HS p.73"
   ]
  },
  "deep": {
-  "he": "HCM גנטי שמוגבל לחוד (הגרסה היפנית). המתח גבוה בחיבורים שמעל החוד, והרפולריזציה החריגה, בגלל איסכמיה יחסית של החוד העבה, יוצרת T שליליים ענקיים וסימטריים, עמוקים ביותר סביב V4.",
-  "en": "Genetic HCM confined to the apex (the Japanese variant). Voltage peaks in leads over the apex, and abnormal repolarisation from relative ischaemia of the thick apex gives giant symmetric inverted T waves, deepest around V4.",
+  "he": "HCM גנטי שמוגבל לחוד (הגרסה היפנית). המתח גבוה בחיבורים שמעל החוד [חיצוני], והרפולריזציה החריגה (בגלל איסכמיה יחסית של החוד העבה [חיצוני]) יוצרת T שליליים ענקיים וסימטריים, עמוקים ביותר סביב V4.",
+  "en": "Genetic HCM confined to the apex (the Japanese variant). Voltage peaks in leads over the apex [external], and abnormal repolarisation (from relative ischaemia of the thick apex [external]) gives giant symmetric inverted T waves, deepest around V4.",
   "src": [
    "HS p.71",
    "HS p.73"
   ]
  },
  "trap": {
-  "he": "לבלבל עם Wellens או איסכמיה חריפה. כאן הממצא יציב לאורך זמן ואין סיפור של כאב.",
-  "en": "Confusing it with Wellens or acute ischaemia. Here it is stable over time with no pain story.",
+  "he": "לבלבל עם Wellens או איסכמיה חריפה. כאן הממצא יציב לאורך זמן [חיצוני] ואין סיפור של כאב.",
+  "en": "Confusing it with Wellens or acute ischaemia. Here it is stable over time [external] with no pain story.",
   "src": [
    "HS p.64",
    "HS p.73"
@@ -64,13 +63,11 @@
     "focus": "voltage"
    },
    "cap": {
-    "he": "מתח גבוה כמו ב-LVH.",
-    "en": "High voltage as in LVH."
+    "he": "מתח גבוה כמו ב-LVH [חיצוני].",
+    "en": "High voltage as in LVH [external]."
    },
-   "src": [
-    "HS p.71",
-    "HS p.73"
-   ]
+   "src": [],
+   "external": true
   },
   {
    "anim": "pen",
@@ -107,12 +104,11 @@
     "focus": "stable"
    },
    "cap": {
-    "he": "יציב לאורך זמן.",
-    "en": "Stable over time."
+    "he": "יציב לאורך זמן [חיצוני].",
+    "en": "Stable over time [external]."
    },
-   "src": [
-    "HS p.73"
-   ]
+   "src": [],
+   "external": true
   }
  ],
  "predict": {

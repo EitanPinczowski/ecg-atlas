@@ -13,12 +13,12 @@
   },
   "examYield": {
     "level": "Low",
-    "why": "HS p.73 only (\"not mentioned in lecture, but important\"): giant TWI V2–V6, max V4, with LVH voltage."
+    "why": "HS p.73 only (\"not mentioned in lecture, but important\"): giant TWI V2–V6, max V4; LVH voltage is [external]."
   },
   "risk": {
     "level": "urgent",
-    "en": "Cardiomyopathy: echo/MRI, family screening; not an ACS, but rule ACS out first.",
-    "he": "קרדיומיופתיה: אקו/MRI, סקר משפחתי; לשלול ACS קודם.",
+    "en": "Cardiomyopathy: echo/MRI, family screening [external]; not an ACS, but rule ACS out first [external].",
+    "he": "קרדיומיופתיה: אקו/MRI, סקר משפחתי [חיצוני]; לשלול ACS קודם [חיצוני].",
     "src": [
       "HS p.73"
     ]
@@ -32,15 +32,14 @@
       ]
     },
     "vectorEffect": {
-      "en": "Thick apex: large QRS vector toward V4–V5; the apical subendocardium repolarises last → T vector points away from the apex.",
-      "he": "חוד עבה: וקטור QRS גדול לכיוון V4–V5; רה-פולריזציה מאוחרת ← וקטור T מתרחק מהחוד.",
-      "src": [
-        "HS p.73"
-      ]
+      "en": "Thick apex: large QRS vector toward V4–V5; the apical subendocardium repolarises last → T vector points away from the apex [external].",
+      "he": "חוד עבה: וקטור QRS גדול לכיוון V4–V5; רה-פולריזציה מאוחרת ← וקטור T מתרחק מהחוד [חיצוני].",
+      "src": [],
+      "external": true
     },
     "onPaper": {
-      "en": "Giant symmetric TWI in V2–V6, deepest at V4 (> 10 mm [external]), with LVH voltage.",
-      "he": "היפוך T ענק וסימטרי ב-V2–V6, עמוק ביותר ב-V4, עם מתח LVH.",
+      "en": "Giant symmetric TWI in V2–V6, deepest at V4 (> 10 mm [external]); LVH voltage is common [external].",
+      "he": "היפוך T ענק וסימטרי ב-V2–V6, עמוק ביותר ב-V4; לרוב גם מתח LVH [חיצוני].",
       "src": [
         "HS p.73"
       ]
@@ -55,24 +54,21 @@
       ]
     },
     {
-      "en": "LVH voltage is usually present.",
-      "he": "בדרך כלל מתח LVH.",
-      "src": [
-        "HS p.71",
-        "HS p.73"
-      ]
+      "en": "LVH voltage is usually present [external].",
+      "he": "בדרך כלל יש גם מתח LVH [חיצוני].",
+      "src": [],
+      "external": true
     },
     {
-      "en": "Stable over time, no chest-pain story (vs Wellens).",
-      "he": "יציב לאורך זמן, ללא סיפור כאב (לעומת וולנס).",
+      "en": "Stable over time [external], no chest-pain story (vs Wellens).",
+      "he": "יציב לאורך זמן [חיצוני], ללא סיפור כאב (לעומת וולנס).",
       "src": [
-        "HS p.64",
-        "HS p.73"
+        "HS p.64"
       ]
     }
   ],
   "digDeeper": {
-    "en": "In apical HCM the hypertrophy is in the apex, which V3–V5 overlie, so the QRS voltage peaks there and the abnormal repolarisation (from relative subendocardial ischaemia of the thick apex, like LV strain but more symmetric and deeper) produces \"giant\" negative T waves. Echo can miss it; cardiac MRI shows the spade-shaped LV cavity [external].",
+    "en": "In apical HCM the hypertrophy is in the apex, which V3–V5 overlie, so the QRS voltage peaks there and the abnormal repolarisation (from relative subendocardial ischaemia of the thick apex, like LV strain but more symmetric and deeper) produces \"giant\" negative T waves [external: mechanism]. Echo can miss it; cardiac MRI shows the spade-shaped LV cavity [external].",
     "src": [
       "HS p.71",
       "HS p.73"
@@ -110,7 +106,7 @@
       ]
     },
     "qrs": {
-      "finding": "LVH voltage (Sokolow > 35 mm).",
+      "finding": "LVH voltage (Sokolow > 35 mm) is common.",
       "leads": [
         "V1",
         "V4",
@@ -118,8 +114,10 @@
       ],
       "status": "ABNORMAL",
       "src": [
-        "HS p.72",
-        "HS p.73"
+        "HS p.72"
+      ],
+      "external": [
+        "LVH voltage in apical HCM [external]"
       ]
     },
     "axis": {
@@ -157,7 +155,7 @@
       "lvh",
       "nstemi"
     ],
-    "rule": "Giant TWI max V4 + LVH voltage, stable → apical HCM. TWI in V2–V3 after chest pain → Wellens. Asymmetric lateral TWI with STD → LVH strain."
+    "rule": "Giant TWI max V4 (+ LVH voltage, stable [external]) → apical HCM. TWI in V2–V3 after chest pain → Wellens. Asymmetric lateral TWI with STD → LVH strain."
   },
   "thresholds": [
     {
@@ -193,8 +191,8 @@
   },
   "deadGiveaways": [
     {
-      "name": "Deepest TWI at V4 + huge voltage",
-      "en": "Apical HCM.",
+      "name": "Deepest TWI at V4",
+      "en": "Apical HCM (often with huge voltage [external]).",
       "src": [
         "HS p.73"
       ]
@@ -209,27 +207,24 @@
   "clinical": {
     "do": [
       {
-        "en": "Echo / cardiac MRI; screen relatives.",
-        "he": "אקו / MRI; סקר משפחתי.",
-        "src": [
-          "HS p.73"
-        ]
+        "en": "Echo / cardiac MRI; screen relatives [external].",
+        "he": "אקו / MRI; סקר משפחתי [חיצוני].",
+        "src": [],
+        "external": true
       },
       {
-        "en": "Rule out ACS (troponin, clinic) first.",
-        "he": "לשלול ACS קודם.",
-        "src": [
-          "HS p.130"
-        ]
+        "en": "Rule out ACS (troponin, clinic) first [external].",
+        "he": "לשלול ACS קודם [חיצוני].",
+        "src": [],
+        "external": true
       }
     ],
     "neverDo": [
       {
-        "en": "Do not repeatedly send a stable pattern to the cath lab once characterised.",
-        "he": "לא לשלוח שוב ושוב לצנתור.",
-        "src": [
-          "HS p.73"
-        ]
+        "en": "Do not repeatedly send a stable pattern to the cath lab once characterised [external].",
+        "he": "לא לשלוח שוב ושוב לצנתור [חיצוני].",
+        "src": [],
+        "external": true
       }
     ],
     "pacing": {
