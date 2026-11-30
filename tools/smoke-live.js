@@ -59,7 +59,11 @@ async function check(pw, engine, device) {
   let bad = 0, inc = 0;
   for (const [engine, device, name] of runs) {
     try { await check(pw, engine, device); console.log('ok   ' + name); }
-    catch (e) { bad++; console.log('FAIL ' + name + ': ' + e.message.split('\n')[0]); }
+    catch (e) {
+      // a host bot check only makes the desktop run inconclusive; WebKit iPhone must really pass
+      if (e instanceof Inconclusive && engine !== 'webkit') { inc++; console.log('INCONCLUSIVE ' + name + ': ' + e.message.split('\n')[0]); }
+      else { bad++; console.log('FAIL ' + name + ': ' + e.message.split('\n')[0]); }
+    }
   }
-  process.exit(bad ? 1 : 0);
+  process.exit(bad ? 1 : inc ? 2 : 0);
 })();
