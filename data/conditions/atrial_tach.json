@@ -32,8 +32,8 @@
       ]
     },
     "vectorEffect": {
-      "en": "The P vector depends on the focus (e.g. low atrium → negative in II); conduction below is normal.",
-      "he": "וקטור ה-P תלוי במוקד (למשל עלייה תחתונה ← שלילי ב-II); ההולכה תקינה.",
+      "en": "The P vector depends on the focus (e.g. low atrium → negative in II [external]); conduction below is normal.",
+      "he": "וקטור ה-P תלוי במוקד (למשל עלייה תחתונה ← שלילי ב-II [חיצוני]); ההולכה מתחת לעליות תקינה.",
       "src": [
         "TA p.3"
       ]
@@ -73,7 +73,7 @@
     }
   ],
   "digDeeper": {
-    "en": "Because the focus is in the atrium and does not need the AV node, AV-node block does not stop it: adenosine simply removes the QRS complexes for a few seconds and the P waves keep marching at the same rate. That is the diagnostic use of adenosine (HS p.90 V1 strip). The P axis localises the focus; a negative P in the inferior leads points to a low atrial focus. Fast AT may conduct 2:1 (more A than V), which the HS algorithm lists alongside flutter.",
+    "en": "Because the focus is in the atrium and does not need the AV node, AV-node block does not stop it: adenosine simply removes the QRS complexes for a few seconds and the P waves keep marching at the same rate. That is the diagnostic use of adenosine (HS p.90 V1 strip). The P axis localises the focus; a negative P in the inferior leads points to a low atrial focus [external]. Fast AT may conduct 2:1 (more A than V), which the HS algorithm lists alongside flutter.",
     "src": [
       "TA p.3",
       "TA p.7",

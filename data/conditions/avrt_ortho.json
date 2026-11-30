@@ -42,7 +42,7 @@
     },
     "onPaper": {
       "en": "Narrow regular tachycardia with a retrograde P in the ST segment (RP < PR).",
-      "he": "טכיקרדיה צרה וסדירה עם P רטרוגרדי במקטע ST.",
+      "he": "טכיקרדיה צרה וסדירה עם P רטרוגרדי במקטע ה-ST (‏RP קצר מ-PR).",
       "src": [
         "TA p.6",
         "HS p.90"
@@ -86,23 +86,27 @@
   },
   "checklist": {
     "rate": {
-      "finding": "150–250.",
+      "finding": "150–250 [external].",
       "leads": [
         "II rhythm strip"
       ],
       "status": "ABNORMAL",
-      "src": [
-        "TA p.6"
+      "src": [],
+      "external": [
+        "rate 150–250 [external]"
       ]
     },
     "rhythm": {
-      "finding": "Regular, abrupt onset.",
+      "finding": "Regular; abrupt onset [external].",
       "leads": [
         "II rhythm strip"
       ],
       "status": "NORMAL",
       "src": [
         "TA p.6"
+      ],
+      "external": [
+        "abrupt onset [external]"
       ]
     },
     "pPr": {

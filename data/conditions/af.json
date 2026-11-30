@@ -111,7 +111,7 @@
       ]
     },
     "pPr": {
-      "finding": "No P waves and therefore no PR. The baseline trembles with small irregular f waves, clearest in V1 and II.",
+      "finding": "No P waves and therefore no PR. The baseline trembles with small irregular f waves, often clearest in V1 and II [external].",
       "leads": [
         "V1",
         "II"
@@ -120,6 +120,9 @@
       "src": [
         "TA p.9",
         "TA p.10"
+      ],
+      "external": [
+        "f waves clearest in V1 [external]"
       ]
     },
     "qrs": {
@@ -252,9 +255,10 @@
       ]
     },
     {
-      "name": "f waves in V1",
-      "en": "A fine trembling baseline, best seen in V1, replaces the P waves.",
+      "name": "Trembling baseline (f waves)",
+      "en": "A fine trembling baseline (f waves) replaces the P waves; often best seen in V1 [external].",
       "src": [
+        "TA p.9",
         "TA p.10"
       ]
     },

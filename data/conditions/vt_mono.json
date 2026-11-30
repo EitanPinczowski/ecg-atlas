@@ -33,17 +33,18 @@
       ]
     },
     "vectorEffect": {
-      "en": "Activation spreads cell to cell from the origin: a wide abnormal vector; atria keep their own sinus rate (AV dissociation).",
-      "he": "ההפעלה מתפשטת מתא לתא: וקטור רחב וחריג; העליות בקצב משלהן (דיסוציאציה).",
+      "en": "Activation spreads cell to cell from the origin: a wide abnormal vector; atria keep their own sinus rate (AV dissociation [external]).",
+      "he": "ההפעלה מתפשטת מתא לתא: וקטור רחב וחריג; העליות ממשיכות בקצב משלהן (דיסוציאציה עלייתית-חדרית [חיצוני]).",
       "src": [
         "TA p.3",
         "HS p.90"
       ]
     },
     "onPaper": {
-      "en": "Wide regular tachycardia; P waves (if visible) unrelated; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.",
-      "he": "טכיקרדיה רחבה וסדירה; LBBB-like ‏= RV/מחיצה, RBBB-like ‏= LV.",
+      "en": "Wide regular tachycardia; P waves (if visible) unrelated [external]; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.",
+      "he": "טכיקרדיה רחבה וסדירה; גלי P (אם נראים) בלי קשר ל-QRS [חיצוני]; דמוי LBBB (‏S עמוק ב-V1) = מקור ב-RV/מחיצה, דמוי RBBB (‏R/S > 1 ב-V1) = מקור ב-LV.",
       "src": [
+        "TA p.3",
         "HS p.90"
       ]
     }
@@ -58,14 +59,14 @@
     },
     {
       "en": "Sustained > 30 s or unstable; monomorphic vs polymorphic.",
-      "he": "ממושך מעל 30 שניות או לא יציב.",
+      "he": "ממושך: מעל 30 שניות או לא יציב; מונומורפי מול פולימורפי.",
       "src": [
         "HS p.90"
       ]
     },
     {
       "en": "Origin: LBBB-like → RV/septum; RBBB-like → LV.",
-      "he": "מקור: LBBB-like ← RV; ‏RBBB-like ← LV.",
+      "he": "מקור: דמוי LBBB ← RV/מחיצה; דמוי RBBB ← LV.",
       "src": [
         "HS p.90"
       ]
@@ -100,15 +101,13 @@
       ]
     },
     "pPr": {
-      "finding": "P waves dissociated (march through at their own rate) or not visible.",
+      "finding": "P waves dissociated (march through at their own rate) [external] or not visible.",
       "leads": [
         "II",
         "V1"
       ],
       "status": "ABNORMAL",
-      "src": [
-        "HS p.90"
-      ],
+      "src": [],
       "external": [
         "AV dissociation [external]"
       ]
@@ -420,8 +419,8 @@
       "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
     },
     {
-      "he": "דיסוציאציה עלייתית-חדרית",
-      "en": "AV dissociation",
+      "he": "VT דמוי LBBB",
+      "en": "LBBB-like VT → RV/septal origin",
       "src": [
         "HS p.90"
       ],

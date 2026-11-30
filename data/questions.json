@@ -1559,7 +1559,8 @@
        "src": [
         "HS p.84",
         "HS p.89",
-        "TA p.2"
+        "TA p.3",
+        "TA p.9"
        ],
        "cond": "flutter",
        "text_he": "Atrial flutter 2:1: גלי F משוננים ~300, QRS ~150",
@@ -1736,14 +1737,14 @@
     },
     {
      "en": "A continuously rotating atrial vector → F waves with no isoelectric baseline; the AV node passes every 2nd (or 3rd, 4th) wave.",
-     "he": "וקטור עלייתי מסתובב ברציפות ← גלי F ללא קו בסיס; הצומת מעביר כל גל שני.",
+     "he": "וקטור עלייתי מסתובב ברציפות ← גלי F ללא קו בסיס; הצומת מעביר כל גל שני (או שלישי, רביעי).",
      "src": [
       "TA p.9"
      ]
     },
     {
      "en": "Sawtooth F waves in II, III, aVF and V1 at 300; regular QRS at 150 (2:1), 100 (3:1), 75 (4:1) or irregular (variable).",
-     "he": "גלי F בצורת מסור ב-II, ‏III, ‏aVF ו-V1 ב-300; ‏QRS סדיר ב-150 (2:1) או לא סדיר (משתנה).",
+     "he": "גלי F בצורת מסור ב-II, ‏III, ‏aVF ו-V1 ב-300; ‏QRS סדיר ב-150 (2:1), ‏100 (3:1), ‏75 (4:1) או לא סדיר (חסם משתנה).",
      "src": [
       "TA p.9",
       "HS p.84"
@@ -2155,7 +2156,7 @@
        "correct": false,
        "why": "A BBB gives the SAME wide shape every beat and rates rarely > 200.",
        "src": [
-        "TA p.3"
+        "TA p.4"
        ],
        "cond": "af_bbb",
        "text_he": "AF עם BBB קבוע: QRS רחב לא סדיר, צורה אחת",
@@ -2295,7 +2296,7 @@
        "src": [
         "HS p.87",
         "HS p.88",
-        "TA p.6"
+        "TA p.8"
        ],
        "text_he": "Catheter ablation: משמיד את מסלול העזר",
        "why_he": "Ablation מסיר את המסלול ואת הסיכון למוות פתאומי."
@@ -2304,12 +2305,12 @@
        "id": "b",
        "text": "Lifelong digoxin: slows AV conduction permanently",
        "correct": false,
-       "why": "Digoxin can shorten pathway refractoriness: dangerous.",
+       "why": "Digoxin is an AV-node blocker, forbidden in pre-excited AF; it can also shorten pathway refractoriness [external]: dangerous.",
        "src": [
         "HS p.88"
        ],
        "text_he": "Digoxin לכל החיים: מאט הולכה ב-AV לצמיתות",
-       "why_he": "Digoxin יכול לקצר את הרפרקטוריות של המסלול: מסוכן."
+       "why_he": "Digoxin הוא חוסם AV node, אסור ב-pre-excited AF; הוא גם יכול לקצר את הרפרקטוריות של המסלול [חיצוני]: מסוכן."
       },
       {
        "id": "c",
@@ -2421,7 +2422,7 @@
     },
     {
      "en": "Irregular, very fast (> 200, up to 300+), wide and varying complexes.",
-     "he": "לא סדיר, מהיר מאוד (מעל 200), רחב ומשתנה.",
+     "he": "לא סדיר, מהיר מאוד (מעל 200, עד 300 ויותר), קומפלקסים רחבים שמשתנים מפעימה לפעימה.",
      "src": [
       "TA p.8",
       "HS p.88"
@@ -3904,23 +3905,21 @@
        "id": "b",
        "text": "Adenosine: a diagnostic trial to see what it is",
        "correct": false,
-       "why": "Not in an unstable wide-complex tachycardia.",
-       "src": [
-        "TA p.3"
-       ],
+       "why": "Not in an unstable wide-complex tachycardia [external].",
+       "src": [],
+       "external": true,
        "text_he": "Adenosine: ניסיון אבחוני כדי לברר מה זה",
-       "why_he": "לא בטכיקרדיה רחבה לא יציבה."
+       "why_he": "לא בטכיקרדיה רחבה לא יציבה [חיצוני]."
       },
       {
        "id": "c",
        "text": "Verapamil: IV calcium-channel blocker to slow the rate",
        "correct": false,
-       "why": "Can cause collapse in VT.",
-       "src": [
-        "TA p.3"
-       ],
+       "why": "Can cause collapse in VT [external].",
+       "src": [],
+       "external": true,
        "text_he": "Verapamil: חוסם תעלות סידן להאטת הדופק",
-       "why_he": "עלול לגרום לקריסה ב-VT."
+       "why_he": "עלול לגרום לקריסה ב-VT [חיצוני]."
       },
       {
        "id": "d",
@@ -4063,17 +4062,18 @@
      ]
     },
     {
-     "en": "Activation spreads cell to cell from the origin: a wide abnormal vector; atria keep their own sinus rate (AV dissociation).",
-     "he": "ההפעלה מתפשטת מתא לתא: וקטור רחב וחריג; העליות בקצב משלהן (דיסוציאציה).",
+     "en": "Activation spreads cell to cell from the origin: a wide abnormal vector; atria keep their own sinus rate (AV dissociation [external]).",
+     "he": "ההפעלה מתפשטת מתא לתא: וקטור רחב וחריג; העליות ממשיכות בקצב משלהן (דיסוציאציה עלייתית-חדרית [חיצוני]).",
      "src": [
       "TA p.3",
       "HS p.90"
      ]
     },
     {
-     "en": "Wide regular tachycardia; P waves (if visible) unrelated; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.",
-     "he": "טכיקרדיה רחבה וסדירה; LBBB-like ‏= RV/מחיצה, RBBB-like ‏= LV.",
+     "en": "Wide regular tachycardia; P waves (if visible) unrelated [external]; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.",
+     "he": "טכיקרדיה רחבה וסדירה; גלי P (אם נראים) בלי קשר ל-QRS [חיצוני]; דמוי LBBB (‏S עמוק ב-V1) = מקור ב-RV/מחיצה, דמוי RBBB (‏R/S > 1 ב-V1) = מקור ב-LV.",
      "src": [
+      "TA p.3",
       "HS p.90"
      ]
     }
@@ -4842,14 +4842,14 @@
        "id": "a",
        "text": "PR > 200 ms: RBBB + LAHB + 1st-degree AVB",
        "correct": true,
-       "why": "RBBB + LAHB + 1st-degree AVB is called \"trifascicular\" block. Disease in all three fascicles: high risk of complete block.",
+       "why": "RBBB + LAHB + 1st-degree AVB is called \"trifascicular\" block: in the lecture it is a combination of RBBB + LAHB + long PR, not proven disease of all three fascicles (the long PR may be nodal or fascicular [external]). High risk of complete block.",
        "src": [
         "AB p.9",
         "HS p.70"
        ],
        "cond": "trifasc",
        "text_he": "PR > 200 ms: RBBB + LAHB + חסם AV דרגה 1",
-       "why_he": "RBBB + LAHB + חסם AV דרגה ראשונה נקרא חסם \"trifascicular\". מחלה בכל שלושת ה-fascicles: סיכון גבוה לחסם מלא."
+       "why_he": "RBBB + LAHB + חסם AV דרגה ראשונה נקרא חסם \"trifascicular\": בהרצאה זה שילוב של RBBB + LAHB + PR ארוך, ולא מחלה מוכחת בכל שלושת ה-fascicles (ה-PR הארוך יכול לנבוע מהצומת או מה-fascicle [חיצוני]). סיכון גבוה לחסם מלא."
       },
       {
        "id": "b",
@@ -4988,10 +4988,10 @@
    "management": {
     "do": [
      "Monitoring",
-     "Pacemaker if syncope"
+     "Pacemaker: usually required in multifascicular disease; syncope is the trigger [external]"
     ],
     "neverDo": [
-     "No AV-nodal blockers"
+     "No AV-nodal blockers [external]"
     ],
     "src": [
      "AB p.9",
@@ -4999,10 +4999,10 @@
     ],
     "doHe": [
      "ניטור",
-     "קוצב אם יש סינקופה"
+     "קוצב: בדרך כלל נדרש במחלה רב-סיבית; סינקופה היא הטריגר [חיצוני]"
     ],
     "neverDoHe": [
-     "בלי חוסמי AV node"
+     "בלי חוסמי AV node [חיצוני]"
     ]
    },
    "atlas": "trifasc",
@@ -5628,7 +5628,7 @@
     },
     {
      "en": "Long QT, then a PVC on the T (short-long-short) starting wide complexes whose height and direction twist.",
-     "he": "QT ארוך, ואז PVC על ה-T שמתחיל קומפלקסים רחבים המתפתלים.",
+     "he": "QT ארוך, ואז PVC על ה-T (קצר-ארוך-קצר) שמתחיל קומפלקסים רחבים שגובהם וכיוונם מתפתלים.",
      "src": [
       "HS p.172"
      ]
@@ -5666,7 +5666,7 @@
        "correct": true,
        "why": "VF = cardiac arrest: shock.",
        "src": [
-        "TA p.3"
+        "HS p.91"
        ],
        "cond": "vf",
        "text_he": "CPR + defibrillation: שוק מיידי לא מסונכרן",
@@ -5769,7 +5769,7 @@
        "id": "a",
        "text": "Sick sinus (tachy-brady) → permanent pacemaker",
        "correct": true,
-       "why": "Once a pacemaker protects against the bradycardia, rate control is safe. Overdrive suppression of a sick sinus node after AF → long pause → syncope; pacing.",
+       "why": "Once a pacemaker protects against the bradycardia, rate control is safe [external]. Overdrive suppression of a sick sinus node after AF → long pause → syncope; pacing.",
        "src": [
         "BR p.5",
         "BR p.6",
@@ -5778,7 +5778,7 @@
        ],
        "cond": "sss",
        "text_he": "Sick sinus (tachy-brady) → קוצב קבוע",
-       "why_he": "כשקוצב מגן מפני הברדיקרדיה, rate control בטוח. Overdrive suppression של sinus node חולה אחרי AF → הפסקה ארוכה → סינקופה; קיצוב."
+       "why_he": "כשקוצב מגן מפני הברדיקרדיה, rate control בטוח [חיצוני]. Overdrive suppression של sinus node חולה אחרי AF → הפסקה ארוכה → סינקופה; קיצוב."
       },
       {
        "id": "b",
@@ -6086,7 +6086,7 @@
     },
     {
      "en": "LAD −45 to −90; rS in II, III, aVF (small r present); qR in aVL; QRS ~100–120.",
-     "he": "LAD ‏45- עד 90-; ‏rS ב-II, ‏III, ‏aVF; ‏qR ב-aVL.",
+     "he": "LAD ‏−45° עד −90°; ‏rS ב-II, ‏III, ‏aVF (יש r קטן); ‏qR ב-aVL; ‏QRS כ-100–120.",
      "src": [
       "AB p.7",
       "HS p.69"
@@ -7721,7 +7721,7 @@
     },
     {
      "en": "Narrow vertical spike → wide LBBB-like QRS; atrial pacing: spike → P → normal QRS; dual: spikes before P and QRS.",
-     "he": "חוד צר ← QRS רחב דמוי LBBB; קיצוב עלייתי: חוד ← P; כפול: חודים לפני P ו-QRS.",
+     "he": "חוד צר ואנכי ← QRS רחב דמוי LBBB; קיצוב עלייתי: חוד ← P ← ‏QRS תקין; דו-חדרי: חודים לפני ה-P ולפני ה-QRS.",
      "src": [
       "HS p.80"
      ]
@@ -8022,14 +8022,14 @@
      "Then treat the AF (rate/rhythm control, anticoagulation)."
     ],
     "neverDo": [
-     "Do not start AV-node/sinus-slowing drugs for the AF before the brady side is protected."
+     "Do not start AV-node/sinus-slowing drugs for the AF before the brady side is protected [external]."
     ],
     "doHe": [
      "קוצב קבוע ב-SSS תסמיני.",
      "ואז לטפל ב-AF."
     ],
     "neverDoHe": [
-     "לא להתחיל תרופות מאטות ל-AF לפני שהצד הברדי מוגן."
+     "לא להתחיל תרופות מאטות ל-AF לפני שהצד הברדי מוגן בקוצב [חיצוני]."
     ],
     "src": [
      "BR p.7",
@@ -8724,7 +8724,7 @@
     ],
     "neverDoHe": [
      "לא לעסות קרוטיד בלי האזנה לאוושה, ולא מעל גיל 65.",
-     "אטרופין: \"קודם כל לא להזיק\" — עלול להחמיר."
+     "אטרופין: \"קודם כל לא להזיק\" — עלול להחמיר חסם 2:1 שמתחת לצומת."
     ],
     "src": [
      "BR p.3",
@@ -8891,19 +8891,18 @@
      "Unstable → transcutaneous pacing via pads, then temporary transvenous; then permanent pacemaker."
     ],
     "neverDo": [
-     "Do not suppress the escape rhythm (e.g. antiarrhythmics for the wide escape beats)."
+     "Do not suppress the escape rhythm (e.g. antiarrhythmics for the wide escape beats) [external]."
     ],
     "doHe": [
      "לבדוק סיבות הפיכות: אשלגן, TSH, תרופות, ליים, איסכמיה.",
      "לא יציב ← קיצוב חיצוני, זמני ואז קבוע."
     ],
     "neverDoHe": [
-     "לא לדכא את קצב המפלט."
+     "לא לדכא את קצב המפלט (למשל בתרופות אנטי-אריתמיות נגד הפעימות הרחבות) [חיצוני]."
     ],
     "src": [
      "BR p.7",
-     "HS p.79",
-     "HS p.74"
+     "HS p.79"
     ]
    },
    "atlas": "cavb",
@@ -9059,19 +9058,18 @@
      "Unstable → transcutaneous pacing via pads, then temporary transvenous; then permanent pacemaker."
     ],
     "neverDo": [
-     "Do not suppress the escape rhythm (e.g. antiarrhythmics for the wide escape beats)."
+     "Do not suppress the escape rhythm (e.g. antiarrhythmics for the wide escape beats) [external]."
     ],
     "doHe": [
      "לבדוק סיבות הפיכות: אשלגן, TSH, תרופות, ליים, איסכמיה.",
      "לא יציב ← קיצוב חיצוני, זמני ואז קבוע."
     ],
     "neverDoHe": [
-     "לא לדכא את קצב המפלט."
+     "לא לדכא את קצב המפלט (למשל בתרופות אנטי-אריתמיות נגד הפעימות הרחבות) [חיצוני]."
     ],
     "src": [
      "BR p.7",
-     "HS p.79",
-     "HS p.74"
+     "HS p.79"
     ]
    },
    "atlas": "cavb",
@@ -9246,7 +9244,7 @@
    "chain": [
     {
      "en": "An ectopic atrial focus fires before the next sinus beat.",
-     "he": "מוקד עלייתי חוץ-רחמי יורה לפני פעימת הסינוס הבאה.",
+     "he": "מוקד עלייתי אקטופי יורה לפני פעימת הסינוס הבאה.",
      "src": [
       "TA p.4"
      ]
@@ -9387,13 +9385,13 @@
    ],
    "management": {
     "do": [
-     "Check K⁺/Mg²⁺, ischaemia, QT; echo if frequent."
+     "Check K⁺/Mg²⁺, ischaemia, QT; echo if frequent [external]."
     ],
     "neverDo": [
      "Do not ignore R-on-T PVCs with a long QT."
     ],
     "doHe": [
-     "לבדוק אשלגן/מגנזיום, איסכמיה, QT; אקו אם תכופות."
+     "לבדוק אשלגן/מגנזיום, איסכמיה, QT; אקו אם תכופות [חיצוני]."
     ],
     "neverDoHe": [
      "לא להתעלם מ-R על T עם QT ארוך."
@@ -9476,7 +9474,7 @@
        "id": "b",
        "text": "Atrial tachycardia: ectopic P shape, rate 150–250/min",
        "correct": false,
-       "why": "The look-alike. A focal AT comes from an atrial focus, often with an abnormal P shape and abrupt onset; adenosine would unmask P waves at an unchanged atrial rate. Here the P is a normal sinus P in a febrile patient.",
+       "why": "The look-alike. A focal AT comes from an atrial focus, often with an abnormal P shape and abrupt onset; adenosine would unmask P waves at an unchanged atrial rate. Here the P is a normal sinus P in a febrile patient. [external: the 150–250/min rate for AT]",
        "src": [
         "TA p.3",
         "TA p.7",
@@ -9484,7 +9482,7 @@
        ],
        "cond": "atrial_tach",
        "text_he": "Atrial tachycardia: צורת P חריגה, דופק 150–250",
-       "why_he": "ה-look-alike. AT מוקדית מגיעה ממוקד עלייתי, לרוב עם צורת P לא תקינה והתחלה פתאומית; adenosine היה חושף גלי P באותו קצב עלייתי. כאן ה-P סינוסי תקין אצל מטופל עם חום."
+       "why_he": "ה-look-alike. AT מוקדית מגיעה ממוקד עלייתי, לרוב עם צורת P לא תקינה והתחלה פתאומית; adenosine היה חושף גלי P באותו קצב עלייתי. כאן ה-P סינוסי תקין אצל מטופל עם חום. [חיצוני: הקצב 150–250 ל-AT]"
       },
       {
        "id": "c",
@@ -9939,7 +9937,7 @@
     },
     {
      "en": "Narrow regular tachycardia with a retrograde P in the ST segment (RP < PR).",
-     "he": "טכיקרדיה צרה וסדירה עם P רטרוגרדי במקטע ST.",
+     "he": "טכיקרדיה צרה וסדירה עם P רטרוגרדי במקטע ה-ST (‏RP קצר מ-PR).",
      "src": [
       "TA p.6",
       "HS p.90"
@@ -10068,21 +10066,20 @@
    ],
    "management": {
     "do": [
-     "Unstable → synchronized cardioversion.",
-     "Stable → procainamide; definitive → ablation."
+     "Unstable → synchronized cardioversion (extrapolated from pre-excited AF) [external].",
+     "Stable → procainamide; definitive → ablation (extrapolated from pre-excited AF) [external]."
     ],
     "neverDo": [
      "Do not give verapamil/β-blocker to a wide tachycardia you have not diagnosed."
     ],
     "doHe": [
-     "לא יציב ← היפוך מסונכרן.",
-     "יציב ← פרוקאינאמיד; סופי ← אבלציה."
+     "לא יציב ← היפוך מסונכרן (הסקה מטיפול ב-AF עם טרום-עירור) [חיצוני].",
+     "יציב ← פרוקאינאמיד; סופי ← אבלציה (הסקה מטיפול ב-AF עם טרום-עירור) [חיצוני]."
     ],
     "neverDoHe": [
      "לא לתת ורפמיל/חוסם β לטכיקרדיה רחבה לא מאובחנת."
     ],
     "src": [
-     "TA p.8",
      "HS p.88"
     ]
    },
@@ -10448,7 +10445,7 @@
     },
     {
      "en": "Irregular, very fast (> 200, up to 300+), wide and varying complexes.",
-     "he": "לא סדיר, מהיר מאוד (מעל 200), רחב ומשתנה.",
+     "he": "לא סדיר, מהיר מאוד (מעל 200, עד 300 ויותר), קומפלקסים רחבים שמשתנים מפעימה לפעימה.",
      "src": [
       "TA p.8",
       "HS p.88"
@@ -10611,8 +10608,8 @@
      ]
     },
     {
-     "en": "The P vector depends on the focus (e.g. low atrium → negative in II); conduction below is normal.",
-     "he": "וקטור ה-P תלוי במוקד (למשל עלייה תחתונה ← שלילי ב-II); ההולכה תקינה.",
+     "en": "The P vector depends on the focus (e.g. low atrium → negative in II [external]); conduction below is normal.",
+     "he": "וקטור ה-P תלוי במוקד (למשל עלייה תחתונה ← שלילי ב-II [חיצוני]); ההולכה מתחת לעליות תקינה.",
      "src": [
       "TA p.3"
      ]
@@ -10700,14 +10697,14 @@
        "id": "d",
        "text": "Atrial tachycardia: ectopic P before QRS, 150–250/min",
        "correct": false,
-       "why": "A focal AT has discrete P waves with a flat baseline between them, usually slower than 300. Here the baseline is a continuous sawtooth at ~300.",
+       "why": "A focal AT has discrete P waves with a flat baseline between them, usually slower than 300 [external: the 150–250/min rate for AT]. Here the baseline is a continuous sawtooth at ~300.",
        "src": [
         "TA p.3",
         "HS p.89"
        ],
        "cond": "atrial_tach",
        "text_he": "Atrial tachycardia: P חריג לפני QRS, 150–250",
-       "why_he": "ב-AT מוקדית יש גלי P נפרדים עם קו בסיס שטוח ביניהם, לרוב לאט מ-300. כאן קו הבסיס הוא שיני מסור רציפות בכ-300."
+       "why_he": "ב-AT מוקדית יש גלי P נפרדים עם קו בסיס שטוח ביניהם, לרוב לאט מ-300 [חיצוני: הקצב 150–250 ל-AT]. כאן קו הבסיס הוא שיני מסור רציפות בכ-300."
       }
      ]
     }
@@ -10755,14 +10752,14 @@
    "management": {
     "do": [
      "Rate control (β-blocker, CCB, digoxin) and anticoagulation as for AF.",
-     "Rhythm control: DCC (very effective) or CTI ablation."
+     "Rhythm control: DCC or CTI ablation (high success rate)."
     ],
     "neverDo": [
      "Do not cardiovert electively without anticoagulation / TEE (same clot risk as AF)."
     ],
     "doHe": [
      "בקרת קצב ונוגדי קרישה כמו ב-AF.",
-     "בקרת מקצב: היפוך או אבלציה של ה-CTI."
+     "בקרת מקצב: היפוך חשמלי (DCC) או אבלציה של ה-CTI (שיעור הצלחה גבוה)."
     ],
     "neverDoHe": [
      "לא לבצע היפוך ללא נוגדי קרישה / TEE."
@@ -10787,14 +10784,14 @@
     },
     {
      "en": "A continuously rotating atrial vector → F waves with no isoelectric baseline; the AV node passes every 2nd (or 3rd, 4th) wave.",
-     "he": "וקטור עלייתי מסתובב ברציפות ← גלי F ללא קו בסיס; הצומת מעביר כל גל שני.",
+     "he": "וקטור עלייתי מסתובב ברציפות ← גלי F ללא קו בסיס; הצומת מעביר כל גל שני (או שלישי, רביעי).",
      "src": [
       "TA p.9"
      ]
     },
     {
      "en": "Sawtooth F waves in II, III, aVF and V1 at 300; regular QRS at 150 (2:1), 100 (3:1), 75 (4:1) or irregular (variable).",
-     "he": "גלי F בצורת מסור ב-II, ‏III, ‏aVF ו-V1 ב-300; ‏QRS סדיר ב-150 (2:1) או לא סדיר (משתנה).",
+     "he": "גלי F בצורת מסור ב-II, ‏III, ‏aVF ו-V1 ב-300; ‏QRS סדיר ב-150 (2:1), ‏100 (3:1), ‏75 (4:1) או לא סדיר (חסם משתנה).",
      "src": [
       "TA p.9",
       "HS p.84"
@@ -11045,12 +11042,12 @@
        "id": "d",
        "text": "Wandering atrial pacemaker: ≥ 3 P shapes, rate < 100",
        "correct": false,
-       "why": "Same multifocal P waves, but the rate is < 100. Above 100 it is called MAT.",
+       "why": "Same multifocal P waves, but the rate is < 100. Above 100 it is called MAT (the < 100 cut-off is [external]).",
        "src": [
         "HS p.47"
        ],
        "text_he": "Wandering atrial pacemaker: ≥ 3 צורות P, דופק < 100",
-       "why_he": "אותם גלי P מולטיפוקליים, אבל הדופק < 100. מעל 100 קוראים לזה MAT."
+       "why_he": "אותם גלי P מולטיפוקליים, אבל הדופק < 100. מעל 100 קוראים לזה MAT (הסף של 100 [חיצוני])."
       }
      ]
     }
@@ -11095,14 +11092,14 @@
    ],
    "management": {
     "do": [
-     "Treat the lung disease and hypoxaemia; correct K/Mg.",
+     "Treat the lung disease and hypoxaemia; correct K/Mg [external].",
      "Rate control (CCB) if needed."
     ],
     "neverDo": [
      "Do not cardiovert MAT (automaticity)."
     ],
     "doHe": [
-     "לטפל במחלת הריאות ובהיפוקסמיה.",
+     "לטפל במחלת הריאות ובהיפוקסמיה; לתקן אשלגן/מגנזיום [חיצוני].",
      "בקרת קצב לפי צורך."
     ],
     "neverDoHe": [
@@ -11288,17 +11285,18 @@
      ]
     },
     {
-     "en": "Activation spreads cell to cell from the origin: a wide abnormal vector; atria keep their own sinus rate (AV dissociation).",
-     "he": "ההפעלה מתפשטת מתא לתא: וקטור רחב וחריג; העליות בקצב משלהן (דיסוציאציה).",
+     "en": "Activation spreads cell to cell from the origin: a wide abnormal vector; atria keep their own sinus rate (AV dissociation [external]).",
+     "he": "ההפעלה מתפשטת מתא לתא: וקטור רחב וחריג; העליות ממשיכות בקצב משלהן (דיסוציאציה עלייתית-חדרית [חיצוני]).",
      "src": [
       "TA p.3",
       "HS p.90"
      ]
     },
     {
-     "en": "Wide regular tachycardia; P waves (if visible) unrelated; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.",
-     "he": "טכיקרדיה רחבה וסדירה; LBBB-like ‏= RV/מחיצה, RBBB-like ‏= LV.",
+     "en": "Wide regular tachycardia; P waves (if visible) unrelated [external]; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.",
+     "he": "טכיקרדיה רחבה וסדירה; גלי P (אם נראים) בלי קשר ל-QRS [חיצוני]; דמוי LBBB (‏S עמוק ב-V1) = מקור ב-RV/מחיצה, דמוי RBBB (‏R/S > 1 ב-V1) = מקור ב-LV.",
      "src": [
+      "TA p.3",
       "HS p.90"
      ]
     }
@@ -11465,7 +11463,7 @@
     },
     {
      "en": "Wide regular tachycardia with a TYPICAL BBB morphology (rSR′ V1 + slurred S V6 here).",
-     "he": "רחבה וסדירה עם צורת BBB טיפוסית.",
+     "he": "טכיקרדיה רחבה וסדירה עם צורת BBB טיפוסית (כאן rSR′ ב-V1 ו-S מרוח ב-V6).",
      "src": [
       "TA p.3"
      ]
@@ -11634,7 +11632,7 @@
     },
     {
      "en": "Irregularly irregular, no P, every QRS wide with the SAME shape; rate usually < 200.",
-     "he": "לא סדיר, אין P, כל QRS רחב באותה צורה.",
+     "he": "לא סדיר לחלוטין, אין P, כל QRS רחב ובאותה צורה בדיוק; הקצב לרוב מתחת ל-200.",
      "src": [
       "TA p.4"
      ]
@@ -11764,7 +11762,7 @@
     "do": [
      "IV magnesium sulphate.",
      "Correct K/Mg; stop QT-prolonging drugs.",
-     "Pulseless/unstable → defibrillation."
+     "Pulseless/unstable → defibrillation [external]."
     ],
     "neverDo": [
      "Do not give amiodarone or other QT-prolonging drugs."
@@ -11772,7 +11770,7 @@
     "doHe": [
      "מגנזיום סולפט IV.",
      "תיקון אשלגן/מגנזיום; הפסקת תרופות.",
-     "ללא דופק ← דפיברילציה."
+     "ללא דופק / לא יציב ← דפיברילציה [חיצוני]."
     ],
     "neverDoHe": [
      "לא לתת אמיודרון או תרופות מאריכות QT."
@@ -11806,7 +11804,7 @@
     },
     {
      "en": "Long QT, then a PVC on the T (short-long-short) starting wide complexes whose height and direction twist.",
-     "he": "QT ארוך, ואז PVC על ה-T שמתחיל קומפלקסים רחבים המתפתלים.",
+     "he": "QT ארוך, ואז PVC על ה-T (קצר-ארוך-קצר) שמתחיל קומפלקסים רחבים שגובהם וכיוונם מתפתלים.",
      "src": [
       "HS p.172"
      ]
@@ -11844,8 +11842,7 @@
        "correct": true,
        "why": "Treat with an unsynchronised shock + CPR. Many ventricular foci fire at once, so there is no co-ordinated contraction: cardiac arrest. Treatment is immediate defibrillation (unsynchronised) and full resuscitation.",
        "src": [
-        "HS p.91",
-        "TA p.3"
+        "HS p.91"
        ],
        "cond": "vf",
        "text_he": "Ventricular fibrillation: גלים כאוטיים, בלי QRS",
@@ -12380,13 +12377,13 @@
        "id": "c",
        "text": "STE ≥ 1 mm in V1–V3, regardless of the S-wave depth",
        "correct": false,
-       "why": "1 mm is the general STE threshold, which is invalid in LBBB: the expected discordant STE in V1–V3 is often more than 1 mm.",
+       "why": "The usual STE thresholds (≥ 1 mm in 2 contiguous leads; ≥ 2 mm in V2–V3) are invalid in LBBB: the expected discordant STE in V1–V3 is often above them.",
        "src": [
         "AB p.6",
         "AB p.11"
        ],
        "text_he": "STE ≥ 1 מ\"מ ב-V1–V3 בלי קשר לעומק גל ה-S שלפניו",
-       "why_he": "1 מ\"מ הוא הסף הכללי ל-STE, והוא לא תקף ב-LBBB: ה-STE הדיסקורדנטי הצפוי ב-V1–V3 הוא לרוב יותר מ-1 מ\"מ."
+       "why_he": "ספי ה-STE הרגילים (‏≥ 1 מ\"מ ב-2 לידים סמוכים; ‏≥ 2 מ\"מ ב-V2–V3) לא תקפים ב-LBBB: ה-STE הדיסקורדנטי הצפוי ב-V1–V3 עובר אותם לעתים קרובות."
       },
       {
        "id": "d",
@@ -12531,9 +12528,9 @@
      "options": [
       {
        "id": "a",
-       "text": "LAD (−30° to −90°): rS in II/III/aVF, qR in aVL → LAHB",
+       "text": "LAD (beyond −30°; LAHB if −45° to −90°): rS inferiorly → LAHB",
        "correct": true,
-       "why": "I is positive while II and aVF are negative. I positive + aVF negative leaves 0° to −90°; a negative II takes it beyond −30°: LAD. The lecture's commonest cause is the left anterior hemiblock (small r inferiorly, so not an old inferior MI).",
+       "why": "I is positive while II and aVF are negative. I positive + aVF negative leaves 0° to −90°; a negative II takes it beyond −30°: LAD. LAHB is a common cause (HS p.40 also lists inferior MI, LVH, LBBB); its own criterion is −45° to −90° with rS in II/III/aVF and qR in aVL (a small r inferiorly, so not an old inferior MI).",
        "src": [
         "HS p.39",
         "HS p.40",
@@ -12541,8 +12538,8 @@
         "HS p.69"
        ],
        "cond": "lahb",
-       "text_he": "LAD (−30° עד −90°): rS ב-II/III/aVF, qR ב-aVL → LAHB",
-       "why_he": "I חיובי ואילו II ו-aVF שליליים. I חיובי + aVF שלילי משאיר 0° עד −90°; ‏II שלילי לוקח מעבר ל-−30°: ‏LAD. הסיבה השכיחה לפי ההרצאה היא left anterior hemiblock (‏r קטן תחתון, לכן לא inferior MI ישן)."
+       "text_he": "LAD (מעבר ל-−30°; LAHB אם −45° עד −90°): rS תחתון → LAHB",
+       "why_he": "I חיובי ואילו II ו-aVF שליליים. I חיובי + aVF שלילי משאיר 0° עד −90°; ‏II שלילי לוקח מעבר ל-−30°: ‏LAD. ‏LAHB הוא סיבה שכיחה (HS p.40 מונה גם inferior MI, ‏LVH, ‏LBBB); הקריטריון שלו הוא −45° עד −90° עם rS ב-II/III/aVF ו-qR ב-aVL (‏r קטן תחתון, לכן לא inferior MI ישן)."
       },
       {
        "id": "b",
@@ -12661,7 +12658,7 @@
     },
     {
      "en": "LAD −45 to −90; rS in II, III, aVF (small r present); qR in aVL; QRS ~100–120.",
-     "he": "LAD ‏45- עד 90-; ‏rS ב-II, ‏III, ‏aVF; ‏qR ב-aVL.",
+     "he": "LAD ‏−45° עד −90°; ‏rS ב-II, ‏III, ‏aVF (יש r קטן); ‏qR ב-aVL; ‏QRS כ-100–120.",
      "src": [
       "AB p.7",
       "HS p.69"
@@ -12821,7 +12818,7 @@
     },
     {
      "en": "LV activation starts superior-left via the anterior fascicle (small r in I), then swings inferior-right.",
-     "he": "ההפעלה מתחילה למעלה-שמאלה, ואז פונה למטה-ימינה.",
+     "he": "הפעלת ה-LV מתחילה למעלה-שמאלה דרך הסיב הקדמי (r קטן ב-I), ואז פונה למטה-ימינה.",
      "src": [
       "AB p.8",
       "HS p.70"
@@ -12960,14 +12957,14 @@
    ],
    "management": {
     "do": [
-     "Syncope → monitor/evaluate for pacing.",
+     "Evaluate for a permanent pacemaker: multifascicular disease usually requires one (AB p.9); syncope → monitor for intermittent CAVB [external — guideline].",
      "New with chest pain → treat as ACS (urgent cath)."
     ],
     "neverDo": [
      "Do not dismiss a NEW bifascicular block in chest pain."
     ],
     "doHe": [
-     "התעלפות ← ניטור והערכה לקוצב.",
+     "הערכה לקוצב קבוע: מחלה רב-סיבית דורשת לרוב קוצב (AB p.9); התעלפות ← ניטור לחסם מלא לסירוגין [חיצוני — הנחיות].",
      "חדש עם כאב חזה ← כמו ACS."
     ],
     "neverDoHe": [
@@ -12999,7 +12996,7 @@
     },
     {
      "en": "RBBB pattern (rSR′ V1, QRS ≥ 120) with LAD (+LAHB) or RAD (+LPHB).",
-     "he": "דפוס RBBB עם LAD או RAD.",
+     "he": "דפוס RBBB (‏rSR′ ב-V1, ‏QRS ‏≥120) עם LAD (‏+LAHB) או RAD (‏+LPHB).",
      "src": [
       "AB p.9",
       "HS p.70"
@@ -13126,21 +13123,21 @@
    "management": {
     "do": [
      "Evaluate for permanent pacing (especially with syncope).",
-     "Stop AV-nodal drugs; look for ischaemia."
+     "Stop AV-nodal drugs [external]; look for ischaemia (a new conduction block during ischaemia is a red flag)."
     ],
     "neverDo": [
      "Do not discharge a syncope patient with trifascicular block without monitoring."
     ],
     "doHe": [
      "הערכה לקוצב קבוע.",
-     "להפסיק תרופות מאטות."
+     "להפסיק תרופות מאטות [חיצוני]; לחפש איסכמיה (חסם הולכה חדש באיסכמיה הוא דגל אדום)."
     ],
     "neverDoHe": [
      "לא לשחרר מטופל עם התעלפות וחסם טריפסיקולרי בלי ניטור."
     ],
     "src": [
      "AB p.9",
-     "HS p.75"
+     "HS p.212"
     ]
    },
    "atlas": "trifasc",
@@ -13329,7 +13326,7 @@
     },
     {
      "en": "QRS ≥ 120 without the RBBB (no rSR′) or LBBB (septal q preserved) pattern.",
-     "he": "QRS ‏≥120 ללא דפוס RBBB או LBBB.",
+     "he": "QRS ‏≥120 בלי דפוס RBBB (אין rSR′) ובלי דפוס LBBB (ה-q המחיצתי שמור).",
      "src": [
       "HS p.69"
      ]
@@ -13494,7 +13491,7 @@
     },
     {
      "en": "Narrow vertical spike → wide LBBB-like QRS; atrial pacing: spike → P → normal QRS; dual: spikes before P and QRS.",
-     "he": "חוד צר ← QRS רחב דמוי LBBB; קיצוב עלייתי: חוד ← P; כפול: חודים לפני P ו-QRS.",
+     "he": "חוד צר ואנכי ← QRS רחב דמוי LBBB; קיצוב עלייתי: חוד ← P ← ‏QRS תקין; דו-חדרי: חודים לפני ה-P ולפני ה-QRS.",
      "src": [
       "HS p.80"
      ]
