@@ -60,3 +60,5 @@ select { background: var(--bg); color: var(--ink); border: 1px solid var(--line)
 #panel .seg > .btn { white-space: normal; max-width: 100%; text-align: start; }
 /* Firefox sizes an implicit 'auto' grid column to the 418 px trap canvas; an explicit shrinkable column keeps the scroll inside .paperwrap */
 .twocol > div { grid-template-columns: minmax(0, 1fr); } .paperwrap { max-width: 100%; }
+/* long condition names / tells on the look-alike page wrap on the narrowest phones at large text */
+.twocol h2, .twocol .tell, .twocol .tell * { overflow-wrap: anywhere; min-width: 0; }
