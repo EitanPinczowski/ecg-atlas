@@ -20,7 +20,10 @@ function evo(st, stMag, nec, t, extra) {
     }
   };
 }
-const ANTSEP = [-0.35, 0, 1], ANTLAT = [0.75, -0.35, 0.5], EXTANT = [0.55, -0.3, 0.85];
+// RBBB's terminal rightward force adds to LAHB's net axis (LAHB alone −57…−70°): the combination is drawn so that the net axis
+// reads −50…−80° (left axis deviation), never "extreme" (C6)
+const BIFASC_QM = { qm: [[0.85, 1.05], [-1.05, -0.9], [-0.3, -0.15]] };
+const ANTSEP = [-0.35, 0, 1], ANTLAT = [0.72, -0.8, 0.7], EXTANT = [0.55, -0.3, 0.85];
 
 module.exports = {
   normal: { preset: { base: 'normal', ladder: L4 }, acc: ['HR 60–100, PR 120–200, QRS < 120, QTc ≤ 440, axis −30..+90, P present before every QRS, no STE'] },
@@ -151,12 +154,12 @@ module.exports = {
     acc: ['axis +90 to 180', 'rS in I and aVL', 'qR in II, III, aVF with R III > R II', 'QRS < 120']
   },
   bifasc: {
-    preset: { base: 'normal', defaultStage: 'rbbb_lahb', stageLabel: 'Combination', stageOrder: ['rbbb_lahb', 'rbbb_lphb'], stages: { rbbb_lahb: { include: ['rbbb', 'lahb'] }, rbbb_lphb: { include: ['rbbb', 'lphb'] } }, ladder: L4 },
-    acc: ['RBBB pattern: QRS ≥ 120, V1 terminal R′', 'RBBB + LAHB: axis ≤ −45; RBBB + LPHB: axis > +90']
+    preset: { base: 'normal', defaultStage: 'rbbb_lahb', stageLabel: 'Combination', stageOrder: ['rbbb_lahb', 'rbbb_lphb'], stages: { rbbb_lahb: { include: ['rbbb', 'lahb'], vectors: BIFASC_QM }, rbbb_lphb: { include: ['rbbb', 'lphb'] } }, ladder: L4 },
+    acc: ['RBBB pattern: QRS ≥ 120, V1 terminal R′', 'RBBB + LAHB: axis −45 to −90 (LAD, not extreme); RBBB + LPHB: axis > +90']
   },
   trifasc: {
-    preset: { base: 'normal', include: ['rbbb', 'lahb', 'avb1'], ladder: L4 },
-    acc: ['RBBB (QRS ≥ 120, V1 R′)', 'LAD (≤ −45)', 'PR > 200 ms']
+    preset: { base: 'normal', include: ['rbbb', 'lahb', 'avb1'], morph: { vectors: BIFASC_QM }, ladder: L4 },
+    acc: ['RBBB (QRS ≥ 120, V1 R′)', 'LAD (−45 to −90)', 'PR > 200 ms']
   },
   ivcd: {
     preset: { base: 'normal', morph: { qrsDur: [125, 150], qShape: { ic: 0.12, is: 0.05, mc: 0.5, ms: 0.15, tc: 0.8, ts: 0.09 }, vectors: { qi: [-0.24, 0.06, 0.3] } }, ladder: L4 },
@@ -178,7 +181,7 @@ module.exports = {
   stemi_antsep: { preset: Object.assign({ base: 'normal', ladder: L4 }, evo(ANTSEP, [0.24, 0.36], [-0.25, 0, 1], [-0.25, 0.1, 1])),
     acc: ['acute: STE V1–V4 (≥ 2 mm in V2–V3, ≥ 1 mm in V1/V4), criteria met; V6 < 1 mm', 'hours: Q waves / R loss in V1–V3'] },
   stemi_antlat: { preset: Object.assign({ base: 'normal', ladder: L4 }, evo(ANTLAT, [0.26, 0.36], [0.7, -0.3, 0.6], ANTLAT)),
-    acc: ['acute: STE ≥ 1 mm in V3–V6, I, aVL (V3 ≥ 2 mm); V1 spared (< 1 mm)', 'reciprocal STD in III (≤ −1 mm) and aVF'] },
+    acc: ['acute: STE ≥ 1 mm in V2–V6, I, aVL (V2–V3 ≥ 2 mm); V1 spared (< 1 mm)', 'reciprocal STD in II, III (≤ −1 mm) and aVF'] },
   stemi_ext_ant: { preset: Object.assign({ base: 'normal', ladder: L4 }, evo(EXTANT, [0.32, 0.42], [0.4, -0.2, 0.9], EXTANT)),
     acc: ['acute: STE V1–V6 + I + aVL (≥ 1 mm; V2–V3 ≥ 2 mm)', 'reciprocal STD II/III/aVF (III ≤ −1 mm)'] },
   stemi_post: {
@@ -193,7 +196,7 @@ module.exports = {
   lmca: {
     preset: { base: 'normal', morph: { st: [{ dir: [-0.75, -0.6, -0.2], mag: [0.15, 0.21] }], tAdd: [{ dir: [-0.75, -0.5, -0.2], mag: [0.05, 0.15] }] },
       variants: { rbbb_lahb: { include: ['rbbb', 'lahb'] } }, ladder: L4 },
-    acc: ['STE in aVR ≥ 1 mm', 'diffuse STD ≥ 0.5 mm in ≥ 5 of I, II, aVF, V3–V6', 'variant: new RBBB + LAHB (HS p.211 case)']
+    acc: ['STE in aVR > 1 mm', 'diffuse STD > 0.5 mm in ≥ 5 of I, II, aVF, V3–V6', 'variant: new RBBB + LAHB (HS p.211 case)']
   },
   wellens: {
     preset: { base: 'normal', defaultStage: 'B', stageLabel: 'Type', stageOrder: ['A', 'B'], stageTimes: { A: 'biphasic T (less common)', B: 'deep symmetric TWI (more common)' },
@@ -239,7 +242,7 @@ module.exports = {
   },
   lae: {
     preset: { base: 'normal', morph: { pDur: [125, 145], pSep: [0.12, 0.18], vectors: { pLA: [[0.09, 0.12], [0.05, 0.08], [-0.2, -0.14]] } }, ladder: L4 },
-    acc: ['P ≥ 120 ms, notched (two humps) in II', 'deep terminal negative P in V1 (≤ −0.08 mV)']
+    acc: ['P > 120 ms, notched (two humps) in II', 'deep terminal negative P in V1 (≤ −0.08 mV)']
   },
   biatrial: {
     preset: { base: 'normal', include: ['rae', 'lae'], morph: { vectors: { pRA: [[0.02, 0.05], [0.28, 0.34], [0.3, 0.36]] } }, ladder: L4 },

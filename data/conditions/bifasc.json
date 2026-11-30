@@ -50,7 +50,7 @@
   "defaultBullets": [
     {
       "en": "RBBB + LAD = RBBB + LAHB (most common); RBBB + RAD = RBBB + LPHB (exclude RVH).",
-      "he": "RBBB עם ציר שמאלי = RBBB + LAHB; עם ציר ימני = RBBB + LPHB (לשלול RVH).",
+      "he": "RBBB + LAD = ‏RBBB + LAHB; ‏RBBB + RAD = ‏RBBB + LPHB.",
       "src": [
         "AB p.9",
         "HS p.70"
@@ -302,7 +302,23 @@
         "include": [
           "rbbb",
           "lahb"
-        ]
+        ],
+        "vectors": {
+          "qm": [
+            [
+              0.85,
+              1.05
+            ],
+            [
+              -1.05,
+              -0.9
+            ],
+            [
+              -0.3,
+              -0.15
+            ]
+          ]
+        }
       },
       "rbbb_lphb": {
         "include": [
@@ -323,7 +339,7 @@
   },
   "acceptance": [
     "RBBB pattern: QRS ≥ 120, V1 terminal R′",
-    "RBBB + LAHB: axis ≤ −45; RBBB + LPHB: axis > +90"
+    "RBBB + LAHB: axis −45 to −90 (LAD, not extreme); RBBB + LPHB: axis > +90"
   ],
   "flashcards": [
     {
