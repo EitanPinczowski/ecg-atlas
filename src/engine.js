@@ -328,8 +328,11 @@
     for (const l of ALL) stOff[l] = proj(stV, LV[l]) + (l[0] === 'V' ? 0 : proj(stL, LV[l])) + (p.stLead[l] || 0) - p.stDisc * proj(qmt, LV[l]) * rm;
     const tVec = p.tAdd.reduce(add, mul(p.vec.t, p.tMult));
     const rs = Math.max(0.7, Math.min(1.15, Math.sqrt(meanRR))); // repolarization shortens at faster rates
-    const sl = p.tSym ? p.tSigma / 1000 : 0.06 * rs, sr = p.tSym ? p.tSigma / 1000 : 0.04 * rs;
     const QT = p.qtc / 1000 * Math.sqrt(meanRR);
+    // a broad symmetric T (Wellens B, apical HCM) is narrowed to fit inside the preset's QT: otherwise the J + 3.4σ floor
+    // below pushes the T end out and every such tracing shows a long QTc that the preset never asked for
+    const sym = p.tSym ? (p.sine ? p.tSigma / 1000 : Math.min(p.tSigma / 1000, Math.max(0.03, (QT - d - 0.035) / 5.85))) : 0;
+    const sl = p.tSym ? sym : 0.06 * rs, sr = p.tSym ? sym : 0.04 * rs;
     const pDir = norm(add(p.vec.pRA, p.vec.pLA)), spike = t0 => addGauss(out, fs, n, t0, 0.0012, ampsOf(SPIKE, 1));
     for (const b of beats) {
       if (b.spikeA && b.p != null) spike(b.p - 0.004);
