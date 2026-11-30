@@ -131,6 +131,33 @@ function chiSquare(q, n = 4000) {
   return Math.max(...counts.map(c => c.reduce((a, x) => a + (x - n / c.length) ** 2 / (n / c.length), 0)));
 }
 
+// fair options: the length of an option must not give the answer away (checked in en and he)
+const FAIR = { ratioMin: 0.8, ratioMax: 1.25, extremeMax: 0.35 };
+function fairness(qs) {
+  const errors = [], stats = {};
+  const bucket = k => stats[k] || (stats[k] = { steps: 0, longest: 0, shortest: 0 });
+  for (const q of qs) q.steps.forEach((s, i) => {
+    for (const lang of ['en', 'he']) {
+      const L = s.options.map(o => (lang === 'en' ? o.text : o.text_he || '').length);
+      const ci = s.options.findIndex(o => o.correct); if (ci < 0 || L.length < 2) continue;
+      const others = L.filter((_, j) => j !== ci), c = L[ci];
+      const mean = others.reduce((a, b) => a + b, 0) / others.length, r = mean ? c / mean : 1;
+      if (r < FAIR.ratioMin || r > FAIR.ratioMax) errors.push(`fair options ${q.id} step ${i + 1} (${lang}): correct/mean-distractor length ${r.toFixed(2)} is outside ${FAIR.ratioMin}-${FAIR.ratioMax} (${L.join('/')})`);
+      for (const k of [lang + ' all', lang + ' T' + q.tier]) {
+        const b = bucket(k); b.steps++;
+        if (others.every(v => c > v)) b.longest++;
+        if (others.every(v => c < v)) b.shortest++;
+      }
+    }
+  });
+  for (const [k, b] of Object.entries(stats)) {
+    b.longestPct = 100 * b.longest / b.steps; b.shortestPct = 100 * b.shortest / b.steps;
+    if (b.longest / b.steps > FAIR.extremeMax) errors.push(`fair options ${k}: the correct option is strictly the longest in ${b.longestPct.toFixed(0)}% of steps (max ${FAIR.extremeMax * 100}%)`);
+    if (b.shortest / b.steps > FAIR.extremeMax) errors.push(`fair options ${k}: the correct option is strictly the shortest in ${b.shortestPct.toFixed(0)}% of steps (max ${FAIR.extremeMax * 100}%)`);
+  }
+  return { errors, stats };
+}
+
 function lint(o = {}) {
   const errors = [], warnings = [], conds = conditions(), qs = bank(), P = pages();
   checkSchema(conds, qs, errors);
@@ -140,16 +167,18 @@ function lint(o = {}) {
   checkCanonical([conds, qs], errors);
   checkDrift(conds, warnings);
   const numeric = checkNumeric(conds, qs, o.seeds || 20, errors, 0);
+  const fair = fairness(qs); errors.push(...fair.errors);
   // known product gaps (filed in night/state/L3.requests.md): reported, not blocking
   const KNOWN = [/^question .*: step \d+ ask en\/he$/, /^T1-CHAMB-SOKOLOW: answer key/];
   const pending = errors.filter(e => KNOWN.some(k => k.test(e)));
-  return { errors: errors.filter(e => !pending.includes(e)), pending, warnings, numeric, conditions: conds.length, questions: qs.length };
+  return { errors: errors.filter(e => !pending.includes(e)), pending, warnings, numeric, fair: fair.stats, conditions: conds.length, questions: qs.length };
 }
 
-module.exports = { lint, chiSquare, bank, conditions, pages };
+module.exports = { lint, chiSquare, fairness, FAIR, bank, conditions, pages };
 if (require.main === module) {
   const r = lint();
   console.log(`content lint: ${r.conditions} conditions, ${r.questions} questions, ${r.numeric} numeric checks, ${r.errors.length} errors, ${r.warnings.length} warnings`);
+  for (const k of Object.keys(r.fair).sort()) { const b = r.fair[k]; console.log(`fair options ${k}: ${b.steps} steps, correct strictly longest ${b.longestPct.toFixed(0)}%, strictly shortest ${b.shortestPct.toFixed(0)}% (max ${FAIR.extremeMax * 100}%)`); }
   if (process.argv.includes('--warnings')) console.log(r.warnings.join('\n'));
   if (r.errors.length) { console.log(r.errors.slice(0, 40).join('\n')); process.exitCode = 1; }
 }
