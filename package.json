@@ -23,6 +23,7 @@
   "homepage": "https://github.com/EitanPinczowski/ecg-atlas#readme",
   "devDependencies": {
     "axe-core": "^4.14.1",
-    "playwright": "^1.65.1"
+    "playwright": "^1.65.1",
+    "sql.js": "^1.17.0"
   }
 }
