@@ -9,12 +9,17 @@
   function shuffle(a, r) { const o = a.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; }
   const lvl = c => (c.examYield && c.examYield.level) || c.yield || '';
 
+  // conditions that contain each other (a superset/subset territory, or an early stage of the same STEMI): on a plain
+  // "what's on the ECG?" item a sibling would also be a correct reading, so it is never offered as a wrong answer
+  const FAMILIES = [['stemi_antsep', 'stemi_antlat', 'stemi_ext_ant', 'hyperacute']];
+  const sameFamily = (a, b) => FAMILIES.some(f => f.includes(a) && f.includes(b));
   // 3 wrong diagnoses: declared look-alikes first, then the same category, then anything
   function distractors(c, byId, r) {
-    const la = (c.lookAlikes || []).map(x => x.id || x).filter(id => byId[id] && id !== c.id);
+    const fine = id => byId[id] && id !== c.id && !sameFamily(id, c.id);
+    const la = (c.lookAlikes || []).map(x => x.id || x).filter(fine);
     const cat = shuffle(Object.keys(byId).filter(id => byId[id].category === c.category), r);
     const rest = shuffle(Object.keys(byId), r), out = [];
-    for (const id of [...shuffle(la, r), ...cat, ...rest]) { if (id !== c.id && !out.includes(id)) out.push(id); if (out.length === 3) break; }
+    for (const id of [...shuffle(la, r), ...cat, ...rest]) { if (fine(id) && !out.includes(id)) out.push(id); if (out.length === 3) break; }
     return out;
   }
 
@@ -64,7 +69,7 @@
     { en: 'Sgarbossa C: discordant STE ≥ 25% of the S depth', he: 'Sgarbossa C: עליית ST דיסקורדנטית ‏≥ 25% מעומק ה-S', src: ['HS p.68', 'HS p.69'] }
   ];
 
-  const api = { buildExam, distractors, isExamEve, againIds, sheet, RULES, N_ITEMS: N_VIG + N_PLAIN };
+  const api = { buildExam, distractors, FAMILIES, sameFamily, isExamEve, againIds, sheet, RULES, N_ITEMS: N_VIG + N_PLAIN };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   // ---------------- screen ----------------
@@ -74,6 +79,7 @@
   const he = () => A.S.lang === 'he';
   const T = (en, hb) => (he() ? hb : en);
   const esc = s => A.esc(String(s == null ? '' : s));
+  const num = v => (Number.isFinite(+v) ? Math.max(0, Math.round(+v)) : 0); // stored values may come from a pasted code
   const data = () => window.ECG_DATA;
   const qById = id => data().questions.find(q => q.id === id);
   const cond = id => A.COND[id];
@@ -132,16 +138,16 @@
   function finish() {
     if (!SS || SS.done) return;
     SS.done = true; stopTimer(); record();
-    const h = A.store.get('mock', []); h.push({ t: Date.now(), score: score(), n: SS.items.length }); A.store.set('mock', h.slice(-30));
+    const h0 = A.store.get('mock', []), h = Array.isArray(h0) ? h0 : []; h.push({ t: Date.now(), score: score(), n: SS.items.length }); A.store.set('mock', h.slice(-30));
     if (A.S.view === 'mock') A.route();
   }
 
   function intro(el) {
-    const h = A.store.get('mock', []).slice(-5).reverse();
+    const h0 = A.store.get('mock', []), h = (Array.isArray(h0) ? h0 : []).filter(x => x && typeof x === 'object').slice(-5).reverse();
     el.innerHTML = wrap(`<h1>${T('Mock exam', 'מבחן דמה')}</h1>
       <p>${T(`10 ECG items like the real exam: some with a short case, some just "what's on the ECG?". ${MINUTES} minutes (practice pace), no feedback until the end.`, `10 שאלות ECG כמו במבחן: חלקן עם סיפור קצר וחלקן רק "מה רואים ב-ECG?". ‏${MINUTES} דקות (קצב לתרגול), בלי משוב עד הסוף.`)} ${chips(['HS p.213'])}</p>
       <div class="seg"><button class="btn on" data-mk="start">${T('Start a mock exam', 'להתחיל מבחן דמה')}</button>${SS && !SS.done ? `<a class="btn" href="#mock-run">${T('Continue', 'להמשיך')}</a>` : ''}<a class="btn" href="#mock-eve">${T('Exam-eve page', 'דף ערב המבחן')}</a></div>
-      ${h.length ? `<h2 class="sec">${T('Last results', 'תוצאות אחרונות')}</h2><ul class="bul">${h.map(x => `<li><span dir="ltr">${new Date(x.t).toLocaleDateString('en-GB')} · ${x.score}/${x.n}</span></li>`).join('')}</ul>` : ''}`);
+      ${h.length ? `<h2 class="sec">${T('Last results', 'תוצאות אחרונות')}</h2><ul class="bul">${h.map(x => `<li><span dir="ltr">${esc(new Date(+x.t || 0).toLocaleDateString('en-GB'))} · ${num(x.score)}/${num(x.n)}</span></li>`).join('')}</ul>` : ''}`);
   }
   function runView(el) {
     const it = SS.items[SS.i], v = view(it), n = SS.items.length, answered = SS.items.filter((_, i) => SS.picks[i]).length;
