@@ -62,3 +62,5 @@ select { background: var(--bg); color: var(--ink); border: 1px solid var(--line)
 .twocol > div { grid-template-columns: minmax(0, 1fr); } .paperwrap { max-width: 100%; }
 /* long condition names / tells on the look-alike page wrap on the narrowest phones at large text */
 .twocol h2, .twocol .tell, .twocol .tell * { overflow-wrap: anywhere; min-width: 0; }
+/* Firefox: flex items in the header keep min-width:auto and can push the page a few px at 150% text on 320-375 px phones */
+header > *, nav.views, nav.modes, .tools { min-width: 0; }
