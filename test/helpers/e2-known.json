@@ -86,8 +86,5 @@
   "phase1 hyperk: staged changes (mild / moderate / severe / sine)",
   "phase1 stemi_inf_rv evolution: hyperacute → hours → days → weeks"
  ],
- "0-full": [
-  "phase1 af: no P, irregular RR, narrow QRS",
-  "phase1 stemi_inf_rv evolution: hyperacute → hours → days → weeks"
- ]
+ "0-full": []
 }

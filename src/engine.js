@@ -143,7 +143,7 @@
         const rec = ta - last;
         if (rec > ref && rr() < Math.min(1, 0.06 + (rec - ref) / (1.5 * erp))) {
           out.push({ ta, conducted: true, delay: 0.07 + 0.09 * Math.exp(-(rec - ref) / 0.15) });
-          last = ta; ref = erp * (0.7 + 0.6 * rr());
+          last = ta; ref = erp * (0.65 + 0.7 * rr());
         } else {
           out.push({ ta, conducted: false });
           if (rec > 0.5 * ref) ref += 0.12 * erp * rr(); // concealed conduction extends refractoriness
