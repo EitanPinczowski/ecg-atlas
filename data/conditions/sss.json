@@ -64,8 +64,8 @@
       ]
     },
     {
-      "en": "Treatment: control the AF (drugs) and/or the brady (pacemaker); drugs for AF may need a pacemaker first.",
-      "he": "טיפול: לטפל ב-AF (תרופות) ו/או בברדי (קוצב).",
+      "en": "Treatment: control the AF (drugs) and/or the brady (pacemaker); drugs for AF may need a pacemaker first [external].",
+      "he": "טיפול: לטפל ב-AF (תרופות) ו/או בברדי (קוצב); ייתכן שיידרש קוצב לפני התרופות ל-AF [חיצוני].",
       "src": [
         "BR p.5",
         "BR p.7"
@@ -73,7 +73,7 @@
     }
   ],
   "digDeeper": {
-    "en": "Normally the SA node recovers almost instantly after a burst of faster activity. In SSS the node is intrinsically sick (often elderly, fibrosis), so after overdrive by fast AF the sinus-node recovery time (SNRT) is long. That gap is the pause that causes syncope. Rate-slowing drugs for the AF make the brady side worse, which is why many patients need a pacemaker so the tachy side can be treated safely.",
+    "en": "Normally the SA node recovers almost instantly after a burst of faster activity. In SSS the node is intrinsically sick (often elderly, fibrosis), so after overdrive by fast AF the sinus-node recovery time (SNRT) is long. That gap is the pause that causes syncope. Rate-slowing drugs for the AF make the brady side worse, which is why many patients need a pacemaker so the tachy side can be treated safely [external].",
     "src": [
       "BR p.5",
       "BR p.6",
@@ -223,11 +223,10 @@
     ],
     "neverDo": [
       {
-        "en": "Do not start AV-node/sinus-slowing drugs for the AF before the brady side is protected.",
-        "he": "לא להתחיל תרופות מאטות ל-AF לפני שהצד הברדי מוגן.",
-        "src": [
-          "BR p.5"
-        ]
+        "en": "Do not start AV-node/sinus-slowing drugs for the AF before the brady side is protected [external].",
+        "he": "לא להתחיל תרופות מאטות ל-AF לפני שהצד הברדי מוגן בקוצב [חיצוני].",
+        "src": [],
+        "external": true
       }
     ],
     "pacing": {

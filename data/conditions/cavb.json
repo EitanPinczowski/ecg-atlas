@@ -216,7 +216,7 @@
     },
     {
       "name": "Slow, regular, unrelated",
-      "en": "Regular R–R at 30–40 with random PR.",
+      "en": "Regular slow R–R (20–40 wide, or 40–60 narrow) with random PR.",
       "src": [
         "BR p.3"
       ]
@@ -248,11 +248,10 @@
     ],
     "neverDo": [
       {
-        "en": "Do not suppress the escape rhythm (e.g. antiarrhythmics for the wide escape beats).",
-        "he": "לא לדכא את קצב המפלט.",
-        "src": [
-          "HS p.74"
-        ]
+        "en": "Do not suppress the escape rhythm (e.g. antiarrhythmics for the wide escape beats) [external].",
+        "he": "לא לדכא את קצב המפלט (למשל בתרופות אנטי-אריתמיות נגד הפעימות הרחבות) [חיצוני].",
+        "src": [],
+        "external": true
       }
     ],
     "pacing": {

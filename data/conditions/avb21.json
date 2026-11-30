@@ -74,10 +74,11 @@
     }
   ],
   "digDeeper": {
-    "en": "The manoeuvres work because only the AV node is autonomically innervated. Sympathetic drive or atropine speeds the sinus AND improves AV-node conduction, so a nodal block improves (1:1), while an infranodal block simply receives more impulses and drops more (3:1). Vagal stimulation (carotid massage) does the opposite: it slows the sinus so the infranodal tissue has time to recover (1:1), but worsens a nodal block. Carotid massage needs auscultation for a bruit first and is avoided over age 65. Finding the hidden P: march the P–P interval from two visible P waves; the second P sits at exactly half the R–R.",
+    "en": "The manoeuvres work because only the nodes (SA and AV), not the His–Purkinje system, are autonomically innervated. Sympathetic drive or atropine speeds the sinus AND improves AV-node conduction, so a nodal block improves (1:1), while an infranodal block simply receives more impulses and drops more (3:1). Vagal stimulation (carotid massage) does the opposite: it slows the sinus so the infranodal tissue has time to recover (1:1), but worsens a nodal block. Carotid massage needs auscultation for a bruit first and is avoided over age 65. Finding the hidden P: march the P–P interval from two visible P waves; the second P sits at exactly half the R–R.",
     "src": [
       "BR p.3",
       "HS p.78",
+      "HS p.79",
       "HS p.80"
     ]
   },
@@ -266,7 +267,7 @@
       },
       {
         "en": "Atropine: \"first do no harm\" — it can worsen an infranodal 2:1.",
-        "he": "אטרופין: \"קודם כל לא להזיק\" — עלול להחמיר.",
+        "he": "אטרופין: \"קודם כל לא להזיק\" — עלול להחמיר חסם 2:1 שמתחת לצומת.",
         "src": [
           "BR p.3",
           "HS p.80"

@@ -17,7 +17,7 @@
   "risk": {
     "level": "safe",
     "en": "Expected pattern with a pacemaker; ischaemia is hard to read (Sgarbossa-type criteria apply [external]).",
-    "he": "דפוס צפוי עם קוצב.",
+    "he": "דפוס צפוי עם קוצב; קשה לזהות בו איסכמיה (קריטריונים מסוג Sgarbossa [חיצוני]).",
     "src": [
       "HS p.70"
     ]
@@ -40,7 +40,7 @@
     },
     "onPaper": {
       "en": "Narrow vertical spike → wide LBBB-like QRS; atrial pacing: spike → P → normal QRS; dual: spikes before P and QRS.",
-      "he": "חוד צר ← QRS רחב דמוי LBBB; קיצוב עלייתי: חוד ← P; כפול: חודים לפני P ו-QRS.",
+      "he": "חוד צר ואנכי ← QRS רחב דמוי LBBB; קיצוב עלייתי: חוד ← P ← ‏QRS תקין; דו-חדרי: חודים לפני ה-P ולפני ה-QRS.",
       "src": [
         "HS p.80"
       ]
@@ -121,14 +121,15 @@
       ]
     },
     "axis": {
-      "finding": "Usually LAD (RV apex).",
+      "finding": "Usually LAD (RV apex) [external].",
       "leads": [
         "I",
         "aVF"
       ],
       "status": "ABNORMAL",
-      "src": [
-        "HS p.40"
+      "src": [],
+      "external": [
+        "LAD with RV apical pacing [external]"
       ]
     },
     "stT": {

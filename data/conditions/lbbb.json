@@ -17,8 +17,8 @@
   },
   "risk": {
     "level": "urgent",
-    "en": "Always pathologic (degenerative disease, cardiomyopathy, post-valve). NEW LBBB, or concordant ST changes, in chest pain = treat as STEMI.",
-    "he": "תמיד פתולוגי. LBBB חדש, או שינויי ST קונקורדנטיים, בכאב חזה = לטפל כ-STEMI.",
+    "en": "Always pathologic (degenerative disease, cardiomyopathy, post-valve). NEW LBBB in chest pain is a red flag (lecture: \"or new LBBB?\"); concordant ST changes (Sgarbossa) = treat as STEMI.",
+    "he": "תמיד פתולוגי (מחלה ניוונית, קרדיומיופתיה, אחרי התערבות מסתמית). LBBB חדש בכאב חזה הוא דגל אדום (בהרצאה: \"או LBBB חדש?\"); שינויי ST קונקורדנטיים (Sgarbossa) = לטפל כ-STEMI.",
     "src": [
       "AB p.5",
       "AB p.7",
@@ -321,7 +321,7 @@
     },
     {
       "text": "Sgarbossa '5-3-2': concordant STE 5, concordant STD V1–V3 3, excessive discordant STE 2 (≥3 points = MI).",
-      "external": false
+      "external": true
     }
   ],
   "clinical": {

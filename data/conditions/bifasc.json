@@ -40,7 +40,7 @@
     },
     "onPaper": {
       "en": "RBBB pattern (rSR′ V1, QRS ≥ 120) with LAD (+LAHB) or RAD (+LPHB).",
-      "he": "דפוס RBBB עם LAD או RAD.",
+      "he": "דפוס RBBB (‏rSR′ ב-V1, ‏QRS ‏≥120) עם LAD (‏+LAHB) או RAD (‏+LPHB).",
       "src": [
         "AB p.9",
         "HS p.70"
@@ -72,7 +72,7 @@
     }
   ],
   "digDeeper": {
-    "en": "With the right bundle and one left fascicle gone, every beat depends on the single remaining fascicle. If it fails intermittently the result is Mobitz II or complete heart block, which is why bifascicular block with syncope is evaluated for pacing. The LAD septal branches supply both the right bundle and the anterior fascicle, so a new RBBB + LAHB during chest pain suggests proximal LAD ischaemia.",
+    "en": "With the right bundle and one left fascicle gone, every beat depends on the single remaining fascicle. If it fails intermittently the result is Mobitz II or complete heart block; multifascicular disease therefore usually needs a permanent pacemaker (AB p.9), and syncope triggers the pacing work-up [external — guideline]. The LAD septal branches supply both the right bundle and the anterior fascicle, so a new RBBB + LAHB during chest pain suggests proximal LAD ischaemia.",
     "src": [
       "AB p.9",
       "HS p.70",
@@ -220,8 +220,8 @@
   "clinical": {
     "do": [
       {
-        "en": "Syncope → monitor/evaluate for pacing.",
-        "he": "התעלפות ← ניטור והערכה לקוצב.",
+        "en": "Evaluate for a permanent pacemaker: multifascicular disease usually requires one (AB p.9); syncope → monitor for intermittent CAVB [external — guideline].",
+        "he": "הערכה לקוצב קבוע: מחלה רב-סיבית דורשת לרוב קוצב (AB p.9); התעלפות ← ניטור לחסם מלא לסירוגין [חיצוני — הנחיות].",
         "src": [
           "AB p.9"
         ]
@@ -244,7 +244,7 @@
       }
     ],
     "pacing": {
-      "rule": "If symptomatic (syncope) or intermittent higher-degree block.",
+      "rule": "Multifascicular disease carries a high risk of CAVB and usually requires a permanent pacemaker (AB p.9). Syncope or intermittent higher-degree block as the trigger [external — guideline].",
       "src": [
         "AB p.9"
       ]

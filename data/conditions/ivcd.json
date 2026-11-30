@@ -39,7 +39,7 @@
     },
     "onPaper": {
       "en": "QRS ≥ 120 without the RBBB (no rSR′) or LBBB (septal q preserved) pattern.",
-      "he": "QRS ‏≥120 ללא דפוס RBBB או LBBB.",
+      "he": "QRS ‏≥120 בלי דפוס RBBB (אין rSR′) ובלי דפוס LBBB (ה-q המחיצתי שמור).",
       "src": [
         "HS p.69"
       ]
@@ -109,7 +109,7 @@
       ]
     },
     "qrs": {
-      "finding": "QRS ≥ 120; V1 rS without R′; septal q in V6 preserved.",
+      "finding": "QRS ≥ 120; V1 rS without R′; septal q in V6 preserved [external].",
       "leads": [
         "V1",
         "V6"
@@ -117,6 +117,9 @@
       "status": "ABNORMAL",
       "src": [
         "HS p.69"
+      ],
+      "external": [
+        "septal q in V6 preserved [external]"
       ]
     },
     "axis": {

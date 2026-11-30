@@ -51,7 +51,7 @@
   "defaultBullets": [
     {
       "en": "QRS ≥ 120 (incomplete 110–119 / 100–120); rSR′ \"M\" in V1–V3.",
-      "he": "QRS ‏≥120 (חלקי 100–120); ‏rSR′ ב-V1–V3.",
+      "he": "QRS ‏≥120 (חלקי: 110–119 לפי AB / 100–120 לפי HS); ‏rSR′ בצורת \"M\" ב-V1–V3.",
       "src": [
         "AB p.3",
         "AB p.4",
@@ -68,7 +68,7 @@
     },
     {
       "en": "Causes: PE, pulmonary HTN, ASD, ischaemia (septal MI), degenerative, after TAVI; incomplete can be normal in the young.",
-      "he": "סיבות: תסחיף, יתר לחץ ריאתי, ASD, איסכמיה, ניווני; חלקי יכול להיות תקין בצעירים.",
+      "he": "סיבות: תסחיף ריאתי, יתר לחץ ריאתי, ASD, איסכמיה (אוטם מחיצתי), ניווני, אחרי TAVI; חסם חלקי יכול להיות תקין בצעירים.",
       "src": [
         "AB p.4",
         "HS p.67"
@@ -268,10 +268,9 @@
       }
     ],
     "pacing": {
-      "rule": "Not by itself.",
-      "src": [
-        "AB p.4"
-      ]
+      "rule": "Not by itself [external].",
+      "src": [],
+      "external": true
     }
   },
   "vignettes": [

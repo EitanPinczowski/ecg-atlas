@@ -144,7 +144,7 @@ add({ id: 'T3-TACHY-ADENOSINE-FLUTTER', cat: 'tachy', tier: 3, conds: ['flutter'
       ['No response: rate and rhythm stay exactly the same', 0, 'Adenosine always produces transient AV block.', 'HS86'],
       ['Induces VF: adenosine causes ventricular fibrillation', 0, 'Not what is shown.', 'X']] },
     { ask: 'Step 3 — Diagnosis?', kind: 'dx', opts: [
-      ['Atrial flutter 2:1: sawtooth F ~300/min, QRS ~150/min', 1, 'Atrial rate ~300 with 2:1 conduction gives a ventricular rate of ~150. Sawtooth at 300 with 2:1 conduction → 150.', 'HS84,89 TA2', 'flutter'],
+      ['Atrial flutter 2:1: sawtooth F ~300/min, QRS ~150/min', 1, 'Atrial rate ~300 with 2:1 conduction gives a ventricular rate of ~150. Sawtooth at 300 with 2:1 conduction → 150.', 'HS84,89 TA3,9', 'flutter'],
       ['AVNRT: P hidden in the QRS, abrupt onset and stop', 0, 'AVNRT would have stopped with adenosine.', 'HS90', 'avnrt'],
       ['Orthodromic AVRT: retrograde P in the ST, narrow QRS', 0, 'AVRT also uses the AV node and would terminate.', 'HS87,90', 'avrt_ortho'],
       ['Atrial fibrillation: no P waves, irregularly irregular', 0, 'AF has no organised waves and an irregular response.', 'HS84', 'af']] },
@@ -196,7 +196,7 @@ add({ id: 'T3-TACHY-WPW-AF', cat: 'tachy', tier: 3, conds: ['af_wpw'],
     { ask: 'Step 1 — Diagnosis?', kind: 'dx', opts: [
       ['Pre-excited AF: irregular wide QRS, very fast rate', 1, 'AF conducting down an accessory pathway (WPW). Irregular, very fast (> 200), wide and bizarre with varying width: suspect pre-excited AF.', 'HS87,88', 'af_wpw'],
       ['Monomorphic VT: regular wide QRS, identical beats', 0, 'VT is regular with a fixed morphology.', 'HS90', 'vt_mono'],
-      ['AF with fixed BBB: irregular, wide QRS of one shape', 0, 'A BBB gives the SAME wide shape every beat and rates rarely > 200.', 'TA3', 'af_bbb'],
+      ['AF with fixed BBB: irregular, wide QRS of one shape', 0, 'A BBB gives the SAME wide shape every beat and rates rarely > 200.', 'TA4', 'af_bbb'],
       ['Torsade de pointes: twisting polymorphic QRS, long QT', 0, 'TdP twists around the baseline and follows a long QT.', 'HS91', 'tdp']] },
     { ask: 'Step 2 — Which drugs are FORBIDDEN?', kind: 'mgmt', opts: [
       ['AV-node blockers: adenosine, β-blockers, verapamil, digoxin', 1, 'All AV-node blockers (adenosine, β-blockers, verapamil/diltiazem, digoxin) are forbidden. Blocking the AV node sends every impulse down the pathway → rate 300+ → VF.', 'HS88'],
@@ -209,8 +209,8 @@ add({ id: 'T3-TACHY-WPW-AF', cat: 'tachy', tier: 3, conds: ['af_wpw'],
       ['IV verapamil: calcium-channel blocker slowing the AV node', 0, 'Forbidden here.', 'HS88'],
       ['Digoxin load: slows AV nodal conduction within hours', 0, 'Forbidden here.', 'HS88']] },
     { ask: 'Step 4 — Definitive therapy?', kind: 'mgmt', opts: [
-      ['Catheter ablation: destroys the accessory pathway', 1, 'Ablation removes the pathway and the risk of sudden death.', 'HS87,88 TA6'],
-      ['Lifelong digoxin: slows AV conduction permanently', 0, 'Digoxin can shorten pathway refractoriness: dangerous.', 'HS88'],
+      ['Catheter ablation: destroys the accessory pathway', 1, 'Ablation removes the pathway and the risk of sudden death.', 'HS87,88 TA8'],
+      ['Lifelong digoxin: slows AV conduction permanently', 0, 'Digoxin is an AV-node blocker, forbidden in pre-excited AF; it can also shorten pathway refractoriness [external]: dangerous.', 'HS88'],
       ['Pacemaker: paces the atria to prevent fast rates', 0, 'Does not address the pathway.', 'X'],
       ['No treatment: WPW is benign and needs no follow-up', 0, 'Pre-excited AF can degenerate to VF.', 'HS47,87']] }],
   hints: [['Is it regular?', 'II'], ['Compare the QRS shapes beat to beat.', 'V1|V2'], ['Fast + irregular + wide + varying = pathway.', 'II']],
@@ -350,8 +350,8 @@ add({ id: 'T3-TACHY-VT', cat: 'tachy', tier: 3, conds: ['vt_mono'],
       ['Antidromic AVRT: wide QRS via an accessory pathway', 0, 'Requires known pre-excitation; with an old MI VT is far more likely.', 'HS87', 'avrt_anti']] },
     { ask: 'Step 2 — He is unstable. Treatment?', kind: 'mgmt', opts: [
       ['Synchronized cardioversion: shock timed to the R wave', 1, 'He is unstable, so synchronized electrical cardioversion is the treatment. Unstable tachycardia with a pulse → synchronized cardioversion.', 'TA3 HS86'],
-      ['Adenosine: a diagnostic trial to see what it is', 0, 'Not in an unstable wide-complex tachycardia.', 'TA3'],
-      ['Verapamil: IV calcium-channel blocker to slow the rate', 0, 'Can cause collapse in VT.', 'TA3'],
+      ['Adenosine: a diagnostic trial to see what it is', 0, 'Not in an unstable wide-complex tachycardia [external].', 'X'],
+      ['Verapamil: IV calcium-channel blocker to slow the rate', 0, 'Can cause collapse in VT [external].', 'X'],
       ['Observation only: wait, since he still has a pulse', 0, 'Unstable.', 'TA3']] },
     { ask: 'Step 3 — If he becomes pulseless?', kind: 'mgmt', opts: [
       ['Defibrillation: unsynchronized shock, then CPR', 1, 'Pulseless VT = cardiac arrest.', 'TA3 HS91'],
@@ -434,7 +434,7 @@ add({ id: 'T3-COND-TRIFASC', cat: 'conduction', tier: 3, conds: ['trifasc'],
       ['Normal axis (−30° to +90°): no hemiblock', 0, 'II is negative.', 'HS40'],
       ['Extreme axis (−90° to 180°): northwest axis', 0, 'Lead I is positive.', 'HS40']] },
     { ask: 'Step 3 — PR and overall label?', kind: 'dx', opts: [
-      ['PR > 200 ms: RBBB + LAHB + 1st-degree AVB', 1, 'RBBB + LAHB + 1st-degree AVB is called "trifascicular" block. Disease in all three fascicles: high risk of complete block.', 'AB9 HS70', 'trifasc'],
+      ['PR > 200 ms: RBBB + LAHB + 1st-degree AVB', 1, 'RBBB + LAHB + 1st-degree AVB is called "trifascicular" block: in the lecture it is a combination of RBBB + LAHB + long PR, not proven disease of all three fascicles (the long PR may be nodal or fascicular [external]). High risk of complete block.', 'AB9 HS70', 'trifasc'],
       ['Normal PR 120–200 ms: bifascicular block only', 0, 'The PR is also long.', 'AB9', 'bifasc'],
       ['Mobitz II: constant PR with a sudden dropped QRS', 0, 'Every P conducts.', 'BR3', 'mobitz2'],
       ['Isolated RBBB: no axis deviation, PR normal', 0, 'There is also LAD and a long PR.', 'AB3', 'rbbb']] },
@@ -446,7 +446,7 @@ add({ id: 'T3-COND-TRIFASC', cat: 'conduction', tier: 3, conds: ['trifasc'],
   hints: [['V1 first.', 'V1'], ['Then I and aVF.', 'I|aVF|II'], ['Then the PR.', 'II']],
   proof: ['QRS {QRS} ms', 'Axis {AXIS}°', 'PR {PR} ms'],
   kw: ['RBBB', 'LAHB', 'LAD', 'PR', 'trifascicular', 'pacemaker'],
-  mg: { do: ['Monitoring', 'Pacemaker if syncope'], no: ['No AV-nodal blockers'], src: 'AB9 HS70' },
+  mg: { do: ['Monitoring', 'Pacemaker: usually required in multifascicular disease; syncope is the trigger [external]'], no: ['No AV-nodal blockers [external]'], src: 'AB9 HS70' },
   atlas: 'trifasc', ext: ['"Trifascicular" wording and pacing indication partly external'] });
 
 // ---------------------------------------------------------------- Tier 2: single-step vignettes ----------------------------------------------------------------
@@ -489,14 +489,14 @@ t2('T2-TACHY-TDP', 'tachy', ['tdp'], { c: ['tdp'] }, { he: 'בת 58, מטופל�
 
 t2('T2-TACHY-VF', 'tachy', ['vf'], { c: ['vf'] }, { he: 'בן 60 קרס בקניון, ללא דופק. המוניטור מראה:', en: 'A 60-year-old collapses in a mall, pulseless. The monitor shows:' },
   'Immediate action?', 'mgmt', [
-    ['CPR + defibrillation: immediate unsynchronised shock', 1, 'VF = cardiac arrest: shock.', 'TA3', 'vf'],
+    ['CPR + defibrillation: immediate unsynchronised shock', 1, 'VF = cardiac arrest: shock.', 'HS91', 'vf'],
     ['Synchronized cardioversion: shock timed to the R wave', 0, 'Nothing to synchronize to.', 'X'],
     ['Atropine: IV anticholinergic to speed up the rhythm', 0, 'Not for VF.', 'X'],
     ['12-lead ECG first: confirm the rhythm before treating', 0, 'Delays the shock.', 'X']], { kw: ['VF', 'defibrillation'], atlas: 'vf' });
 
 t2('T2-BRADY-SSS', 'brady', ['sss'], { c: ['sss'] }, { he: 'בת 75, התעלפויות. בהולטר: פרפור עליות מהיר שנפסק בהפסקה של 3 שניות ואז סינוס איטי.', en: '75-year-old woman with syncope. Holter: fast AF that stops with a 3-second pause, then slow sinus.' },
   'Diagnosis and treatment?', 'mgmt', [
-    ['Sick sinus (tachy-brady) → permanent pacemaker', 1, 'Once a pacemaker protects against the bradycardia, rate control is safe. Overdrive suppression of a sick sinus node after AF → long pause → syncope; pacing.', 'BR5,6,7 HS75', 'sss'],
+    ['Sick sinus (tachy-brady) → permanent pacemaker', 1, 'Once a pacemaker protects against the bradycardia, rate control is safe [external]. Overdrive suppression of a sick sinus node after AF → long pause → syncope; pacing.', 'BR5,6,7 HS75', 'sss'],
     ['Mobitz II: constant PR, dropped QRS → ablation', 0, 'The pause follows AF termination, not a blocked P.', 'BR3', 'mobitz2'],
     ['Vasovagal: transient vagal bradycardia → reassure', 0, 'A 3-s pause with syncope after AF is SSS.', 'BR6'],
     ['AF only: rapid rate with no pauses → digoxin', 0, 'Slowing drugs would worsen the pauses without a pacemaker.', 'BR6,7', 'af']], { kw: ['tachy-brady', 'pause', 'pacemaker'], atlas: 'sss' });
