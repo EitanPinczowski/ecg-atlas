@@ -58,3 +58,5 @@ select { max-width: 100%; text-overflow: ellipsis; }
 select { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); }
 /* long panel buttons (e.g. Adenosine IV ...) wrap instead of clipping at large text sizes */
 #panel .seg > .btn { white-space: normal; max-width: 100%; text-align: start; }
+/* Firefox sizes an implicit 'auto' grid column to the 418 px trap canvas; an explicit shrinkable column keeps the scroll inside .paperwrap */
+.twocol > div { grid-template-columns: minmax(0, 1fr); } .paperwrap { max-width: 100%; }
