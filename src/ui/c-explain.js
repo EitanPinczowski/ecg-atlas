@@ -42,7 +42,7 @@
   function insert(panel) {
     const a = A(); if (!a || !panel || panel.querySelector('.xp')) return;
     const S = a.S; if (!S || S.pretest || (S.blind && !S.blindGuess) || !X.data(S.id) || !panel.querySelector('h1')) return;
-    const box = document.createElement('div'); box.className = 'xp-wrap'; box.innerHTML = X.html(S.id, S.lang);
+    const box = document.createElement('div'); box.className = 'xp-wrap'; box.dataset.tourstop = 'explain'; box.innerHTML = X.html(S.id, S.lang);
     const after = panel.querySelector(':scope > ul.bul') || panel.querySelector(':scope > .causal');
     if (after) after.after(box); else panel.appendChild(box);
   }
