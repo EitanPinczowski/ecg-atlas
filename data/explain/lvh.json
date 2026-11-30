@@ -1,0 +1,177 @@
+{
+ "id": "lvh",
+ "analogy": {
+  "he": "שריר שהתאמן יותר מדי נגד התנגדות: האות שלו חזק יותר, אבל הדם מתקשה להגיע לשכבה הפנימית.",
+  "en": "A muscle that has trained too long against resistance: its signal is louder, but blood struggles to reach its inner layer."
+ },
+ "quick": {
+  "he": [
+   "סוקולוב-ליון: S ב-V1 + ‏R ב-V5/V6 מעל 35 מ\"מ — הקריטריון למבחן.",
+   "גם R ב-aVL מעל 11 מ\"מ; קורנל מעל 24 בגברים / 20 בנשים.",
+   "Strain: שקיעה יורדת + ‏T הפוך א-סימטרי בלטרליים; לעיתים LAD ו-LAE."
+  ],
+  "en": [
+   "Sokolow–Lyon: S V1 + R V5 or V6 > 35 mm (7 big boxes) — the exam criterion.",
+   "Also R aVL > 11 mm; Cornell S V3 + R aVL > 24 mm men / > 20 women (lecture).",
+   "Strain: downsloping STD + asymmetric TWI in I, aVL, V5–V6; often LAD and LAE."
+  ],
+  "src": [
+   "AB p.28",
+   "HS p.72"
+  ]
+ },
+ "exam": {
+  "he": "סוקולוב-ליון: ‏S ב-V1 ‏+ ‏R ב-V5 (או V6) מעל 35 מ\"מ — \"אלה הקריטריונים היחידים שצריך לדעת למבחן\".\nערכי סף: Sokolow–Lyon: S V1 + R V5/V6 > 35 mm; R aVL: > 11–12 mm; Cornell (lecture): S V3 + R aVL > 24 mm men / > 20 mm women",
+  "en": "Tall R V5–V6, deep S V1 (Sokolow > 35 mm); strain: downsloping STD + asymmetric TWI in I, aVL, V5–V6.\nThresholds: Sokolow–Lyon: S V1 + R V5/V6 > 35 mm; R aVL: > 11–12 mm; Cornell (lecture): S V3 + R aVL > 24 mm men / > 20 mm women",
+  "src": [
+   "HS p.72",
+   "AB p.28"
+  ]
+ },
+ "deep": {
+  "he": "עומס לחץ כרוני (יתר לחץ דם, היצרות אאורטלית) או HCM מעבים את חדר שמאל. יותר שריר פירושו וקטור גדול יותר שמאלה ואחורה: R גבוה ב-V5–V6 ו-S עמוק ב-V1. הדופן העבה והלחץ הגבוה מקשים על הזרימה לתת-האנדוקרד, והרפולריזציה מתהפכת: תבנית strain ב-I, aVL, V5–V6.",
+  "en": "Chronic pressure load (hypertension, aortic stenosis) or HCM thickens the left ventricle. More muscle means a bigger leftward-posterior vector: tall R in V5–V6 and deep S in V1. The thick wall and high pressure limit subendocardial flow, and repolarisation reverses: the strain pattern in I, aVL, V5–V6.",
+  "src": [
+   "AB p.28",
+   "HS p.71",
+   "HS p.72"
+  ]
+ },
+ "trap": {
+  "he": "להשתמש בסף Cornell מהספרות (28 מ\"מ לגברים). לבחינה: לפי ההרצאה מעל 24 מ\"מ לגברים ומעל 20 לנשים.",
+  "en": "Using the literature Cornell cut-off (28 mm in men). For the exam: the lecture says over 24 mm men, over 20 women.",
+  "src": [
+   "HS p.72"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "load"
+   },
+   "cap": {
+    "he": "עומס לחץ ממושך מעבה את חדר שמאל.",
+    "en": "Long pressure load thickens the left ventricle."
+   },
+   "src": [
+    "AB p.28",
+    "HS p.71"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "vector-left"
+   },
+   "cap": {
+    "he": "הווקטור גדל ופונה שמאלה ואחורה.",
+    "en": "The vector grows and points left and back."
+   },
+   "src": [
+    "HS p.71"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "sokolow",
+    "leads": [
+     "V1",
+     "V5",
+     "V6"
+    ]
+   },
+   "cap": {
+    "he": "Sokolow–Lyon: ‏S ב-V1 ועוד R ב-V5 או V6 מעל 35 מ\"מ.",
+    "en": "Sokolow–Lyon: S in V1 plus R in V5 or V6 over 35 mm."
+   },
+   "src": [
+    "AB p.28",
+    "HS p.72"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "cornell",
+    "leads": [
+     "V3",
+     "aVL"
+    ]
+   },
+   "cap": {
+    "he": "גם: R ב-aVL מעל 11 מ\"מ, ו-Cornell.",
+    "en": "Also: R in aVL over 11 mm, and Cornell."
+   },
+   "src": [
+    "HS p.72"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "strain",
+    "leads": [
+     "I",
+     "aVL",
+     "V5",
+     "V6"
+    ]
+   },
+   "cap": {
+    "he": "Strain: צניחת ST יורדת ו-T הפוך לא סימטרי.",
+    "en": "Strain: downsloping ST and asymmetric T inversion."
+   },
+   "src": [
+    "AB p.28",
+    "HS p.72"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "אישה: S ב-V3 של 12 מ\"מ ו-R ב-aVL של 10 מ\"מ. Cornell לפי ההרצאה?",
+   "en": "Woman: S in V3 12 mm, R in aVL 10 mm. Cornell by the lecture?"
+  },
+  "options": [
+   {
+    "he": "חיובי (22 מעל 20)",
+    "en": "Positive (22 is over 20)"
+   },
+   {
+    "he": "שלילי (צריך מעל 28)",
+    "en": "Negative (needs over 28)"
+   },
+   {
+    "he": "אי אפשר לחשב",
+    "en": "Cannot be calculated"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "Sokolow–Lyon: ‏S V1 + R V5/V6 מעל {{c1::35}} מ\"מ",
+   "en": "Sokolow–Lyon: S V1 + R V5/V6 over {{c1::35}} mm",
+   "src": [
+    "AB p.28",
+    "HS p.72"
+   ]
+  },
+  {
+   "he": "Cornell (הרצאה): מעל {{c1::24}} מ\"מ בגברים",
+   "en": "Cornell (lecture): over {{c1::24}} mm in men",
+   "src": [
+    "HS p.72"
+   ]
+  },
+  {
+   "he": "Cornell (הרצאה): מעל {{c1::20}} מ\"מ בנשים",
+   "en": "Cornell (lecture): over {{c1::20}} mm in women",
+   "src": [
+    "HS p.72"
+   ]
+  }
+ ]
+}

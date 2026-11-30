@@ -1,0 +1,148 @@
+{
+ "id": "biatrial",
+ "analogy": {
+  "he": "שני חלקי התזמורת מוגזמים: הראשון חזק מדי והשני ארוך מדי.",
+  "en": "Both sections overdo it: the first too loud, the second too long."
+ },
+ "quick": {
+  "he": [
+   "P גם גבוה וגם רחב.",
+   "V1: ראשוני ≥ 1.5 מ\"מ וסופי עמוק.",
+   "הקריטריונים עשויים להופיע בחיבורים שונים."
+  ],
+  "en": [
+   "P both tall (> 2.5 mm) and wide (≥ 120 ms).",
+   "V1: tall initial ≥ 1.5 mm and deep terminal negative part.",
+   "Criteria may appear in different leads."
+  ],
+  "src": [
+   "AB p.27",
+   "HS p.43"
+  ]
+ },
+ "exam": {
+  "he": "הגדלה של שתי העליות: ‏P גבוה וגם רחב; הקריטריונים יכולים להופיע בחיבורים שונים.\nערכי סף: II: P > 2.5 mm and ≥ 120 ms; V1: initial ≥ 1.5 mm + deep terminal negative",
+  "en": "II: P > 2.5 mm AND ≥ 120 ms; V1: tall initial (≥ 1.5 mm) + deep terminal part.\nThresholds: II: P > 2.5 mm and ≥ 120 ms; V1: initial ≥ 1.5 mm + deep terminal negative",
+  "src": [
+   "AB p.27"
+  ]
+ },
+ "deep": {
+  "he": "שתי העליות מוגדלות. החלק של העלייה הימנית גדל (P גבוה), והחלק של השמאלית מתעכב ופונה אחורה (P רחב וסוף שלילי עמוק ב-V1). הקריטריונים לא חייבים להופיע באותו חיבור.",
+  "en": "Both atria are enlarged. The right atrial part grows (tall P) and the left is delayed and posterior (wide P, deep terminal V1). The criteria need not appear in the same lead.",
+  "src": [
+   "AB p.27",
+   "AB p.28"
+  ]
+ },
+ "trap": {
+  "he": "לעצור אחרי שמצאתם קריטריון לעלייה אחת. בדקו גם את השנייה.",
+  "en": "Stopping once one atrium meets criteria. Check the other too.",
+  "src": [
+   "AB p.27"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "ra"
+   },
+   "cap": {
+    "he": "ימין: החלק הראשון גבוה.",
+    "en": "Right: the first part is tall."
+   },
+   "src": [
+    "AB p.27"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "la"
+   },
+   "cap": {
+    "he": "שמאל: החלק השני מאחר.",
+    "en": "Left: the second part is late."
+   },
+   "src": [
+    "AB p.27"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "ii",
+    "leads": [
+     "II"
+    ]
+   },
+   "cap": {
+    "he": "ב-II: גבוה מ-2.5 מ\"מ ורחב מ-120 מ\"ש.",
+    "en": "In II: over 2.5 mm and 120 ms or wider."
+   },
+   "src": [
+    "AB p.27"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "v1",
+    "leads": [
+     "V1"
+    ]
+   },
+   "cap": {
+    "he": "ב-V1: התחלה גבוהה וסוף שלילי עמוק.",
+    "en": "In V1: tall start and deep negative end."
+   },
+   "src": [
+    "AB p.27"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "any-lead"
+   },
+   "cap": {
+    "he": "הקריטריונים יכולים להיות בחיבורים שונים.",
+    "en": "The criteria may be in different leads."
+   },
+   "src": [
+    "AB p.27"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "P גבוה 3 מ\"מ ורחב 140 מ\"ש. מה זה?",
+   "en": "A P wave 3 mm tall and 140 ms wide. What is it?"
+  },
+  "options": [
+   {
+    "he": "הגדלת שתי העליות",
+    "en": "Biatrial enlargement"
+   },
+   {
+    "he": "RAE בלבד",
+    "en": "RAE only"
+   },
+   {
+    "he": "LAE בלבד",
+    "en": "LAE only"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "הגדלה דו-עלייתית ב-V1: מרכיב ראשון מ-{{c1::1.5}} מ\"מ וסוף שלילי עמוק",
+   "en": "Biatrial in V1: initial part {{c1::1.5}} mm or more plus a deep negative end",
+   "src": [
+    "AB p.27"
+   ]
+  }
+ ]
+}

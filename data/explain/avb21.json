@@ -1,0 +1,167 @@
+{
+ "id": "avb21",
+ "analogy": {
+  "he": "דלת מסתובבת שמכניסה רק כל אדם שני: מהתור לבד אי אפשר לדעת אם הבעיה בשומר או בציר.",
+  "en": "A revolving door that admits every second person: the queue alone cannot tell you whether the fault is the guard or the hinge."
+ },
+ "quick": {
+  "he": [
+   "כל P שני נחסם; אי אפשר לסווג מהתבנית לבד.",
+   "רמזים: QRS צר + PR ארוך ← צומת; ‏QRS רחב + PR תקין ← מתחת להיס.",
+   "מאמץ/אטרופין: סוג 1 ← 1:1, סוג 2 ← 3:1. וגאלי: סוג 1 ← 3:1, סוג 2 ← 1:1."
+  ],
+  "en": [
+   "Every 2nd P is blocked; you cannot classify it from the pattern alone.",
+   "Clues: narrow QRS + long PR → AV node (type I); wide QRS + normal PR → infra-Hisian (type II).",
+   "Exercise/atropine: type I → 1:1, type II → 3:1. Vagal: type I → 3:1 and longer PR, type II → 1:1."
+  ],
+  "src": [
+   "BR p.3",
+   "BR p.4",
+   "HS p.78"
+  ]
+ },
+ "exam": {
+  "he": "ב-2:1 אי אפשר למדוד התארכות PR — מסתכלים על ה-QRS: צר ו-PR ארוך = מוביץ 1; רחב ו-PR תקין = מוביץ 2.\nערכי סף: A:V ratio: 2:1; Type I clue: PR > 200 ms, narrow QRS; Type II clue: normal PR, wide QRS; Carotid massage: auscultate for bruit first; avoid if > 65",
+  "en": "Two P waves per QRS (one often hidden in the T); ventricular rate = half the atrial rate.\nThresholds: A:V ratio: 2:1; Type I clue: PR > 200 ms, narrow QRS; Type II clue: normal PR, wide QRS; Carotid massage: auscultate for bruit first; avoid if > 65",
+  "src": [
+   "BR p.3",
+   "HS p.78"
+  ]
+ },
+ "deep": {
+  "he": "התמרונים עובדים כי רק צומת ה-AV מעוצבב אוטונומית. פעילות סימפתטית או אטרופין מאיצים את הסינוס וגם משפרים את ההולכה בצומת, ולכן חסם צומתי משתפר (1:1), בעוד שחסם אינפרא-נודלי רק מקבל יותר דחפים ומפיל יותר (3:1). גירוי וגאלי עושה הפוך. את ה-P המוסתר מוצאים לפי מרווח P-P: הוא יושב בדיוק באמצע ה-R-R.",
+  "en": "The manoeuvres work because only the AV node has autonomic innervation. Sympathetic drive or atropine speeds the sinus and improves nodal conduction, so a nodal block improves (1:1) while an infranodal one just receives more impulses and drops more (3:1). Vagal stimulation does the opposite. Find the hidden P by marching P–P: it sits exactly halfway along R–R.",
+  "src": [
+   "BR p.3",
+   "HS p.78",
+   "HS p.80"
+  ]
+ },
+ "trap": {
+  "he": "לקרוא לזה ברדיקרדיה סינוסית כי ה-P השני מוסתר בתוך ה-T.",
+  "en": "Calling it sinus bradycardia because the second P is hidden in the T.",
+  "src": [
+   "BR p.3"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "p",
+    "ratio": "2:1"
+   },
+   "cap": {
+    "he": "שני גלי P על כל QRS; אחד לרוב מוסתר ב-T.",
+    "en": "Two P waves per QRS; one often hides in the T."
+   },
+   "src": [
+    "BR p.3"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "ratio": "2:1"
+   },
+   "cap": {
+    "he": "יש רק פעימה מולכת אחת בכל מחזור, ולכן אין רצף PR להשוות.",
+    "en": "Only one beat conducts per cycle, so there is no PR sequence to compare."
+   },
+   "src": [
+    "BR p.4",
+    "HS p.78"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "qrs",
+    "wide": false
+   },
+   "cap": {
+    "he": "QRS צר ו-PR ארוך: כנראה בצומת (כמו מוביץ 1).",
+    "en": "Narrow QRS and long PR: probably nodal (type I-like)."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "qrs",
+    "wide": true
+   },
+   "cap": {
+    "he": "QRS רחב ו-PR תקין: כנראה אינפרא-נודלי (כמו מוביץ 2).",
+    "en": "Wide QRS and normal PR: probably infranodal (type II-like)."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "maneuver": "exercise"
+   },
+   "cap": {
+    "he": "מאמץ או אטרופין: סוג 1 עובר ל-1:1, סוג 2 ל-3:1.",
+    "en": "Exercise or atropine: type I goes to 1:1, type II to 3:1."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "maneuver": "vagal"
+   },
+   "cap": {
+    "he": "וגאלי הפוך. לפני עיסוי קרוטידי מאזינים לאיוושה, ולא מעל גיל 65.",
+    "en": "Vagal does the reverse. Auscultate for a bruit before carotid massage; not over 65."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "2:1 עם QRS צר. נותנים אטרופין וההולכה הופכת ל-1:1. איפה החסם?",
+   "en": "2:1 with a narrow QRS. After atropine it becomes 1:1. Where is the block?"
+  },
+  "options": [
+   {
+    "he": "מתחת לצומת (His-Purkinje)",
+    "en": "Below the node (His–Purkinje)"
+   },
+   {
+    "he": "בצומת ה-SA",
+    "en": "In the SA node"
+   },
+   {
+    "he": "בצומת ה-AV",
+    "en": "In the AV node"
+   }
+  ],
+  "answer": 2
+ },
+ "cloze": [
+  {
+   "he": "חסם 2:1 עם QRS צר ו-PR ארוך מרמז על חסם ב{{c1::צומת ה-AV}}",
+   "en": "2:1 block with narrow QRS and long PR suggests block in the {{c1::AV node}}",
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "id": "stemi_inf_rv",
+ "analogy": {
+  "he": "הרצפה של הבית נשרפת, ויחד איתה המשאבה החלשה (חדר ימין) שתלויה בכמות המים שנכנסת אליה.",
+  "en": "The floor of the house is burning, and with it the weak pump (right ventricle) that depends on how much water flows in."
+ },
+ "quick": {
+  "he": [
+   "עליית ST ב-II, III, aVF עם ירידה מראה ב-I/aVL. בכל אוטם תחתון לבצע חיבורים ימניים: עליית ST ב-V4R (הרגיש והספציפי ביותר) = אוטם חדר ימין.",
+   "אוטם חדר ימין תלוי טעינה: תת-ל\"ד + גודש ורידי צוואר + ריאות נקיות ← נוזלים. לעולם לא ניטרטים (או מעכבי PDE5).",
+   "ה-RCA מספק את צומת ה-AV ברוב האנשים ← לחשוד בחסם AV/חסם מלא (אטרופין, קיצוב זמני); צנתור ראשוני."
+  ],
+  "en": [
+   "STE in II, III, aVF with reciprocal STD in I/aVL. In EVERY inferior MI record right-sided leads: STE in V4R (most sensitive and specific) = RV MI.",
+   "RV infarct is preload-dependent: hypotension + raised JVP + clear lungs → IV fluids. NEVER nitrates (or PDE5 inhibitors).",
+   "RCA supplies the AV node in most people → watch for AV block/CAVB (atropine, temporary pacing); primary PCI."
+  ],
+  "src": [
+   "AB p.16",
+   "AB p.17",
+   "HS p.59",
+   "HS p.210",
+   "HS p.208"
+  ]
+ },
+ "exam": {
+  "he": "אוטם תחתון וחדר ימין: עליית ST ב-II, III, aVF וירידה הדדית ב-I, aVL. בכל אוטם תחתון חובה לבצע חיבורים ימניים, במיוחד V4R (הרגיש והספציפי ביותר). לעולם לא לתת ניטרטים באוטם תחתון/חדר ימין!\nערכי סף: STE (limb leads, V1, V4–V6): ≥1 mm at the J point in ≥2 contiguous leads; STE in V2–V3: ≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men <40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'; Significant STD: >0.5 mm, horizontal or downsloping, ≥2 leads; Reference line: TP segment (not PR); Culprit artery: inferior STE = RCA in ~80%, otherwise LCx (depends on dominance); III > II: suggests RCA (vs pericarditis II > III)",
+  "en": "STE ≥1 mm in II, III, aVF (III > II suggests RCA) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.\nThresholds: STE (limb leads, V1, V4–V6): ≥1 mm at the J point in ≥2 contiguous leads; STE in V2–V3: ≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men <40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'; Significant STD: >0.5 mm, horizontal or downsloping, ≥2 leads; Reference line: TP segment (not PR); Culprit artery: inferior STE = RCA in ~80%, otherwise LCx (depends on dominance); III > II: suggests RCA (vs pericarditis II > III)",
+  "src": [
+   "AB p.17",
+   "HS p.210",
+   "HS p.61",
+   "HS p.64",
+   "AB p.11",
+   "HS p.57",
+   "HS p.44",
+   "AB p.12",
+   "AB p.10",
+   "HS p.52",
+   "HS p.59"
+  ]
+ },
+ "deep": {
+  "he": "חסימת RCA גורמת לאיסכמיה בקיר התחתון, וכשהיא פרוקסימלית גם בחדר ימין. וקטור ה-ST פונה למטה וימינה, ולכן מורם ב-II, III, aVF ו-V4R וצנוח ב-I ו-aVL. חדר ימין פגוע לא דוחף מספיק, והתפוקה תלויה בהחזר הוורידי: ניטרטים מורידים אותו ומפילים לחץ. ה-RCA מזין לרוב גם את צומת ה-AV, ולכן צפויים חסמים.",
+  "en": "RCA occlusion causes ischaemia of the inferior wall, and of the right ventricle when proximal. The ST vector points down and right, raising II, III, aVF and V4R and depressing I and aVL. An injured right ventricle cannot push enough, so output depends on venous return: nitrates reduce it and drop the pressure. The RCA usually supplies the AV node too, so expect block.",
+  "src": [
+   "AB p.13",
+   "HS p.59",
+   "HS p.64"
+  ]
+ },
+ "trap": {
+  "he": "לתת ניטרטים לאוטם תחתון בלי לרשום V4R. באוטם חדר ימין זה מפיל את לחץ הדם; נותנים נוזלים.",
+  "en": "Giving nitrates in an inferior MI without recording V4R. In RV infarction this crashes the blood pressure; give fluids.",
+  "src": [
+   "AB p.13",
+   "HS p.64"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "inferior",
+    "step": "occlude"
+   },
+   "cap": {
+    "he": "ה-RCA נחסם: הקיר התחתון איסכמי.",
+    "en": "The RCA occludes: the inferior wall is ischaemic."
+   },
+   "src": [
+    "AB p.13",
+    "HS p.59"
+   ]
+  },
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "inferior",
+    "step": "vector"
+   },
+   "cap": {
+    "he": "וקטור ה-ST פונה למטה וימינה.",
+    "en": "The ST vector points down and right."
+   },
+   "src": [
+    "AB p.11"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "ste",
+    "leads": [
+     "II",
+     "III",
+     "aVF"
+    ]
+   },
+   "cap": {
+    "he": "הרמה ב-II, III, aVF; ‏III גבוה מ-II מרמז על RCA.",
+    "en": "Elevation in II, III, aVF; III above II suggests the RCA."
+   },
+   "src": [
+    "HS p.64"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "reciprocal",
+    "leads": [
+     "I",
+     "aVL"
+    ]
+   },
+   "cap": {
+    "he": "תמונת ראי ב-I ו-aVL.",
+    "en": "Mirror depression in I and aVL."
+   },
+   "src": [
+    "AB p.12"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "right-leads",
+    "leads": [
+     "V4R"
+    ]
+   },
+   "cap": {
+    "he": "תמיד רושמים V4R: הרמה = אוטם חדר ימין.",
+    "en": "Always record V4R: elevation means RV infarction."
+   },
+   "src": [
+    "AB p.13"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "blocked": true
+   },
+   "cap": {
+    "he": "גם הצומת עלול להיפגע: לעקוב אחר חסמים.",
+    "en": "The AV node can suffer too: watch for block."
+   },
+   "src": [
+    "HS p.59"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "אוטם תחתון, לחץ דם נמוך, ורידי צוואר מלאים, ריאות נקיות. מה נותנים?",
+   "en": "Inferior MI, low blood pressure, raised JVP, clear lungs. What do you give?"
+  },
+  "options": [
+   {
+    "he": "ניטרטים",
+    "en": "Nitrates"
+   },
+   {
+    "he": "נוזלים לווריד",
+    "en": "IV fluids"
+   },
+   {
+    "he": "משתנים",
+    "en": "Diuretics"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "אוטם חדר ימין: הרמת ST בחיבור {{c1::V4R}}",
+   "en": "RV infarction: ST elevation in lead {{c1::V4R}}",
+   "src": [
+    "AB p.13"
+   ]
+  },
+  {
+   "he": "באוטם חדר ימין אסור לתת {{c1::ניטרטים}}",
+   "en": "In RV infarction {{c1::nitrates}} are forbidden",
+   "src": [
+    "AB p.13"
+   ]
+  }
+ ]
+}

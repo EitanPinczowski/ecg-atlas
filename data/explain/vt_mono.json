@@ -1,0 +1,145 @@
+{
+ "id": "vt_mono",
+ "analogy": {
+  "he": "חדר אחד בבית השתלט על מערכת הכריזה ומשדר בלי הפסקה, והמנצח למעלה ממשיך לבד.",
+  "en": "One room downstairs has seized the public address system, while the conductor upstairs carries on alone."
+ },
+ "quick": {
+  "he": [
+   "רחבה וסדירה מעל 100: \"VT עד שיוכח אחרת\".",
+   "ממושך מעל 30 שניות או לא יציב.",
+   "מקור: LBBB-like ← RV; ‏RBBB-like ← LV."
+  ],
+  "en": [
+   "Wide regular tachycardia > 100: \"VT until proven otherwise\".",
+   "Sustained > 30 s or unstable; monomorphic vs polymorphic.",
+   "Origin: LBBB-like → RV/septum; RBBB-like → LV."
+  ],
+  "src": [
+   "TA p.3",
+   "HS p.90"
+  ]
+ },
+ "exam": {
+  "he": "טכיקרדיה רחבה וסדירה מעל 100 — VT עד שיוכח אחרת; ‏LBBB-like ‏= מקור RV, ‏RBBB-like ‏= מקור LV.\nערכי סף: Rate: > 100; Sustained: > 30 s or haemodynamic compromise; QRS: ≥ 120",
+  "en": "Wide regular tachycardia; P waves (if visible) unrelated; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.\nThresholds: Rate: > 100; Sustained: > 30 s or haemodynamic compromise; QRS: ≥ 120",
+  "src": [
+   "TA p.3",
+   "HS p.90"
+  ]
+ },
+ "deep": {
+  "he": "מוקד בחדר או מעגל חזרה סביב צלקת יורה מעל 100 בדקה. ההפעלה מתפשטת מתא לתא, ולכן QRS רחב וחוזר באותה צורה. מוקד בחדר ימין נותן מראה דמוי LBBB, ומוקד בחדר שמאל מראה דמוי RBBB. העליות לרוב ממשיכות בקצב משלהן.",
+  "en": "A ventricular focus or scar re-entry loop fires above 100/min. Activation spreads cell to cell, giving a wide QRS of the same shape every beat. A right ventricular origin looks like LBBB, a left one like RBBB. The atria usually keep their own rhythm.",
+  "src": [
+   "TA p.3",
+   "HS p.90"
+  ]
+ },
+ "trap": {
+  "he": "להניח SVT עם אברנטיות כי החולה יציב. טכיקרדיה רחבה היא VT עד שיוכח אחרת.",
+  "en": "Assuming aberrant SVT because the patient is stable. A wide tachycardia is VT until proven otherwise.",
+  "src": [
+   "TA p.3"
+  ]
+ },
+ "story": [
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "scar",
+    "step": "start"
+   },
+   "cap": {
+    "he": "מוקד או מעגל סביב צלקת בחדר.",
+    "en": "A focus or scar loop in the ventricle."
+   },
+   "src": [
+    "TA p.1"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "scar",
+    "step": "spread"
+   },
+   "cap": {
+    "he": "ההתפשטות איטית, תא אחר תא.",
+    "en": "Slow spread, cell to cell."
+   },
+   "src": [
+    "TA p.3"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "wide-regular"
+   },
+   "cap": {
+    "he": "רחב, סדיר, מעל 100.",
+    "en": "Wide, regular, over 100."
+   },
+   "src": [
+    "TA p.3"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "origin"
+   },
+   "cap": {
+    "he": "דמוי LBBB: מקור בימין. דמוי RBBB: מקור בשמאל.",
+    "en": "LBBB-like: right origin. RBBB-like: left origin."
+   },
+   "src": [
+    "HS p.90"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "sustained"
+   },
+   "cap": {
+    "he": "ממושך: מעל 30 שניות או חוסר יציבות.",
+    "en": "Sustained: over 30 s or unstable."
+   },
+   "src": [
+    "HS p.90"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "טכיקרדיה רחבה וסדירה אחרי אוטם ישן. הנחת העבודה?",
+   "en": "A wide regular tachycardia after an old MI. Working assumption?"
+  },
+  "options": [
+   {
+    "he": "טכיקרדיה חדרית (VT)",
+    "en": "VT"
+   },
+   {
+    "he": "סינוס טכיקרדיה",
+    "en": "Sinus tachycardia"
+   },
+   {
+    "he": "פרפור עליות (AF)",
+    "en": "AF"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "VT ממושך: מעל {{c1::30}} שניות",
+   "en": "Sustained VT: over {{c1::30}} seconds",
+   "src": [
+    "HS p.90"
+   ]
+  }
+ ]
+}

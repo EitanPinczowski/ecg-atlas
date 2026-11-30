@@ -1,0 +1,180 @@
+{
+ "id": "mobitz2",
+ "analogy": {
+  "he": "גשר שבור שנופל בלי אזהרה: מכונית אחרי מכונית עוברת באותה מהירות, ופתאום אחת לא עוברת.",
+  "en": "A broken bridge with no warning: car after car crosses at the same speed, then one simply does not."
+ },
+ "quick": {
+  "he": [
+   "PR קבוע, נפילה פתאומית של QRS; ה-PR אחרי הנפילה זהה.",
+   "ברמת היס-פורקינייה ← QRS לרוב רחב; פתולוגי.",
+   "קוצב גם ללא תסמינים; אטרופין עלול להחמיר."
+  ],
+  "en": [
+   "Constant PR, sudden dropped QRS; the PR after the drop is the same as before.",
+   "His–Purkinje level → usually wide QRS; pathologic (structural disease, anterior MI, fibrosis).",
+   "Pacemaker even if asymptomatic; atropine may make it worse."
+  ],
+  "src": [
+   "BR p.3",
+   "HS p.78",
+   "BR p.5",
+   "HS p.80"
+  ]
+ },
+ "exam": {
+  "he": "מוביץ 2: PR לא מתארך, P לא מולך פתאום — פתולוגי, דורש קוצב גם ביציב!\nערכי סף: PR: constant (normal or prolonged); QRS: usually wide ≥ 120; High-grade block: ≥ 2 consecutive drops (e.g. 3:1) = type II",
+  "en": "Constant PR (normal or long), then a P with no QRS; QRS usually wide.\nThresholds: PR: constant (normal or prolonged); QRS: usually wide ≥ 120; High-grade block: ≥ 2 consecutive drops (e.g. 3:1) = type II",
+  "src": [
+   "BR p.3",
+   "BR p.5",
+   "HS p.78"
+  ]
+ },
+ "deep": {
+  "he": "החסם נמצא מתחת לצומת ה-AV. תאי His-Purkinje לא מראים הולכה דקרמנטלית: הם מוליכים במלוא המהירות או נכשלים לגמרי, ולכן ה-PR לא מתארך לפני נפילה. הצומת תקין, ולכן אטרופין רק מאיץ את הסינוס ושולח יותר דחפים אל חסם קבוע, ועלול להחמיר. שתי נפילות רצופות או יותר (high-grade) הן תמיד סוג 2.",
+  "en": "The block is below the AV node. His–Purkinje cells show no decremental conduction: full speed or total failure, so PR never stretches before a drop. The node is healthy, so atropine only speeds the sinus and sends more impulses into a fixed block, which can worsen it. Two or more consecutive drops (high grade) are always type II.",
+  "src": [
+   "BR p.3",
+   "HS p.78",
+   "HS p.79",
+   "HS p.80"
+  ]
+ },
+ "trap": {
+  "he": "להירגע כי החולה יציב. מוביץ 2 דורש קוצב גם בלי תסמינים, ואטרופין עלול להחמיר.",
+  "en": "Relaxing because the patient is stable. Mobitz II needs a pacemaker even without symptoms, and atropine may worsen it.",
+  "src": [
+   "BR p.3",
+   "HS p.80"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pr"
+   },
+   "cap": {
+    "he": "הפעימות מולכות עם PR קבוע לחלוטין.",
+    "en": "Conducted beats have an absolutely constant PR."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "qrs",
+    "wide": true
+   },
+   "cap": {
+    "he": "המחלה ב-His-Purkinje, ולכן ה-QRS לרוב רחב.",
+    "en": "The disease is in His–Purkinje, so the QRS is usually wide."
+   },
+   "src": [
+    "BR p.5",
+    "HS p.78"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "mode": "infra-his",
+    "blocked": true
+   },
+   "cap": {
+    "he": "בלי שום אזהרה: P תקין שאחריו אין QRS.",
+    "en": "With no warning: a normal P with no QRS after it."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pr"
+   },
+   "cap": {
+    "he": "ה-PR אחרי הנפילה זהה לזה שלפניה.",
+    "en": "The PR after the drop equals the PR before it."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "mode": "infra-his",
+    "drops": 2
+   },
+   "cap": {
+    "he": "שתי נפילות רצופות: חסם בדרגה גבוהה, סוג 2.",
+    "en": "Two drops in a row: high-grade block, type II."
+   },
+   "src": [
+    "HS p.78"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pacer"
+   },
+   "cap": {
+    "he": "קוצב קבוע גם ביציב. לא יציב: קיצוב חיצוני או דרך הווריד.",
+    "en": "Permanent pacemaker even if stable. Unstable: transcutaneous or transvenous pacing."
+   },
+   "src": [
+    "BR p.3",
+    "BR p.7",
+    "HS p.79"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "PR קבוע 170 מ\"ש, QRS רחב, ופתאום P ללא QRS. מה הטיפול?",
+   "en": "Constant PR 170 ms, wide QRS, then a P without QRS. Management?"
+  },
+  "options": [
+   {
+    "he": "קוצב קבוע, גם אם אין תסמינים",
+    "en": "Permanent pacemaker, even without symptoms"
+   },
+   {
+    "he": "מעקב בלבד",
+    "en": "Observation only"
+   },
+   {
+    "he": "אטרופין כטיפול קבוע",
+    "en": "Atropine as definitive therapy"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "Mobitz II: ה-PR {{c1::קבוע}} ופתאום נופל QRS",
+   "en": "Mobitz II: the PR is {{c1::constant}} and a QRS suddenly drops",
+   "src": [
+    "BR p.3",
+    "HS p.78"
+   ]
+  },
+  {
+   "he": "Mobitz II: טיפול ב{{c1::קוצב}} גם ללא תסמינים",
+   "en": "Mobitz II: {{c1::pacemaker}} even without symptoms",
+   "src": [
+    "BR p.3",
+    "HS p.80"
+   ]
+  }
+ ]
+}

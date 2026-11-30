@@ -1,0 +1,181 @@
+{
+ "id": "avnrt",
+ "analogy": {
+  "he": "כיכר קטנה בתוך הצומת: מכונית נתקעת בה ומסתובבת, ובכל סיבוב שולחת שליח גם למעלה וגם למטה.",
+  "en": "A tiny roundabout inside the AV node: a car gets stuck circling, and on every lap sends a messenger both up and down."
+ },
+ "quick": {
+  "he": [
+   "צר וסדיר 150–250; P חבוי או בסוף ה-QRS.",
+   "צעירים בריאים, שכיח יותר בנשים; התחלה וסיום פתאומיים.",
+   "וגאלי/אדנוזין עוצרים (תלוי צומת); אבלציה של המסלול האיטי מעל 95% ריפוי."
+  ],
+  "en": [
+   "Narrow, perfectly regular 150–250; P hidden or at the very end of the QRS (pseudo-r′ V1, pseudo-S II).",
+   "Young healthy patients, more common in women; abrupt onset and offset.",
+   "Vagal/adenosine terminate it (AV-node dependent); ablation of the slow pathway > 95% cure."
+  ],
+  "src": [
+   "TA p.6",
+   "HS p.85",
+   "TA p.7",
+   "HS p.86"
+  ]
+ },
+ "exam": {
+  "he": "AVNRT: מעגל בתוך הצומת, ‏P חבוי ב-QRS או pseudo-r′ ב-V1; אדנוזין עוצר; אבלציה של המסלול האיטי.\nערכי סף: Rate: 150–250 (TA) / 180–220 (HS, author add); Ablation success: > 95% (slow pathway); Adenosine half-life: ≈ 5–10 s",
+  "en": "Narrow, perfectly regular 150–250 with no visible P, or a pseudo-r′ in V1 / pseudo-S in II.\nThresholds: Rate: 150–250 (TA) / 180–220 (HS, author add); Ablation success: > 95% (slow pathway); Adenosine half-life: ≈ 5–10 s",
+  "src": [
+   "TA p.6",
+   "HS p.85",
+   "HS p.86"
+  ]
+ },
+ "deep": {
+  "he": "בצומת שני מסלולים: מהיר עם תקופה רפרקטורית ארוכה, ואיטי שמתאושש מהר. פעימה עלייתית מוקדמת מוצאת את המסלול המהיר חסום, יורדת באיטי, ועד שהיא מגיעה למטה המהיר כבר התאושש והיא עולה בו בחזרה. נוצר מעגל שמפעיל עליות וחדרים כמעט יחד. המעגל עובר בצומת, ולכן תמרון וגאלי או אדנוזין שוברים אותו.",
+  "en": "The node has two pathways: a fast one with a long refractory period and a slow one that recovers quickly. An early atrial beat finds the fast one refractory, goes down the slow one, and by the time it arrives the fast one has recovered, so it climbs back up. The circuit activates atria and ventricles almost together. It runs through the node, so a vagal manoeuvre or adenosine breaks it.",
+  "src": [
+   "TA p.2",
+   "TA p.6",
+   "HS p.85"
+  ]
+ },
+ "trap": {
+  "he": "לחפש גל P לפני ה-QRS ולקרוא לזה סינוס טכיקרדיה. ב-AVNRT ה-P מוסתר בתוך ה-QRS או בסופו: pseudo-r′ ב-V1 ו-pseudo-S ב-II.",
+  "en": "Looking for a P before the QRS and calling it sinus tachycardia. In AVNRT the P hides in or at the end of the QRS: pseudo-r′ in V1, pseudo-S in II.",
+  "src": [
+   "TA p.6"
+  ]
+ },
+ "story": [
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avnode",
+    "step": "sinus"
+   },
+   "cap": {
+    "he": "בסינוס הדחף מתפצל; המסלול המהיר מגיע ראשון לחדרים.",
+    "en": "In sinus rhythm the impulse splits; the fast pathway reaches the ventricles first."
+   },
+   "src": [
+    "TA p.2"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avnode",
+    "step": "apc-block"
+   },
+   "cap": {
+    "he": "פעימה עלייתית מוקדמת: המסלול המהיר עדיין רפרקטורי ונחסם.",
+    "en": "An early atrial beat: the fast pathway is still refractory and blocks."
+   },
+   "src": [
+    "TA p.2"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avnode",
+    "step": "slow-down"
+   },
+   "cap": {
+    "he": "הדחף יורד לאט במסלול האיטי.",
+    "en": "The impulse creeps down the slow pathway."
+   },
+   "src": [
+    "TA p.2"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avnode",
+    "step": "fast-up"
+   },
+   "cap": {
+    "he": "המהיר התאושש: הדחף עולה בו, והמעגל נסגר.",
+    "en": "The fast pathway has recovered: the impulse climbs it and the loop closes."
+   },
+   "src": [
+    "TA p.2",
+    "TA p.6"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "retro-p"
+   },
+   "cap": {
+    "he": "על הנייר: צר, סדיר לחלוטין, 150–250; P חבוי בסוף ה-QRS.",
+    "en": "On paper: narrow, perfectly regular, 150–250; P hidden at the end of the QRS."
+   },
+   "src": [
+    "TA p.6",
+    "HS p.85"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avnode",
+    "step": "terminate"
+   },
+   "cap": {
+    "he": "אדנוזין חוסם את הצומת לרגע והמעגל נעצר מיד.",
+    "en": "Adenosine blocks the node for a moment and the loop stops at once."
+   },
+   "src": [
+    "TA p.7"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "נותנים אדנוזין בזמן AVNRT. מה צפוי?",
+   "en": "Adenosine is given during AVNRT. What happens?"
+  },
+  "options": [
+   {
+    "he": "עצירה מיידית של הטכיקרדיה",
+    "en": "The tachycardia stops at once"
+   },
+   {
+    "he": "נחשפים גלי F משוננים",
+    "en": "Sawtooth F waves appear"
+   },
+   {
+    "he": "ה-QRS נהיה רחב ונשאר כך",
+    "en": "The QRS turns wide and stays wide"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "AVNRT: קצב {{c1::150–250}} לדקה, צר וסדיר לחלוטין",
+   "en": "AVNRT: rate {{c1::150–250}}/min, narrow and perfectly regular",
+   "src": [
+    "TA p.6"
+   ]
+  },
+  {
+   "he": "AVNRT ב-V1: P רטרוגרדי נראה כ-{{c1::pseudo-r′}}",
+   "en": "AVNRT in V1: the retrograde P looks like a {{c1::pseudo-r′}}",
+   "src": [
+    "TA p.6"
+   ]
+  },
+  {
+   "he": "אבלציה של המסלול {{c1::האיטי}} מרפאת AVNRT ביותר מ-95%",
+   "en": "Ablating the {{c1::slow}} pathway cures AVNRT in over 95%",
+   "src": [
+    "TA p.6"
+   ]
+  }
+ ]
+}

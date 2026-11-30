@@ -1,0 +1,179 @@
+{
+ "id": "stemi_antsep",
+ "analogy": {
+  "he": "הצינור הראשי של הקיר הקדמי (LAD) נסתם: החיבורים שמסתכלים עליו מקדימה מרימים דגל.",
+  "en": "The main pipe to the front wall (LAD) is blocked: the leads watching from the front raise a flag."
+ },
+ "quick": {
+  "he": [
+   "עליית ST ב-V1–V4 עם אובדן גלי R; עורק LAD.",
+   "ב-V2–V3 נדרש ≥ 2 מ\"מ; בשאר ≥ 1 מ\"מ.",
+   "מהלך טבעי: T היפראקוטי ← עליית ST ← Q ← היפוך T ← Q נשאר."
+  ],
+  "en": [
+   "STE V1–V4 with loss of R waves; culprit LAD.",
+   "V2–V3 need ≥ 2 mm (1–1.5 mm is common in healthy people); other leads ≥ 1 mm.",
+   "Natural course: hyperacute T → STE → Q → TWI → Q persists (use the Evolution buttons)."
+  ],
+  "src": [
+   "AB p.16",
+   "AB p.11",
+   "AB p.14"
+  ]
+ },
+ "exam": {
+  "he": "אנטרוספטלי: עליית ST ב-V1–V4 ואובדן גלי R; העורק האשם LAD.\nערכי סף: STE: ≥ 1 mm at J in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Pathologic Q: > 40 ms or > 1 mm deep / > 25% of R",
+  "en": "STE V1–V4 (≥ 2 mm in V2–V3), then Q/QS and loss of R progression in V1–V3.\nThresholds: STE: ≥ 1 mm at J in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Pathologic Q: > 40 ms or > 1 mm deep / > 25% of R",
+  "src": [
+   "AB p.16",
+   "HS p.61",
+   "AB p.11",
+   "AB p.15",
+   "HS p.58"
+  ]
+ },
+ "deep": {
+  "he": "חסימה ב-LAD גורמת לאיסכמיה בכל עובי הדופן במחיצה ובקיר הקדמי. זרם הפציעה מוריד את קו TP, ולכן ST נראה מורם ב-V1–V4, והווקטור פונה קדימה. כשהשריר מת הוא הופך ל\"חלון\" חשמלי: ה-R נעלם ומופיע Q או QS.",
+  "en": "LAD occlusion causes full-thickness ischaemia of the septum and anterior wall. The injury current lowers the TP baseline, so the ST looks raised in V1–V4, with the vector pointing forward. Dead muscle becomes an electrical window: the R disappears and a Q or QS appears.",
+  "src": [
+   "AB p.13",
+   "AB p.15",
+   "AB p.16"
+  ]
+ },
+ "trap": {
+  "he": "לקרוא כל הרמה של 1 מ\"מ ב-V2–V3 אוטם. שם הסף הוא 2 מ\"מ.",
+  "en": "Calling any 1 mm elevation in V2–V3 an infarct. The threshold there is 2 mm.",
+  "src": [
+   "AB p.11"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "anteroseptal",
+    "step": "occlude"
+   },
+   "cap": {
+    "he": "ה-LAD נחסם: כל עובי הדופן סובל.",
+    "en": "The LAD occludes: the full wall thickness suffers."
+   },
+   "src": [
+    "AB p.13"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "hyperacute-t"
+   },
+   "cap": {
+    "he": "שלב מוקדם: גלי T גבוהים ורחבים.",
+    "en": "Early: tall broad T waves."
+   },
+   "src": [
+    "AB p.15"
+   ]
+  },
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "territory": "anteroseptal",
+    "step": "baseline"
+   },
+   "cap": {
+    "he": "זרם הפציעה מוריד את TP, ולכן ST נראה מורם.",
+    "en": "The injury current drops TP, so the ST looks raised."
+   },
+   "src": [
+    "AB p.10"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "ste",
+    "leads": [
+     "V1",
+     "V2",
+     "V3",
+     "V4"
+    ]
+   },
+   "cap": {
+    "he": "הרמת ST ב-V1–V4.",
+    "en": "ST elevation in V1–V4."
+   },
+   "src": [
+    "AB p.13"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "q-wave"
+   },
+   "cap": {
+    "he": "אחר כך: ה-R אובד ומופיע גל Q.",
+    "en": "Later: the R is lost and a Q wave appears."
+   },
+   "src": [
+    "AB p.15",
+    "AB p.16"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "t-inversion"
+   },
+   "cap": {
+    "he": "לבסוף ה-T מתהפך, וה-Q נשאר.",
+    "en": "Finally the T inverts and the Q stays."
+   },
+   "src": [
+    "AB p.15"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "אחרי הרמת ST, מה מופיע בהמשך באוטם שלא טופל?",
+   "en": "After ST elevation, what follows in an untreated infarct?"
+  },
+  "options": [
+   {
+    "he": "גלי Q והיפוך T",
+    "en": "Q waves and T inversion"
+   },
+   {
+    "he": "גל דלתא",
+    "en": "A delta wave"
+   },
+   {
+    "he": "גלי F",
+    "en": "F waves"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "סף הרמת ST ב-V2–V3: מ-{{c1::2}} מ\"מ",
+   "en": "ST-elevation threshold in V2–V3: {{c1::2}} mm",
+   "src": [
+    "AB p.11"
+   ]
+  },
+  {
+   "he": "STEMI קדמי-מחיצתי: חיבורים {{c1::V1–V4}}, עורק LAD",
+   "en": "Anteroseptal STEMI: leads {{c1::V1–V4}}, LAD",
+   "src": [
+    "AB p.13"
+   ]
+  }
+ ]
+}

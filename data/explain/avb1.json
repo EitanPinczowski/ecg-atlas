@@ -1,0 +1,160 @@
+{
+ "id": "avb1",
+ "analogy": {
+  "he": "תור בכניסה שזז לאט: כולם נכנסים בסוף, כל אחד באותו איחור.",
+  "en": "A slow queue at the door: everyone gets in, each with the same delay."
+ },
+ "quick": {
+  "he": [
+   "PR מעל 200 (יותר ממשבצת גדולה), קבוע, כל P ← QRS.",
+   "לרוב בצומת, פיזיולוגי, תרופות או מחלה; שכיח בספורטאים.",
+   "אין קוצב אלא אם תסמיני."
+  ],
+  "en": [
+   "PR > 200 ms (> 1 big box), constant, every P → QRS.",
+   "Usually AV node, physiologic, drugs or disease; common in athletes.",
+   "No pacemaker unless symptomatic."
+  ],
+  "src": [
+   "BR p.3",
+   "HS p.46",
+   "BR p.5",
+   "BR p.7"
+  ]
+ },
+ "exam": {
+  "he": "PR מעל 200 מ\"ש, כל P מולך ל-QRS; לרוב פיזיולוגי — לא התוויה לקוצב.\nערכי סף: PR: > 200 ms (> 5 small boxes); Conduction: every P → QRS",
+  "en": "PR > 200 ms, constant, every P conducted; narrow QRS.\nThresholds: PR: > 200 ms (> 5 small boxes); Conduction: every P → QRS",
+  "src": [
+   "BR p.3",
+   "BR p.5",
+   "HS p.46",
+   "BR p.4"
+  ]
+ },
+ "deep": {
+  "he": "זה עיכוב ולא חסימה: כל דחף עובר. מכיוון שהעיכוב הוא לרוב בצומת ה-AV, הוא מתנהג כמו הצומת: טונוס וגאלי ותרופות שפועלות על הצומת מאריכים אותו, מאמץ ואטרופין מקצרים אותו. הוא נעשה חשוב כשהוא חלק מתמונה רחבה יותר, למשל RBBB עם LAHB ו-PR ארוך (טריפסציקולרי), שאז הוא מרמז על מחלת הולכה דיסטלית.",
+  "en": "This is delay, not block: every impulse gets through. Because the delay is usually in the AV node it behaves like the node: vagal tone and nodal drugs lengthen it, exercise and atropine shorten it. It matters when it is part of a bigger picture, e.g. RBBB + LAHB + long PR (trifascicular), which points to distal conduction disease.",
+  "src": [
+   "BR p.3",
+   "BR p.5",
+   "AB p.9",
+   "HS p.75"
+  ]
+ },
+ "trap": {
+  "he": "לעצור ב\"PR ארוך\" ולא לבדוק אם יש גם BBB או המיבלוק. PR ארוך עם RBBB ו-LAHB זו כבר תמונה אחרת.",
+  "en": "Stopping at \"long PR\" without looking for BBB or hemiblock. Long PR + RBBB + LAHB is a different picture.",
+  "src": [
+   "AB p.9"
+  ]
+ },
+ "story": [
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "mode": "constant-delay",
+    "pr": 160
+   },
+   "cap": {
+    "he": "בקצב תקין הצומת מעכב מעט: PR של 120–200 מ\"ש.",
+    "en": "Normally the node delays briefly: PR 120–200 ms."
+   },
+   "src": [
+    "BR p.2",
+    "HS p.37"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "mode": "constant-delay",
+    "pr": 260
+   },
+   "cap": {
+    "he": "כאן ההולכה בצומת איטית יותר, אבל לא נכשלת.",
+    "en": "Here nodal conduction is slower but never fails."
+   },
+   "src": [
+    "BR p.3"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pr",
+    "pr": 260
+   },
+   "cap": {
+    "he": "PR מעל 200 מ\"ש, יותר ממשבצת גדולה אחת.",
+    "en": "PR over 200 ms, more than one large box."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.46"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pr",
+    "pr": 260
+   },
+   "cap": {
+    "he": "ה-PR קבוע, ולכל P יש QRS צר. אף פעימה לא נופלת.",
+    "en": "PR is constant and every P has a narrow QRS. No beat drops."
+   },
+   "src": [
+    "BR p.3",
+    "BR p.5"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "rhythm",
+    "pr": 260
+   },
+   "cap": {
+    "he": "לרוב פיזיולוגי או תרופתי. אין צורך בקוצב כשאין תסמינים.",
+    "en": "Usually physiological or drug-related. No pacemaker without symptoms."
+   },
+   "src": [
+    "BR p.3",
+    "BR p.5",
+    "BR p.7"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "PR קבוע של 280 מ\"ש. כמה גלי P ללא QRS תראי?",
+   "en": "PR is a constant 280 ms. How many P waves lack a QRS?"
+  },
+  "options": [
+   {
+    "he": "אף אחד: כל P מולך",
+    "en": "None: every P conducts"
+   },
+   {
+    "he": "כל P שני",
+    "en": "Every second P"
+   },
+   {
+    "he": "אחד מכל ארבעה",
+    "en": "One in four"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "חסם AV מדרגה ראשונה: PR מעל {{c1::200}} מ\"ש",
+   "en": "First-degree AV block: PR over {{c1::200}} ms",
+   "src": [
+    "BR p.3",
+    "HS p.46"
+   ]
+  }
+ ]
+}

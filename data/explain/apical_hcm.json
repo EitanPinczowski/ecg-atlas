@@ -1,0 +1,148 @@
+{
+ "id": "apical_hcm",
+ "analogy": {
+  "he": "רק חוד הלב התעבה, ולכן המצלמות שמעליו צועקות הכי חזק.",
+  "en": "Only the tip of the heart is thick, so the cameras above it shout the loudest."
+ },
+ "quick": {
+  "he": [
+   "היפוך T ענק בחיבורי החזה, עמוק ביותר ב-V4.",
+   "בדרך כלל מתח LVH.",
+   "יציב לאורך זמן, ללא סיפור כאב (לעומת וולנס)."
+  ],
+  "en": [
+   "Giant TWI in the precordial leads, deepest around V4.",
+   "LVH voltage is usually present.",
+   "Stable over time, no chest-pain story (vs Wellens)."
+  ],
+  "src": [
+   "HS p.73",
+   "HS p.71",
+   "HS p.64"
+  ]
+ },
+ "exam": {
+  "he": "היפרטרופיה אפיקלית: תת-סוג של HCM; \"היפוך T ענק\" בחיבורי החזה (V2–V6, מקסימום ב-V4) — \"לא הוזכר בהרצאה, אבל חשוב\".\nערכי סף: Max depth: around V4",
+  "en": "Giant symmetric TWI in V2–V6, deepest at V4 (> 10 mm [external]), with LVH voltage.\nThresholds: Max depth: around V4",
+  "src": [
+   "HS p.73"
+  ]
+ },
+ "deep": {
+  "he": "HCM גנטי שמוגבל לחוד (הגרסה היפנית). המתח גבוה בחיבורים שמעל החוד, והרפולריזציה החריגה, בגלל איסכמיה יחסית של החוד העבה, יוצרת T שליליים ענקיים וסימטריים, עמוקים ביותר סביב V4.",
+  "en": "Genetic HCM confined to the apex (the Japanese variant). Voltage peaks in leads over the apex, and abnormal repolarisation from relative ischaemia of the thick apex gives giant symmetric inverted T waves, deepest around V4.",
+  "src": [
+   "HS p.71",
+   "HS p.73"
+  ]
+ },
+ "trap": {
+  "he": "לבלבל עם Wellens או איסכמיה חריפה. כאן הממצא יציב לאורך זמן ואין סיפור של כאב.",
+  "en": "Confusing it with Wellens or acute ischaemia. Here it is stable over time with no pain story.",
+  "src": [
+   "HS p.64",
+   "HS p.73"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "apex"
+   },
+   "cap": {
+    "he": "עיבוי בחוד.",
+    "en": "The apex is thickened."
+   },
+   "src": [
+    "HS p.73"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "voltage"
+   },
+   "cap": {
+    "he": "מתח גבוה כמו ב-LVH.",
+    "en": "High voltage as in LVH."
+   },
+   "src": [
+    "HS p.71",
+    "HS p.73"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "giant-twi"
+   },
+   "cap": {
+    "he": "T שליליים ענקיים בחיבורי החזה.",
+    "en": "Giant inverted T across the chest leads."
+   },
+   "src": [
+    "HS p.73"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "v4",
+    "leads": [
+     "V4"
+    ]
+   },
+   "cap": {
+    "he": "העמוקים ביותר סביב V4.",
+    "en": "Deepest around V4."
+   },
+   "src": [
+    "HS p.73"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "stable"
+   },
+   "cap": {
+    "he": "יציב לאורך זמן.",
+    "en": "Stable over time."
+   },
+   "src": [
+    "HS p.73"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "היכן ה-T ההפוך העמוק ביותר ב-HCM אפיקלי?",
+   "en": "Where is the deepest T inversion in apical HCM?"
+  },
+  "options": [
+   {
+    "he": "סביב V4",
+    "en": "Around V4"
+   },
+   {
+    "he": "חיבור V1",
+    "en": "In V1"
+   },
+   {
+    "he": "חיבור aVR",
+    "en": "In aVR"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "HCM אפיקלי: T הפוך ענק, עמוק ביותר סביב {{c1::V4}}",
+   "en": "Apical HCM: giant T inversion, deepest around {{c1::V4}}",
+   "src": [
+    "HS p.73"
+   ]
+  }
+ ]
+}

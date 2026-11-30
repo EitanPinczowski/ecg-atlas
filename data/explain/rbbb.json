@@ -1,0 +1,164 @@
+{
+ "id": "rbbb",
+ "analogy": {
+  "he": "כביש מהיר לחדר ימין סגור: הנוסעים אליו עוברים דרך כפרים ומגיעים אחרונים.",
+  "en": "The motorway to the right ventricle is closed: traffic goes through the villages and arrives last."
+ },
+ "quick": {
+  "he": [
+   "QRS ‏≥120 (חלקי 100–120); ‏rSR′ ב-V1–V3.",
+   "S רחב ומרוח ב-I, ‏aVL, ‏V5–V6; ‏T מנוגד ב-V1–V3.",
+   "סיבות: תסחיף, יתר לחץ ריאתי, ASD, איסכמיה, ניווני; חלקי יכול להיות תקין בצעירים."
+  ],
+  "en": [
+   "QRS ≥ 120 (incomplete 110–119 / 100–120); rSR′ \"M\" in V1–V3.",
+   "Wide slurred S in I, aVL, V5–V6; secondary discordant T in V1–V3.",
+   "Causes: PE, pulmonary HTN, ASD, ischaemia (septal MI), degenerative, after TAVI; incomplete can be normal in the young."
+  ],
+  "src": [
+   "AB p.3",
+   "AB p.4",
+   "HS p.67"
+  ]
+ },
+ "exam": {
+  "he": "RBBB: ‏rSR′ ב-V1 (‏R′ רחב), ‏S רחב ומרוח ב-V6 ו-I; ‏T הפוך משני ב-V1–V3.\nערכי סף: Complete: QRS ≥ 120 ms; Incomplete: 110–119 (AB) / 100–120 (HS); R-peak time V1: > 50 ms (footnote)",
+  "en": "QRS ≥ 120 with rSR′ (\"M\") in V1–V3 and a wide slurred S in I, aVL, V5–V6; T inverted in V1–V3.\nThresholds: Complete: QRS ≥ 120 ms; Incomplete: 110–119 (AB) / 100–120 (HS); R-peak time V1: > 50 ms (footnote)",
+  "src": [
+   "AB p.3",
+   "HS p.67",
+   "AB p.4"
+  ]
+ },
+ "deep": {
+  "he": "הצרור השמאלי תקין, ולכן תחילת ה-QRS רגילה: העירור במחיצה ובחדר שמאל. רק אחר כך החדר הימני מופעל לאט, מתא לתא, ומוסיף וקטור מאוחר ימינה וקדימה: R′ ב-V1 ו-S רחב ב-I וב-V6. כיוון שתחילת ה-QRS נשמרת, אפשר עדיין לקרוא גלי Q ואיסכמיה.",
+  "en": "The left bundle is intact, so the QRS starts normally with the septum and left ventricle. Only then is the right ventricle activated slowly, cell to cell, adding a late rightward-forward vector: R′ in V1 and a wide S in I and V6. Because the early QRS is preserved, Q waves and ischaemia can still be read.",
+  "src": [
+   "AB p.3",
+   "AB p.4",
+   "HS p.67"
+  ]
+ },
+ "trap": {
+  "he": "לקרוא להיפוך T ב-V1–V3 איסכמיה. ב-RBBB זה שינוי משני צפוי, בכיוון הפוך לגל הסופי.",
+  "en": "Calling T inversion in V1–V3 ischaemia. In RBBB it is an expected secondary change, opposite to the terminal wave.",
+  "src": [
+   "AB p.4"
+  ]
+ },
+ "story": [
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "right",
+    "step": "block"
+   },
+   "cap": {
+    "he": "הצרור הימני חסום.",
+    "en": "The right bundle is blocked."
+   },
+   "src": [
+    "AB p.3"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "right",
+    "step": "septum"
+   },
+   "cap": {
+    "he": "המחיצה מופעלת משמאל לימין כרגיל: r קטן ב-V1.",
+    "en": "The septum fires left to right as usual: a small r in V1."
+   },
+   "src": [
+    "AB p.3"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "right",
+    "step": "lv"
+   },
+   "cap": {
+    "he": "חדר שמאל מופעל מהר: S ב-V1.",
+    "en": "The left ventricle fires quickly: an S in V1."
+   },
+   "src": [
+    "AB p.3"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "right",
+    "step": "rv-late"
+   },
+   "cap": {
+    "he": "חדר ימין מופעל באיחור, תא אחר תא: R′ ב-V1.",
+    "en": "The right ventricle fires late, cell to cell: R′ in V1."
+   },
+   "src": [
+    "AB p.3"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "rsr",
+    "leads": [
+     "V1",
+     "I",
+     "V6"
+    ]
+   },
+   "cap": {
+    "he": "על הנייר: \"M\" ב-V1, S רחב ב-I וב-V6, ‏QRS מ-120 מ\"ש ומעלה.",
+    "en": "On paper: an \"M\" in V1, a wide S in I and V6, QRS 120 ms or more."
+   },
+   "src": [
+    "AB p.4",
+    "HS p.67"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "איפה תופיע ההפעלה המאוחרת של חדר ימין?",
+   "en": "Where does the late right ventricular activation show?"
+  },
+  "options": [
+   {
+    "he": "R′ ב-V1 ו-S רחב ב-V6",
+    "en": "R′ in V1 and a wide S in V6"
+   },
+   {
+    "he": "QS ב-V1 ו-R מחורץ ב-V6",
+    "en": "QS in V1 and a notched R in V6"
+   },
+   {
+    "he": "גל דלתא בכל החיבורים",
+    "en": "A delta wave in every lead"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "RBBB מלא: QRS מ-{{c1::120}} מ\"ש ומעלה",
+   "en": "Complete RBBB: QRS {{c1::120}} ms or more",
+   "src": [
+    "AB p.4",
+    "HS p.67"
+   ]
+  },
+  {
+   "he": "RBBB: תבנית {{c1::rSR′}} ב-V1–V3",
+   "en": "RBBB: {{c1::rSR′}} pattern in V1–V3",
+   "src": [
+    "AB p.4"
+   ]
+  }
+ ]
+}

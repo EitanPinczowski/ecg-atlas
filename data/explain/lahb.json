@@ -1,0 +1,160 @@
+{
+ "id": "lahb",
+ "analogy": {
+  "he": "אחד משני הענפים של הכביש השמאלי סגור: מגיעים לכולם, אבל בסדר אחר, ולכן החץ מסתובב.",
+  "en": "One of the two branches of the left road is closed: everyone is still reached, but in a different order, so the arrow swings."
+ },
+ "quick": {
+  "he": [
+   "ציר שמאלי 45- עד 90-; ‏I חיובי, ‏II/III/aVF שליליים.",
+   "rS ב-II, ‏III, ‏aVF — לוודא r קטן, אחרת אוטם תחתון ישן (QS).",
+   "qR ב-aVL; ‏QRS מעט רחב."
+  ],
+  "en": [
+   "Left axis −45° to −90°; lead I positive, II/III/aVF mostly negative.",
+   "rS in II, III, aVF — make sure the small r exists, otherwise think old inferior MI (QS).",
+   "qR in aVL; QRS only slightly wide (100–120)."
+  ],
+  "src": [
+   "AB p.7",
+   "HS p.69",
+   "AB p.8"
+  ]
+ },
+ "exam": {
+  "he": "LAHB: ‏LAD ‏45- עד 90-, ‏rS ב-II, ‏III, ‏aVF — לוודא שיש r קטן, אחרת אולי אוטם תחתון!\nערכי סף: Axis: −45° to −90°; QRS: ~100–120 (usually < 120); R-peak time aVL: > 45 ms (handwritten note)",
+  "en": "LAD −45 to −90; rS in II, III, aVF (small r present); qR in aVL; QRS ~100–120.\nThresholds: Axis: −45° to −90°; QRS: ~100–120 (usually < 120); R-peak time aVL: > 45 ms (handwritten note)",
+  "src": [
+   "HS p.69",
+   "AB p.7"
+  ]
+ },
+ "deep": {
+  "he": "חסם פאסיקולרי משנה את סדר ההפעלה של חדר שמאל יותר מאשר את משכה. קודם מופעל הקיר התחתון דרך הענף האחורי (r קטן ב-II, III, aVF ו-q ב-aVL), ואז הגל עולה למעלה ושמאלה (S עמוק למטה). לכן הציר זז מאוד, וה-QRS מתרחב רק מעט.",
+  "en": "A fascicular block changes the order of left ventricular activation more than its duration. The inferior wall fires first through the posterior fascicle (small r in II, III, aVF and q in aVL), then the wave sweeps up and left (deep inferior S). So the axis shifts a lot while the QRS widens only slightly.",
+  "src": [
+   "AB p.7",
+   "AB p.8",
+   "HS p.69"
+  ]
+ },
+ "trap": {
+  "he": "לבלבל עם אוטם תחתון ישן. ב-LAHB יש r קטן ב-II, III, aVF; באוטם יש QS בלי r.",
+  "en": "Confusing it with an old inferior MI. LAHB keeps a small r in II, III, aVF; an infarct gives QS with no r.",
+  "src": [
+   "AB p.8"
+  ]
+ },
+ "story": [
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "lahb",
+    "step": "block"
+   },
+   "cap": {
+    "he": "הענף הקדמי-עליון של הצרור השמאלי חסום.",
+    "en": "The anterior-superior fascicle of the left bundle is blocked."
+   },
+   "src": [
+    "AB p.7"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "lahb",
+    "step": "inferior-first"
+   },
+   "cap": {
+    "he": "הקיר התחתון מופעל ראשון: r קטן ב-II, III, aVF.",
+    "en": "The inferior wall fires first: a small r in II, III, aVF."
+   },
+   "src": [
+    "HS p.69"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "lahb",
+    "step": "sweep-up"
+   },
+   "cap": {
+    "he": "הגל עולה למעלה ושמאלה: S עמוק למטה.",
+    "en": "The wave sweeps up and left: deep S inferiorly."
+   },
+   "src": [
+    "AB p.7"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "axis",
+    "range": [
+     -45,
+     -90
+    ]
+   },
+   "cap": {
+    "he": "הציר בין ‎−45° ל-‎−90°: ‏I חיובי, II ו-III שליליים.",
+    "en": "Axis between −45° and −90°: I positive, II and III negative."
+   },
+   "src": [
+    "HS p.69"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "narrowish"
+   },
+   "cap": {
+    "he": "qR ב-aVL, וה-QRS רחב רק במעט.",
+    "en": "qR in aVL, and the QRS is only slightly wide."
+   },
+   "src": [
+    "AB p.7",
+    "HS p.69"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "סטיית ציר שמאלה ו-QS (בלי r) ב-III ו-aVF. מה סביר יותר?",
+   "en": "Left axis and QS (no r) in III and aVF. What is more likely?"
+  },
+  "options": [
+   {
+    "he": "חסם LAHB",
+    "en": "LAHB"
+   },
+   {
+    "he": "אוטם תחתון ישן",
+    "en": "Old inferior MI"
+   },
+   {
+    "he": "חסם LPHB",
+    "en": "LPHB"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "LAHB: ציר בין ‎{{c1::−45° ל-−90°}}",
+   "en": "LAHB: axis {{c1::−45° to −90°}}",
+   "src": [
+    "HS p.69"
+   ]
+  },
+  {
+   "he": "LAHB: תבנית {{c1::rS}} ב-II, III, aVF",
+   "en": "LAHB: {{c1::rS}} pattern in II, III, aVF",
+   "src": [
+    "AB p.7"
+   ]
+  }
+ ]
+}

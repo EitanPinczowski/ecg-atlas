@@ -1,0 +1,172 @@
+{
+ "id": "af",
+ "analogy": {
+  "he": "תזמורת בלי מנצח: כל נגן מנגן לבד, והשומר בדלת מכניס צלילים אקראיים בלבד.",
+  "en": "An orchestra with no conductor: every player plays alone, and the doorman lets random notes through."
+ },
+ "quick": {
+  "he": [
+   "R–R לא סדיר לחלוטין, אין גלי P, קו בסיס פרפורי (f): הטכיקרדיה הצרה הלא-סדירה השכיחה ביותר.",
+   "טיפול בשלושה צירים: בקרת קצב (חוסמי β, דילטיאזם/ורפמיל, דיגוקסין; יעד <100–110 במנוחה), בקרת מקצב, ונוגדי קרישה לפי גורמי סיכון.",
+   "רחב, לא סדיר ומעל 200 = לחשוב על מסלול עוקף (AF עם WPW): אסור לתת חוסמי צומת."
+  ],
+  "en": [
+   "Irregularly irregular R–R, no P waves, fibrillatory (f) baseline: the most common narrow irregular tachycardia.",
+   "Treat on three axes: rate control (β-blocker, diltiazem/verapamil, digoxin; target <100–110 at rest), rhythm control, and anticoagulation by risk factors.",
+   "Wide, irregular and >200/min = think accessory pathway (pre-excited AF): AV-node blockers are forbidden."
+  ],
+  "src": [
+   "TA p.3",
+   "TA p.9",
+   "TA p.10",
+   "HS p.89",
+   "HS p.88"
+  ]
+ },
+ "exam": {
+  "he": "פעילות עלייתית כאוטית ולא מאורגנת: לא סדיר באופן לא סדיר, אין גלי P ברורים, קו בסיס רועד (גלי f). אם AF עם QRS רחב וקצב מעל 200 — לחשוב על מסלול עוקף!\nערכי סף: Atrial rate: 350–600/min, chaotic (flutter ~300, regular); Ventricular rate: irregular, up to ~200; >200 with wide QRS → accessory pathway; Rate-control target: <100–110 bpm at rest; Rate when irregular: QRS count in a 6 s strip ×10 (or a 10 s strip ×6); Cardioversion window: onset <48 h, or anticoagulated, or TEE excluded LAA clot",
+  "en": "No P waves, a trembling baseline (f waves) and an irregularly irregular R–R. The QRS is narrow unless there is a BBB or an accessory pathway.\nThresholds: Atrial rate: 350–600/min, chaotic (flutter ~300, regular); Ventricular rate: irregular, up to ~200; >200 with wide QRS → accessory pathway; Rate-control target: <100–110 bpm at rest; Rate when irregular: QRS count in a 6 s strip ×10 (or a 10 s strip ×6); Cardioversion window: onset <48 h, or anticoagulated, or TEE excluded LAA clot",
+  "src": [
+   "TA p.9",
+   "HS p.89",
+   "TA p.10",
+   "HS p.42",
+   "HS p.50"
+  ]
+ },
+ "deep": {
+  "he": "AF מתקיים בזכות הרבה גלים קטנים שנודדים בעליות. מתיחה, פיברוזיס ותקופה רפרקטורית מקוצרת עוזרים לו להתמיד, ורוב המוקדים המעוררים נמצאים בוורידי הריאה. הצומת מקבל 350–600 דחפים בדקה; רבים מגיעים כשהוא רפרקטורי, ולכן רק חלק אקראי עובר. העליות לא מתכווצות ביעילות, הדם עומד ועלול להיווצר קריש: מכאן הסיכון לשבץ.",
+  "en": "AF is kept going by many small wavelets wandering through the atria. Stretch, fibrosis and a shortened refractory period help it persist, and most triggers sit in the pulmonary veins. The node receives 350–600 impulses a minute; many arrive while it is refractory, so only a random share passes. The atria no longer contract effectively, blood stagnates and a clot can form: hence the stroke risk.",
+  "src": [
+   "HS p.89",
+   "TA p.9",
+   "TA p.10"
+  ]
+ },
+ "trap": {
+  "he": "לטפל בקצב ובמקצב ולשכוח את מניעת השבץ. נוגדי קרישה נקבעים לפי גורמי הסיכון.",
+  "en": "Treating rate and rhythm and forgetting stroke prevention. Anticoagulation is decided by risk factors.",
+  "src": [
+   "TA p.10"
+  ]
+ },
+ "story": [
+  {
+   "anim": "af-wavelets",
+   "params": {
+    "step": "trigger"
+   },
+   "cap": {
+    "he": "מוקדים מהירים, לרוב מוורידי הריאה, מציתים את העליות.",
+    "en": "Fast foci, usually from the pulmonary veins, set off the atria."
+   },
+   "src": [
+    "HS p.89"
+   ]
+  },
+  {
+   "anim": "af-wavelets",
+   "params": {
+    "step": "chaos"
+   },
+   "cap": {
+    "he": "הרבה גלים קטנים נודדים יחד, 350–600 בדקה.",
+    "en": "Many small wavelets wander at once, 350–600 a minute."
+   },
+   "src": [
+    "TA p.9"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "f-waves"
+   },
+   "cap": {
+    "he": "אין גלי P; קו הבסיס רועד (גלי f).",
+    "en": "No P waves; the baseline trembles (f waves)."
+   },
+   "src": [
+    "TA p.9"
+   ]
+  },
+  {
+   "anim": "af-wavelets",
+   "params": {
+    "step": "node-filter"
+   },
+   "cap": {
+    "he": "הצומת מעביר דחפים באופן אקראי.",
+    "en": "The node lets impulses through at random."
+   },
+   "src": [
+    "TA p.9"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "irregular-rr"
+   },
+   "cap": {
+    "he": "R–R לא סדיר לחלוטין, QRS צר.",
+    "en": "R–R irregularly irregular, narrow QRS."
+   },
+   "src": [
+    "TA p.9",
+    "HS p.89"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "treatment"
+   },
+   "cap": {
+    "he": "שלושה צירים: בקרת קצב, בקרת מקצב, ונוגדי קרישה.",
+    "en": "Three axes: rate control, rhythm control and anticoagulation."
+   },
+   "src": [
+    "TA p.10",
+    "HS p.89"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "ברצועה של 10 שניות ב-AF סופרים 14 קומפלקסים. מה הקצב?",
+   "en": "A 10-second AF strip has 14 QRS complexes. What is the rate?"
+  },
+  "options": [
+   {
+    "he": "84 לדקה",
+    "en": "84/min"
+   },
+   {
+    "he": "140 לדקה",
+    "en": "140/min"
+   },
+   {
+    "he": "נמדד לפי מרווח R–R יחיד",
+    "en": "Measured from a single R–R"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "AF: קצב עלייתי {{c1::350–600}} לדקה, כאוטי",
+   "en": "AF: atrial rate {{c1::350–600}}/min, chaotic",
+   "src": [
+    "TA p.9"
+   ]
+  },
+  {
+   "he": "AF: יעד בקרת קצב במנוחה מתחת ל-{{c1::100–110}}",
+   "en": "AF: resting rate-control target below {{c1::100–110}}",
+   "src": [
+    "TA p.10"
+   ]
+  }
+ ]
+}

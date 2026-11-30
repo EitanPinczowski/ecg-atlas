@@ -1,0 +1,143 @@
+{
+ "id": "vpaced",
+ "analogy": {
+  "he": "מטרונום חיצוני: לפני כל תיבה נשמע \"קליק\".",
+  "en": "An external metronome: a click before every bar."
+ },
+ "quick": {
+  "he": [
+   "קיצוב חדרי: חוד + QRS רחב דמוי LBBB.",
+   "קיצוב עלייתי: חוד לפני P, ‏QRS צר.",
+   "דו-חדרי: חוד לפני P ולפני QRS."
+  ],
+  "en": [
+   "Ventricular pacing: spike + wide LBBB-like QRS (RV lead).",
+   "Atrial pacing: spike before the P, normal PR and narrow QRS.",
+   "Dual-chamber: spike before P and before QRS (wide)."
+  ],
+  "src": [
+   "HS p.70",
+   "HS p.80"
+  ]
+ },
+ "exam": {
+  "he": "קיצוב חדרי: אלקטרודה ב-RV ← QRS רחב \"דמוי LBBB\" עם חוד קיצוב לפניו.\nערכי סף: Morphology: LBBB-like with RV pacing",
+  "en": "Narrow vertical spike → wide LBBB-like QRS; atrial pacing: spike → P → normal QRS; dual: spikes before P and QRS.\nThresholds: Morphology: LBBB-like with RV pacing",
+  "src": [
+   "HS p.70",
+   "HS p.80"
+  ]
+ },
+ "deep": {
+  "he": "אלקטרודה, בדרך כלל בחדר ימין, מתחילה את הדה-פולריזציה. הספייק הוא פולס קצר מאוד ולכן נראה כקו דק. חדר ימין מופעל ראשון ושמאל באיחור, ולכן המראה דמוי LBBB עם שינויי ST-T הפוכים צפויים.",
+  "en": "A lead, usually in the right ventricle, starts depolarisation. The spike is a very brief pulse, so it appears as a thin line. The right ventricle fires first and the left late, giving an LBBB-like picture with expected discordant ST-T.",
+  "src": [
+   "HS p.70",
+   "HS p.80"
+  ]
+ },
+ "trap": {
+  "he": "להפעיל כללי STEMI רגילים על קצב מקוצב.",
+  "en": "Applying ordinary STEMI rules to a paced rhythm.",
+  "external": true
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "spike"
+   },
+   "cap": {
+    "he": "ספייק: קו אנכי דק.",
+    "en": "A spike: a thin vertical line."
+   },
+   "src": [
+    "HS p.80"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "left",
+    "step": "paced"
+   },
+   "cap": {
+    "he": "ימין ראשון, שמאל באיחור.",
+    "en": "Right first, left late."
+   },
+   "src": [
+    "HS p.70"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "wide-lbbb"
+   },
+   "cap": {
+    "he": "QRS רחב דמוי LBBB.",
+    "en": "A wide LBBB-like QRS."
+   },
+   "src": [
+    "HS p.70",
+    "HS p.80"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "atrial-pacing"
+   },
+   "cap": {
+    "he": "קיצוב עלייתי: ספייק לפני P, ‏QRS צר.",
+    "en": "Atrial pacing: spike before P, narrow QRS."
+   },
+   "src": [
+    "HS p.80"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "dual"
+   },
+   "cap": {
+    "he": "דו-חדרי: ספייק לפני P ולפני QRS.",
+    "en": "Dual chamber: spikes before P and QRS."
+   },
+   "src": [
+    "HS p.80"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "ספייק לפני P ו-QRS צר. איזה קיצוב?",
+   "en": "A spike before the P and a narrow QRS. Which pacing?"
+  },
+  "options": [
+   {
+    "he": "עלייתי",
+    "en": "Atrial"
+   },
+   {
+    "he": "חדרי",
+    "en": "Ventricular"
+   },
+   {
+    "he": "דו-חדרי",
+    "en": "Dual chamber"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "קיצוב חדר ימין נראה כמו {{c1::LBBB}}",
+   "en": "Right ventricular pacing looks like {{c1::LBBB}}",
+   "src": [
+    "HS p.70"
+   ]
+  }
+ ]
+}

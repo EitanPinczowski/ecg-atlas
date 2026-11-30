@@ -1,0 +1,157 @@
+{
+ "id": "pericarditis",
+ "analogy": {
+  "he": "לא נזילה בחדר אחד אלא קילוף של כל קירות הבית מבחוץ: כמעט כל החיבורים מתלוננים יחד.",
+  "en": "Not a leak in one room but the whole outside of the house inflamed: nearly every lead complains at once."
+ },
+ "quick": {
+  "he": [
+   "עליית ST קעורה מפושטת, לא טריטוריאלית; ללא שינויים רציפרוקליים מלבד aVR.",
+   "שקיעת PR ביחס ל-TP = המפתח; עליית PR ב-aVR.",
+   "צעיר, כאב פלאוריטי שמשתפר בהתכופפות קדימה, חום, שפשוף; II > III."
+  ],
+  "en": [
+   "Diffuse concave STE, not territorial; usually no reciprocal changes except aVR (and V1).",
+   "PR depression vs TP = key; PR elevation in aVR.",
+   "Young, pleuritic pain better leaning forward, fever/raised CRP, friction rub; II > III (inferior STEMI III > II)."
+  ],
+  "src": [
+   "AB p.20",
+   "HS p.64",
+   "HS p.165"
+  ]
+ },
+ "exam": {
+  "he": "פריקרדיטיס: עליית ST מפושטת, לא טריטוריאלית, בדרך כלל ללא שינויים רציפרוקליים; שקיעת PR = מפתח; ב-aVR עליית PR.\nערכי סף: STE: diffuse, concave, ≥ 1 mm in many leads across territories; PR depression: vs TP line; PR elevation in aVR; II vs III: II > III (inferior STEMI III > II)",
+  "en": "Diffuse concave STE (II, aVF, V4–V6 …), PR depression; aVR shows the opposite (STD + PR elevation); no reciprocal STD elsewhere.\nThresholds: STE: diffuse, concave, ≥ 1 mm in many leads across territories; PR depression: vs TP line; PR elevation in aVR; II vs III: II > III (inferior STEMI III > II)",
+  "src": [
+   "AB p.20",
+   "HS p.64"
+  ]
+ },
+ "deep": {
+  "he": "הפריקרד עוטף את כל הלב, ולכן הדלקת פוגעת בשכבה החיצונית מכל הכיוונים. וקטור ה-ST הוא ממוצע של כל המשטחים ולכן פונה בערך כמו ציר ה-QRS: II והחיבורים הצדדיים מורמים, aVR צנוח. זרם פציעה בעליות מזיז גם את מקטע PR: צנוח ברוב החיבורים ומורם ב-aVR.",
+  "en": "The pericardium wraps the whole heart, so inflammation injures the outer layer in every direction. The ST vector is the average of all surfaces and lies near the QRS axis: II and the lateral leads rise, aVR falls. An atrial injury current shifts the PR segment too: depressed in most leads, raised in aVR.",
+  "src": [
+   "AB p.20",
+   "HS p.165"
+  ]
+ },
+ "trap": {
+  "he": "לקרוא לזה STEMI בכל החיבורים. חפשו צורה קעורה, צניחת PR, ‏II גבוה מ-III, ואין צניחה הדדית מלבד aVR ו-V1.",
+  "en": "Calling it a STEMI in every lead. Look for a concave shape, PR depression, II above III, and no reciprocal depression except aVR and V1.",
+  "src": [
+   "AB p.20",
+   "HS p.64"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "epi",
+    "territory": "global",
+    "step": "inflame"
+   },
+   "cap": {
+    "he": "דלקת בשכבה החיצונית סביב כל הלב.",
+    "en": "Inflammation of the outer layer all around the heart."
+   },
+   "src": [
+    "HS p.165"
+   ]
+  },
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "epi",
+    "territory": "global",
+    "step": "vector"
+   },
+   "cap": {
+    "he": "זרם הפציעה פונה החוצה לכל הכיוונים.",
+    "en": "The injury current points outward everywhere."
+   },
+   "src": [
+    "AB p.20"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "concave-ste"
+   },
+   "cap": {
+    "he": "הרמת ST קעורה ומפושטת, לא לפי טריטוריה.",
+    "en": "Diffuse concave ST elevation, not territorial."
+   },
+   "src": [
+    "AB p.20"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pr-depression"
+   },
+   "cap": {
+    "he": "PR צנוח (ביחס ל-TP), ומורם ב-aVR.",
+    "en": "PR depressed (against TP), raised in aVR."
+   },
+   "src": [
+    "AB p.20"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "patient"
+   },
+   "cap": {
+    "he": "צעיר, כאב פלאוריטי שמוקל בכיפוף קדימה, חום ושפשוף.",
+    "en": "Young patient, pleuritic pain eased by leaning forward, fever and a rub."
+   },
+   "src": [
+    "HS p.64",
+    "HS p.165"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "איזה ממצא תומך בפריקרדיטיס ולא באוטם תחתון?",
+   "en": "Which finding favours pericarditis over inferior MI?"
+  },
+  "options": [
+   {
+    "he": "צניחה הדדית ב-aVL",
+    "en": "Reciprocal depression in aVL"
+   },
+   {
+    "he": "צניחת PR והרמה גדולה יותר ב-II מאשר ב-III",
+    "en": "PR depression with more elevation in II than III"
+   },
+   {
+    "he": "גלי Q חדשים",
+    "en": "New Q waves"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "פריקרדיטיס: מקטע PR {{c1::צנוח}} ברוב החיבורים ומורם ב-aVR",
+   "en": "Pericarditis: PR is {{c1::depressed}} in most leads and raised in aVR",
+   "src": [
+    "AB p.20"
+   ]
+  },
+  {
+   "he": "פריקרדיטיס: הרמה ב-II {{c1::גדולה}} מאשר ב-III",
+   "en": "Pericarditis: elevation in II is {{c1::greater}} than in III",
+   "src": [
+    "HS p.64"
+   ]
+  }
+ ]
+}

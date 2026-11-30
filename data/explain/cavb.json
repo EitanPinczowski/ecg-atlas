@@ -1,0 +1,177 @@
+{
+ "id": "cavb",
+ "analogy": {
+  "he": "שני שעונים בשני חדרים בלי שום חוט ביניהם: כל אחד מתקתק בקצב שלו.",
+  "en": "Two clocks in two rooms with no wire between them: each ticks at its own pace."
+ },
+ "quick": {
+  "he": [
+   "אין קשר P-QRS: ‏P-P קבוע, ‏R-R קבוע, ‏PR משתנה.",
+   "מפלט צומתי 40–60 צר; מפלט חדרי 20–40 רחב.",
+   "סיבות: ניווני, תרופות, אוטם, היפרקלמיה, ליים, אחרי TAVI ← קוצב; לבדוק סיבות הפיכות."
+  ],
+  "en": [
+   "No P–QRS relation: constant P–P, constant R–R, variable PR.",
+   "Junctional escape 40–60 narrow; ventricular escape 20–40 wide.",
+   "Causes: degenerative, drugs, MI, hyperK, Lyme, after TAVI → pacemaker; check reversible causes first."
+  ],
+  "src": [
+   "BR p.4",
+   "BR p.3",
+   "HS p.46",
+   "BR p.7"
+  ]
+ },
+ "exam": {
+  "he": "חסם מלא: אין קשר בין P ל-QRS; מפלט צומתי 40–60 צר, חדרי 20–40 רחב; דורש קוצב.\nערכי סף: Junctional escape: 40–60 bpm, narrow; Ventricular escape: 20–40 bpm, wide; Lecture figure: P 90/min regular, QRS 38/min wide",
+  "en": "Regular P–P, regular (slow) R–R, PR varies at random; P waves march through QRS and T.\nThresholds: Junctional escape: 40–60 bpm, narrow; Ventricular escape: 20–40 bpm, wide; Lecture figure: P 90/min regular, QRS 38/min wide",
+  "src": [
+   "BR p.3",
+   "BR p.4",
+   "HS p.41"
+  ]
+ },
+ "deep": {
+  "he": "\"הקוצב המהיר ביותר מנצח\": כשההולכה ב-AV מנותקת, הרקמה האוטומטית הגבוהה ביותר שנשארה קובעת את קצב החדרים. מפלט צומתי נותן QRS צר ב-40–60 ומגיב לאטרופין; מפלט חדרי (חסם מתחת ל-His) רחב, 20–40, ולא מגיב. לפני השתלה בודקים סיבות הפיכות: אשלגן, TSH, תרופות ונסיעות (Lyme).",
+  "en": "\"The fastest pacemaker wins\": with AV conduction cut, the highest surviving automatic tissue sets the ventricular rate. A junctional escape gives a narrow QRS at 40–60 and responds to atropine; a ventricular escape (below His) is wide, 20–40, and does not. Check reversible causes before implanting: potassium, TSH, drugs, travel (Lyme).",
+  "src": [
+   "BR p.3",
+   "BR p.7",
+   "HS p.41",
+   "HS p.79"
+  ]
+ },
+ "trap": {
+  "he": "לדכא את קצב המפלט עם תרופה אנטי-אריתמית כי הפעימות רחבות. המפלט הוא מה שמחזיק את החולה.",
+  "en": "Suppressing the escape rhythm with an antiarrhythmic because the beats are wide. The escape is what keeps the patient alive.",
+  "src": [
+   "HS p.74"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "p"
+   },
+   "cap": {
+    "he": "העליות ממשיכות לפי הסינוס: P-P סדיר.",
+    "en": "The atria keep to the sinus: regular P–P."
+   },
+   "src": [
+    "BR p.4"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "mode": "complete",
+    "blocked": true
+   },
+   "cap": {
+    "he": "אף דחף עלייתי לא עובר לחדרים.",
+    "en": "No atrial impulse crosses to the ventricles."
+   },
+   "src": [
+    "BR p.3"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "qrs",
+    "escape": "junctional"
+   },
+   "cap": {
+    "he": "מפלט צומתי: 40–60 בדקה, QRS צר.",
+    "en": "Junctional escape: 40–60/min, narrow QRS."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.41"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "qrs",
+    "escape": "ventricular"
+   },
+   "cap": {
+    "he": "מפלט חדרי: 20–40 בדקה, QRS רחב.",
+    "en": "Ventricular escape: 20–40/min, wide QRS."
+   },
+   "src": [
+    "BR p.3",
+    "HS p.41"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "dissociation"
+   },
+   "cap": {
+    "he": "ה-PR משתנה באקראי, וגלי P \"צועדים\" דרך QRS ו-T.",
+    "en": "PR varies at random; P waves march through QRS and T."
+   },
+   "src": [
+    "BR p.4",
+    "HS p.79"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pacer"
+   },
+   "cap": {
+    "he": "בודקים סיבות הפיכות. לא יציב: קיצוב זמני. אחר כך קוצב קבוע.",
+    "en": "Check reversible causes. Unstable: temporary pacing. Then a permanent pacemaker."
+   },
+   "src": [
+    "BR p.7",
+    "HS p.79"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "P-P סדיר, R-R סדיר ואיטי, QRS רחב. מה קורה ל-PR?",
+   "en": "Regular P–P, regular slow R–R, wide QRS. What does the PR do?"
+  },
+  "options": [
+   {
+    "he": "קבוע וארוך",
+    "en": "Constant and long"
+   },
+   {
+    "he": "משתנה באקראי, אין קשר P-QRS",
+    "en": "Varies at random: no P–QRS relation"
+   },
+   {
+    "he": "מתארך בהדרגה עד נפילה",
+    "en": "Lengthens until a drop"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "קצב מילוט צמתי: {{c1::40–60}} לדקה, QRS צר",
+   "en": "Junctional escape: {{c1::40–60}}/min, narrow QRS",
+   "src": [
+    "BR p.3",
+    "HS p.41"
+   ]
+  },
+  {
+   "he": "קצב מילוט חדרי: {{c1::20–40}} לדקה, QRS רחב",
+   "en": "Ventricular escape: {{c1::20–40}}/min, wide QRS",
+   "src": [
+    "BR p.3",
+    "HS p.41"
+   ]
+  }
+ ]
+}

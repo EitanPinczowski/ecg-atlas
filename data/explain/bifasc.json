@@ -1,0 +1,150 @@
+{
+ "id": "bifasc",
+ "analogy": {
+  "he": "מתוך שלושה כבלים נשאר אחד: הכול עדיין עובד, אבל בלי גיבוי.",
+  "en": "Of three cables only one is left: everything still works, with no backup."
+ },
+ "quick": {
+  "he": [
+   "RBBB + LAD = ‏RBBB + LAHB; ‏RBBB + RAD = ‏RBBB + LPHB.",
+   "חדש באיסכמיה = דגל אדום.",
+   "עם PR ארוך ← טריפסיקולרי."
+  ],
+  "en": [
+   "RBBB + LAD = RBBB + LAHB (most common); RBBB + RAD = RBBB + LPHB (exclude RVH).",
+   "New during ischaemia = red flag (proximal LAD supplies the septum and RBB).",
+   "Add a long PR → trifascicular."
+  ],
+  "src": [
+   "AB p.9",
+   "HS p.70",
+   "HS p.212"
+  ]
+ },
+ "exam": {
+  "he": "ביפסיקולרי: RBBB מלא + חסם בסיב אחד (לרוב LAHB) — ‏rSR′ עם סטיית ציר.\nערכי סף: QRS: ≥ 120 (RBBB); LAHB axis: −45° to −90°; LPHB axis: +90° to 180°",
+  "en": "RBBB pattern (rSR′ V1, QRS ≥ 120) with LAD (+LAHB) or RAD (+LPHB).\nThresholds: QRS: ≥ 120 (RBBB); LAHB axis: −45° to −90°; LPHB axis: +90° to 180°",
+  "src": [
+   "AB p.9",
+   "HS p.70",
+   "HS p.69"
+  ]
+ },
+ "deep": {
+  "he": "הצרור הימני ואחד מענפי הצרור השמאלי חסומים, ולכן כל פעימה תלויה בענף היחיד שנותר. אם גם הוא נכשל לרגעים, מתקבל Mobitz II או חסם מלא. ענפי המחיצה של ה-LAD מזינים את הצרור הימני ואת הענף הקדמי, ולכן חסם חדש כזה בזמן כאב בחזה מרמז על חסימה פרוקסימלית.",
+  "en": "The right bundle and one left fascicle are blocked, so every beat depends on the single remaining fascicle. If it fails intermittently the result is Mobitz II or complete block. LAD septal branches supply the right bundle and anterior fascicle, so a new block of this kind during chest pain suggests a proximal lesion.",
+  "src": [
+   "AB p.9",
+   "HS p.212"
+  ]
+ },
+ "trap": {
+  "he": "לזהות RBBB ולעצור. תמיד בודקים גם את הציר.",
+  "en": "Spotting RBBB and stopping there. Always check the axis too.",
+  "src": [
+   "AB p.9",
+   "HS p.70"
+  ]
+ },
+ "story": [
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "right",
+    "step": "block"
+   },
+   "cap": {
+    "he": "הצרור הימני חסום.",
+    "en": "The right bundle is blocked."
+   },
+   "src": [
+    "AB p.9"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "lahb",
+    "step": "block"
+   },
+   "cap": {
+    "he": "גם ענף שמאלי אחד חסום.",
+    "en": "One left fascicle is blocked too."
+   },
+   "src": [
+    "AB p.9"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "rsr"
+   },
+   "cap": {
+    "he": "תבנית RBBB ב-V1.",
+    "en": "RBBB pattern in V1."
+   },
+   "src": [
+    "AB p.9"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "axis"
+   },
+   "cap": {
+    "he": "ציר שמאלי: LAHB. ציר ימני: LPHB (אחרי שלילת RVH).",
+    "en": "Left axis: LAHB. Right axis: LPHB (once RVH is excluded)."
+   },
+   "src": [
+    "AB p.9",
+    "HS p.70"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "risk"
+   },
+   "cap": {
+    "he": "נשאר מסלול אחד: סינקופה מחייבת הערכה לקוצב.",
+    "en": "One route is left: syncope needs pacing evaluation."
+   },
+   "src": [
+    "AB p.9"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "RBBB עם ציר ‎−60°. מה האבחנה?",
+   "en": "RBBB with an axis of −60°. Diagnosis?"
+  },
+  "options": [
+   {
+    "he": "RBBB ו-LAHB",
+    "en": "RBBB plus LAHB"
+   },
+   {
+    "he": "RBBB ו-LPHB",
+    "en": "RBBB plus LPHB"
+   },
+   {
+    "he": "חסם LBBB",
+    "en": "LBBB"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "חסם דו-צרורי השכיח: RBBB עם {{c1::LAHB}}",
+   "en": "Commonest bifascicular block: RBBB plus {{c1::LAHB}}",
+   "src": [
+    "AB p.9",
+    "HS p.70"
+   ]
+  }
+ ]
+}

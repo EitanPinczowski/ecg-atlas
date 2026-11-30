@@ -1,0 +1,145 @@
+{
+ "id": "trifasc",
+ "analogy": {
+  "he": "כבל אחד שנותר, וגם הוא מגמגם.",
+  "en": "One cable left, and even it is stuttering."
+ },
+ "quick": {
+  "he": [
+   "RBBB + LAD + ‏PR מעל 200.",
+   "מחלת הולכה משמעותית ← סיכון לחסם מלא ← קוצב.",
+   "ה-PR הארוך יכול להיות בצומת או בסיב האחרון."
+  ],
+  "en": [
+   "RBBB + LAD (LAHB) + PR > 200.",
+   "Significant distal conduction disease → high risk of CAVB → usually a pacemaker.",
+   "The long PR may be nodal or in the last fascicle; the term is \"a combination\"."
+  ],
+  "src": [
+   "AB p.9",
+   "HS p.70"
+  ]
+ },
+ "exam": {
+  "he": "טריפסיקולרי: RBBB + LAD (LAHB) + חסם AV דרגה ראשונה — סיכון גבוה לחסם מלא, לרוב קוצב.\nערכי סף: PR: > 200 ms; QRS: ≥ 120 (RBBB); Axis: LAD",
+  "en": "rSR′ V1 + LAD + PR > 200.\nThresholds: PR: > 200 ms; QRS: ≥ 120 (RBBB); Axis: LAD",
+  "src": [
+   "AB p.9"
+  ]
+ },
+ "deep": {
+  "he": "RBBB, ‏LAHB ו-PR ארוך. חסם תלת-צרורי אמיתי היה חסם מלא, ולכן המונח מתאר צירוף: ה-PR הארוך יכול לנבוע מהצומת או מהולכה איטית בענף האחרון, והאק\"ג לא מבדיל. המשמעות: מעט מאוד רזרבה וסיכון לחסם מלא.",
+  "en": "RBBB, LAHB and a long PR. True three-fascicle block would be complete heart block, so the term describes a combination: the long PR may be nodal or in the last fascicle and the ECG cannot tell. The point is very little reserve and a risk of complete block.",
+  "src": [
+   "AB p.9",
+   "HS p.70"
+  ]
+ },
+ "trap": {
+  "he": "לפספס את ה-PR הארוך. הוא מה שהופך חסם דו-צרורי לתלת-צרורי.",
+  "en": "Missing the long PR, which is what turns bifascicular into trifascicular.",
+  "src": [
+   "AB p.9"
+  ]
+ },
+ "story": [
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "right",
+    "step": "block"
+   },
+   "cap": {
+    "he": "צרור ימני חסום.",
+    "en": "Right bundle blocked."
+   },
+   "src": [
+    "AB p.9"
+   ]
+  },
+  {
+   "anim": "bbb-late",
+   "params": {
+    "side": "lahb",
+    "step": "block"
+   },
+   "cap": {
+    "he": "ענף קדמי חסום.",
+    "en": "Anterior fascicle blocked."
+   },
+   "src": [
+    "AB p.9"
+   ]
+  },
+  {
+   "anim": "avnode-fatigue",
+   "params": {
+    "pr": "long"
+   },
+   "cap": {
+    "he": "גם ההולכה הנותרת איטית: PR מעל 200.",
+    "en": "The remaining path is slow too: PR over 200."
+   },
+   "src": [
+    "AB p.9"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "three-signs"
+   },
+   "cap": {
+    "he": "שלושה סימנים: RBBB, ציר שמאלי, PR ארוך.",
+    "en": "Three signs: RBBB, left axis, long PR."
+   },
+   "src": [
+    "AB p.9",
+    "HS p.70"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "pacemaker"
+   },
+   "cap": {
+    "he": "סיכון גבוה לחסם מלא: בדרך כלל קוצב.",
+    "en": "High risk of complete block: usually a pacemaker."
+   },
+   "src": [
+    "AB p.9"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "מהו הסיכון העיקרי?",
+   "en": "What is the main risk?"
+  },
+  "options": [
+   {
+    "he": "התקדמות לחסם AV מלא",
+    "en": "Progression to complete AV block"
+   },
+   {
+    "he": "פרפור עליות",
+    "en": "Atrial fibrillation"
+   },
+   {
+    "he": "היפרקלמיה",
+    "en": "Hyperkalaemia"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "חסם תלת-צרורי: RBBB, ציר שמאלי ו-PR מעל {{c1::200}} מ\"ש",
+   "en": "Trifascicular block: RBBB, left axis and PR over {{c1::200}} ms",
+   "src": [
+    "AB p.9"
+   ]
+  }
+ ]
+}

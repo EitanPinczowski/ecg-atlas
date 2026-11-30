@@ -1,0 +1,166 @@
+{
+ "id": "wpw",
+ "analogy": {
+  "he": "מישהו מתגנב בדלת האחורית לפני שהדלת הראשית (הצומת) נפתחת, ומתחיל להדליק אורות לאט, חדר אחרי חדר.",
+  "en": "Someone sneaks in by the back door before the front door (the AV node) opens, and switches lights on slowly, one room at a time."
+ },
+ "quick": {
+  "he": [
+   "שלישייה: PR קצר מ-120 + דלתא + QRS רחב (היתוך).",
+   "דפוס WPW (אק\"ג בלבד) מול תסמונת WPW (עם הפרעת קצב).",
+   "מצע ל-AVRT אורתודרומי, אנטידרומי ו-AF עם טרום-עירור."
+  ],
+  "en": [
+   "Triad: PR < 120 ms + delta wave + wide QRS (fusion).",
+   "WPW pattern (ECG only) vs WPW syndrome (with arrhythmia).",
+   "Substrate for orthodromic AVRT, antidromic AVRT and pre-excited AF."
+  ],
+  "src": [
+   "TA p.7",
+   "HS p.86",
+   "HS p.87"
+  ]
+ },
+ "exam": {
+  "he": "WPW: ‏PR קצר מ-120, גל דלתא — עלייה מרוחה בתחילת ה-QRS — ו-QRS רחב בגלל היתוך.\nערכי סף: PR: < 120 ms (< 3 small boxes); QRS: widened by the delta (> 110–120)",
+  "en": "Short PR < 120 ms, slurred upstroke (delta), wide QRS.\nThresholds: PR: < 120 ms (< 3 small boxes); QRS: widened by the delta (> 110–120)",
+  "src": [
+   "TA p.7",
+   "HS p.42"
+  ]
+ },
+ "deep": {
+  "he": "ה-QRS ב-WPW הוא פעימת איחוי. דרך המסלול העוקף (Kent) הדחף מגיע מוקדם, כי אין השהיה, אבל הוא נכנס לשריר רגיל ולכן מתפשט לאט: זה גל הדלתא. בינתיים הדחף שהושהה בצומת מגיע דרך His–Purkinje ומפעיל את השאר מהר. ככל שהמסלול העוקף תורם יותר, הדלתא גדולה יותר.",
+  "en": "The WPW QRS is a fusion beat. Through the accessory (Kent) pathway the impulse arrives early, because there is no delay, but enters ordinary muscle and spreads slowly: the delta wave. Meanwhile the impulse delayed in the node arrives through His–Purkinje and activates the rest quickly. The more the pathway contributes, the bigger the delta.",
+  "src": [
+   "TA p.7",
+   "HS p.86",
+   "HS p.87"
+  ]
+ },
+ "trap": {
+  "he": "לפרש את ה-QRS הרחב כחסם צרור. אם PR קצר ויש עלייה מרוחה בתחילת ה-QRS, זו קדם-עירור.",
+  "en": "Reading the wide QRS as bundle branch block. A short PR with a slurred start of the QRS means pre-excitation.",
+  "src": [
+   "TA p.7"
+  ]
+ },
+ "story": [
+  {
+   "anim": "kent",
+   "params": {
+    "step": "p"
+   },
+   "cap": {
+    "he": "הדחף יוצא מהסינוס ומתפשט בעליות.",
+    "en": "The impulse leaves the sinus node and crosses the atria."
+   },
+   "src": [
+    "TA p.7"
+   ]
+  },
+  {
+   "anim": "kent",
+   "params": {
+    "step": "bypass"
+   },
+   "cap": {
+    "he": "צרור Kent עוקף את ההשהיה בצומת: PR קצר מ-120 מ\"ש.",
+    "en": "The bundle of Kent skips the nodal delay: PR under 120 ms."
+   },
+   "src": [
+    "TA p.7"
+   ]
+  },
+  {
+   "anim": "kent",
+   "params": {
+    "step": "delta"
+   },
+   "cap": {
+    "he": "חלק מהחדר מופעל מוקדם ולאט, תא אחר תא: גל דלתא.",
+    "en": "Part of the ventricle fires early and slowly, cell to cell: the delta wave."
+   },
+   "src": [
+    "TA p.7"
+   ]
+  },
+  {
+   "anim": "kent",
+   "params": {
+    "step": "fusion"
+   },
+   "cap": {
+    "he": "הגל מהצומת מצטרף ומסיים מהר: QRS רחב של איחוי.",
+    "en": "The wave through the node joins and finishes quickly: a wide fusion QRS."
+   },
+   "src": [
+    "TA p.7"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "triad"
+   },
+   "cap": {
+    "he": "השלשה: PR קצר, גל דלתא, QRS רחב.",
+    "en": "The triad: short PR, delta wave, wide QRS."
+   },
+   "src": [
+    "TA p.7"
+   ]
+  },
+  {
+   "anim": "reentry",
+   "params": {
+    "circuit": "avrt",
+    "step": "risk"
+   },
+   "cap": {
+    "he": "הסכנה: המסלול מאפשר מעגלי AVRT והולכה מהירה של AF.",
+    "en": "The danger: the pathway allows AVRT loops and fast conduction of AF."
+   },
+   "src": [
+    "HS p.87"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "חולה עם WPW מפתח AVRT אורתודרומי. מה קורה לגל הדלתא?",
+   "en": "A WPW patient develops orthodromic AVRT. What happens to the delta wave?"
+  },
+  "options": [
+   {
+    "he": "נעלם, וה-QRS צר",
+    "en": "It disappears and the QRS is narrow"
+   },
+   {
+    "he": "גדל מאוד",
+    "en": "It grows much larger"
+   },
+   {
+    "he": "לא משתנה",
+    "en": "It stays the same"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "WPW: PR קצר מ-{{c1::120}} מ\"ש",
+   "en": "WPW: PR shorter than {{c1::120}} ms",
+   "src": [
+    "TA p.7"
+   ]
+  },
+  {
+   "he": "שלשת WPW: PR קצר, {{c1::גל דלתא}}, QRS רחב",
+   "en": "WPW triad: short PR, {{c1::delta wave}}, wide QRS",
+   "src": [
+    "TA p.7"
+   ]
+  }
+ ]
+}

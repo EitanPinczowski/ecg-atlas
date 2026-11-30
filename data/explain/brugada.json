@@ -1,0 +1,154 @@
+{
+ "id": "brugada",
+ "analogy": {
+  "he": "דלת שנפתחת רק חצי: ברוב הזמן לא רואים, אבל חום או תרופה חושפים את זה.",
+  "en": "A door that only half opens: often invisible until fever or a drug exposes it."
+ },
+ "quick": {
+  "he": [
+   "עליית ST מקומרת ≥ 2 מ\"מ + ‏T הפוך ב-V1–V2 = סוג 1; סוג 2 = אוכף.",
+   "נחשף בחום, חוסמי נתרן, קוקאין; להזיז את V1–V2 1–2 מרווחים למעלה.",
+   "גברים צעירים, דרום-מזרח אסיה; מוות פתאומי בשינה; ‏ICD."
+  ],
+  "en": [
+   "Coved STE ≥ 2 mm + TWI in V1–V2 = type 1 (diagnostic); type 2 = saddleback.",
+   "Unmasked by fever, Na-channel blockers (procainamide/flecainide challenge), cocaine; place V1–V2 1–2 ICS higher.",
+   "Young men (8:1), South-East Asia; SCD during sleep/rest, after a heavy meal or alcohol; ICD."
+  ],
+  "src": [
+   "HS p.173",
+   "HS p.64"
+  ]
+ },
+ "exam": {
+  "he": "ברוגדה: מחלה גנטית נדירה של תעלת נתרן; עליית ST \"מקומרת\" יורדת ב-V1–V2; לעיתים צריך להזיז אלקטרודות 1–2 מרווחים למעלה; חום חושף.\nערכי סף: Type 1: coved STE ≥ 2 mm + TWI in V1–V2 (or high leads); Type 2: saddleback STE, positive/biphasic T [external detail]",
+  "en": "Type 1: coved STE ≥ 2 mm descending into an inverted T in V1–V2 (or in leads placed 1–2 ICS higher).\nThresholds: Type 1: coved STE ≥ 2 mm + TWI in V1–V2 (or high leads); Type 2: saddleback STE, positive/biphasic T [external detail]",
+  "src": [
+   "HS p.64",
+   "HS p.173"
+  ]
+ },
+ "deep": {
+  "he": "מוטציה בתעלת הנתרן (SCN5A), אוטוזומלית דומיננטית, שמתבטאת במוצא חדר ימין. הרפולריזציה שם לא אחידה, ולכן V1–V2, שנמצאים מעל האזור, מראים הרמה מקושתת ו-T הפוך. חוסר אחידות זה יכול להצית VT/VF, בעיקר בשינה או במנוחה.",
+  "en": "A sodium-channel (SCN5A) mutation, autosomal dominant, expressed in the right ventricular outflow tract. Repolarisation there is uneven, so V1–V2 above it show coved elevation and T inversion. That unevenness can trigger VT/VF, especially in sleep or rest.",
+  "src": [
+   "HS p.173"
+  ],
+  "external": true
+ },
+ "trap": {
+  "he": "לראות אק\"ג תקין ולשלול. התבנית יכולה להופיע רק בחום, עם חוסמי נתרן, או כשמעלים את V1–V2 במרווח אחד או שניים.",
+  "en": "Ruling it out on a normal tracing. It may appear only with fever, sodium blockers, or V1–V2 placed one or two spaces higher.",
+  "src": [
+   "HS p.64",
+   "HS p.173"
+  ]
+ },
+ "story": [
+  {
+   "anim": "k-ap",
+   "params": {
+    "channel": "na",
+    "step": "loss"
+   },
+   "cap": {
+    "he": "תעלות נתרן חלשות בגלל מוטציה.",
+    "en": "Weak sodium channels from a mutation."
+   },
+   "src": [
+    "HS p.173"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "coved",
+    "leads": [
+     "V1",
+     "V2"
+    ]
+   },
+   "cap": {
+    "he": "סוג 1: הרמה מקושתת מ-2 מ\"מ ו-T הפוך ב-V1–V2.",
+    "en": "Type 1: coved elevation of 2 mm and inverted T in V1–V2."
+   },
+   "src": [
+    "HS p.173"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "saddle",
+    "leads": [
+     "V1",
+     "V2"
+    ]
+   },
+   "cap": {
+    "he": "סוג 2: צורת אוכף.",
+    "en": "Type 2: saddleback."
+   },
+   "src": [
+    "HS p.173"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "unmask"
+   },
+   "cap": {
+    "he": "חום, חוסמי נתרן וקוקאין חושפים את התבנית.",
+    "en": "Fever, sodium blockers and cocaine unmask it."
+   },
+   "src": [
+    "HS p.64",
+    "HS p.173"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "icd"
+   },
+   "cap": {
+    "he": "סיכון למוות פתאומי: ICD.",
+    "en": "Risk of sudden death: ICD."
+   },
+   "src": [
+    "HS p.173"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "איזו צורה מאבחנת Brugada?",
+   "en": "Which shape is diagnostic of Brugada?"
+  },
+  "options": [
+   {
+    "he": "הרמה מקושתת עם T הפוך",
+    "en": "Coved elevation with inverted T"
+   },
+   {
+    "he": "אוכף עם T זקוף",
+    "en": "Saddleback with upright T"
+   },
+   {
+    "he": "צניחה אופקית",
+    "en": "Horizontal depression"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "Brugada סוג 1: הרמה מקושתת מ-{{c1::2}} מ\"מ ב-V1–V2",
+   "en": "Brugada type 1: coved elevation of {{c1::2}} mm in V1–V2",
+   "src": [
+    "HS p.173"
+   ]
+  }
+ ]
+}

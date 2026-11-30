@@ -1,0 +1,144 @@
+{
+ "id": "sinus_tach",
+ "analogy": {
+  "he": "המנוע מסתובב מהר כי לוחצים על הגז; לא מתקנים את מד הסל\"ד, מחפשים מי לוחץ.",
+  "en": "The engine revs because someone is on the pedal; do not fix the rev counter, find the foot."
+ },
+ "quick": {
+  "he": [
+   "P סינוסי לפני כל QRS, מעל 100, התחלה וסיום הדרגתיים.",
+   "סיבות (למבחן!): חום, כאב, אנמיה, תסחיף, היפווולמיה, יתר-פעילות התריס, מאמץ.",
+   "מטפלים בסיבה, לא בקצב."
+  ],
+  "en": [
+   "Sinus P before every QRS, rate > 100, gradual onset and offset.",
+   "Causes (exam!): fever, pain, anaemia, PE, hypovolaemia/shock, hyperthyroidism, exertion.",
+   "Treat the cause, not the rhythm."
+  ],
+  "src": [
+   "HS p.82",
+   "HS p.45"
+  ]
+ },
+ "exam": {
+  "he": "טכיקרדיה סינוסית — המרצה אמר שמופיע במבחן: חום, כאב, אנמיה, תסחיף ריאתי, היפווולמיה, יתר-פעילות התריס.\nערכי סף: Rate: > 100",
+  "en": "P before every QRS at > 100; at high rates the P merges with the preceding T.\nThresholds: Rate: > 100",
+  "src": [
+   "HS p.82",
+   "HS p.41"
+  ]
+ },
+ "deep": {
+  "he": "צומת הסינוס יורה מעל 100 בדקה בתגובה לגירוי: חום, כאב, אנמיה, תסחיף ריאתי, היפווולמיה, יתר פעילות בלוטת התריס או מאמץ. זו אוטומטיות מוגברת, ולכן היא מתחילה ונגמרת בהדרגה, בניגוד לטכיקרדיה של חזרה.",
+  "en": "The sinus node fires above 100/min in response to a stimulus: fever, pain, anaemia, PE, hypovolaemia, hyperthyroidism or exertion. This is enhanced automaticity, so it speeds up and slows down gradually, unlike re-entry tachycardia.",
+  "src": [
+   "TA p.2",
+   "HS p.82"
+  ]
+ },
+ "trap": {
+  "he": "לטפל בקצב עצמו. מטפלים בגורם.",
+  "en": "Treating the rate itself. Treat the cause.",
+  "src": [
+   "HS p.82"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "trigger"
+   },
+   "cap": {
+    "he": "משהו דורש יותר תפוקה: חום, כאב, דימום.",
+    "en": "Something demands more output: fever, pain, blood loss."
+   },
+   "src": [
+    "HS p.82"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "warm-up"
+   },
+   "cap": {
+    "he": "הקצב עולה בהדרגה.",
+    "en": "The rate rises gradually."
+   },
+   "src": [
+    "HS p.81",
+    "HS p.82"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "p-before-qrs"
+   },
+   "cap": {
+    "he": "לפני כל QRS יש P של סינוס.",
+    "en": "A sinus P before every QRS."
+   },
+   "src": [
+    "HS p.82"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "rate"
+   },
+   "cap": {
+    "he": "קצב מעל 100, ‏QRS צר.",
+    "en": "Rate over 100, narrow QRS."
+   },
+   "src": [
+    "HS p.41"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "treat-cause"
+   },
+   "cap": {
+    "he": "מטפלים בסיבה, והקצב יורד בהדרגה.",
+    "en": "Treat the cause and the rate drifts down."
+   },
+   "src": [
+    "HS p.82"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "חולה מיובש עם סינוס 130. מה הטיפול?",
+   "en": "A dehydrated patient with sinus rhythm at 130. Treatment?"
+  },
+  "options": [
+   {
+    "he": "נוזלים",
+    "en": "Fluids"
+   },
+   {
+    "he": "אדנוזין",
+    "en": "Adenosine"
+   },
+   {
+    "he": "היפוך חשמלי",
+    "en": "Cardioversion"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "סינוס טכיקרדיה: קצב מעל {{c1::100}}",
+   "en": "Sinus tachycardia: rate over {{c1::100}}",
+   "src": [
+    "HS p.41"
+   ]
+  }
+ ]
+}

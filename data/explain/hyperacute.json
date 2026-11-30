@@ -1,0 +1,148 @@
+{
+ "id": "hyperacute",
+ "analogy": {
+  "he": "האזעקה הראשונה, לפני שהאש נראית: גל T מתנפח.",
+  "en": "The first alarm before the flames show: the T wave swells."
+ },
+ "quick": {
+  "he": [
+   "שלב 1 (10–20 דקות ראשונות): T היפראקוטי, גבוה ורחב; קל לפספס.",
+   "אחר כך עליית ST ← ‏Q ואובדן R ← היפוך T ← ‏ST בבסיס עם Q.",
+   "בסיס רחב = איסכמיה; צר, חד וסימטרי = היפרקלמיה."
+  ],
+  "en": [
+   "Stage 1 (first ~10–20 min): hyperacute T, tall and broad; easy to miss.",
+   "Then STE (tombstone) → Q + R loss (hours) → TWI → ST baseline with Q (old MI).",
+   "Broad base = ischaemia; narrow, pointy, symmetric = hyperK."
+  ],
+  "src": [
+   "AB p.14",
+   "HS p.58"
+  ]
+ },
+ "exam": {
+  "he": "שלב 1 — דקות ראשונות: T היפראקוטי (גבוה, רחב, מחודד) — המוקדם ביותר, קשה לתפוס, דומה ל-T של היפרקלמיה.\nערכי סף: T amplitude: ≤ 5 mm limb, ≤ 10 mm chest (normal); Timeline: minutes → tens of minutes → hours → days–weeks",
+  "en": "Tall, BROAD, pointed T in the territory (V2–V4) before any STE; then STE, Q, TWI, and Q persists.\nThresholds: T amplitude: ≤ 5 mm limb, ≤ 10 mm chest (normal); Timeline: minutes → tens of minutes → hours → days–weeks",
+  "src": [
+   "AB p.14",
+   "HS p.58",
+   "HS p.45"
+  ]
+ },
+ "deep": {
+  "he": "דקות אחרי החסימה אשלגן דולף מקומית באזור האיסכמי ופוטנציאלי הפעולה מתקצרים. הרפולריזציה שם מסתיימת מוקדם ומגדילה את וקטור ה-T לכיוון האזור. זו מעין היפרקלמיה מקומית, אבל הבסיס רחב והממצא באזור אחד.",
+  "en": "Minutes after occlusion potassium leaks locally and action potentials shorten in the ischaemic zone. Repolarisation there finishes early and enlarges the T vector towards it. It is a kind of local hyperkalaemia, but broad-based and confined to one territory.",
+  "src": [
+   "AB p.10",
+   "AB p.14",
+   "HS p.50"
+  ]
+ },
+ "trap": {
+  "he": "לבלבל עם היפרקלמיה. T רחב בבסיסו ובאזור אחד: איסכמיה. T צר, מחודד ומפושט: אשלגן.",
+  "en": "Confusing it with hyperkalaemia. A broad-based T in one territory is ischaemia; narrow, pointed and widespread is potassium.",
+  "src": [
+   "HS p.58",
+   "AB p.14"
+  ]
+ },
+ "story": [
+  {
+   "anim": "injury-current",
+   "params": {
+    "layer": "transmural",
+    "step": "occlude"
+   },
+   "cap": {
+    "he": "העורק נחסם.",
+    "en": "The artery occludes."
+   },
+   "src": [
+    "AB p.14"
+   ]
+  },
+  {
+   "anim": "k-ap",
+   "params": {
+    "local": true
+   },
+   "cap": {
+    "he": "אשלגן דולף ופוטנציאל הפעולה מתקצר.",
+    "en": "Potassium leaks and the action potential shortens."
+   },
+   "src": [
+    "AB p.10",
+    "HS p.50"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "hyperacute-t"
+   },
+   "cap": {
+    "he": "דקות ראשונות: T גבוה ורחב.",
+    "en": "First minutes: a tall broad T."
+   },
+   "src": [
+    "AB p.14"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "ste"
+   },
+   "cap": {
+    "he": "אחר כך הרמת ST.",
+    "en": "Then ST elevation."
+   },
+   "src": [
+    "AB p.14"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "q-twi"
+   },
+   "cap": {
+    "he": "שעות עד שבועות: Q, ‏T הפוך, ובסוף Q עם ST בקו הבסיס.",
+    "en": "Hours to weeks: Q, inverted T, finally Q with a flat ST."
+   },
+   "src": [
+    "AB p.14"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "T גבוה ורחב ב-V2–V4 אצל חולה עם כאב. מה עושים?",
+   "en": "Tall broad T in V2–V4 in a patient with pain. What do you do?"
+  },
+  "options": [
+   {
+    "he": "חוזרים על האק\"ג בתוך זמן קצר",
+    "en": "Repeat the ECG shortly"
+   },
+   {
+    "he": "מרגיעים ומשחררים",
+    "en": "Reassure and discharge"
+   },
+   {
+    "he": "נותנים אשלגן",
+    "en": "Give potassium"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "השלב הראשון באוטם: גל T {{c1::היפר-אקוטי}}",
+   "en": "First stage of MI: the {{c1::hyperacute}} T",
+   "src": [
+    "AB p.14"
+   ]
+  }
+ ]
+}

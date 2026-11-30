@@ -1,0 +1,156 @@
+{
+ "id": "rae",
+ "analogy": {
+  "he": "החלק הראשון של התזמורת מנגן חזק יותר: P גבוה, לא ארוך.",
+  "en": "The first section of the orchestra plays louder: a taller P, not a longer one."
+ },
+ "quick": {
+  "he": [
+   "גובה P מעל 2.5 מ\"מ, חד, ב-II, III, aVF.",
+   "V1: חלק ראשוני גבוה.",
+   "סיבות: מחלת ריאות, יל\"ר ריאתי, TR, אי-ספיקת RV."
+  ],
+  "en": [
+   "P height > 2.5 mm (tall, peaked), II, III, aVF.",
+   "V1: tall initial component.",
+   "Causes: lung disease, pulmonary HTN, TR, RV failure; often with RVH."
+  ],
+  "src": [
+   "AB p.27",
+   "AB p.28",
+   "HS p.43",
+   "HS p.71",
+   "AB p.29"
+  ]
+ },
+ "exam": {
+  "he": "הגדלת עלייה ימנית (P pulmonale): גובה P מעל 2.5 מ\"מ, לרוב גבוה ומחודד, בעיקר II, III, aVF; עומס על הלב הימני, לרוב מחלת ריאות.\nערכי סף: P height: > 2.5 mm (0.25 mV); P duration: ≤ 120 ms (normal)",
+  "en": "P > 2.5 mm, tall and peaked in II, III, aVF; tall initial positive P in V1; duration normal.\nThresholds: P height: > 2.5 mm (0.25 mV); P duration: ≤ 120 ms (normal)",
+  "src": [
+   "AB p.27",
+   "AB p.28",
+   "HS p.71"
+  ]
+ },
+ "deep": {
+  "he": "צומת הסינוס בעלייה הימנית, ולכן היא עוברת דה-פולריזציה ראשונה ויוצרת את המחצית הראשונה של P. הגדלתה מעלה את האמפליטודה בלי להאריך, כי היא עדיין מסיימת לפני העלייה השמאלית. ב-V1 המרכיב החיובי הראשון גדל.",
+  "en": "The sinus node sits in the right atrium, so it depolarises first and forms the first half of the P. Enlargement raises amplitude without lengthening, since it still finishes before the left atrium. In V1 the initial positive part grows.",
+  "src": [
+   "AB p.27",
+   "AB p.28"
+  ]
+ },
+ "trap": {
+  "he": "לבדוק את רוחב ה-P. ב-RAE הגובה קובע: מעל 2.5 מ\"מ.",
+  "en": "Looking at P width. In right atrial enlargement height decides: over 2.5 mm.",
+  "src": [
+   "AB p.27"
+  ]
+ },
+ "story": [
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "load"
+   },
+   "cap": {
+    "he": "עומס בצד ימין: מחלת ריאה או יתר לחץ ריאתי.",
+    "en": "Right-sided load: lung disease or pulmonary hypertension."
+   },
+   "src": [
+    "AB p.27",
+    "HS p.71"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "ra-first"
+   },
+   "cap": {
+    "he": "העלייה הימנית יוצרת את תחילת ה-P.",
+    "en": "The right atrium makes the first part of the P."
+   },
+   "src": [
+    "AB p.27"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "tall-p",
+    "leads": [
+     "II",
+     "III",
+     "aVF"
+    ]
+   },
+   "cap": {
+    "he": "P גבוה ומחודד מעל 2.5 מ\"מ בתחתונים.",
+    "en": "A tall peaked P over 2.5 mm inferiorly."
+   },
+   "src": [
+    "AB p.27"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "v1-initial",
+    "leads": [
+     "V1"
+    ]
+   },
+   "cap": {
+    "he": "ב-V1 החלק הראשון גבוה.",
+    "en": "In V1 the initial part is tall."
+   },
+   "src": [
+    "AB p.28"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "look-rvh"
+   },
+   "cap": {
+    "he": "לחפש גם RVH.",
+    "en": "Look for RVH too."
+   },
+   "src": [
+    "AB p.29"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "מה מאפיין RAE?",
+   "en": "What marks right atrial enlargement?"
+  },
+  "options": [
+   {
+    "he": "P רחב ודו-שיאי",
+    "en": "A wide notched P"
+   },
+   {
+    "he": "P גבוה מעל 2.5 מ\"מ",
+    "en": "A P taller than 2.5 mm"
+   },
+   {
+    "he": "PR קצר",
+    "en": "A short PR"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "RAE: גובה P מעל {{c1::2.5}} מ\"מ",
+   "en": "RAE: P height over {{c1::2.5}} mm",
+   "src": [
+    "AB p.27"
+   ]
+  }
+ ]
+}

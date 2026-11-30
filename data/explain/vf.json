@@ -1,0 +1,144 @@
+{
+ "id": "vf",
+ "analogy": {
+  "he": "כל נגן מנגן לבד בבת אחת: אין צליל, ואין משאבה.",
+  "en": "Every player at once and alone: no tune, and no pump."
+ },
+ "quick": {
+  "he": [
+   "פעילות כאוטית: אין QRS — דום לב.",
+   "שוק לא מסונכרן מיידי + החייאה.",
+   "סוף הדרך של VT, ‏TdP, ‏AF עם טרום-עירור, הפרעות אשלגן, איסכמיה."
+  ],
+  "en": [
+   "Chaotic, non-synchronised activity: no QRS — cardiac arrest.",
+   "Immediate unsynchronised shock (defibrillation) + full CPR.",
+   "End stage of VT, TdP, pre-excited AF, severe hyper/hypoK, ischaemia."
+  ],
+  "src": [
+   "HS p.91",
+   "AB p.24",
+   "AB p.26",
+   "TA p.8"
+  ]
+ },
+ "exam": {
+  "he": "פרפור חדרים: מוקדים רבים בכאוס ← דום לב! שוק לא מסונכרן מיידי + החייאה מלאה.\nערכי סף: Shock: unsynchronised defibrillation",
+  "en": "Chaotic undulating baseline, no QRS, no T.\nThresholds: Shock: unsynchronised defibrillation",
+  "src": [
+   "HS p.91"
+  ]
+ },
+ "deep": {
+  "he": "מוקדים רבים בחדרים יורים יחד באופן כאוטי. בלי דה-פולריזציה מאורגנת אין כיווץ ואין דופק. אין גל R להסתנכרן אליו, ולכן נותנים שוק לא מסונכרן (דפיברילציה).",
+  "en": "Many ventricular foci fire at once and chaotically. Without organised depolarisation there is no contraction and no pulse. There is no R wave to synchronise to, so the shock is unsynchronised (defibrillation).",
+  "src": [
+   "HS p.91"
+  ]
+ },
+ "trap": {
+  "he": "להכריז VF אצל חולה שמדבר. קודם בודקים ארטיפקט, כמו אלקטרודה רופפת.",
+  "en": "Calling VF in a talking patient. Check for artefact, such as a loose lead, first.",
+  "external": true
+ },
+ "story": [
+  {
+   "anim": "af-wavelets",
+   "params": {
+    "chamber": "ventricle",
+    "step": "trigger"
+   },
+   "cap": {
+    "he": "טריגר: איסכמיה, אשלגן, VT או TdP.",
+    "en": "A trigger: ischaemia, potassium, VT or torsades."
+   },
+   "src": [
+    "AB p.24",
+    "AB p.26"
+   ]
+  },
+  {
+   "anim": "af-wavelets",
+   "params": {
+    "chamber": "ventricle",
+    "step": "chaos"
+   },
+   "cap": {
+    "he": "גלים כאוטיים בכל החדרים.",
+    "en": "Chaotic wavelets across the ventricles."
+   },
+   "src": [
+    "HS p.91"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "chaos"
+   },
+   "cap": {
+    "he": "אין QRS: קו כאוטי.",
+    "en": "No QRS: a chaotic trace."
+   },
+   "src": [
+    "HS p.91"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "arrest"
+   },
+   "cap": {
+    "he": "אין דופק: דום לב.",
+    "en": "No pulse: cardiac arrest."
+   },
+   "src": [
+    "HS p.91"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "shock"
+   },
+   "cap": {
+    "he": "דפיברילציה מיידית והחייאה מלאה.",
+    "en": "Immediate defibrillation and full CPR."
+   },
+   "src": [
+    "HS p.91"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "איזה שוק נותנים ב-VF?",
+   "en": "Which shock is given in VF?"
+  },
+  "options": [
+   {
+    "he": "לא מסונכרן",
+    "en": "Unsynchronised"
+   },
+   {
+    "he": "מסונכרן",
+    "en": "Synchronised"
+   },
+   {
+    "he": "אין צורך בשוק",
+    "en": "No shock needed"
+   }
+  ],
+  "answer": 0
+ },
+ "cloze": [
+  {
+   "he": "VF: שוק {{c1::לא מסונכרן}}",
+   "en": "VF: an {{c1::unsynchronised}} shock",
+   "src": [
+    "HS p.91"
+   ]
+  }
+ ]
+}

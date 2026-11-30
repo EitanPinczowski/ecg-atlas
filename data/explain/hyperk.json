@@ -1,0 +1,178 @@
+{
+ "id": "hyperk",
+ "analogy": {
+  "he": "כל התאים עומדים \"חצי דרוכים\": קודם חוזרים למנוחה מהר מדי, ואז מפסיקים להצליח לירות.",
+  "en": "Every cell sits half-cocked: first it resets too fast, then it can barely fire at all."
+ },
+ "quick": {
+  "he": [
+   "הסימן המוקדם והקלאסי: T גבוה, צר בבסיסו, מחודד וסימטרי, בעיקר ב-V2–V4, עם QT קצר.",
+   "אחר כך העליות נכשלות ראשונות: P מתרחב, משתטח ונעלם (קצב סינו-ונטריקולרי), PR מתארך ו-QRS מתרחב; לבסוף גל סינוס ← VF/אסיסטולה.",
+   "עם שינויים באק\"ג: (1) סידן גלוקונט לייצוב הממברנה; (2) הכנסת K⁺ לתאים: אינסולין + גלוקוז, אינהלציות β-אגוניסט, ביקרבונט; (3) הוצאת K⁺."
+  ],
+  "en": [
+   "The earliest and classic sign is a tall, narrow-based, pointed, symmetric T, mainly in V2–V4, with a short QT.",
+   "Then the atria fail first: the P widens, flattens and disappears (sinoventricular rhythm), the PR lengthens and the QRS widens; finally a sine wave, then VF/asystole.",
+   "With ECG changes: (1) calcium gluconate to stabilize the membrane; (2) shift K⁺ into cells: insulin + glucose, β-agonist inhalation, bicarbonate; (3) remove K⁺."
+  ],
+  "src": [
+   "AB p.25",
+   "AB p.26",
+   "HS p.50",
+   "HS p.65"
+  ]
+ },
+ "exam": {
+  "he": "הפרעת האלקטרוליטים המסוכנת ביותר. קל: גלי T גבוהים, צרים ומחודדים (המוקדם והקלאסי), בעיקר V2–V4, וקיצור QT. בינוני: השטחה והיעלמות של גלי P, הארכת PR, QRS מתחיל להתרחב. קשה: הרחבה קיצונית של QRS ← דפוס גל סינוס ← VF או אסיסטולה.\nערכי סף: Normal K⁺: 3.5–5.0 (5.5) mEq/L; Lead-II figure stages: peaked T ~7.0 · wide QRS + loss of P ~8.0 (–9) · sine wave >10 mEq/L (figure level); T wave upper limit: ≤5 mm limb, ≤10 mm chest; symmetric tall peaked = hyperK / hyperacute; QRS wide: ≥120 ms; Hyperacute vs hyperK T: if the T is narrow and pointy think hyperK (hyperacute T is broader)",
+  "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.\nThresholds: Normal K⁺: 3.5–5.0 (5.5) mEq/L; Lead-II figure stages: peaked T ~7.0 · wide QRS + loss of P ~8.0 (–9) · sine wave >10 mEq/L (figure level); T wave upper limit: ≤5 mm limb, ≤10 mm chest; symmetric tall peaked = hyperK / hyperacute; QRS wide: ≥120 ms; Hyperacute vs hyperK T: if the T is narrow and pointy think hyperK (hyperacute T is broader)",
+  "src": [
+   "AB p.24",
+   "AB p.25",
+   "AB p.26",
+   "HS p.50",
+   "AB p.20",
+   "HS p.49",
+   "HS p.45",
+   "AB p.2",
+   "HS p.66",
+   "HS p.58"
+  ]
+ },
+ "deep": {
+  "he": "אשלגן גבוה מחוץ לתא הופך את פוטנציאל המנוחה פחות שלילי, ולכן תעלות נתרן נשארות באינאקטיבציה: פאזה 0 איטית וההולכה מואטת. במקביל מוליכות האשלגן עולה, והרפולריזציה מהירה ומסונכרנת: T גבוה וצר ו-QT קצר. תאי העליות רגישים ביותר, ולכן P נעלם ראשון, אחר כך PR ו-QRS מתרחבים, עד לגל סינוס.",
+  "en": "High outside potassium makes the resting potential less negative, so sodium channels stay inactivated: slow phase 0 and slow conduction. Potassium conductance rises, so repolarisation is fast and synchronous: a tall narrow T and short QT. Atrial cells are the most sensitive, so the P goes first, then PR and QRS widen, ending in a sine wave.",
+  "src": [
+   "AB p.24",
+   "AB p.25",
+   "HS p.49"
+  ]
+ },
+ "trap": {
+  "he": "להוריד אשלגן לפני שמייצבים את הממברנה. כשיש שינויים באק\"ג נותנים קודם קלציום גלוקונט; הוא לא מוריד את האשלגן.",
+  "en": "Lowering potassium before stabilising the membrane. With ECG changes give calcium gluconate first; it does not lower potassium.",
+  "src": [
+   "AB p.26",
+   "HS p.65"
+  ]
+ },
+ "story": [
+  {
+   "anim": "k-ap",
+   "params": {
+    "k": 4
+   },
+   "cap": {
+    "he": "אשלגן תקין.",
+    "en": "Normal potassium."
+   },
+   "src": [
+    "AB p.20"
+   ]
+  },
+  {
+   "anim": "k-ap",
+   "params": {
+    "k": 7
+   },
+   "cap": {
+    "he": "כ-7: ‏T גבוה, צר ומחודד, בעיקר V2–V4.",
+    "en": "About 7: tall narrow peaked T, mainly V2–V4."
+   },
+   "src": [
+    "AB p.25",
+    "AB p.26"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "p-loss"
+   },
+   "cap": {
+    "he": "ה-P מתרחב, משתטח ונעלם; PR מתארך.",
+    "en": "The P widens, flattens and vanishes; PR lengthens."
+   },
+   "src": [
+    "AB p.25"
+   ]
+  },
+  {
+   "anim": "k-ap",
+   "params": {
+    "k": 8
+   },
+   "cap": {
+    "he": "כ-8–9: ‏QRS רחב.",
+    "en": "About 8–9: the QRS widens."
+   },
+   "src": [
+    "AB p.26"
+   ]
+  },
+  {
+   "anim": "k-ap",
+   "params": {
+    "k": 10
+   },
+   "cap": {
+    "he": "מעל 10: גל סינוס, ואז VF או אסיסטולה.",
+    "en": "Above 10: sine wave, then VF or asystole."
+   },
+   "src": [
+    "AB p.26",
+    "HS p.50"
+   ]
+  },
+  {
+   "anim": "pen",
+   "params": {
+    "focus": "treatment"
+   },
+   "cap": {
+    "he": "ייצוב (קלציום), הכנסה לתאים (אינסולין וגלוקוז), הוצאה מהגוף.",
+    "en": "Stabilise (calcium), shift into cells (insulin and glucose), remove."
+   },
+   "src": [
+    "AB p.26",
+    "HS p.65"
+   ]
+  }
+ ],
+ "predict": {
+  "q": {
+   "he": "היפרקלמיה עם QRS רחב. מה הדבר הראשון?",
+   "en": "Hyperkalaemia with a wide QRS. What first?"
+  },
+  "options": [
+   {
+    "he": "אינסולין וגלוקוז",
+    "en": "Insulin and glucose"
+   },
+   {
+    "he": "קלציום גלוקונט",
+    "en": "Calcium gluconate"
+   },
+   {
+    "he": "דיאליזה בלבד",
+    "en": "Dialysis only"
+   }
+  ],
+  "answer": 1
+ },
+ "cloze": [
+  {
+   "he": "השינוי המוקדם ביותר בהיפרקלמיה: גל T {{c1::גבוה, צר ומחודד}}",
+   "en": "Earliest sign of hyperkalaemia: a {{c1::tall, narrow, peaked}} T",
+   "src": [
+    "AB p.25"
+   ]
+  },
+  {
+   "he": "היפרקלמיה עם שינויי אק\"ג: קודם {{c1::קלציום גלוקונט}}",
+   "en": "Hyperkalaemia with ECG changes: first {{c1::calcium gluconate}}",
+   "src": [
+    "AB p.26"
+   ]
+  }
+ ]
+}
