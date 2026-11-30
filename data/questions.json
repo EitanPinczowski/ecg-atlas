@@ -5912,15 +5912,16 @@
       },
       {
        "id": "c",
-       "text": "A dropped beat after progressive PR lengthening",
+       "text": "Short PR in conducted beats, escape at 20–40",
        "correct": false,
-       "why": "Not visible in pure 2:1.",
+       "why": "A short conducted PR means the AV node itself conducts well, so the block sits below it (His-Purkinje, type 2); a 20–40/min escape is also His-Purkinje.",
        "src": [
-        "BR p.4"
+        "HS p.78",
+        "HS p.80"
        ],
-       "cond": "mobitz1",
-       "text_he": "פעימה אחת שנופלת אחרי התארכות PR הדרגתית",
-       "why_he": "לא נראה ב-2:1 טהור."
+       "cond": "mobitz2",
+       "text_he": "PR קצר בפעימות המוליכות, מילוט בקצב 20–40",
+       "why_he": "PR מוליך קצר אומר שצומת ה-AV מוליך טוב, ולכן החסם מתחתיו (His-Purkinje, סוג 2); גם קצב מילוט של 20–40 לדקה הוא His-Purkinje."
       },
       {
        "id": "d",

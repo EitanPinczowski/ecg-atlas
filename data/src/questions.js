@@ -505,7 +505,7 @@ t2('T2-BRADY-21', 'brady', ['avb21'], { c: [{ id: 'avb21', stage: 'type1' }] }, 
   'Which features suggest the block is in the AV node?', 'mech', [
     ['Long PR, narrow QRS, improves with atropine', 1, 'Long PR in the conducted beats, narrow QRS, and improvement with exercise or atropine point to the AV node. You cannot see progression in 2:1; use PR, QRS width and the autonomic response.', 'BR3,4 HS78', 'avb21'],
     ['Wide QRS, worsens with atropine or exercise', 0, 'Those suggest infra-nodal block.', 'HS80', 'mobitz2'],
-    ['A dropped beat after progressive PR lengthening', 0, 'Not visible in pure 2:1.', 'BR4', 'mobitz1'],
+    ['Short PR in conducted beats, escape at 20–40', 0, 'A short conducted PR means the AV node itself conducts well, so the block sits below it (His-Purkinje, type 2); a 20–40/min escape is also His-Purkinje.', 'HS78,80', 'mobitz2'],
     ['AV dissociation: P waves unrelated to QRS', 0, 'In 2:1 the conducted PR is fixed.', 'BR4', 'cavb']], { kw: ['2:1', 'PR', 'narrow', 'atropine'], atlas: 'avb21-type1' });
 
 t2('T2-COND-LAHB', 'conduction', ['lahb', 'old_mi'], { c: ['lahb'] }, { he: 'בן 64, בדיקה שגרתית. ציר −60°, ב-II, III, aVF תבנית rS, ב-I ו-aVL ‏qR קטן.', en: '64-year-old, routine ECG. Axis −60°, rS in II, III, aVF; small qR in I and aVL.' },
