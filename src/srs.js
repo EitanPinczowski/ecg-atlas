@@ -42,12 +42,32 @@
 
   function newCard() { return { state: 'new', step: 0, S: 0, D: 0, due: 0, last: 0, reps: 0, lapses: 0, ivl: 0 }; }
 
-  // the exam cap: nothing is ever due after the exam (while the exam is still ahead). High-yield: ≥3 reviews before the exam.
+  // calendar days from now (local) to the exam day: the eve = 1, the exam day = 0 (same count as ECGQuizCore.daysLeft)
+  function daysLeft(examAt, now) {
+    const e = new Date(examAt), n = new Date(now);
+    return Math.round((Date.UTC(e.getFullYear(), e.getMonth(), e.getDate()) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / DAY);
+  }
+  // the ONE "last days before the exam" rule (review only, no new material): calendar days 0..n, changes at midnight
+  const lastDays = (examAt, now, n) => { if (!examAt) return false; const d = daysLeft(examAt, now); return d >= 0 && d <= (n == null ? 2 : n); };
+
+  // the exam cap: nothing is due after the eve of the exam (while the eve is still ahead), so every card gets one more look
+  // before the exam and sits in the "Due before exam" deck. Capped cards are spread over the last 3 days up to the eve
+  // (least-loaded day, then a per-card hash); the cap is the same for every grade, so Again ≤ Hard ≤ Good ≤ Easy holds.
+  // From the eve on, the cap is the exam start. High-yield: ≥3 reviews before the exam.
+  function capAt(now, o, id) {
+    const eve = dayStart(o.examAt, o) - DAY;
+    if (eve <= now) return o.examAt;
+    const h = hash(id || ''), cand = [];
+    for (let k = 0; k < 3; k++) { const t = eve - k * DAY; if (t > now) cand.push(t); }
+    let best = cand[0], bs = Infinity;
+    cand.forEach((t, i) => { const n = ((o.load && o.load[dayKey(t, o)]) || 0) + ((h >>> (i * 3)) & 7) / 10; if (n < bs) { bs = n; best = t; } });
+    return best;
+  }
   function capDue(now, delay, o, card, high) {
     let d = delay;
     if (o.examAt && o.examAt > now) {
       if (high) { const need = Math.max(1, 3 - (card.reps || 0)); d = Math.min(d, Math.max(10 * MIN, (o.examAt - now) / (need + 1))); }
-      d = Math.min(d, o.examAt - now);
+      d = Math.min(d, capAt(now, o, o.id) - now);
     }
     return now + Math.max(0, d);
   }
@@ -117,17 +137,30 @@
   }
   function preview(card, now, o) { return [1, 2, 3, 4].map(g => { const r = answer(card, g, now, o); return { g, delay: r.card.due - now, label: fmt(r.card.due - now) }; }); }
 
-  // --- undo (pure stack of {id, prev, logLen}) ---
-  function pushUndo(stack, id, prev, logLen) { return (stack || []).concat([{ id, prev: Object.assign({}, prev), logLen }]).slice(-50); }
+  // --- undo (pure stack of {id, prev, key:{t,id}}) ---
+  // undo removes exactly the log entry it recorded (t + id), so quiz answers and merged entries are never cut off.
+  // Old stack entries ({logLen}) remove the last entry of that card. If the card was answered again since (quiz, other
+  // device), the stale entry is dropped and nothing else changes.
+  function pushUndo(stack, id, prev, entry) {
+    const rec = { id, prev: Object.assign({}, prev) };
+    if (entry && typeof entry === 'object') rec.key = { t: entry.t, id: entry.id == null ? id : entry.id }; else rec.logLen = entry;
+    return (stack || []).concat([rec]).slice(-50);
+  }
   function undo(cards, log, stack) {
     if (!stack || !stack.length) return null;
-    const top = stack[stack.length - 1], out = Object.assign({}, cards);
+    const top = stack[stack.length - 1], out = Object.assign({}, cards), L = (log || []).slice(), rest = stack.slice(0, -1);
+    let i = -1;
+    if (top.key) { for (let j = L.length - 1; j >= 0; j--) if (L[j] && L[j].t === top.key.t && L[j].id === top.key.id) { i = j; break; } }
+    else for (let j = L.length - 1; j >= 0; j--) if (L[j] && L[j].id === top.id) { i = j; break; }
+    const now = cards && cards[top.id];
+    if (top.key && now && now.last && now.last !== top.key.t) return { cards: out, log: L, stack: rest, id: top.id, stale: true };
     if (top.prev && top.prev.reps === 0 && top.prev.state === 'new' && !top.prev.last) delete out[top.id]; else out[top.id] = Object.assign({}, top.prev);
-    return { cards: out, log: (log || []).slice(0, top.logLen), stack: stack.slice(0, -1), id: top.id };
+    if (i >= 0) L.splice(i, 1);
+    return { cards: out, log: L, stack: rest, id: top.id };
   }
 
   // --- daily queue: limits, review-only in the last days, learning first ---
-  const isNewAllowed = (now, o) => { o = opts(o); return !(o.examAt && o.examAt > now && o.examAt - now <= o.noNewDays * DAY); };
+  const isNewAllowed = (now, o) => { o = opts(o); return !lastDays(o.examAt, now, o.noNewDays); };
   function doneToday(log, now, o) {
     const k = dayKey(now, o); let nw = 0, rv = 0;
     for (const e of log || []) if (dayKey(e.t, o) === k) { if (e.from === 'new') nw++; else if (e.from === 'review') rv++; }
@@ -321,6 +354,6 @@
     return list.filter(c => { const h = norm([c.id, c.front && c.front.en, c.front && c.front.he, c.back && c.back.en, c.back && c.back.he, notes && notes[c.id]].join(' ')); return parts.every(p => h.includes(p)); }); }
 
   const api = { cards, clozeOf, deckIds, leeches, contrastDrill, isCram, cramQueue, heatmap, streak, trueRetention, search, W, DEFAULTS, EXAM_AT, MIN, DAY, opts, retrievability, ivlFor, initS, initD, nextD, newCard, answer, preview, fmt,
-    pushUndo, undo, queue, isNewAllowed, doneToday, loadMap, forecast, balance, dayKey, dayStart, fromLeitner, migrate, gradeFromQuiz, rng, hash };
+    pushUndo, undo, queue, daysLeft, lastDays, isNewAllowed, doneToday, loadMap, forecast, balance, dayKey, dayStart, fromLeitner, migrate, gradeFromQuiz, rng, hash };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SRS = Object.assign(root.SRS || {}, api);
 })(typeof window !== 'undefined' ? window : globalThis);

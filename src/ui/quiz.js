@@ -15,9 +15,17 @@
   const rnd = () => 1 + Math.floor(Math.random() * 999999);
 
   // ---------------- storage ----------------
-  function load() { let db = null; try { db = JSON.parse(localStorage.getItem('ecg.quiz') || 'null'); } catch (e) { db = null; } return QC.validDb(db) ? db : { v: 1, attempts: [], sr: {}, examDate: store.get('examDate', ECGQuizCore.EXAM_DEFAULT) }; }
-  function save(db) { try { localStorage.setItem('ecg.quiz', JSON.stringify(db)); } catch (e) { /* storage full or blocked: keep in memory */ } }
+  // read() → {ok, db}: ok false = storage blocked; db null = nothing (valid) stored
+  function read() { try { const raw = localStorage.getItem('ecg.quiz'); if (raw == null) return { ok: true, db: null }; const db = JSON.parse(raw); return { ok: true, db: QC.validDb(db) ? db : null }; } catch (e) { return { ok: false, db: null }; } }
+  const empty = () => ({ v: 1, attempts: [], sr: {}, examDate: store.get('examDate', ECGQuizCore.EXAM_DEFAULT) });
+  function load() { return read().db || empty(); }
+  // storage full or blocked: keep working in memory and say so once (ECGUI.storageFull, home.js)
+  function save(db) { try { localStorage.setItem('ecg.quiz', JSON.stringify(db)); return true; } catch (e) { try { if (window.ECGUI && ECGUI.storageFull) ECGUI.storageFull(e); } catch (e2) { /* never block */ } return false; } }
   let DB = load();
+  // another tab (or a merge) may have saved newer progress: fold it in before every change, so an older tab never
+  // overwrites it. Union, so answers kept only in memory (storage full) are not lost either.
+  function fresh() { const r = read(); if (r.ok && r.db && r.db !== DB) DB = QC.merge(r.db, DB); return DB; }
+  window.addEventListener('storage', e => { if (!e || !e.key || e.key === 'ecg.quiz') fresh(); });
   const examDate = () => A.examDate(); // one source for every screen (store); DB.examDate is only a mirror
   if (DB.examDate !== examDate()) { DB.examDate = examDate(); save(DB); } // keep the mirror in step (old 12-Dec default is migrated in A.examDate)
   const dLeft = () => A.daysToExam();
@@ -34,14 +42,14 @@
   function ecgFor(cur) {
     const st = cur.q.steps[cur.step], spec = (st && st.ecg) || cur.q.ecg;
     const key = JSON.stringify(spec);
-    if (cur.ecgKey !== key) { cur.ecg = E.generate(Object.assign({ seed: cur.seed, conditions: spec.c }, spec.o || {})); cur.ecgKey = key; if (!cur.meas) cur.meas = M.measure(E.generate({ seed: cur.seed, conditions: cur.q.ecg.c })); }
+    if (cur.ecgKey !== key) { cur.ecg = E.generate(Object.assign({ seed: cur.seed, conditions: spec.c }, spec.o || {})); cur.ecgKey = key; if (!cur.meas) cur.meas = M.measure(E.generate(Object.assign({ seed: cur.seed, conditions: cur.q.ecg.c }, cur.q.ecg.o || {}))); }
     return cur.ecg;
   }
 
   // ---------------- render: home ----------------
   function home(el) {
-    stopTimer(); SS = null;
-    const due = QC.queue(QS, DB, { yieldOf, n: 999 }).length, d = dLeft();
+    stopTimer(); SS = null; fresh();
+    const due = QC.dueNow(QS, DB, { yieldOf }), d = dLeft();
     const byTier = t => QS.filter(q => q.tier === t).length;
     el.innerHTML = `<div class="qhome"><h1>Quiz</h1><button class="hero" data-home="today"><span class="hico" aria-hidden="true">▶</span><span><b>Today's session (15 min)</b><small>Reviews due + weakest topic + new High-yield cases</small></span></button><p class="legend">${QS.length} questions · Tier 1 ${byTier(1)} · Tier 2 ${byTier(2)} · Tier 3 ${byTier(3)} (multi-step, scored per step). Every attempt draws a fresh ECG. Keys: 1–4 answer · S/T/G confidence · Enter submit/next · H hint.</p>
       <div class="qcards">
@@ -152,7 +160,7 @@
   function record(cur) {
     const f = QC.frac(cur.steps);
     const a = { qid: cur.q.id, t: Date.now(), mode: SS.mode, steps: cur.steps, frac: f, hints: cur.hints, reading: cur.reading || undefined, tags: [], seed: cur.seed };
-    DB.attempts.push(a); DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], f, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); save(DB);
+    fresh(); DB.attempts.push(a); DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], f, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); save(DB);
     if (window.ECGReview && ECGReview.fromQuiz) ECGReview.fromQuiz(cur.q.id, cur.steps);
     SS.results.push(a); cur.attempt = a;
   }
@@ -203,7 +211,7 @@
     const cur = SS.cur; if (cur.pick) return; cur.pick = id; const st = cur.q.steps[0], o = st.options.find(x => x.id === id), cor = st.options.find(x => x.correct);
     SS.n++; if (o.correct) SS.score++;
     const a = { qid: cur.q.id, t: Date.now(), mode: SS.mode, steps: [{ ok: o.correct, chosen: id, chosenCond: o.cond, trueCond: cor.cond, kind: 'dx' }], frac: o.correct ? 1 : 0, hints: 0, tags: [] };
-    DB.attempts.push(a); if (!o.correct) DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], 0, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); save(DB);
+    fresh(); DB.attempts.push(a); if (!o.correct) DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], 0, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); save(DB);
     if (!o.correct && window.ECGReview && ECGReview.fromQuiz) ECGReview.fromQuiz(cur.q.id, [{ ok: false }]);
     cur.attempt = a; renderSpeed($('#quizView'));
   }
@@ -212,9 +220,9 @@
     stopTimer();
     const rs = SS.results, mode = SS.mode;
     if (mode === 'sprint' || mode === 'flash') { el.innerHTML = `<div class="qrun"><h1>${mode === 'sprint' ? 'Sprint over' : 'Flash done'}</h1><p class="qbig">${SS.score} / ${SS.n}</p><div class="seg"><button class="btn on" data-qstart="${mode}">Again</button><button class="btn" data-qgo="home">Quiz home</button><button class="btn" data-qgo="tracker">Tracker</button></div></div>`; SS = null; return; }
-    const tot = rs.reduce((s, a) => s + a.frac, 0);
-    el.innerHTML = `<div class="qrun"><h1>${mode === 'exam' ? 'Exam simulation: results' : 'Session done'}</h1><p class="qbig">${(100 * tot / Math.max(1, rs.length)).toFixed(0)}% <span class="legend">(${rs.length} questions, multi-step scored per step)</span></p>
-      <table class="meas"><tbody>${rs.map(a => { const q = QI[a.qid]; return `<tr><td>${a.frac === 1 ? '✓' : a.frac >= 0.5 ? '◐' : '✗'}</td><td>${esc(q.id)}</td><td class="wrapcell">${esc(q.steps.map(s => s.options.find(o => o.correct).text).join(' → '))}</td><td><button class="linkbtn" data-qreview="${a.qid}">review</button></td></tr>`; }).join('')}</tbody></table>
+    const tot = rs.reduce((s, a) => s + a.frac, 0), all = mode === 'exam' ? SS.ids.length : rs.length, skipped = all - rs.length;
+    el.innerHTML = `<div class="qrun"><h1>${mode === 'exam' ? 'Exam simulation: results' : 'Session done'}</h1><p class="qbig">${(100 * tot / Math.max(1, all)).toFixed(0)}% <span class="legend">(${all} questions${skipped > 0 ? `, ${skipped} not answered (count as 0)` : ''}, multi-step scored per step)</span></p>
+      <table class="meas"><tbody>${rs.map(a => { const q = QI[a.qid]; return `<tr><td>${a.frac === 1 ? '✓' : a.frac >= 0.5 ? '◐' : '✗'}</td><td>${esc(q.id)}</td><td class="wrapcell">${esc(q.steps.map(s => s.options.find(o => o.correct).text).join(' → '))}</td><td><button class="linkbtn" data-qreview="${esc(a.qid)}">review</button></td></tr>`; }).join('')}</tbody></table>
       <div class="seg"><button class="btn on" data-qgo="home">Quiz home</button><button class="btn" data-qgo="tracker">Tracker</button></div></div>`;
     SS = null;
   }
@@ -222,7 +230,7 @@
   // ---------------- tracker ----------------
   function tracker(el) {
     stopTimer();
-    const st = QC.stats(DB.attempts, QS), pc = v => (v == null ? '–' : Math.round(v * 100) + '%');
+    fresh(); const st = QC.stats(DB.attempts, QS), pc = v => (v == null ? '–' : Math.round(v * 100) + '%');
     const heatCell = x => { if (!x) return '<td class="hm">–</td>'; const acc = x[0] / x[1]; return `<td class="hm" style="--a:${acc.toFixed(2)}" title="${x[1]} attempts">${pc(acc)}<span>${x[1]}</span></td>`; };
     const confRows = Object.entries(st.confusion).flatMap(([t, r]) => Object.entries(r).map(([c, n]) => [t, c, n])).sort((a, b) => b[2] - a[2]);
     const tagRows = Object.entries(st.tags).sort((a, b) => b[1] - a[1]);
@@ -244,7 +252,7 @@
   }
   function importDb(file) {
     const r = new FileReader();
-    r.onload = () => { try { const x = JSON.parse(r.result); if (!QC.validDb(x)) throw new Error('not a progress file'); DB = QC.merge(DB, x); save(DB); ECGUI.notice(`Imported: ${DB.attempts.length} attempts in total.`, { kind: 'ok' }); A.route(); } catch (e) { ECGUI.notice('This file is not a progress file. Try the progress code on the home screen instead.', { kind: 'bad' }); } };
+    r.onload = () => { try { const x = JSON.parse(r.result); if (!QC.validDb(x)) throw new Error('not a progress file'); DB = QC.merge(fresh(), x); save(DB); ECGUI.notice(`Imported: ${DB.attempts.length} attempts in total.`, { kind: 'ok' }); A.route(); } catch (e) { ECGUI.notice('This file is not a progress file. Try the progress code on the home screen instead.', { kind: 'bad' }); } };
     r.readAsText(file);
   }
 
@@ -254,7 +262,9 @@
     if (!sub || !SS || SS.mode !== sub.split('-')[0]) { if (sub && ['practice', 'drill', 'exam', 'sprint', 'flash', 'today'].includes(sub) && !SS) { home(el); return; } if (!sub) { home(el); return; } }
     render(el);
   }
-  window.ECGQuiz = { render: renderRoute, _db: () => DB, _setDb: x => { DB = x; save(DB); }, start, setExamDate: d => { DB.examDate = d; save(DB); } };
+  // an attempt changed after it was saved (tags, sprint confidence): change the stored copy too
+  function editAttempt(a, fn) { fn(a); fresh(); const x = DB.attempts.find(y => y.t === a.t && y.qid === a.qid); if (x && x !== a) fn(x); save(DB); }
+  window.ECGQuiz = { render: renderRoute, _db: () => fresh(), _setDb: x => { DB = x; save(DB); }, _session: () => SS, start, setExamDate: d => { fresh(); DB.examDate = d; save(DB); } };
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button,[data-qgo]'); if (!t || $('#quizView').hidden) return;
@@ -269,9 +279,9 @@
     else if (t.id === 'qNextQ') { SS.i++; SS.cur = null; render(el); window.scrollTo(0, 0); }
     else if (t.id === 'qHint' && SS && SS.cur) { SS.cur.hints = Math.min(SS.cur.q.hints.length, SS.cur.hints + 1); render(el); }
     else if (t.id === 'qReadOk' && SS && SS.cur) { SS.cur.readingDone = true; render(el); }
-    else if (ds.qtag && SS && SS.cur && SS.cur.attempt) { const a = SS.cur.attempt, i = a.tags.indexOf(ds.qtag); if (i >= 0) a.tags.splice(i, 1); else a.tags.push(ds.qtag); save(DB); t.classList.toggle('on'); }
+    else if (ds.qtag && SS && SS.cur && SS.cur.attempt) { const tg = ds.qtag, on = !SS.cur.attempt.tags.includes(tg); editAttempt(SS.cur.attempt, a => { a.tags = (a.tags || []).filter(x => x !== tg).concat(on ? [tg] : []); }); t.classList.toggle('on'); }
     else if (ds.qsp && SS) speedPick(ds.qsp);
-    else if (ds.qspc && SS && SS.cur && SS.cur.attempt) { SS.cur.attempt.steps[0].conf = ds.qspc; save(DB); SS.cur.done = true; SS.i++; render(el); }
+    else if (ds.qspc && SS && SS.cur && SS.cur.attempt) { const c = ds.qspc; editAttempt(SS.cur.attempt, a => { a.steps[0].conf = c; }); SS.cur.done = true; SS.i++; render(el); }
     else if (t.id === 'qSpNext' && SS) { SS.cur.done = true; SS.i++; render(el); }
     else if (t.id === 'qExport') exportDb();
     else if (t.id === 'qReset') { ECGUI.ask('Delete all quiz progress on this device? Copy your progress code first if you want a backup.', 'Delete', () => { DB = { v: 1, attempts: [], sr: {}, examDate: examDate() }; save(DB); tracker(el); }); }
