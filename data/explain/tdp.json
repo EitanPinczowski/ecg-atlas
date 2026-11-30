@@ -8,12 +8,12 @@
   "he": [
    "VT רב-צורתי על רקע QT ארוך: גובה וכיוון משתנים.",
    "התחלה: קצר-ארוך-קצר.",
-   "מגנזיום IV; תיקון אשלגן; הפסקת תרופות מאריכות QT."
+   "מגנזיום IV; תיקון אשלגן; הפסקת תרופות מאריכות QT; לא יציב ← דפיברילציה [חיצוני]."
   ],
   "en": [
    "Polymorphic VT on a background of long QT: complexes change height and direction (\"twisting of the points\").",
    "Initiation: short-long-short (PVC → pause → sinus with longer QT → PVC on T).",
-   "IV magnesium; correct K; stop QT-prolonging drugs; unstable → defibrillation."
+   "IV magnesium; correct K; stop QT-prolonging drugs; unstable → defibrillation [external]."
   ],
   "src": [
    "TA p.4",
@@ -23,12 +23,12 @@
   ]
  },
  "exam": {
-  "he": "Torsade de Pointes: ‏VT רב-צורתי על רקע QT ארוך, קומפלקסים רחבים בגובה משתנה; מגנזיום IV.\nערכי סף: QTc (LQTS): > 440 men / > 450–460 women; Treatment: IV magnesium",
-  "en": "Long QT, then a PVC on the T (short-long-short) starting wide complexes whose height and direction twist.\nThresholds: QTc (LQTS): > 440 men / > 450–460 women; Treatment: IV magnesium",
+  "he": "QT ארוך, ואז PVC על ה-T (קצר-ארוך-קצר) שמתחיל קומפלקסים רחבים שגובהם וכיוונם מתפתלים.\nערכי סף: QTc ‏(LQTS): מעל 440 בגברים / מעל 460 בנשים; טיפול: מגנזיום IV",
+  "en": "Long QT, then a PVC on the T (short-long-short) starting wide complexes whose height and direction twist.\nThresholds: QTc (LQTS): > 440 men / > 460 women; Treatment: IV magnesium",
   "src": [
-   "HS p.91",
    "HS p.172",
-   "HS p.43"
+   "HS p.43",
+   "HS p.91"
   ]
  },
  "deep": {
@@ -109,8 +109,8 @@
     "focus": "treatment"
    },
    "cap": {
-    "he": "מגנזיום לווריד; לא יציב: דפיברילציה.",
-    "en": "IV magnesium; unstable: defibrillate."
+    "he": "מגנזיום לווריד; לא יציב: דפיברילציה [חיצוני].",
+    "en": "IV magnesium; unstable: defibrillate [external]."
    },
    "src": [
     "HS p.91"

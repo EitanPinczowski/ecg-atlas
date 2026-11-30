@@ -7,12 +7,12 @@
  "quick": {
   "he": [
    "צר וסדיר 150–250; P חבוי או בסוף ה-QRS.",
-   "צעירים בריאים, שכיח יותר בנשים; התחלה וסיום פתאומיים.",
+   "צעירים בריאים, שכיח יותר בנשים; התחלה וסיום פתאומיים [חיצוני].",
    "וגאלי/אדנוזין עוצרים (תלוי צומת); אבלציה של המסלול האיטי מעל 95% ריפוי."
   ],
   "en": [
    "Narrow, perfectly regular 150–250; P hidden or at the very end of the QRS (pseudo-r′ V1, pseudo-S II).",
-   "Young healthy patients, more common in women; abrupt onset and offset.",
+   "Young healthy patients, more common in women; abrupt onset and offset [external].",
    "Vagal/adenosine terminate it (AV-node dependent); ablation of the slow pathway > 95% cure."
   ],
   "src": [
@@ -23,7 +23,7 @@
   ]
  },
  "exam": {
-  "he": "AVNRT: מעגל בתוך הצומת, ‏P חבוי ב-QRS או pseudo-r′ ב-V1; אדנוזין עוצר; אבלציה של המסלול האיטי.\nערכי סף: Rate: 150–250 (TA) / 180–220 (HS, author add); Ablation success: > 95% (slow pathway); Adenosine half-life: ≈ 5–10 s",
+  "he": "צר וסדיר לחלוטין 150–250 ללא P נראה, או pseudo-r′ ב-V1 / pseudo-S ב-II.\nערכי סף: דופק: ‏150–250 (TA) / ‏180–220 (HS, תוספת של כותב הסיכום); הצלחת אבלציה: מעל 95% (המסלול האיטי); זמן מחצית החיים של אדנוזין: כ-5–10 שניות",
   "en": "Narrow, perfectly regular 150–250 with no visible P, or a pseudo-r′ in V1 / pseudo-S in II.\nThresholds: Rate: 150–250 (TA) / 180–220 (HS, author add); Ablation success: > 95% (slow pathway); Adenosine half-life: ≈ 5–10 s",
   "src": [
    "TA p.6",

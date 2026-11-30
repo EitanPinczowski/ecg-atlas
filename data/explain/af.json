@@ -24,7 +24,7 @@
   ]
  },
  "exam": {
-  "he": "פעילות עלייתית כאוטית ולא מאורגנת: לא סדיר באופן לא סדיר, אין גלי P ברורים, קו בסיס רועד (גלי f). אם AF עם QRS רחב וקצב מעל 200 — לחשוב על מסלול עוקף!\nערכי סף: Atrial rate: 350–600/min, chaotic (flutter ~300, regular); Ventricular rate: irregular, up to ~200; >200 with wide QRS → accessory pathway; Rate-control target: <100–110 bpm at rest; Rate when irregular: QRS count in a 6 s strip ×10 (or a 10 s strip ×6); Cardioversion window: onset <48 h, or anticoagulated, or TEE excluded LAA clot",
+  "he": "אין גלי P, קו בסיס רועד (גלי f), ומרווחי R–R לא סדירים באופן לא סדיר. QRS צר אלא אם יש חסם צרור או מסלול עוקף.\nערכי סף: קצב העליות: ‏350–600 לדקה, כאוטי (ב-flutter כ-300, סדיר); קצב החדרים: לא סדיר, עד כ-200; מעל 200 עם QRS רחב ← מסלול עוקף; יעד rate control: מתחת ל-100–110 לדקה במנוחה; דופק בקצב לא סדיר: מספר ה-QRS ב-6 שניות כפול 10 (או ב-10 שניות כפול 6); חלון ל-cardioversion: התחלה לפני פחות מ-48 שעות, או טיפול בנוגדי קרישה, או TEE ששלל קריש באוזנית",
   "en": "No P waves, a trembling baseline (f waves) and an irregularly irregular R–R. The QRS is narrow unless there is a BBB or an accessory pathway.\nThresholds: Atrial rate: 350–600/min, chaotic (flutter ~300, regular); Ventricular rate: irregular, up to ~200; >200 with wide QRS → accessory pathway; Rate-control target: <100–110 bpm at rest; Rate when irregular: QRS count in a 6 s strip ×10 (or a 10 s strip ×6); Cardioversion window: onset <48 h, or anticoagulated, or TEE excluded LAA clot",
   "src": [
    "TA p.9",

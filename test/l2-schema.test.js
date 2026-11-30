@@ -87,3 +87,22 @@ for (const f of files) {
     }
   });
 }
+
+// B9: the exam tab says the same thing in both languages (on-paper chain + thresholds), and the Hebrew threshold line is Hebrew.
+test('exam.he mirrors exam.en, with a Hebrew threshold line', () => {
+  const { THR_HE, thrKey } = require(path.join(ROOT, 'tools', 'gen-explain.js'));
+  for (const f of files) {
+    const d = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
+    const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'conditions', f), 'utf8'));
+    const p = c.causalChain.onPaper;
+    assert.ok(d.exam.en.startsWith(p.en) && d.exam.he.startsWith(p.he), d.id + ': exam is not built from onPaper in both languages');
+    const thr = c.thresholds.filter((t) => t.src && t.src.length);
+    assert.strictEqual(/\nThresholds: /.test(d.exam.en), thr.length > 0, d.id + ': exam.en threshold line');
+    assert.strictEqual(/\nערכי סף: /.test(d.exam.he), thr.length > 0, d.id + ': exam.he threshold line');
+    for (const t of thr) {
+      const he = t.he || THR_HE[thrKey(t)];
+      assert.ok(he && (HEBREW.test(he) || !/\b[a-z]{3,}\b/.test(he)), d.id + ': no Hebrew for threshold "' + thrKey(t) + '" (add it to data/src/thresholds-he.js)');
+      assert.ok(d.exam.he.includes(he), d.id + ': exam.he lacks the Hebrew threshold "' + he + '" (run node tools/gen-explain.js)');
+    }
+  }
+});

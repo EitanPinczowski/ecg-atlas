@@ -23,7 +23,7 @@
   ]
  },
  "exam": {
-  "he": "PAC מאפס את הקוצב הסינוסי ולכן ההפוגה לא מפצה — פחות מפעמיים מחזור.\nערכי סף: Pause: < 2 × normal R–R (non-compensatory); QRS: narrow unless aberrant",
+  "he": "P מוקדם בצורה שונה ← QRS צר ← הפוגה קצרה מ-2 מחזורים (לא מפצה).\nערכי סף: הפוגה: פחות מפעמיים R–R רגיל (לא מפצה); QRS: צר, אלא אם יש הולכה סוטה",
   "en": "Early P of different shape → narrow QRS → pause shorter than 2 R–R (non-compensatory).\nThresholds: Pause: < 2 × normal R–R (non-compensatory); QRS: narrow unless aberrant",
   "src": [
    "TA p.4",
@@ -32,7 +32,7 @@
   ]
  },
  "deep": {
-  "he": "מוקד עלייתי אקטופי יורה לפני הפעימה הבאה של הסינוס. הדחף מתפשט לכל הכיוונים, מגיע לצומת הסינוס ומפרק אותו מוקדם, ולכן המחזור הבא מתחיל מה-PAC. כך המרווח סביב הפעימה קצר משני מחזורים רגילים (הפוגה לא מפצה).",
+  "he": "מוקד עלייתי אקטופי יורה לפני הפעימה הבאה של הסינוס. הדחף מתפשט לכל הכיוונים, מגיע לצומת הסינוס ומאפס אותו מוקדם, ולכן המחזור הבא מתחיל מה-PAC. כך המרווח סביב הפעימה קצר משני מחזורים רגילים (הפוגה לא מפצה).",
   "en": "An ectopic atrial focus fires before the next sinus beat. The impulse spreads all round, reaches the sinus node and discharges it early, so the next cycle starts from the PAC. The interval around it is therefore less than two normal cycles (a non-compensatory pause).",
   "src": [
    "TA p.4",

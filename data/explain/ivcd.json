@@ -22,7 +22,7 @@
   ]
  },
  "exam": {
-  "he": "IVCD: הרחבת QRS שאינה עונה על קריטריוני RBBB או LBBB — ‏LVH, אוטם, חוסמי Na, היפרקלמיה.\nערכי סף: QRS: ≥ 120 ms",
+  "he": "QRS ‏≥120 בלי דפוס RBBB (אין rSR′) ובלי דפוס LBBB (ה-q המחיצתי שמור).\nערכי סף: QRS: ‏120 ms ומעלה",
   "en": "QRS ≥ 120 without the RBBB (no rSR′) or LBBB (septal q preserved) pattern.\nThresholds: QRS: ≥ 120 ms",
   "src": [
    "HS p.69",

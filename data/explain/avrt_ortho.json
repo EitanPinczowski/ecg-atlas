@@ -23,12 +23,12 @@
   ]
  },
  "exam": {
-  "he": "אורתודרומי: למטה בצומת, למעלה במסלול העוקף — QRS צר; כ-95% מה-AVRT.\nערכי סף: Share of AVRT: ~95% orthodromic; RP: < PR",
+  "he": "טכיקרדיה צרה וסדירה עם P רטרוגרדי במקטע ה-ST (‏RP קצר מ-PR).\nערכי סף: חלק מה-AVRT: כ-95% אורתודרומי; RP: קצר מ-PR",
   "en": "Narrow regular tachycardia with a retrograde P in the ST segment (RP < PR).\nThresholds: Share of AVRT: ~95% orthodromic; RP: < PR",
   "src": [
-   "HS p.87",
    "TA p.6",
-   "HS p.90"
+   "HS p.90",
+   "HS p.87"
   ]
  },
  "deep": {

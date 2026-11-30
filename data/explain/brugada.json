@@ -21,10 +21,9 @@
   ]
  },
  "exam": {
-  "he": "ברוגדה: מחלה גנטית נדירה של תעלת נתרן; עליית ST \"מקומרת\" יורדת ב-V1–V2; לעיתים צריך להזיז אלקטרודות 1–2 מרווחים למעלה; חום חושף.\nערכי סף: Type 1: coved STE ≥ 2 mm + TWI in V1–V2 (or high leads); Type 2: saddleback STE, positive/biphasic T [external detail]",
+  "he": "סוג 1: עליית ST \"מקומרת\" ≥ 2 מ\"מ היורדת ל-T הפוך ב-V1–V2 (או בחיבורים גבוהים).\nערכי סף: סוג 1: ‏STE קמור (coved) של 2 מ\"מ ומעלה + ‏TWI ב-V1–V2 (או בלידים גבוהים); סוג 2: ‏STE בצורת אוכף (saddleback), ‏T חיובי או דו-פאזי [פרט חיצוני]",
   "en": "Type 1: coved STE ≥ 2 mm descending into an inverted T in V1–V2 (or in leads placed 1–2 ICS higher).\nThresholds: Type 1: coved STE ≥ 2 mm + TWI in V1–V2 (or high leads); Type 2: saddleback STE, positive/biphasic T [external detail]",
   "src": [
-   "HS p.64",
    "HS p.173"
   ]
  },

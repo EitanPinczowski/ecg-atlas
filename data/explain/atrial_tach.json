@@ -23,12 +23,12 @@
   ]
  },
  "exam": {
-  "he": "טכיקרדיה עלייתית: מוקד יחיד, ‏P שונה מסינוס; אדנוזין — גלי P נחשפים ללא שינוי בקצב העלייתי.\nערכי סף: RP vs PR: RP > PR (long RP); Adenosine: P persist, rate unchanged (~90%)",
+  "he": "טכיקרדיה צרה וסדירה עם P לא סינוסי לפני כל QRS (RP ארוך).\nערכי סף: RP מול PR: ‏RP ארוך מ-PR (‏long RP); אדנוזין: גלי P ממשיכים, הקצב לא משתנה (כ-90%)",
   "en": "Regular narrow tachycardia with a non-sinus P before each QRS (long RP).\nThresholds: RP vs PR: RP > PR (long RP); Adenosine: P persist, rate unchanged (~90%)",
   "src": [
-   "TA p.7",
    "TA p.6",
-   "HS p.90"
+   "HS p.90",
+   "TA p.7"
   ]
  },
  "deep": {

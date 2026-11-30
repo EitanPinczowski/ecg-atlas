@@ -21,7 +21,7 @@
   ]
  },
  "exam": {
-  "he": "הגדלה של שתי העליות: ‏P גבוה וגם רחב; הקריטריונים יכולים להופיע בחיבורים שונים.\nערכי סף: II: P > 2.5 mm and ≥ 120 ms; V1: initial ≥ 1.5 mm + deep terminal negative",
+  "he": "II: ‏P מעל 2.5 מ\"מ וגם ≥ 120 מ\"ש; ‏V1: חלק ראשוני גבוה + חלק סופי עמוק.\nערכי סף: II: ‏P מעל 2.5 מ\"מ ו-120 ms ומעלה; V1: חלק ראשון של 1.5 מ\"מ ומעלה + חלק סופי שלילי ועמוק",
   "en": "II: P > 2.5 mm AND ≥ 120 ms; V1: tall initial (≥ 1.5 mm) + deep terminal part.\nThresholds: II: P > 2.5 mm and ≥ 120 ms; V1: initial ≥ 1.5 mm + deep terminal negative",
   "src": [
    "AB p.27"

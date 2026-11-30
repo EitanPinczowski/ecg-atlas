@@ -24,7 +24,7 @@
   ]
  },
  "exam": {
-  "he": "הגדלת עלייה ימנית (P pulmonale): גובה P מעל 2.5 מ\"מ, לרוב גבוה ומחודד, בעיקר II, III, aVF; עומס על הלב הימני, לרוב מחלת ריאות.\nערכי סף: P height: > 2.5 mm (0.25 mV); P duration: ≤ 120 ms (normal)",
+  "he": "P מעל 2.5 מ\"מ, גבוה וחד ב-II, III, aVF; חלק ראשוני גבוה ב-V1; משך תקין.\nערכי סף: גובה P: מעל 2.5 מ\"מ (0.25 mV); משך P: עד 120 ms (תקין)",
   "en": "P > 2.5 mm, tall and peaked in II, III, aVF; tall initial positive P in V1; duration normal.\nThresholds: P height: > 2.5 mm (0.25 mV); P duration: ≤ 120 ms (normal)",
   "src": [
    "AB p.27",

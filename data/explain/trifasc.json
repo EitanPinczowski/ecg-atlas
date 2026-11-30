@@ -8,12 +8,12 @@
   "he": [
    "RBBB + LAD + ‏PR מעל 200.",
    "מחלת הולכה משמעותית ← סיכון לחסם מלא ← קוצב.",
-   "ה-PR הארוך יכול להיות בצומת או בסיב האחרון."
+   "המונח הוא \"שילוב\" (בהרצאה); ה-PR הארוך יכול לנבוע מהצומת או מהסיב האחרון [חיצוני]."
   ],
   "en": [
    "RBBB + LAD (LAHB) + PR > 200.",
    "Significant distal conduction disease → high risk of CAVB → usually a pacemaker.",
-   "The long PR may be nodal or in the last fascicle; the term is \"a combination\"."
+   "The term is \"a combination\" (lecture); the long PR may be nodal or in the last fascicle [external]."
   ],
   "src": [
    "AB p.9",
@@ -21,7 +21,7 @@
   ]
  },
  "exam": {
-  "he": "טריפסיקולרי: RBBB + LAD (LAHB) + חסם AV דרגה ראשונה — סיכון גבוה לחסם מלא, לרוב קוצב.\nערכי סף: PR: > 200 ms; QRS: ≥ 120 (RBBB); Axis: LAD",
+  "he": "rSR′ ב-V1 + LAD + ‏PR מעל 200.\nערכי סף: PR: מעל 200 ms; QRS: ‏120 ms ומעלה (RBBB); ציר: LAD",
   "en": "rSR′ V1 + LAD + PR > 200.\nThresholds: PR: > 200 ms; QRS: ≥ 120 (RBBB); Axis: LAD",
   "src": [
    "AB p.9"

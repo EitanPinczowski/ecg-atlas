@@ -6,9 +6,9 @@
  },
  "quick": {
   "he": [
-   "QRS ‏≥120 (חלקי 100–120); ‏rSR′ ב-V1–V3.",
+   "QRS ‏≥120 (חלקי: 110–119 לפי AB / 100–120 לפי HS); ‏rSR′ בצורת \"M\" ב-V1–V3.",
    "S רחב ומרוח ב-I, ‏aVL, ‏V5–V6; ‏T מנוגד ב-V1–V3.",
-   "סיבות: תסחיף, יתר לחץ ריאתי, ASD, איסכמיה, ניווני; חלקי יכול להיות תקין בצעירים."
+   "סיבות: תסחיף ריאתי, יתר לחץ ריאתי, ASD, איסכמיה (אוטם מחיצתי), ניווני, אחרי TAVI; חסם חלקי יכול להיות תקין בצעירים."
   ],
   "en": [
    "QRS ≥ 120 (incomplete 110–119 / 100–120); rSR′ \"M\" in V1–V3.",
@@ -22,7 +22,7 @@
   ]
  },
  "exam": {
-  "he": "RBBB: ‏rSR′ ב-V1 (‏R′ רחב), ‏S רחב ומרוח ב-V6 ו-I; ‏T הפוך משני ב-V1–V3.\nערכי סף: Complete: QRS ≥ 120 ms; Incomplete: 110–119 (AB) / 100–120 (HS); R-peak time V1: > 50 ms (footnote)",
+  "he": "QRS ‏≥120 עם rSR′ ב-V1–V3 ו-S רחב ומרוח ב-I, ‏aVL, ‏V5–V6; ‏T הפוך ב-V1–V3.\nערכי סף: מלא: ‏QRS של 120 ms ומעלה; חלקי: ‏110–119 (AB) / ‏100–120 (HS); זמן עד שיא R ב-V1: מעל 50 ms (הערת שוליים)",
   "en": "QRS ≥ 120 with rSR′ (\"M\") in V1–V3 and a wide slurred S in I, aVL, V5–V6; T inverted in V1–V3.\nThresholds: Complete: QRS ≥ 120 ms; Incomplete: 110–119 (AB) / 100–120 (HS); R-peak time V1: > 50 ms (footnote)",
   "src": [
    "AB p.3",
@@ -43,7 +43,7 @@
   "he": "לקרוא להיפוך T ב-V1–V3 איסכמיה. ב-RBBB זה שינוי משני צפוי, בכיוון הפוך לגל הסופי.",
   "en": "Calling T inversion in V1–V3 ischaemia. In RBBB it is an expected secondary change, opposite to the terminal wave.",
   "src": [
-   "AB p.4"
+   "AB p.3"
   ]
  },
  "story": [
