@@ -231,6 +231,7 @@
     }).join('')}</ol>`;
   }
   function measHtml() {
+    if (!meas) return '<p class="legend">Measuring…</p>';
     const m = meas, f = (v, d = 0) => v == null || !isFinite(v) ? '–' : v.toFixed(d), ste = m.flags.ste;
     const rows = [
       ['Heart rate', `${f(m.hr)} bpm`, m.rrCV > 0.08 ? '<span class="flag">irregular R–R</span>' : 'regular'],
@@ -248,6 +249,7 @@
       <div class="seg"><span class="legend">Sex for thresholds:</span><button class="btn ${S.sex === 'M' ? 'on' : ''}" data-sex="M">Male</button><button class="btn ${S.sex === 'F' ? 'on' : ''}" data-sex="F">Female</button></div>`;
   }
   function axisHtml() {
+    if (!meas) return '';
     const a = meas.axis, quad = a >= -30 && a <= 90 ? 'Normal' : a < -30 && a >= -90 ? 'LAD' : a > 90 && a <= 180 ? 'RAD' : 'Extreme';
     const I = meas.leads.I.net, F = meas.leads.aVF.net, sg = v => v >= 0 ? '+' : '−';
     if (!S.axisPred) return `<div><h2 class="sec">Axis finder</h2><div class="legend" style="margin:4px 0">Look at the net QRS in I and aVF, then predict:</div><div class="seg">${['Normal', 'LAD', 'RAD', 'Extreme'].map(q => `<button class="btn" data-axis="${q}">${q}</button>`).join('')}</div></div>`;
@@ -265,6 +267,7 @@
   // ---------- interventions: exercise/atropine vs vagal, adenosine, MI evolution time axis, K⁺ slider ----------
   const KS = [[1.5, 'hypok', 'severe'], [2.0, 'hypok', 'severe'], [2.5, 'hypok', 'moderate'], [3.0, 'hypok', 'mild'], [4.5, 'normal', null], [6.5, 'hyperk', 'mild'], [7.5, 'hyperk', 'moderate'], [8.5, 'hyperk', 'severe'], [10, 'hyperk', 'sine']];
   function ivHtml(c) {
+    if (!clean) return ''; // text-first: the tracing (and its rhythm) is built two frames later; the panel is redrawn then
     const pre = c.preset, out = [], sinus = clean.rhythm.atrial.type === 'sinus' && !clean.rhythm.pace;
     if (sinus || (pre.interventions && pre.interventions.exercise)) out.push(`<div class="seg"><span class="legend">Autonomic:</span>${[['', 'Baseline'], ['exercise', 'Exercise'], ['atropine', 'Atropine'], ['vagal', 'Vagal manoeuvre']].map(([k, l]) => `<button class="btn ${(S.auto || '') === k ? 'on' : ''}" data-auto="${k}">${l}</button>`).join('')}</div>`);
     if (c.category === 'tachy' || /flutter|avnrt|avrt|atrial_tach/.test(c.id)) out.push(`<div class="seg"><button class="btn ${S.adeno ? 'on' : ''}" id="bAdeno" aria-pressed="${S.adeno}">Adenosine IV (AV-node block 3.5–7 s)</button><span class="legend">AV-node–dependent re-entry stops; atrial rhythms keep going and are unmasked. HS p.90</span></div>`);
@@ -355,7 +358,15 @@
     set('#bSpot', S.spotlight); set('#bOver', S.overlay); set('#bBlind', S.blind); set('#bCal', S.tool === 'cal'); set('#bRuler', S.tool === 'ruler'); set('#bLock', S.lock); set('#bCols', S.cols);
     $('#seedLbl').textContent = (S.lang === 'he' ? 'דוגמה #' : 'Example #') + S.seed;
   }
-  function renderAll() { gen(); renderTabs(); renderPanel(); drawAll(); const tip = $('.tx-bubble'); if (tip) tip.remove(); explainTap(); }
+  // text first: on a condition switch, paint the tabs + panel now; generate, measure and draw the tracing two frames later
+  let rTok = 0, lastId = null;
+  function renderAll() {
+    const tok = ++rTok, sw = lastId !== null && lastId !== S.id; lastId = S.id;
+    const tip = $('.tx-bubble'); if (tip) tip.remove();
+    if (!sw) { gen(); renderTabs(); renderPanel(); drawAll(); explainTap(); return; }
+    ecg = clean = normal = meas = measN = null; renderTabs(); renderPanel(); $('#atlasView').classList.add('tracing-wait');
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (tok !== rTok) return; gen(); renderPanel(); drawAll(); explainTap(); $('#atlasView').classList.remove('tracing-wait'); }));
+  }
   // F4 tap-to-explain on the main tracing (src/ui/story.js); off while a tool, the columns or an unanswered blind case is active
   function explainTap() { if (window.ECGStory && ECGStory.attachExplain) ECGStory.attachExplain($('#ecg'), () => (S.tool || S.cols || (S.blind && !S.blindGuess) ? null : { cells: P.layout().cells, k: mmPx, meas, sex: S.sex })); }
 
@@ -439,7 +450,7 @@
     bindPointer();
   }
   // ---------- shared API for views.js / quiz.js / lab.js ----------
-  const API = window.ECGApp = { S, COND, ORDER, CATS, STEPS, esc, name, store, theme, srcChips, heartHtml, searchIds, views: {}, onClick: null, onKey: null,
+  const API = window.ECGApp = { S, COND, ORDER, CATS, STEPS, esc, name, store, theme, srcChips, heartHtml, searchIds, views: {}, textFirst: true, onClick: null, onKey: null,
     get mmPx() { return mmPx; }, get dpr() { return dpr; },
     // draw a 12-lead sheet (or a subset) of any generated ECG onto a canvas, sized to fit `maxW` css px
     sheet(cv, src, opt) { opt = opt || {}; const lay = opt.extra ? P.layoutExtra(opt.extra) : P.layout(), d = window.devicePixelRatio || 1, k = Math.max(1.6, Math.min(opt.maxK || 4, ((opt.maxW || cv.parentNode.clientWidth || 800) - 2) / lay.width));

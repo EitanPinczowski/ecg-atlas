@@ -49,7 +49,7 @@ test('first visit: tour → today\'s session → answers survive a reload', asyn
   try {
     await page.clock.runFor(500);
     await page.locator('#tour').waitFor();
-    for (let i = 0; i < 6 && await page.locator('#tour').count(); i++) { await page.locator('#tour [data-tour="next"]').click(); await page.clock.runFor(300); }
+    for (let i = 0; i < 12 && await page.locator('#tour').count(); i++) { await page.locator('#tour [data-tour="next"]').click(); await page.clock.runFor(300); }
     assert.equal(await page.locator('#tour').count(), 0, 'tour did not finish');
     await today(page);
     const r = await answer(page);

@@ -22,7 +22,7 @@
     return o;
   }
   function allCards(st) {
-    if (!list) { const D = window.ECG_DATA || {}; list = window.SRS.cards({ conditions: D.conditions, questions: D.questions }); }
+    if (!list) { const D = window.ECG_DATA || {}; list = window.SRS.cards({ conditions: D.conditions, questions: D.questions, explain: window.ECG_EXPLAIN || {} }); }
     const mine = (st.mine || []).map(m => ({ id: 'mine:' + m.id, type: 'mine', cond: null, cat: 'mine', hy: false, front: { en: m.front, he: m.front }, back: { en: m.back, he: m.back }, src: [] }));
     const out = list.concat(mine); byId = {}; out.forEach(c => (byId[c.id] = c)); return out;
   }

@@ -221,6 +221,13 @@
           front: { en: blank(text), he: 'השלם: ' + blank(text) }, back: { en: fill(text), he: fill(text) },
           src: t.src || [], external: !!t.external || !(t.src || []).length }, base));
       });
+      // hand-written cloze items from the explanation files (data/explain/<id>.json → window.ECG_EXPLAIN)
+      ((data.explain && data.explain[c.id] && data.explain[c.id].cloze) || []).forEach((z, i) => {
+        const m = /\{\{c\d+::([^}]*)\}\}/.exec(z.en || ''); if (!m) return;
+        const bl = s => String(s || '').replace(/\{\{c\d+::[^}]*\}\}/g, '[…]'), fl = s => String(s || '').replace(/\{\{c\d+::([^}]*)\}\}/g, '$1');
+        add(Object.assign({ id: 'xcloze:' + c.id + ':' + i, type: 'cloze', text: fl(z.en), answer: m[1],
+          front: { en: bl(z.en), he: bl(z.he || z.en) }, back: { en: fl(z.en), he: fl(z.he || z.en) }, src: z.src || [], external: !(z.src || []).length }, base));
+      });
       {
         add(Object.assign({ id: 'ecg:' + c.id, type: 'ecg', gen: { conditions: [c.id] },
           front: { en: 'What does this ECG show?', he: 'מה רואים באק"ג?' }, back: { en: nm.en, he: nm.he },
