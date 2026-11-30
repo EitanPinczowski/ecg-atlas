@@ -1,0 +1,13 @@
+/* fix/c: explanation panel (src/ui/c-explain.js) */
+.xp { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 10px 12px; min-width: 0; }
+.xp .sec { margin: 0; }
+.xp-analogy { margin: 0; font-style: italic; }
+.xp-analogy b { font-style: normal; margin-inline-end: 6px; color: var(--accent); }
+.xp-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.xp-tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.xp-panel { min-width: 0; }
+.xp-panel .xp-t { white-space: pre-line; display: block; }
+.xp-panel .bul { margin: 0; white-space: normal; }
+.xp-src { align-items: center; margin-top: 6px; }
+.xp-trap { border: 1px solid var(--danger); border-inline-start-width: 4px; background: var(--danger-bg); color: var(--ink); border-radius: var(--r); padding: 8px 10px; display: grid; gap: 4px; }
+.xp-trap > b { color: var(--danger); }
