@@ -1,5 +1,14 @@
 # ECG Study Tool — project handoff
 
+## Night status (integrator, 2026-11-30 ~03:35)
+**main is merged, green and pushed. The live link is still the 29 Nov version:** the new build was published (version 10), then rolled back (version 11) because `node tools/smoke-live.js` failed.
+- Why it failed: neither run reached the app. Chromium got the host's "Just a moment..." bot check and WebKit did not start, so the new build was NOT tested live, and nothing shows it is broken. The script cannot pass against this link as written, so every night will roll back until that rule changes.
+- To release: publish `dist/ecg-study.html` to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr, open it by hand on the phone and laptop (or restore version 10 in the page's version history).
+- **L1 study engine:** done and wired (review, decks, stats, story, tap-to-explain, "Why not?"). Left: progress code / two-device sync was not extended to the new `srs` store (check); story frames show no wave marks (L2 data has none); tried only headless.
+- **L2 explanations:** 54/54 files; the story view uses captions and predict. Left: analogy / 30-second / exam / deep / trap / cloze have no screen yet; medical wording not human-reviewed.
+- **L3 tests:** merged; XSS fixed, version tag added, the 5 skipped journey tests written. Left: touch targets, phone Lab scroll, atlas a11y, page-switch speed, preset seed failures, flashcard Hebrew, visual baselines, WebKit/Firefox, first CI run.
+- **L4 quiz/export:** Hebrew quiz, mock exam, Anki text + .apkg wired. Left: real Anki import check; medical sign-off of the Hebrew.
+
 ## State at hand-off (2026-11-29, 19:00)
 - FIX_BRIEF groups A, B and C are ALL done, pushed to main, and live at https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr (capability downloads). `node --test test/` is fully green.
 - A: Hebrew UI (i18n.js + i18n-he.js), Start-here home + Today's session, tour + help, Advanced toggle, touch/phone layout + bottom nav, Aa text size, copy/paste progress code, in-page notices.
