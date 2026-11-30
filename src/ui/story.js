@@ -22,7 +22,16 @@
       why: { en: 'The node recovered during the pause, so conduction is fastest right after the dropped beat.', he: 'הצומת התאושש בהפסקה, ולכן ההולכה המהירה ביותר היא מיד אחרי הפעימה הנשמטת.' }, src: ['BR p.3'] } }
   };
   ST.STUBS = STUBS;
-  ST.script = id => (window.ECG_EXPLAIN && window.ECG_EXPLAIN[id]) || STUBS[id] || null;
+  // data/explain/<id>.json uses {story:[{cap,src}], predict:{q,options,answer}}; turn it into the frame script above.
+  // Its params are descriptive hints only, so the strip is revealed in equal steps, one per caption.
+  function normalize(x) {
+    if (!x || x.frames || !x.story || !x.story.length) return x && x.frames ? x : null;
+    const n = x.story.length, p = x.predict, src = (x.exam && x.exam.src) || [];
+    return { id: x.id, src, frames: x.story.map((f, i) => ({ caption: f.cap, src: f.src, upto: { t: DUR * (i + 1) / n } })),
+      predict: p ? { ask: p.q, options: p.options.map((o, i) => Object.assign({}, o, { correct: i === p.answer })), why: p.why, src: p.src || src } : null };
+  }
+  ST.normalize = normalize;
+  ST.script = id => normalize(window.ECG_EXPLAIN && window.ECG_EXPLAIN[id]) || STUBS[id] || null;
 
   // ---------- pure: resolve a frame against the beat schedule → {t1, marks:[{t0,t1,color,label}]} ----------
   function beatIdx(sel, beats, from) {
@@ -191,7 +200,7 @@
     const P = window.ECGPaper, th = A.theme(), wmm = MARGIN + DUR * SPEED + 2, k = Math.max(1.4, Math.min(4, ((el.clientWidth || 380) - 4) / wmm)), d = window.devicePixelRatio || 1;
     cur.k = k; cv.style.width = wmm * k + 'px'; cv.style.height = ROW * k + 'px'; cv.width = Math.round(wmm * k * d); cv.height = Math.round(ROW * k * d);
     const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); P.drawGrid(ctx, wmm, ROW, k, th);
-    const f = cur.frames[cur.i], prev = cur.i > 0 ? cur.frames[cur.i - 1].t1 : 0, t1 = prev + (f.t1 - prev) * (prog == null ? 1 : prog);
+    const at = Math.min(cur.i, cur.frames.length - 1), f = cur.frames[at], prev = at > 0 ? cur.frames[at - 1].t1 : 0, t1 = prev + (f.t1 - prev) * (prog == null ? 1 : prog);
     const X = t => (MARGIN + t * SPEED) * k;
     for (const m of f.marks) if (m.t0 < t1) {
       ctx.fillStyle = th[m.color] || th.inspect || 'rgba(47,125,225,.25)'; ctx.globalAlpha = 0.28; ctx.fillRect(X(m.t0), 2 * k, X(Math.min(m.t1, t1)) - X(m.t0), ROW * k - 4 * k); ctx.globalAlpha = 1;
@@ -214,7 +223,7 @@
     if (inQ) {
       const p = cur.s.predict, done = cur.pick != null;
       body = '<div class="st-q"><p class="st-cap" aria-live="polite"><b>Predict the next frame:</b> ' + esc(tx(p.ask)) + '</p>' + p.options.map((o, i) => '<button class="btn st-opt' + (done ? (o.correct ? ' ok' : i === cur.pick ? ' bad' : '') : '') + '" data-st="pick" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + esc(tx(o)) + '</button>').join('') +
-        (done ? '<p class="st-why">' + esc(tx(p.why)) + '</p><div>' + chips(p.src) + '</div>' : '') + '</div>';
+        (done ? (p.why ? '<p class="st-why">' + esc(tx(p.why)) + '</p>' : '') + '<div>' + chips(p.src) + '</div>' : '') + '</div>';
     } else body = '<p class="st-cap" aria-live="polite">' + esc(tx(f.caption)) + '</p><div>' + chips(f.src || cur.s.src) + '</div>';
     el.innerHTML = '<section class="rv st-story"><header class="rv-head"><button class="btn" data-st="back">← Atlas</button><div class="st-dots">' + dots + '</div><span data-noi18n>' + Math.min(cur.i + 1, n) + '/' + n + '</span></header>' +
       '<div class="st-stage" id="stStage"><canvas id="stCv" aria-label="Lead II rhythm strip"></canvas></div>' + body +

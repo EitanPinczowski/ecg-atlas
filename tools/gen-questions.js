@@ -65,7 +65,7 @@ const hand = [...require(R('data/src/questions.js')), ...require(R('data/src/que
 const handConds = new Set(hand.flatMap(q => q.conditions));
 // auto Tier-1 only for conditions that no hand-written question covers
 const auto = conds.filter(c => c.id !== 'normal' && !handConds.has(c.id)).sort((a, b) => index.findIndex(x => x.id === a.id) - index.findIndex(x => x.id === b.id)).map(tier1);
-const all = [...hand, ...auto];
+const all = [...hand, ...auto].map(q => require(R('data/src/questions-he.js')).apply(q));
 
 // ---------- lint ----------
 const problems = [], warn = [];

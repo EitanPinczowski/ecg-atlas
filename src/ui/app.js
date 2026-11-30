@@ -319,6 +319,7 @@
       <div class="chips"><span class="chip yield">Exam yield: ${esc(c.examYield.level)}</span>${c.names.aka.slice(0, 3).map(a => `<span class="chip">${esc(a)}</span>`).join('')}<button class="chip" id="lectBtn" aria-expanded="${S.lecturer}">❝ Lecturer's words</button></div>
       ${S.lecturer ? `<div class="quote he" lang="he" dir="rtl">${esc(c.lecturerWords.he)} <span class="chips" style="display:inline-flex">${srcChips(c.lecturerWords.src)}</span></div>` : ''}
       ${c.risk ? `<div class="risk ${c.risk.level}"><strong>${riskIcon[c.risk.level]}</strong><span>${T(c.risk)}</span></div>` : ''}
+      ${window.ECGStory && ECGStory.has(c.id) ? `<a class="btn" href="#story-${c.id}">▶ Watch it happen</a>` : ''}
       ${stageSel}${varSel}${morph}${ivHtml(c)}
       ${c.category === 'ischemia' ? `<div><h2 class="sec">Territory heart</h2>${heartHtml(S.terr || (TERR.find(t => t.id === c.id) || {}).k)}</div>` : ''}
       <div class="causal">${[['What breaks', c.causalChain.whatBreaks], ['Vector effect', c.causalChain.vectorEffect], ['On paper', c.causalChain.onPaper]].map(([h, x], i) => `${i ? '<span class="arr" aria-hidden="true">→</span>' : ''}<div class="box"><b>${h}</b>${T(x)}</div>`).join('')}</div>
@@ -354,7 +355,9 @@
     set('#bSpot', S.spotlight); set('#bOver', S.overlay); set('#bBlind', S.blind); set('#bCal', S.tool === 'cal'); set('#bRuler', S.tool === 'ruler'); set('#bLock', S.lock); set('#bCols', S.cols);
     $('#seedLbl').textContent = (S.lang === 'he' ? 'דוגמה #' : 'Example #') + S.seed;
   }
-  function renderAll() { gen(); renderTabs(); renderPanel(); drawAll(); }
+  function renderAll() { gen(); renderTabs(); renderPanel(); drawAll(); const tip = $('.tx-bubble'); if (tip) tip.remove(); explainTap(); }
+  // F4 tap-to-explain on the main tracing (src/ui/story.js); off while a tool, the columns or an unanswered blind case is active
+  function explainTap() { if (window.ECGStory && ECGStory.attachExplain) ECGStory.attachExplain($('#ecg'), () => (S.tool || S.cols || (S.blind && !S.blindGuess) ? null : { cells: P.layout().cells, k: mmPx, meas, sex: S.sex })); }
 
   // ---------- actions ----------
   function revealNext() { const i = STEPS.findIndex(([k]) => !S.revealed[k]); if (i < 0) return; S.revealed[STEPS[i][0]] = true; S.cur = i; renderPanel(); drawAll(); }

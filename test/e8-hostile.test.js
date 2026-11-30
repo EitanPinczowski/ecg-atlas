@@ -151,7 +151,7 @@ const xssChecks = {
   'quiz tracker, confusion matrix': { attempts: [{ t: 2, qid: QID, steps: [{ ok: false, kind: 'dx', trueCond: 'af' + X, chosenCond: 'lbbb' + X }], tags: [X] }], sr: {} },
   'home and tracker, ids / step kind / tags / exam date': { attempts: [{ t: 3, qid: X, steps: [{ ok: false, kind: X }], tags: [X] }, { t: 4, qid: QID, steps: [{ ok: true, kind: X, conf: X }], tags: [X] }], sr: { [X]: { n: 1, ok: 0, due: 0, last: 1 } }, examDate: X }
 };
-const KNOWN_XSS = new Set(['quiz tracker, confusion matrix']); // see night/state/L3.requests.md
+const KNOWN_XSS = new Set(); // known XSS gaps (none)
 
 for (const [name, quiz] of Object.entries(xssChecks)) {
   test(`XSS payload in a pasted progress code renders as text: ${name}`, { todo: KNOWN_XSS.has(name) ? 'product bug: unescaped ids in the tracker' : false }, async t => {

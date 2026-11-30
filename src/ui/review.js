@@ -59,7 +59,7 @@
   function quizBack(card) {
     const q = ((window.ECG_DATA || {}).questions || []).find(x => x.id === card.qid); if (!q) return '';
     return (q.steps || []).map(s => { const ok = (s.options || []).find(o => o.correct); if (!ok) return '';
-      return '<p><b>' + span(txt(s.ask)) + '</b><br>' + span(ok.text) + (ok.why ? '<br><small>' + span(ok.why) + '</small>' : '') + '</p>'; }).join('');
+      return '<p><b>' + span(txt(s.ask)) + '</b><br>' + span(txt({ en: ok.text, he: ok.text_he })) + (ok.why ? '<br><small>' + span(txt({ en: ok.why, he: ok.why_he })) + '</small>' : '') + '</p>'; }).join('');
   }
   const srcHtml = c => (c.src && c.src.length ? '<div class="rv-src">' + c.src.map(s => '<span class="chip" data-noi18n>' + esc(s) + '</span>').join(' ') + '</div>' : '') +
     (c.external ? '<div class="rv-src"><span class="chip ext">external</span></div>' : '');

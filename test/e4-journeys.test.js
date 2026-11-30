@@ -4,6 +4,7 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path');
 const H = require('./helpers/browser.js');
+const SRS = require('../src/srs.js');
 
 let browser;
 before(async () => { H.build(); browser = await H.launch(); });
@@ -64,7 +65,21 @@ test('first visit: tour → today\'s session → answers survive a reload', asyn
   } finally { await context.close(); }
 });
 
-test('flashcard session: 10 cards, Show answer → grade 1–4', { skip: 'awaiting L1/L4' }, () => {});
+test('flashcard session: 10 cards, Show answer → grade 1–4', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({ init: H.noTour });
+  try {
+    await H.go(page, 'review-all');
+    for (let i = 0; i < 10; i++) {
+      await page.locator('[data-rv="show"]').click();
+      assert.equal(await page.locator('[data-rv="grade"]').count(), 4, `card ${i + 1}`);
+      await page.locator(`[data-rv="grade"][data-g="${(i % 4) + 1}"]`).click();
+    }
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem('ecg.srs')));
+    assert.equal(st.log.length, 10);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
 
 test('two-device sync: copy the code on A, paste on B, identical due counts', async t => {
   if (!need(t)) return;
@@ -122,10 +137,62 @@ test('14-day simulation to 13 Dec: sessions run every day, the last 2 days add n
   } finally { await context.close(); }
 });
 
-test('14-day simulation: daily due count stays under the load-balancer cap', { skip: 'awaiting L1/L4' }, () => {});
-test('14-day simulation: every High-yield item gets ≥3 reviews', { skip: 'awaiting L1/L4' }, () => {});
-test('14-day simulation: the forecast matches reality', { skip: 'awaiting L1/L4' }, () => {});
-test('14-day simulation: leeches open the contrast drill', { skip: 'awaiting L1/L4' }, () => {});
+// the study engine over 14 days, in Node: study the whole queue each evening, about 1 answer in 7 is "Again"
+function simulate(ids, high, onDay) {
+  const cards = {}, r = SRS.rng(7); let log = [];
+  const exam = SRS.EXAM_AT;
+  for (let day = 0; day < 14; day++) {
+    let now = START.getTime() + day * SRS.DAY;
+    if (now >= exam) break;
+    const due = SRS.queue(ids, cards, log, now).review.length;
+    for (let i = 0; i < 2000; i++) {
+      const q = SRS.queue(ids, cards, log, now);
+      const id = q.next || (q.learning[0] || null);
+      if (!id) break;
+      if (cards[id] && cards[id].due > now && (cards[id].state === 'learning' || cards[id].state === 'relearning')) now = cards[id].due;
+      const a = SRS.answer(cards[id], r() < 0.15 ? 1 : 3, now, { id, high, load: SRS.loadMap(cards) });
+      cards[id] = a.card; log.push(a.log); now += 5000;
+    }
+    if (onDay) onDay({ day, now, due, cards, log });
+  }
+  return { cards, log };
+}
+const ids = n => Array.from({ length: n }, (_, i) => 'c' + i);
+
+test('14-day simulation: daily due count stays under the load-balancer cap', () => {
+  let max = 0;
+  simulate(ids(400), false, d => { max = Math.max(max, d.due); });
+  assert.ok(max > 0 && max <= SRS.DEFAULTS.reviewsPerDay, `max due ${max}`);
+});
+test('14-day simulation: every High-yield item gets ≥3 reviews', () => {
+  const list = ids(120), { cards } = simulate(list, true);
+  const few = list.filter(id => !cards[id] || cards[id].reps < 3);
+  assert.deepEqual(few, []);
+});
+test('14-day simulation: the forecast matches reality', () => {
+  const list = ids(200);
+  simulate(list, false, ({ day, now, cards, log }) => {
+    if (now + SRS.DAY >= SRS.EXAM_AT) return;
+    const f = SRS.forecast(cards, now), q = SRS.queue(list, cards, log, now + SRS.DAY, { reviewsPerDay: 1e6 });
+    assert.equal(f[0].n + f[1].n, q.review.length + q.learning.length, `day ${day}`);
+  });
+});
+test('14-day simulation: leeches open the contrast drill', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({ init: H.noTour });
+  try {
+    const now = START.getTime();
+    await page.evaluate(now => localStorage.setItem('ecg.srs', JSON.stringify({ cards: { 'ecg:mobitz1': { state: 'review', step: 0, S: 2, D: 8, due: now - 1000, last: now - 3 * 864e5, reps: 12, lapses: 5, ivl: 2 } }, log: [], undo: [], notes: {}, mine: [], flags: {}, settings: { newPerDay: 0 } })), now);
+    await H.go(page, 'review-brady');
+    await page.locator('[data-rv="show"]').click();
+    await page.locator('[data-rv="grade"][data-g="1"]').click();
+    await page.locator('[data-rv="drill"]').click();
+    await page.locator('.dr-pick').first().waitFor();
+    assert.match(page.url(), /#drill-mobitz1$/);
+    assert.equal(await page.locator('.dr-pick').count(), 4);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
 
 async function startExam(page) {
   await H.go(page, 'quiz');

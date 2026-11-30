@@ -3,7 +3,7 @@
 .rv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .rv .btn, .dk .btn { min-height: 44px; min-width: 44px; }
 .rv-counts { font-weight: 700; font-variant-numeric: tabular-nums; }
-.n-new { color: #2f7de1; } .n-lrn { color: #d64541; } .n-due { color: #2e9d4f; }
+.n-new { color: var(--recip); } .n-lrn { color: var(--danger); } .n-due { color: var(--ok); }
 .rv-card { background: var(--card, var(--paper)); border: 1px solid var(--line, #ccc); border-radius: 12px; padding: 16px; min-height: 40vh; touch-action: pan-y; outline: none; overflow-wrap: anywhere; }
 .rv-big { font-size: 1.35rem; line-height: 1.5; text-align: center; margin: 12px 0; }
 .rv-cv { display: block; max-width: 100%; margin: 8px auto; }
