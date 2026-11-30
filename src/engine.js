@@ -273,7 +273,7 @@
       else segs.push({ row: 'AV', t0: t + 0.06, t1: t + 0.13, blocked: true });
     }
     if (av.mode === 'dissociation') {
-      let esc = av.escRate || 40; { const e0 = esc; for (let k = 1; k < 9; k++) { const x = rh.atrial.rate / esc; if (Math.abs(x - Math.round(x)) > 0.22) break; esc = e0 * (1 + (k % 2 ? 1 : -1) * 0.03 * Math.ceil(k / 2)); } } // avoid isorhythmic look-alike
+      let esc = av.escRate || 40; { const e0 = esc; for (let k = 1; k < 9; k++) { const x = rh.atrial.rate > esc ? rh.atrial.rate / esc : esc / rh.atrial.rate; if (Math.abs(x - Math.round(x)) > 0.22) break; esc = e0 * (1 + (k % 2 ? 1 : -1) * 0.03 * Math.ceil(k / 2)); } } // avoid isorhythmic look-alike
       const er = 60 / esc;
       for (let t = 0.3 + r() * er; t < dur; t += er) { beats.push({ p: null, q: t, pr: null, conducted: false, escape: true, escWide: av.escWide !== false }); V(t); }
     }

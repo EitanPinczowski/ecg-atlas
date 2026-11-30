@@ -60,11 +60,11 @@ module.exports = {
   cavb: {
     preset: { base: 'normal', rhythm: { atrial: { type: 'sinus', rate: [72, 100] }, av: { mode: 'dissociation', escRate: [25, 38] } },
       defaultStage: 'ventricular', stageLabel: 'Escape', stageOrder: ['junctional', 'ventricular'], stageTimes: { junctional: '40–60, narrow', ventricular: '20–40, wide' },
-      stages: { junctional: { rhythm: { av: { mode: 'dissociation', escRate: [40, 55], escWide: false } } }, ventricular: { rhythm: { av: { mode: 'dissociation', escRate: [25, 35] } } } }, ladder: LB },
+      stages: { junctional: { rhythm: { av: { mode: 'dissociation', escRate: [45, 56], escWide: false } } }, ventricular: { rhythm: { av: { mode: 'dissociation', escRate: [25, 35] } } } }, ladder: LB },
     acc: ['atrial rate (P scan) > ventricular rate', 'R–R regular (CV < 0.06)', 'PR varies (no fixed P–QRS relation)', 'junctional escape 40–60 narrow; ventricular 20–40 wide ≥ 120']
   },
   pac: {
-    preset: { base: 'normal', rhythm: { atrial: { type: 'sinus', rate: [62, 85] }, av: { mode: 'normal' }, ectopy: { type: 'pac', every: [3, 4], coupling: [0.6, 0.72] } }, ladder: L4 },
+    preset: { base: 'normal', rhythm: { atrial: { type: 'sinus', rate: [62, 85] }, av: { mode: 'normal' }, ectopy: { type: 'pac', every: [3, 4], coupling: [0.66, 0.76] } }, ladder: L4 },
     acc: ['early beat with a P wave of different shape (low-amplitude / inverted in II)', 'narrow QRS', 'non-compensatory pause: R–R around the PAC < 2 × normal R–R']
   },
   pvc: {
@@ -89,7 +89,7 @@ module.exports = {
     acc: ['wide (≥ 120) regular tachycardia > 150 — the DDx of VT', 'adenosine terminates it']
   },
   wpw: {
-    preset: { base: 'normal', morph: { pr: [100, 130], delta: [0.9, 1.2], qrsDur: [95, 112] }, ladder: L4 },
+    preset: { base: 'normal', morph: { pr: [100, 130], delta: [0.9, 1.2], qrsDur: [103, 116] }, ladder: L4 },
     acc: ['measured PR < 120 ms', 'delta wave (slurred upstroke) widens the QRS ≥ 110 ms', 'sinus P before every QRS']
   },
   af_wpw: {
@@ -114,7 +114,7 @@ module.exports = {
     acc: ['≥ 3 different P morphologies', 'irregular R–R (CV ≥ 0.08), rate > 100', 'P before most QRS; PR varies']
   },
   vt_mono: {
-    preset: { base: 'normal', rhythm: { atrial: { type: 'sinus', rate: [65, 90] }, av: { mode: 'dissociation', escRate: [140, 200], escWide: false } },
+    preset: { base: 'normal', rhythm: { atrial: { type: 'sinus', rate: [65, 90] }, av: { mode: 'dissociation', escRate: [150, 200], escWide: false } },
       morph: { qrsDur: [145, 180], tDiscordant: [0.3, 0.45] },
       defaultStage: 'lbbb_like', stageLabel: 'Origin', stageOrder: ['lbbb_like', 'rbbb_like'], stageTimes: { lbbb_like: 'RV / septum', rbbb_like: 'LV' },
       stages: { lbbb_like: { vectors: { qi: [0.2, 0.3, -0.3], qm: [0.4, 1.1, -1.2], qt: [0.5, 0.3, -0.4], scale: [1, 1.3] } }, rbbb_like: { vectors: { qi: [-0.2, -0.3, 0.3], qm: [-0.9, -0.5, 1.0], qt: [-0.4, 0.2, 0.5], scale: [1, 1.3] } } }, ladder: { rows: ['SA', 'A', 'AV', 'V'], blockedAt: 'AV' } },
@@ -246,7 +246,7 @@ module.exports = {
     acc: ['II: P > 2.5 mm and ≥ 120 ms', 'V1: tall initial (≥ 0.15 mV) and deep terminal (≤ −0.08 mV) P']
   },
   lvh: {
-    preset: { base: 'normal', morph: { rMult: [1.65, 2.0], axis: [-15, 35] }, defaultStage: 'strain', stageLabel: 'Pattern', stageOrder: ['voltage', 'strain'], stageTimes: { voltage: 'voltage only', strain: 'with strain' },
+    preset: { base: 'normal', morph: { rMult: [1.85, 2.2], axis: [-15, 35] }, defaultStage: 'strain', stageLabel: 'Pattern', stageOrder: ['voltage', 'strain'], stageTimes: { voltage: 'voltage only', strain: 'with strain' },
       stages: { voltage: {}, strain: { st: [{ dir: [-0.9, 0.1, -0.35], mag: [0.07, 0.11] }], tAdd: [{ dir: [-0.95, 0.15, -0.3], mag: [0.55, 0.75] }] } }, ladder: L4 },
     acc: ['Sokolow–Lyon S V1 + R V5/V6 > 35 mm', 'strain: downsloping STD ≤ −0.5 mm + T inversion in V5–V6 and I'] },
   rvh: {
@@ -256,7 +256,7 @@ module.exports = {
     acc: ['RAD > +90', 'dominant R in V1 (≥ 7 mm or R/S > 1)', 'deep S in V6 (≥ 7 mm or R/S < 1)', 'strain: STD/TWI in V1–V2']
   },
   apical_hcm: {
-    preset: { base: 'normal', morph: { rMult: [2.2, 2.5], tAdd: [{ dir: [-0.6, -0.17, -0.78], mag: [1.15, 1.4] }], tSym: true, tSigma: [45, 55] }, ladder: L4 },
+    preset: { base: 'normal', morph: { rMult: [2.4, 2.7], tAdd: [{ dir: [-0.6, -0.17, -0.78], mag: [1.15, 1.4] }], tSym: true, tSigma: [45, 55] }, ladder: L4 },
     acc: ['giant T inversion in the precordial leads, deepest in V3–V5 (V4 ≤ −1.0 mV = 10 mm [external])', 'LVH voltage (Sokolow > 35)']
   }
 };

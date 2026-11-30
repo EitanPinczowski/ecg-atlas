@@ -87,18 +87,11 @@
   "phase1 stemi_inf_rv evolution: hyperacute → hours → days → weeks"
  ],
  "0-full": [
-  "cavb: dissociation",
-  "pac: early P, narrow, non-compensatory",
-  "wpw: short PR + delta",
-  "vt_mono: wide regular tachy",
   "svt_aberr: SVT + RBBB",
   "af_bbb: AF + fixed BBB",
   "rbbb: incomplete",
   "brugada: type 1 coved",
   "rae: P pulmonale",
-  "lvh: voltage + strain",
-  "lvh: voltage only",
-  "apical_hcm: giant TWI",
   "phase1 af: no P, irregular RR, narrow QRS",
   "phase1 stemi_inf_rv evolution: hyperacute → hours → days → weeks"
  ]

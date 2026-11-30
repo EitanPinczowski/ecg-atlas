@@ -338,8 +338,8 @@
           "av": {
             "mode": "dissociation",
             "escRate": [
-              40,
-              55
+              45,
+              56
             ],
             "escWide": false
           }
