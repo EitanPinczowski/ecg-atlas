@@ -89,12 +89,14 @@ test('two-device sync: copy the code on A, paste on B, identical due counts', as
     await answer(a.page);
     await H.go(a.page, 'home');
     await a.page.locator('[data-sync="copy"]').click();
+    await a.page.waitForFunction(() => /^ECG[12]\./.test(document.querySelector('#syncOut').value)); // compressed asynchronously (fix/f1 C7)
     const code = await a.page.locator('#syncOut').inputValue();
-    assert.match(code, /^ECG1\./);
+    assert.match(code, /^ECG2\./);
     await H.go(b.page, 'home');
     await b.page.locator('[data-sync="paste"]').click();
     await b.page.locator('#syncIn').fill(code);
     await b.page.locator('[data-sync="merge"]').click();
+    await b.page.getByText(/Merged|מוזג/).first().waitFor({ timeout: 5000 });
     // an hour later on both devices
     for (const x of [a, b]) { await x.page.clock.setSystemTime(new Date(START.getTime() + 3600e3)); await H.go(x.page, 'quiz'); await H.go(x.page, 'home'); }
     const view = async x => ({ hero: await x.page.locator('.hero:visible').first().innerText(), db: await db(x.page) });

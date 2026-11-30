@@ -22,7 +22,14 @@
     return close;
   }
   function ask(msg, okLabel, cb) { notice(msg, { kind: 'warn', actions: [{ label: okLabel, run: cb }, { label: P2('Cancel', 'ביטול') }] }); }
-  window.ECGUI = Object.assign(window.ECGUI || {}, { notice, ask });
+  // storage full or blocked (quiz.js save; app.js store.set should call it too): say it once per page load
+  let fullSaid = false;
+  function storageFull() {
+    if (fullSaid) return; fullSaid = true;
+    notice(esc(P2('This device could not save your progress (storage full or blocked). You can keep studying, but new answers are lost when the page closes: copy the progress code or save it as a file now.',
+      'המכשיר לא הצליח לשמור את ההתקדמות (האחסון מלא או חסום). אפשר להמשיך ללמוד, אבל תשובות חדשות יאבדו כשהדף ייסגר: העתיקי עכשיו את קוד ההתקדמות או שמרי אותו כקובץ.')), { kind: 'bad', ms: 20000 });
+  }
+  window.ECGUI = Object.assign(window.ECGUI || {}, { notice, ask, storageFull });
 
   // ---------------- preferences: text size, advanced, language ----------------
   const TS = [1, 1.25, 1.5];
@@ -58,22 +65,52 @@
   function syncHtml() {
     return `<section class="sync"><h2 class="sec">${P2('Move progress between devices', 'העברת התקדמות בין מכשירים')}</h2>
       <p class="note">${P2('Progress is saved automatically on this device. To continue on the iPad or phone: copy the code here, send it to yourself (WhatsApp, mail) and paste it there. Last synced: ', 'ההתקדמות נשמרת אוטומטית במכשיר הזה. כדי להמשיך באייפד או בטלפון: מעתיקים את הקוד כאן, שולחים לעצמך (וואטסאפ, מייל) ומדביקים שם. סונכרן לאחרונה: ')}<b>${synced()}</b></p>
-      <div class="seg"><button class="btn on" data-sync="copy">⧉ ${P2('Copy progress code', 'העתקת קוד התקדמות')}</button><button class="btn" data-sync="paste">⇩ ${P2('Paste progress code', 'הדבקת קוד התקדמות')}</button></div>
+      <div class="seg"><button class="btn on" data-sync="copy">⧉ ${P2('Copy progress code', 'העתקת קוד התקדמות')}</button><button class="btn" data-sync="paste">⇩ ${P2('Paste progress code', 'הדבקת קוד התקדמות')}</button><button class="btn" data-sync="file">💾 ${P2('Save as file', 'שמירה כקובץ')}</button><label class="btn" for="syncFile">📂 ${P2('Open progress file', 'פתיחת קובץ התקדמות')}</label><input type="file" id="syncFile" accept=".txt,.json,text/plain,application/json" hidden></div>
       <textarea id="syncOut" class="code" rows="3" readonly hidden aria-label="${P2('Progress code', 'קוד התקדמות')}" data-noi18n></textarea>
-      <div id="syncPaste" hidden><textarea id="syncIn" class="code" rows="3" aria-label="${P2('Paste the progress code here', 'הדביקו כאן את קוד ההתקדמות')}" placeholder="ECG1.…" data-noi18n></textarea><button class="btn on" data-sync="merge">${P2('Merge', 'מיזוג')}</button></div></section>`;
+      <div id="syncPaste" hidden><textarea id="syncIn" class="code" rows="3" aria-label="${P2('Paste the progress code here', 'הדביקו כאן את קוד ההתקדמות')}" placeholder="ECG2.…" data-noi18n></textarea><button class="btn on" data-sync="merge">${P2('Merge', 'מיזוג')}</button></div></section>`;
   }
+  const LONG = 20000; // characters: above this, chat apps may cut the code; suggest the file
+  const badCode = e => notice(e && e.message === 'unsupported'
+    ? P2('This browser cannot open compressed progress codes. Update it, or open the progress file on a newer browser.', 'הדפדפן הזה לא יכול לפתוח קוד התקדמות דחוס. עדכני אותו, או פתחי את קובץ ההתקדמות בדפדפן חדש יותר.')
+    : P2('That does not look like a progress code. Copy the whole code (it starts with ECG2. or ECG1.) and try again.', 'זה לא נראה כמו קוד התקדמות. העתיקו את כל הקוד (מתחיל ב-ECG2. או ECG1.) ונסו שוב.'), { kind: 'bad' });
+  // merge a decoded code {quiz, extra} into this device; the quiz db is re-read from storage first (another tab may be newer)
+  function mergeCode(x) {
+    const db = QC.merge(Q()._db(), x.quiz); Q()._setDb(db); mergeExtra(x.extra); mergeExamDate(x); store.set('lastSync', Date.now());
+    notice(P2(`Merged. ${db.attempts.length} answers in total on this device.`, `מוזג. בסך הכול ${db.attempts.length} תשובות במכשיר הזה.`), { kind: 'ok' }); A.countdown(); A.route();
+  }
+  async function mergeText(text) {
+    let x;
+    try { x = await QC.decodeProgressAsync(text); }
+    catch (e) { // a quiz "Export progress (JSON)" file works too
+      let j = null; try { j = JSON.parse(String(text || '')); } catch (e2) { j = null; }
+      if (j && QC.validDb(j)) x = { quiz: j, extra: {} }; else { badCode(e); return false; }
+    }
+    try { mergeCode(x); return true; } catch (e) { badCode(e); return false; }
+  }
+  const fileName = () => `ecg-progress-${new Date().toISOString().slice(0, 10)}.txt`;
   async function syncClick(k, root) {
     if (k === 'copy') {
-      const code = QC.encodeProgress(collect()), out = $('#syncOut', root); out.hidden = false; out.value = code; out.focus(); out.select();
-      let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+      const out = $('#syncOut', root), p = QC.encodeProgressAsync(collect());
+      let ok = false;
+      // Safari only allows the clipboard inside the tap: hand it a promise now, the code follows when it is ready
+      try { if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': p.then(c => new Blob([c], { type: 'text/plain' })) })]); ok = true; } } catch (e) { ok = false; }
+      const code = await p; out.hidden = false; out.value = code; out.focus(); out.select();
+      if (!ok) { try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } } }
       store.set('lastSync', Date.now());
-      notice(ok ? P2('Copied. Paste it on the other device (Home → Paste progress code).', 'הועתק. הדביקו אותו במכשיר השני (בית ← הדבקת קוד התקדמות).') : P2('The code is selected below: copy it by hand (long-press → Copy).', 'הקוד מסומן למטה: העתיקו אותו ידנית (לחיצה ארוכה ← העתק).'), { kind: 'ok' });
+      const long = code.length > LONG ? ' ' + P2(`The code is long (${code.length} characters): if the chat app cuts it, use “Save as file” and send the file instead.`, `הקוד ארוך (${code.length} תווים): אם אפליקציית הצ׳אט קוטעת אותו, השתמשי ב„שמירה כקובץ” ושלחי את הקובץ.`) : '';
+      notice(esc((ok ? P2('Copied. Paste it on the other device (Home → Paste progress code).', 'הועתק. הדביקו אותו במכשיר השני (בית ← הדבקת קוד התקדמות).') : P2('The code is selected below: copy it by hand (long-press → Copy).', 'הקוד מסומן למטה: העתיקו אותו ידנית (לחיצה ארוכה ← העתק).')) + long), { kind: 'ok', ms: long ? 15000 : 7000 });
+    } else if (k === 'file') {
+      const code = await QC.encodeProgressAsync(collect());
+      if (window.ECGSave) { await window.ECGSave(fileName(), code, 'text/plain'); store.set('lastSync', Date.now()); } // ECGSave reports its own problems
     } else if (k === 'paste') { const p = $('#syncPaste', root); p.hidden = !p.hidden; if (!p.hidden) $('#syncIn', root).focus(); }
-    else if (k === 'merge') {
-      try { const x = QC.decodeProgress($('#syncIn', root).value); const db = QC.merge(Q()._db(), x.quiz); Q()._setDb(db); mergeExtra(x.extra); mergeExamDate(x); store.set('lastSync', Date.now());
-        notice(P2(`Merged. ${db.attempts.length} answers in total on this device.`, `מוזג. בסך הכול ${db.attempts.length} תשובות במכשיר הזה.`), { kind: 'ok' }); A.countdown(); A.route(); }
-      catch (e) { notice(P2('That does not look like a progress code. Copy the whole code (it starts with ECG1.) and try again.', 'זה לא נראה כמו קוד התקדמות. העתיקו את כל הקוד (מתחיל ב-ECG1.) ונסו שוב.'), { kind: 'bad' }); }
-    }
+    else if (k === 'merge') await mergeText($('#syncIn', root).value);
+  }
+  function openFile(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { mergeText(String(r.result || '')); };
+    r.onerror = () => badCode(null);
+    r.readAsText(file);
   }
 
   // ---------------- home ----------------
@@ -85,7 +122,7 @@
   function ring(p) { const r = 34, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 80 80" role="img" aria-label="${Math.round(p * 100)}%"><circle cx="40" cy="40" r="${r}" class="rbg"/><circle cx="40" cy="40" r="${r}" class="rfg" stroke-dasharray="${(p * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle">${Math.round(p * 100)}%</text></svg>`; }
   function home(el) {
     const db = Q()._db(), d = A.daysToExam(), m = mastery(db);
-    const due = QC.queue(window.ECG_DATA.questions, db, { n: 999 }).filter(id => db.sr[id]).length, last2 = d >= 0 && d <= 2;
+    const due = QC.dueNow(window.ECG_DATA.questions, db, {}), last2 = QC.reviewOnly(d); // same boundary as the quiz and the review deck (C12)
     const last = store.get('lastSync', 0), stale = db.attempts.length && (!last || Date.now() - last > 2 * 864e5);
     el.innerHTML = `<div class="home">
       <h1>${P2('Start here', 'מתחילים כאן')} <span class="chip big dleft">${esc(QC.countdownText(d, he()))}</span></h1>
@@ -182,6 +219,7 @@
   }, true);
   document.addEventListener('change', e => {
     if (e.target.id === 'hExam' && e.target.value) { A.setExamDate(e.target.value); home($('#pageView')); }
+    if (e.target.id === 'syncFile' && e.target.files && e.target.files[0]) { openFile(e.target.files[0]); e.target.value = ''; }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && tourI >= 0) tour(-1); });
   if (!store.get('tourDone', false)) setTimeout(() => { if (!/^#(quiz|lab|atlas)/.test(location.hash) || location.hash === '' ) tour(0); }, 400);
@@ -195,5 +233,5 @@
     pz.cs.forEach(c => { c.style.width = (c.dataset.bw * z) + 'px'; c.style.height = (c.dataset.bh * z) + 'px'; c.dataset.z = z; }); }, { passive: false });
   document.addEventListener('touchend', e => { if (e.touches.length < 2) pz = null; });
   document.addEventListener('gesturestart', e => { if (e.target.closest && e.target.closest('.paperwrap')) e.preventDefault(); });
-  A.syncHtml = syncHtml;
+  A.syncHtml = syncHtml; A.mergeProgressText = mergeText;
 })();

@@ -45,7 +45,7 @@ test('review cards from both devices survive a merge (the morning-summary bug)',
   assert.deepStrictEqual(m.notes, { a: 'mine A', b: 'mine B' });
   assert.strictEqual(m.mine.length, 2);
   assert.strictEqual(m.settings.newPerDay, 15, 'this device keeps its own settings');
-  assert.deepStrictEqual(m.undo, devA.undo);
+  assert.deepStrictEqual(m.undo, [], 'a merge clears the undo stack (fix/f1 C2)');
 });
 
 test('merge is idempotent and order-independent for cards and logs', () => {

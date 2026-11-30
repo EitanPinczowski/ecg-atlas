@@ -39,6 +39,10 @@
     const p = String(examDate || EXAM_DEFAULT).split('-').map(Number), n = new Date(now == null ? Date.now() : now);
     return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / DAY);
   }
+  // the ONE "last days before the exam" rule (review only, no new conditions): calendar days 0..2, changes at midnight.
+  // Same boundary as SRS.isNewAllowed (review deck) and the home screen.
+  const NO_NEW_DAYS = 2;
+  const isReviewOnly = d => d != null && isFinite(d) && d >= 0 && d <= NO_NEW_DAYS;
   // one wording for every counter on every screen
   function countdownText(d, he) {
     if (d < 0) return he ? 'תאריך המבחן עבר' : 'Exam date passed';
@@ -56,10 +60,32 @@
     return (inc.at || 0) > (cur.at || 0) ? inc.date : cur.date;
   }
   // merge one stored value from another device into this one, losing nothing.
-  // srs: per card the newer review wins, logs unioned; arrays: union without duplicates; objects: deep, this device wins on conflicts.
+  // srs: per card the newer review wins, logs unioned, undo stack cleared; terms: per card the newer answer wins;
+  // arrays: union without duplicates; other objects: deep, this device wins on conflicts.
   const jkey = x => JSON.stringify(x);
   function unionArr(a, b) { const seen = new Set(), out = []; for (const x of [...(a || []), ...(b || [])]) { const k = jkey(x); if (!seen.has(k)) { seen.add(k); out.push(x); } } return out; }
-  function newerCard(a, b) { if (!a) return b; if (!b) return a; const ka = [a.last || 0, a.reps || 0, a.lapses || 0], kb = [b.last || 0, b.reps || 0, b.lapses || 0]; for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] > kb[i] ? a : b; return jkey(a) <= jkey(b) ? a : b; }
+  function newerReview(a, b) { const ka = [a.last || 0, a.reps || 0, a.lapses || 0], kb = [b.last || 0, b.reps || 0, b.lapses || 0]; for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] > kb[i] ? a : b; return null; }
+  // the newer review decides the schedule; the suspension flag comes from the side that toggled it last (suspAt),
+  // or, for old records without suspAt, a suspension wins over a card that never had the flag
+  function newerCard(a, b) {
+    if (!a || typeof a !== 'object') return b; if (!b || typeof b !== 'object') return a;
+    let out = newerReview(a, b);
+    if (!out) { const sa = a.suspAt || 0, sb = b.suspAt || 0; out = sa !== sb ? (sa > sb ? a : b) : !!a.suspended !== !!b.suspended ? (a.suspended ? a : b) : jkey(a) <= jkey(b) ? a : b; }
+    const sa = a.suspAt || 0, sb = b.suspAt || 0;
+    if (sa !== sb) { const s = sa > sb ? a : b; if (!!s.suspended !== !!out.suspended || s.suspAt !== out.suspAt) { out = Object.assign({}, out, { suspended: !!s.suspended, suspAt: s.suspAt }); } }
+    else if (!sa && !!a.suspended !== !!b.suspended && !out.suspended) out = Object.assign({}, out, { suspended: true });
+    return out;
+  }
+  // Hebrew term deck (views.js, Leitner {box, due[, t]}): the record answered last wins. Without a stored answer time,
+  // it is estimated as due − the box interval (views.js DUE).
+  const TERM_DUE = [0, 60e3, 10 * 60e3, 864e5, 3 * 864e5];
+  const termAt = r => (r && isFinite(r.t) ? +r.t : r && isFinite(r.last) ? +r.last : r ? (+r.due || 0) - (TERM_DUE[r.box | 0] || 0) : 0);
+  function mergeTerms(cur, inc) {
+    if (!cur || typeof cur !== 'object' || Array.isArray(cur)) return inc; if (!inc || typeof inc !== 'object' || Array.isArray(inc)) return cur;
+    const out = Object.assign({}, cur);
+    for (const k of Object.keys(inc)) { const a = cur[k], b = inc[k]; if (!a || typeof a !== 'object') { out[k] = b; continue; } if (!b || typeof b !== 'object') continue; const ta = termAt(a), tb = termAt(b); out[k] = ta !== tb ? (ta > tb ? a : b) : jkey(a) <= jkey(b) ? a : b; }
+    return out;
+  }
   function deepMerge(cur, inc) {
     if (cur == null) return inc; if (inc == null) return cur;
     if (Array.isArray(cur) && Array.isArray(inc)) return unionArr(cur, inc);
@@ -75,10 +101,10 @@
     const lk = e => e && [e.t, e.id, e.g].join('|'), seen = new Set(), log = [];
     for (const e of [...(cur.log || []), ...(inc.log || [])]) { const k = lk(e); if (!seen.has(k)) { seen.add(k); log.push(e); } }
     out.log = log.sort((a, b) => (a.t || 0) - (b.t || 0) || (lk(a) < lk(b) ? -1 : 1));
-    out.undo = cur.undo || []; out.settings = Object.assign({}, inc.settings || {}, cur.settings || {});
+    out.undo = []; out.settings = Object.assign({}, inc.settings || {}, cur.settings || {});
     return out;
   }
-  function mergeStored(key, cur, inc) { if (cur == null) return inc; if (inc == null) return cur; return /(^|\.)srs$/.test(key) ? mergeSrs(cur, inc) : deepMerge(cur, inc); }
+  function mergeStored(key, cur, inc) { if (cur == null) return inc; if (inc == null) return cur; return /(^|\.)srs$/.test(key) ? mergeSrs(cur, inc) : /(^|\.)terms$/.test(key) ? mergeTerms(cur, inc) : deepMerge(cur, inc); }
   // spaced-repetition update. rec: {box, due, n, ok, last}
   // o.examAt (ms) + o.high: High-yield items get ≥ 3 reviews before the exam (interval ≤ time left ÷ (reviews still needed + 1))
   function srUpdate(rec, f, now, dLeft, o) {
@@ -137,7 +163,7 @@
 
   // "Today's session" (~15 min): due reviews first, then the weakest category, then 1–2 new High-yield items; filled from the queue.
   function todayQueue(questions, db, o) {
-    o = o || {}; const reviewOnly = o.daysLeft != null && o.daysLeft <= 2; /* last 2 days: review only, no new conditions */ const n = o.n || 8, now = o.now || Date.now(), sr = (db && db.sr) || {}, yieldOf = o.yieldOf || (() => 'Med'), r = o.r || Math.random;
+    o = o || {}; const reviewOnly = isReviewOnly(o.daysLeft); /* last 2 days: review only, no new conditions */ const n = o.n || 8, now = o.now || Date.now(), sr = (db && db.sr) || {}, yieldOf = o.yieldOf || (() => 'Med'), r = o.r || Math.random;
     const out = [], add = id => { if (id && !out.includes(id) && out.length < n) out.push(id); };
     const reviews = queue(questions, db, Object.assign({}, o, { n: 999 })).filter(id => sr[id]);
     reviews.slice(0, reviewOnly ? n : Math.ceil(n / 2)).forEach(add);
@@ -153,12 +179,49 @@
     shuffle(questions, r).forEach(q => add(q.id));
     return out;
   }
-  // progress code for copy/paste transfer between devices: "ECG1." + base64(UTF-8 JSON)
-  function encodeProgress(obj) { const b = new TextEncoder().encode(JSON.stringify(obj)); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return 'ECG1.' + btoa(s); }
+  // seen questions that are due now (never-seen questions are "new", not "due")
+  function dueNow(questions, db, o) { const sr = (db && db.sr) || {}; return queue(questions, db, Object.assign({}, o, { n: 1e9 })).filter(id => sr[id]).length; }
+
+  // progress code for copy/paste transfer between devices.
+  //   "ECG2." + base64(deflate-raw(UTF-8 JSON))  CompressionStream, async, several times shorter
+  //   "ECG1." + base64(UTF-8 JSON)               sync fallback when CompressionStream is missing; still read everywhere
+  // The per-device undo stacks are left out: they only make sense on the device that made them.
+  function slim(obj) {
+    if (!obj || typeof obj !== 'object' || !obj.extra || typeof obj.extra !== 'object') return obj;
+    const extra = {};
+    for (const [k, v] of Object.entries(obj.extra)) {
+      if (/(^|\.)srs$/.test(k) && v && typeof v === 'object' && !Array.isArray(v)) { const c = Object.assign({}, v); delete c.undo; extra[k] = c; } else extra[k] = v;
+    }
+    return Object.assign({}, obj, { extra });
+  }
+  const toB64 = b => { let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+  const fromB64 = t => { const bin = atob(t), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; };
+  async function pipeBytes(bytes, ts) {
+    const w = ts.writable.getWriter(); w.write(bytes).catch(() => {}); w.close().catch(() => {});
+    const r = ts.readable.getReader(), parts = []; let n = 0;
+    for (;;) { const { done, value } = await r.read(); if (done) break; parts.push(value); n += value.length; }
+    const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+  }
+  const checked = x => { if (!x || typeof x !== 'object' || !validDb(x.quiz)) throw new Error('bad-code'); return x; };
+  const clean = code => String(code || '').replace(/\s+/g, '');
+  function encodeProgress(obj) { return 'ECG1.' + toB64(new TextEncoder().encode(JSON.stringify(slim(obj)))); }
+  async function encodeProgressAsync(obj) {
+    if (typeof CompressionStream === 'undefined') return encodeProgress(obj);
+    try { return 'ECG2.' + toB64(await pipeBytes(new TextEncoder().encode(JSON.stringify(slim(obj))), new CompressionStream('deflate-raw'))); }
+    catch (e) { return encodeProgress(obj); } // e.g. 'deflate-raw' not supported by this browser
+  }
   function decodeProgress(code) {
-    const s = String(code || '').replace(/\s+/g, ''); const m = s.match(/ECG1\.([A-Za-z0-9+/=]+)/); if (!m) throw new Error('bad-code');
-    const bin = atob(m[1]), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
-    const x = JSON.parse(new TextDecoder().decode(b)); if (!x || typeof x !== 'object' || !validDb(x.quiz)) throw new Error('bad-code'); return x;
+    const m = clean(code).match(/ECG1\.([A-Za-z0-9+/=]+)/); if (!m) throw new Error('bad-code');
+    let x; try { x = JSON.parse(new TextDecoder().decode(fromB64(m[1]))); } catch (e) { throw new Error('bad-code'); }
+    return checked(x);
+  }
+  // reads ECG2 (compressed) and old ECG1 codes. Throws 'bad-code', or 'unsupported' (ECG2 on a browser without DecompressionStream)
+  async function decodeProgressAsync(code) {
+    const m = clean(code).match(/ECG2\.([A-Za-z0-9+/=]+)/);
+    if (!m) return decodeProgress(code);
+    if (typeof DecompressionStream === 'undefined') throw new Error('unsupported');
+    let x; try { x = JSON.parse(new TextDecoder().decode(await pipeBytes(fromB64(m[1]), new DecompressionStream('deflate-raw')))); } catch (e) { throw new Error('bad-code'); }
+    return checked(x);
   }
 
   // ---------- structured write-your-reading scoring (English + Hebrew) ----------
@@ -210,6 +273,6 @@
     return { R, acc, cal, score: R * acc * cal, n: att.length };
   }
 
-  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, countdownText, pickExamDate, mergeStored, srUpdate, queue, stats, CAL_TARGET, validDb, merge, EXAM_DEFAULT, examAt, todayQueue, encodeProgress, decodeProgress, scoreReading, rhythmOf, readiness };
+  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, countdownText, pickExamDate, mergeStored, srUpdate, queue, stats, CAL_TARGET, validDb, merge, EXAM_DEFAULT, examAt, todayQueue, reviewOnly: isReviewOnly, NO_NEW_DAYS, encodeProgress, decodeProgress, encodeProgressAsync, decodeProgressAsync, dueNow, scoreReading, rhythmOf, readiness };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
 })(typeof self !== 'undefined' ? self : this);
