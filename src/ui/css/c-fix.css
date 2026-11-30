@@ -64,3 +64,5 @@ select { background: var(--bg); color: var(--ink); border: 1px solid var(--line)
 .twocol h2, .twocol .tell, .twocol .tell * { overflow-wrap: anywhere; min-width: 0; }
 /* Firefox: flex items in the header keep min-width:auto and can push the page a few px at 150% text on 320-375 px phones */
 header > *, nav.views, nav.modes, .tools { min-width: 0; }
+/* Firefox: the list sidebar's implicit auto column took its content's min width (6 px too wide at 150% on 375 px) */
+.plist, .plistbody { grid-template-columns: minmax(0, 1fr); min-width: 0; } .plist input, .plist select { max-width: 100%; min-width: 0; box-sizing: border-box; }
