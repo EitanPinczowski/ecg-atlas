@@ -19,6 +19,7 @@ function inspect(touch) {
   const label = el => (el.id ? '#' + el.id : el.tagName.toLowerCase() + (el.classList[0] ? '.' + el.classList[0] : ''));
   const shown = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 1 && r.height > 1 && cs.visibility !== 'hidden' && !el.closest('[hidden]') && el.checkVisibility(); };
   const out = { hscroll: document.documentElement.scrollWidth - document.documentElement.clientWidth, small: [], clipped: [] };
+  if (out.hscroll > 1) { const W = document.documentElement.clientWidth; out.over = [...document.querySelectorAll('body *')].filter(el => { const r = el.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1) && !el.closest('[hidden]'); }).slice(-3).map(el => label(el) + ' ' + Math.round(el.getBoundingClientRect().left) + '..' + Math.round(el.getBoundingClientRect().right)); } // names the element that sticks out
   if (touch) for (const el of document.querySelectorAll('button, select, input:not([type=hidden]), summary, textarea, a[href]')) {
     if (!shown(el) || el.classList.contains('skip')) continue; // the skip link is a keyboard-only control
     // a checkbox / radio inside a label is tapped through the label
@@ -46,7 +47,7 @@ for (const engine of X.ENGINES) for (const device of X.NAMES) for (const s of X.
         const r = await page.evaluate(inspect, !!o.hasTouch);
         if (r.hscroll > 1 && route === 'lab') soft[LAB].set(`lab on ${device} text ${s.ts}: +${r.hscroll}px`, name);
         else if (r.hscroll > 1 && route.startsWith('atlas-') && s.ts === 2) soft[ATLAS150].set(`${route} on ${device}: +${r.hscroll}px`, name);
-        else if (r.hscroll > 1) wide.push(`${route} +${r.hscroll}px`);
+        else if (r.hscroll > 1) wide.push(`${route} +${r.hscroll}px` + (r.over && r.over.length ? ' [' + r.over.join(', ') + ']' : ''));
         for (const [rule, list] of [['touch targets ≥44 px', r.small], ['no clipped text', r.clipped]]) for (const el of list) {
           const k = `${route} ${el}`; if (!soft[rule].has(k)) soft[rule].set(k, name);
         }
