@@ -4,7 +4,7 @@
 const cp = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..');
 const CORE = /(^|\/)src\/(quizcore|measure|scheduler|fsrs|sched\w*)\.js$/;
-const BROWSER_ONLY = /^(e2-engine|e2-presets|e4-|e5-|e6-|e7-|e8-|e10-|dist)/;
+const BROWSER_ONLY = /^(e2-engine|e2-presets|e4-|e5-|e6-|e7-|e8-|e10-|dist|tour|b-counter-ui|c-(a11y|explain|layout|perf|terms)|l4-browser)/;
 
 const tests = fs.readdirSync(path.join(ROOT, 'test')).filter(f => f.endsWith('.test.js') && !BROWSER_ONLY.test(f)).map(f => 'test/' + f);
 const out = path.join(os.tmpdir(), `ecg-lcov-${process.pid}.info`);
