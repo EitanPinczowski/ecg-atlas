@@ -31,7 +31,7 @@ module.exports = {
  ['Benign early repolarisation: STE קעור, J notch ו-T גדול', 'ב-BER יש STE קעור עם J notch ו-P, ‏PR ו-QRS תקינים.']]],
  h: ['הסתכל על גלי T.', 'עכשיו הסתכל על P ועל PR.', 'Peaked T + ‏P נחלש + ‏QRS מתרחב = hyperK בינונית.'] },
 'T1-LYTES-HYPERK-ORDER': { a: ['באיזה סדר מופיעים שינויי ה-ECG כש-K⁺ עולה?'], o: [[
- ['T מחודד → P שטוח ו-PR ארוך → QRS רחב → sine wave', 'הרצף מסתיים ב-VF / asystole. קלה: peaked T עם QT קצר. בינונית: העליות משותקות ראשונות (P נעלם, PR מתארך) וה-QRS מתחיל להתרחב. קשה: ה-QRS מתרחב עד שמתמזג עם ה-T (sine wave), ואז VF או asystole.'],
+ ['T מחודד → P שטוח ו-PR ארוך → QRS רחב → sine wave', 'הרצף מסתיים ב-VF / asystole. קלה: peaked T עם QT קצר. בינונית: העליות משותקות ראשונות (P משתטח ונעלם, PR מתארך) וה-QRS מתחיל להתרחב. קשה: ה-QRS מתרחב עד שמתמזג עם ה-T (sine wave), ואז VF או asystole.'],
  ['גלי U → T שטוח → ירידת ST → QT ארוך → TdP', 'זה הרצף של hypokalaemia.'],
  ['קודם QRS רחב → T מחודד → P שטוח → sine wave', 'ה-peaked T הוא הסימן המוקדם ביותר; ה-QRS מתרחב אחר כך.'],
  ['P נעלם קודם → T מחודד → QRS רחב → sine wave', 'ה-SA node ממשיך לירות (הולכה sinoventricular); ה-P נעלם כי שריר העליות כבר לא עובר דה-פולריזציה נראית. וה-peaked T מגיע עוד קודם.']]],
@@ -79,7 +79,7 @@ module.exports = {
  ['LPHB: RAD, rS ב-I, qR ב-II/III/aVF, QRS < 120', 'LPHB נותן RAD בלי R גבוה ב-V1; חייבים לשלול RVH לפני שקוראים לזה LPHB.']]],
  h: ['הציר לפי I ו-aVF.', 'יחס R/S ב-V1.', 'RAD + ‏R דומיננטי ב-V1 + ‏strain ב-V1–V2 = RVH.'] },
 'T1-CHAMB-APHCM': { a: ['מה תבנית גל T?'], o: [[
- ['Apical HCM: TWI ענק ב-V2–V6, הכי עמוק ב-V4', 'יש גם מתח של LVH. עיבוי של ה-apex (סוג Yamaguchi של HCM) נותן TWI ענק בלידי החזה, מקסימלי ב-V4. בסיכום כתוב שזה לא הודגש בהרצאה אבל חשוב.'],
+ ['Apical HCM: TWI ענק ב-V2–V6, הכי עמוק ב-V4', 'לרוב יש גם מתח של LVH [חיצוני]. עיבוי של ה-apex (סוג Yamaguchi של HCM) נותן TWI ענק בלידי החזה, מקסימלי ב-V4. בסיכום כתוב שזה לא הודגש בהרצאה אבל חשוב.'],
  ['Wellens type B: TWI סימטרי עמוק ב-V2–V3 בלבד', 'ה-look-alike. ה-TWI של Wellens נמצא ב-V2–V3 אחרי אפיזודה של כאב בחזה, בלי מתח של LVH.'],
  ['LVH עם strain: STD לטרלי, TWI אסימטרי', 'Strain הוא STD יורד לטרלי (I, aVL, V5–V6) עם TWI אסימטרי, לא TWI ענק עם שיא ב-V4.'],
  ['NSTEMI: STD או TWI אזורי, עם עלייה בטרופונין', 'TWI איסכמי עוקב אחרי טריטוריה במטופל עם תסמינים; כאן מטופל אסימפטומטי עם תבנית מתח.']]],

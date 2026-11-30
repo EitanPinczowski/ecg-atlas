@@ -41,17 +41,18 @@
       ]
     },
     "onPaper": {
-      "en": "Pathologic Q (> 40 ms, > 1 mm or > 25% of R) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.",
-      "he": "Q פתולוגי בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.",
+      "en": "Pathologic Q (> 40 ms wide and > 25% of R; HS p.58 also lists > 1 mm deep) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.",
+      "he": "Q פתולוגי (רחב מ-40 מ\"ש וגם עמוק מ-25% מה-R) בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.",
       "src": [
-        "AB p.15"
+        "AB p.15",
+        "HS p.58"
       ]
     }
   },
   "defaultBullets": [
     {
-      "en": "Pathologic Q: > 40 ms (1 small box) or > 1 mm deep / > 25% of R, in leads where q is not expected.",
-      "he": "Q פתולוגי: מעל 40 מ\"ש או מעל 1 מ\"מ / מעל 25% מ-R, בחיבורים שבהם לא צפוי q.",
+      "en": "Pathologic Q: > 40 ms (1 small box) wide and > 25% of R deep (AB p.15), or any Q in leads where q is not expected; HS p.58 also lists > 1 mm deep.",
+      "he": "Q פתולוגי: רחב מ-40 מ\"ש (משבצת קטנה) וגם עמוק מ-25% מה-R, או Q בחיבור שבו לא צפוי q; לפי HS עמ' 58 גם עומק מעל 1 מ\"מ.",
       "src": [
         "AB p.15",
         "HS p.42",
@@ -175,7 +176,7 @@
   "thresholds": [
     {
       "name": "Pathologic Q",
-      "value": "> 40 ms or > 1 mm deep, or > 25% of R (Q/R < 15% V4–V6 as written HS p.58)",
+      "value": "> 40 ms wide and > 25% of R (AB p.15); HS p.58 also lists > 1 mm deep (and Q/R < 15% in V4–V6, as written)",
       "src": [
         "AB p.15",
         "HS p.58"

@@ -7,7 +7,7 @@ module.exports = {
     why: 'The reference every other page is measured against: numbers to know (BR p.2), normal intervals and the 9-step reading (HS p.37, 41–42, 51).',
     risk: ['safe', 'Normal. Use it as your template: every abnormal finding is a deviation from this page.', 'תקין. זו התבנית: כל ממצא חריג הוא סטייה מהעמוד הזה.', 'BR2 HS41'],
     cc: [['Nothing breaks: SA node fires 60–100/min, impulse crosses the atria, is delayed in the AV node, then spreads fast through His–Purkinje.', 'שום דבר לא נשבר: הקוצב הסינוסי יורה 60–100 לדקה, הדחף עובר בעליות, מתעכב בצומת AV ומתפשט מהר במערכת היס-פורקינייה.', 'BR2 HS36'],
-      ['P axis ≈ +60 (upright in I and II); septum depolarises left→right (small r V1, small q V6), then the dominant LV vector points left-inferior (axis −30..+90).', 'ציר P בערך 60+ (חיובי ב-I ו-II); המחיצה מתפשטת משמאל לימין (r קטן ב-V1, q קטן ב-V6), ואז הוקטור השולט של חדר שמאל פונה שמאלה-מטה (ציר 30-‏ עד 90+).', 'HS38,39 AB1'],
+      ['P axis ≈ +60 (upright in I and II); septum depolarises left→right (small r V1, small q V6), then the dominant LV vector points left-inferior (axis −30..+90).', 'ציר P בערך 60+ (חיובי ב-I ו-II); המחיצה מתפשטת משמאל לימין (r קטן ב-V1, q קטן ב-V6), ואז הוקטור השולט של חדר שמאל פונה שמאלה-מטה (ציר 30-‏ עד 90+).', 'HS38,39,51 AB1'],
       ['Upright P before every QRS, PR 120–200 ms, QRS < 120 (mostly < 100), QTc ≤ 440 M / 460 F, R progression V1→V5, ST isoelectric, T concordant.', 'P חיובי לפני כל QRS, ‏PR ‏120–200, ‏QRS מתחת ל-120 (לרוב מתחת ל-100), QTc עד 440 בגברים / 460 בנשים, התקדמות R מ-V1 ל-V5, ST איזואלקטרי, T באותו כיוון.', 'BR2 HS37,43,44']],
     bul: [['Numbers to know: PR 120–200 ms (3–5 small boxes), QRS < 120 ms (< 3 small boxes), QTc ≤ 440 men / 460 women.', 'מספרים לזכור: PR ‏120–200 (3–5 משבצות קטנות), QRS מתחת ל-120 (פחות מ-3 משבצות), QTc עד 440 בגברים / 460 בנשים.', 'BR2 HS37,43'],
       ['Rate = 300 ÷ big boxes between R waves (300-150-100-75-60-50); irregular → QRS count in 10 s × 6.', 'דופק = 300 חלקי מספר המשבצות הגדולות בין גלי R; קצב לא סדיר ← ספירת QRS ב-10 שניות כפול 6.', 'HS42,51'],
@@ -26,7 +26,7 @@ module.exports = {
     pace: ['Not applicable.', 'X'],
     vig: ['בן 25, בדיקה תקופתית. דופק 72, ‏PR ‏160, ‏QRS ‏80, ציר 60+.', '25-year-old, routine check. HR 72, PR 160 ms, QRS 80 ms, axis +60°.', 'Normal sinus rhythm; all intervals within the numbers to know.', 'BR2'],
     la: [['ber', 'Early repolarisation adds concave STE with a J notch in a young man; otherwise normal.'], ['sinus_brady', 'Same morphology, rate < 60.']],
-    iv: { note: 'Exercise speeds the sinus rate and shortens QT; vagal manoeuvres slow it.', src: 'HS82' },
+    iv: { note: 'Exercise speeds the sinus rate and shortens QT; vagal manoeuvres slow it.', src: 'HS42,82' },
     lw: ['P לפני כל QRS, ‏QRS אחרי כל P, ‏P חיובי ב-II ‏ו-I — זה סינוס.', 'HS41'],
     fc: [['קצב סינוס', 'Sinus rhythm', 'HS41'], ['מרווח PR', 'PR interval (120–200 ms)', 'HS37'], ['משבצת גדולה', 'Big box = 200 ms, 0.5 mV', 'HS41'], ['ציר חשמלי', 'Electrical axis (−30 to +90)', 'HS39'], ['התקדמות גלי R', 'R-wave progression', 'HS43'], ['קו איזואלקטרי', 'Isoelectric line (TP reference)', 'AB10']]
   },

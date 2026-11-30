@@ -45,8 +45,8 @@
       ]
     },
     "onPaper": {
-      "en": "STE ≥1 mm in II, III, aVF (III > II suggests RCA) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.",
-      "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III>II מרמז על RCA) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.",
+      "en": "STE ≥1 mm in II, III, aVF (III > II, vs pericarditis II > III; III > II favours RCA over LCx [external]) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.",
+      "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III > II, לעומת II > III בפריקרדיטיס; III > II מכוון ל-RCA ולא ל-LCx [חיצוני]) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.",
       "src": [
         "AB p.17",
         "HS p.61",
@@ -73,8 +73,8 @@
       ]
     },
     {
-      "en": "RCA supplies the AV node in most people → watch for AV block/CAVB (atropine, temporary pacing); primary PCI.",
-      "he": "ה-RCA מספק את צומת ה-AV ברוב האנשים ← לחשוד בחסם AV/חסם מלא (אטרופין, קיצוב זמני); צנתור ראשוני.",
+      "en": "RCA supplies the AV node in most people [external] → watch for AV block/CAVB (atropine, temporary pacing); primary PCI.",
+      "he": "ה-RCA מספק את צומת ה-AV ברוב האנשים [חיצוני] ← לחשוד בחסם AV/חסם מלא (אטרופין, קיצוב זמני); צנתור ראשוני.",
       "src": [
         "HS p.59",
         "HS p.208",
@@ -252,7 +252,7 @@
     },
     {
       "name": "III > II",
-      "value": "suggests RCA (vs pericarditis II > III)",
+      "value": "III > II (vs pericarditis II > III, HS p.64); III > II favours RCA over LCx [external]",
       "src": [
         "HS p.64"
       ]
@@ -286,7 +286,7 @@
   "deadGiveaways": [
     {
       "name": "Inferior up, high-lateral down",
-      "en": "STE II, III, aVF with mirror STD in aVL (often the first sign) and I.",
+      "en": "STE II, III, aVF with mirror STD in aVL (often the first sign [external]) and I.",
       "src": [
         "AB p.16",
         "HS p.61"

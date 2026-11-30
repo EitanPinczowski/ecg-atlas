@@ -8,12 +8,12 @@
   "he": [
    "עליית ST ב-II, III, aVF עם ירידה מראה ב-I/aVL. בכל אוטם תחתון לבצע חיבורים ימניים: עליית ST ב-V4R (הרגיש והספציפי ביותר) = אוטם חדר ימין.",
    "אוטם חדר ימין תלוי טעינה: תת-ל\"ד + גודש ורידי צוואר + ריאות נקיות ← נוזלים. לעולם לא ניטרטים (או מעכבי PDE5).",
-   "ה-RCA מספק את צומת ה-AV ברוב האנשים ← לחשוד בחסם AV/חסם מלא (אטרופין, קיצוב זמני); צנתור ראשוני."
+   "ה-RCA מספק את צומת ה-AV ברוב האנשים [חיצוני] ← לחשוד בחסם AV/חסם מלא (אטרופין, קיצוב זמני); צנתור ראשוני."
   ],
   "en": [
    "STE in II, III, aVF with reciprocal STD in I/aVL. In EVERY inferior MI record right-sided leads: STE in V4R (most sensitive and specific) = RV MI.",
    "RV infarct is preload-dependent: hypotension + raised JVP + clear lungs → IV fluids. NEVER nitrates (or PDE5 inhibitors).",
-   "RCA supplies the AV node in most people → watch for AV block/CAVB (atropine, temporary pacing); primary PCI."
+   "RCA supplies the AV node in most people [external] → watch for AV block/CAVB (atropine, temporary pacing); primary PCI."
   ],
   "src": [
    "AB p.16",
@@ -24,8 +24,8 @@
   ]
  },
  "exam": {
-  "he": "אוטם תחתון וחדר ימין: עליית ST ב-II, III, aVF וירידה הדדית ב-I, aVL. בכל אוטם תחתון חובה לבצע חיבורים ימניים, במיוחד V4R (הרגיש והספציפי ביותר). לעולם לא לתת ניטרטים באוטם תחתון/חדר ימין!\nערכי סף: STE (limb leads, V1, V4–V6): ≥1 mm at the J point in ≥2 contiguous leads; STE in V2–V3: ≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men <40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'; Significant STD: >0.5 mm, horizontal or downsloping, ≥2 leads; Reference line: TP segment (not PR); Culprit artery: inferior STE = RCA in ~80%, otherwise LCx (depends on dominance); III > II: suggests RCA (vs pericarditis II > III)",
-  "en": "STE ≥1 mm in II, III, aVF (III > II suggests RCA) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.\nThresholds: STE (limb leads, V1, V4–V6): ≥1 mm at the J point in ≥2 contiguous leads; STE in V2–V3: ≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men <40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'; Significant STD: >0.5 mm, horizontal or downsloping, ≥2 leads; Reference line: TP segment (not PR); Culprit artery: inferior STE = RCA in ~80%, otherwise LCx (depends on dominance); III > II: suggests RCA (vs pericarditis II > III)",
+  "he": "אוטם תחתון וחדר ימין: עליית ST ב-II, III, aVF וירידה הדדית ב-I, aVL. בכל אוטם תחתון חובה לבצע חיבורים ימניים, במיוחד V4R (הרגיש והספציפי ביותר). לעולם לא לתת ניטרטים באוטם תחתון/חדר ימין!\nערכי סף: STE (limb leads, V1, V4–V6): ≥1 mm at the J point in ≥2 contiguous leads; STE in V2–V3: ≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men <40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'; Significant STD: >0.5 mm, horizontal or downsloping, ≥2 leads; Reference line: TP segment (not PR); Culprit artery: inferior STE = RCA in ~80%, otherwise LCx (depends on dominance); III > II: III > II (vs pericarditis II > III, HS p.64); III > II favours RCA over LCx [external]",
+  "en": "STE ≥1 mm in II, III, aVF (III > II, vs pericarditis II > III; III > II favours RCA over LCx [external]) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.\nThresholds: STE (limb leads, V1, V4–V6): ≥1 mm at the J point in ≥2 contiguous leads; STE in V2–V3: ≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men <40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'; Significant STD: >0.5 mm, horizontal or downsloping, ≥2 leads; Reference line: TP segment (not PR); Culprit artery: inferior STE = RCA in ~80%, otherwise LCx (depends on dominance); III > II: III > II (vs pericarditis II > III, HS p.64); III > II favours RCA over LCx [external]",
   "src": [
    "AB p.17",
    "HS p.210",
@@ -41,20 +41,20 @@
   ]
  },
  "deep": {
-  "he": "חסימת RCA גורמת לאיסכמיה בקיר התחתון, וכשהיא פרוקסימלית גם בחדר ימין. וקטור ה-ST פונה למטה וימינה, ולכן מורם ב-II, III, aVF ו-V4R וצנוח ב-I ו-aVL. חדר ימין פגוע לא דוחף מספיק, והתפוקה תלויה בהחזר הוורידי: ניטרטים מורידים אותו ומפילים לחץ. ה-RCA מזין לרוב גם את צומת ה-AV, ולכן צפויים חסמים.",
-  "en": "RCA occlusion causes ischaemia of the inferior wall, and of the right ventricle when proximal. The ST vector points down and right, raising II, III, aVF and V4R and depressing I and aVL. An injured right ventricle cannot push enough, so output depends on venous return: nitrates reduce it and drop the pressure. The RCA usually supplies the AV node too, so expect block.",
+  "he": "חסימת RCA גורמת לאיסכמיה בקיר התחתון, וכשהיא פרוקסימלית גם בחדר ימין. וקטור ה-ST פונה למטה וימינה, ולכן מורם ב-II, III, aVF ו-V4R וצנוח ב-I ו-aVL. חדר ימין פגוע לא דוחף מספיק, והתפוקה תלויה בהחזר הוורידי: ניטרטים מורידים אותו ומפילים לחץ. ה-RCA מזין לרוב גם את צומת ה-AV [חיצוני], ולכן צפויים חסמים.",
+  "en": "RCA occlusion causes ischaemia of the inferior wall, and of the right ventricle when proximal. The ST vector points down and right, raising II, III, aVF and V4R and depressing I and aVL. An injured right ventricle cannot push enough, so output depends on venous return: nitrates reduce it and drop the pressure. The RCA usually supplies the AV node too [external], so expect block.",
   "src": [
    "AB p.13",
    "HS p.59",
-   "HS p.64"
+   "HS p.64",
+   "HS p.210"
   ]
  },
  "trap": {
   "he": "לתת ניטרטים לאוטם תחתון בלי לרשום V4R. באוטם חדר ימין זה מפיל את לחץ הדם; נותנים נוזלים.",
   "en": "Giving nitrates in an inferior MI without recording V4R. In RV infarction this crashes the blood pressure; give fluids.",
   "src": [
-   "AB p.13",
-   "HS p.64"
+   "HS p.210"
   ]
  },
  "story": [
@@ -100,8 +100,8 @@
     ]
    },
    "cap": {
-    "he": "הרמה ב-II, III, aVF; ‏III גבוה מ-II מרמז על RCA.",
-    "en": "Elevation in II, III, aVF; III above II suggests the RCA."
+    "he": "הרמה ב-II, III, aVF; ‏III גבוה מ-II (בפריקרדיטיס II גבוה מ-III). III > II מכוון ל-RCA [חיצוני].",
+    "en": "Elevation in II, III, aVF; III above II (pericarditis: II above III). III > II favours the RCA [external]."
    },
    "src": [
     "HS p.64"
@@ -121,7 +121,8 @@
     "en": "Mirror depression in I and aVL."
    },
    "src": [
-    "AB p.12"
+    "AB p.16",
+    "AB p.17"
    ]
   },
   {
@@ -187,7 +188,7 @@
    "he": "באוטם חדר ימין אסור לתת {{c1::ניטרטים}}",
    "en": "In RV infarction {{c1::nitrates}} are forbidden",
    "src": [
-    "AB p.13"
+    "HS p.210"
    ]
   }
  ]

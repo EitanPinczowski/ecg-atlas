@@ -12,15 +12,14 @@
   },
   "examYield": {
     "level": "High",
-    "why": "AB p.19–20 (diffuse STE, PR depression, aVR) and HS p.64, 165–167, 208 (II > III, NSAIDs + colchicine, tamponade)."
+    "why": "AB p.19–20 (diffuse STE, PR depression, aVR) and HS p.64, 165–167, 208 (II > III, NSAIDs + colchicine); tamponade and electrical alternans are [external]."
   },
   "risk": {
     "level": "urgent",
-    "en": "Usually benign, but rule out STEMI and watch for tamponade.",
-    "he": "לרוב שפיר, אבל לשלול STEMI ולהיזהר מטמפונדה.",
+    "en": "Usually benign, but rule out STEMI and watch for tamponade [external].",
+    "he": "לרוב שפיר, אבל לשלול STEMI ולהיזהר מטמפונדה [חיצוני].",
     "src": [
-      "HS p.165",
-      "HS p.167"
+      "HS p.165"
     ]
   },
   "causalChain": {
@@ -50,7 +49,7 @@
   "defaultBullets": [
     {
       "en": "Diffuse concave STE, not territorial; usually no reciprocal changes except aVR (and V1).",
-      "he": "עליית ST קעורה מפושטת, לא טריטוריאלית; ללא שינויים רציפרוקליים מלבד aVR.",
+      "he": "עליית ST קעורה מפושטת, לא טריטוריאלית; ללא שינויים רציפרוקליים מלבד aVR (ו-V1).",
       "src": [
         "AB p.20",
         "HS p.64"
@@ -74,13 +73,13 @@
     }
   ],
   "digDeeper": {
-    "en": "Because the pericardium wraps the whole heart, the ST vector is roughly the mean of all outward-facing surfaces, which lies near the normal QRS axis (+45 to +60°). That is why II and the lateral chest leads are elevated most, II > III, and aVR (pointing at −150°) is depressed. The atrial injury current shifts PR the same way: depressed in most leads, elevated in aVR. Compared with early repolarisation: lower T amplitude, faster rate, PR depression. Tamponade adds low voltage and electrical alternans.",
+    "en": "Because the pericardium wraps the whole heart, the ST vector is roughly the mean of all outward-facing surfaces, which lies near the normal QRS axis (+45 to +60°). That is why II and the lateral chest leads are elevated most, II > III, and aVR (pointing at −150°) is depressed. The atrial injury current shifts PR the same way: depressed in most leads, elevated in aVR. Compared with early repolarisation: lower T amplitude, faster rate, PR depression. Tamponade adds low voltage (HS p.92) and electrical alternans [external].",
     "src": [
       "AB p.19",
       "AB p.20",
       "HS p.64",
-      "HS p.165",
-      "HS p.167"
+      "HS p.92",
+      "HS p.165"
     ]
   },
   "checklist": {
@@ -118,14 +117,14 @@
       ]
     },
     "qrs": {
-      "finding": "Normal (low voltage + alternans if effusion/tamponade).",
+      "finding": "Normal (low voltage with an effusion; electrical alternans in tamponade [external]).",
       "leads": [
         "V3",
         "V4"
       ],
       "status": "NORMAL",
       "src": [
-        "HS p.167"
+        "HS p.92"
       ]
     },
     "axis": {
@@ -309,10 +308,8 @@
     }
   ],
   "interventions": {
-    "note": "Serial ECG: STE does not evolve into Q waves.",
-    "src": [
-      "AB p.19"
-    ]
+    "note": "Serial ECG: STE does not evolve into Q waves [external].",
+    "src": []
   },
   "lecturerWords": {
     "he": "פריקרדיטיס: עליית ST מפושטת, לא טריטוריאלית, בדרך כלל ללא שינויים רציפרוקליים; שקיעת PR = מפתח; ב-aVR עליית PR.",
@@ -407,10 +404,10 @@
       "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
     },
     {
-      "he": "טמפונדה",
-      "en": "Tamponade",
+      "he": "עליית PR ב-aVR",
+      "en": "PR elevation in aVR",
       "src": [
-        "HS p.167"
+        "AB p.20"
       ],
       "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
     },

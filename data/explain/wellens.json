@@ -8,12 +8,12 @@
   "he": [
    "הדפוס ב-V2–V3 מופיע כשהמטופל ללא כאב.",
    "סוג A דו-פאזי (פחות שכיח); סוג B הפוך עמוק (שכיח יותר).",
-   "משמעו היצרות קריטית ב-LAD ← צנתור, לא מבחן מאמץ."
+   "משמעו היצרות קריטית ב-LAD ← צנתור; לא מבחן מאמץ [חיצוני]."
   ],
   "en": [
    "Pattern in V2–V3 seen when the patient is pain-free.",
    "Type A biphasic T (less common); type B deep symmetric TWI (more common).",
-   "Means critical proximal LAD stenosis → angiography, not a stress test."
+   "Means critical proximal LAD stenosis → angiography; avoid a stress test [external]."
   ],
   "src": [
    "HS p.64"
@@ -21,7 +21,7 @@
  },
  "exam": {
   "he": "וולנס: אק\"ג ב-V2–V3 המעיד על היצרות קריטית ב-LAD פרוקסימלי; מופיע כשהמטופל ללא כאב. סוג A ‏T דו-פאזי, סוג B ‏T הפוך עמוק.\nערכי סף: Leads: V2–V3; Type A: biphasic T, positive then negative terminal; Type B: deep symmetric inverted T",
-  "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved.\nThresholds: Leads: V2–V3; Type A: biphasic T, positive then negative terminal; Type B: deep symmetric inverted T",
+  "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved [external].\nThresholds: Leads: V2–V3; Type A: biphasic T, positive then negative terminal; Type B: deep symmetric inverted T",
   "src": [
    "HS p.64"
   ]
@@ -34,8 +34,8 @@
   ]
  },
  "trap": {
-  "he": "לשלוח את החולה למבחן מאמץ כי הוא בלי כאב. צריך צנתור.",
-  "en": "Sending the patient for a stress test because the pain has gone. They need angiography.",
+  "he": "לשלוח את החולה למבחן מאמץ כי הוא בלי כאב [חיצוני]. צריך צנתור.",
+  "en": "Sending the patient for a stress test because the pain has gone [external]. They need angiography.",
   "src": [
    "HS p.64"
   ]
@@ -111,8 +111,8 @@
     "focus": "angio"
    },
    "cap": {
-    "he": "היצרות קריטית: צנתור, לא מבחן מאמץ.",
-    "en": "Critical stenosis: angiography, not a stress test."
+    "he": "היצרות קריטית: צנתור, לא מבחן מאמץ [חיצוני].",
+    "en": "Critical stenosis: angiography, not a stress test [external]."
    },
    "src": [
     "HS p.64"

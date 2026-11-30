@@ -16,7 +16,7 @@
   },
   "risk": {
     "level": "urgent",
-    "en": "Arrhythmogenic (PVCs, TdP, VT, VF), especially with long QT drugs or digoxin.",
+    "en": "Arrhythmogenic (PVCs, TdP, VT, VF), especially with long QT drugs or digoxin [external].",
     "he": "מעורר הפרעות קצב (PVC, TdP, VT, VF).",
     "src": [
       "AB p.23",
@@ -42,10 +42,11 @@
       ]
     },
     "onPaper": {
-      "en": "Broad flat T, prominent U (U > T), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
-      "he": "T שטוח ורחב, ‏U בולט, שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
+      "en": "Broad flat T, prominent U (may exceed T, figure AB p.24), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
+      "he": "T שטוח ורחב, ‏U בולט (יכול לעלות על ה-T), שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
       "src": [
         "AB p.23",
+        "AB p.24",
         "HS p.65"
       ]
     }
@@ -138,7 +139,7 @@
       ]
     },
     "stT": {
-      "finding": "Broad flat T, U > T, STD ≥ 0.5 mm V4–V6, QU prolonged.",
+      "finding": "Broad flat T, prominent U (may exceed T), STD > 0.5 mm V4–V6, QU prolonged.",
       "leads": [
         "V2",
         "V3",
@@ -150,6 +151,7 @@
       "status": "ABNORMAL",
       "src": [
         "AB p.23",
+        "AB p.24",
         "HS p.49"
       ]
     }
@@ -207,10 +209,11 @@
   },
   "deadGiveaways": [
     {
-      "name": "U wave bigger than T",
+      "name": "Prominent U wave (may exceed T)",
       "en": "HypoK.",
       "src": [
-        "AB p.23"
+        "AB p.23",
+        "AB p.24"
       ]
     }
   ],

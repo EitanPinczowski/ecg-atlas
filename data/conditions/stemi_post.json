@@ -117,7 +117,7 @@
       ]
     },
     "qrs": {
-      "finding": "Tall R in V1–V2 (R/S ≥ 1) = mirror of posterior Q.",
+      "finding": "Tall R in V1–V2 (R/S > 1) = mirror of posterior Q.",
       "leads": [
         "V1",
         "V2"

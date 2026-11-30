@@ -894,12 +894,11 @@
        "id": "d",
        "text": "Atropine: raises the rate in the bradycardia",
        "correct": false,
-       "why": "Treat the cause (K⁺); atropine does not fix conduction slowed by hyperK.",
-       "src": [
-        "AB p.25"
-       ],
+       "why": "Treat the cause (K⁺); atropine does not fix conduction slowed by hyperK [external].",
+       "src": [],
+       "external": true,
        "text_he": "Atropine: מעלה דופק בברדיקרדיה",
-       "why_he": "מטפלים בסיבה (K⁺); atropine לא מתקן הולכה שהואטה בגלל hyperK."
+       "why_he": "מטפלים בסיבה (K⁺); atropine לא מתקן הולכה שהואטה בגלל hyperK [חיצוני]."
       }
      ]
     },
@@ -1047,7 +1046,7 @@
     },
     {
      "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.",
-     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.",
+     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
      "src": [
       "AB p.25",
       "AB p.26",
@@ -1098,13 +1097,13 @@
        "id": "b",
        "text": "Anterolateral STEMI: STE V2–V6, I, aVL, STD in III",
        "correct": false,
-       "why": "That would elevate V3–V6, I, aVL with reciprocal III/aVF; here it is the reverse.",
+       "why": "That would elevate V2–V6, I, aVL with reciprocal II, III, aVF; here it is the reverse.",
        "src": [
         "AB p.16"
        ],
        "cond": "stemi_antlat",
        "text_he": "Anterolateral STEMI: STE ב-V2–V6, I, aVL, STD ב-III",
-       "why_he": "שם היה STE ב-V3–V6, I, aVL עם רציפרוקלי ב-III/aVF; כאן זה הפוך."
+       "why_he": "שם היה STE ב-V2–V6, I, aVL עם רציפרוקלי ב-II, III, aVF; כאן זה הפוך."
       },
       {
        "id": "c",
@@ -1391,8 +1390,8 @@
      ]
     },
     {
-     "en": "STE ≥1 mm in II, III, aVF (III > II suggests RCA) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.",
-     "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III>II מרמז על RCA) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.",
+     "en": "STE ≥1 mm in II, III, aVF (III > II, vs pericarditis II > III; III > II favours RCA over LCx [external]) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.",
+     "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III > II, לעומת II > III בפריקרדיטיס; III > II מכוון ל-RCA ולא ל-LCx [חיצוני]) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.",
      "src": [
       "AB p.17",
       "HS p.61",
@@ -2439,8 +2438,8 @@
    ],
    "multiStep": true,
    "stem": {
-    "he": "בת 67, כאב חזה רטרוסטרנלי 9/10 בלילה, מקרין לזרוע שמאל וללסת, הזעה ובחילה. סוכרת, יל\"ד, היפרליפידמיה, מעשנת. ל\"ד 85/55, דופק נמוך, חיוורת, ורידי צוואר גודשים.",
-    "en": "A 67-year-old woman, 9/10 retrosternal pain at night radiating to the left arm and jaw, sweating, nausea. DM, HTN, dyslipidaemia, smoker. BP 85/55, slow pulse, pale, raised JVP."
+    "he": "בת 67, כאב חזה רטרוסטרנלי 9/10 בלילה, מקרין לזרוע שמאל וללסת, הזעה ובחילה. סוכרת, יל\"ד, היפרליפידמיה, מעשנת. ל\"ד 85/55, דופק כ-100, חיוורת, ורידי צוואר גודשים.",
+    "en": "A 67-year-old woman, 9/10 retrosternal pain at night radiating to the left arm and jaw, sweating, nausea. DM, HTN, dyslipidaemia, smoker. BP 85/55, HR ~100, pale, raised JVP."
    },
    "ecg": {
     "c": [
@@ -2765,8 +2764,8 @@
      ]
     },
     {
-     "en": "STE ≥1 mm in II, III, aVF (III > II suggests RCA) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.",
-     "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III>II מרמז על RCA) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.",
+     "en": "STE ≥1 mm in II, III, aVF (III > II, vs pericarditis II > III; III > II favours RCA over LCx [external]) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.",
+     "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III > II, לעומת II > III בפריקרדיטיס; III > II מכוון ל-RCA ולא ל-LCx [חיצוני]) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.",
      "src": [
       "AB p.17",
       "HS p.61",
@@ -3360,12 +3359,12 @@
        "id": "d",
        "text": "Thrombolysis: contraindicated in all posterior MI",
        "correct": false,
-       "why": "Reperfusion is indicated; PCI is preferred.",
+       "why": "Reperfusion is indicated; PCI is preferred, and fibrinolysis is an accepted reperfusion if PCI is unavailable.",
        "src": [
         "HS p.132"
        ],
        "text_he": "Thrombolysis: אסור בכל posterior MI",
-       "why_he": "יש התוויה לרפרפוזיה; PCI מועדף."
+       "why_he": "יש התוויה לרפרפוזיה; PCI מועדף, ו-fibrinolysis היא רפרפוזיה מקובלת אם אין PCI זמין."
       }
      ]
     }
@@ -4343,11 +4342,11 @@
     },
     {
      "n": 3,
-     "text": "U > T.",
+     "text": "Prominent U (may exceed T).",
      "spotlight": [
       "V3"
      ],
-     "he": "U גדול מ-T."
+     "he": "U בולט (יכול לעלות על ה-T)."
     }
    ],
    "proof": [
@@ -4405,10 +4404,11 @@
      ]
     },
     {
-     "en": "Broad flat T, prominent U (U > T), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
-     "he": "T שטוח ורחב, ‏U בולט, שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
+     "en": "Broad flat T, prominent U (may exceed T, figure AB p.24), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
+     "he": "T שטוח ורחב, ‏U בולט (יכול לעלות על ה-T), שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
      "src": [
       "AB p.23",
+      "AB p.24",
       "HS p.65"
      ]
     }
@@ -4459,12 +4459,12 @@
        "id": "b",
        "text": "Low voltage: QRS < 5 mm in all limb leads",
        "correct": false,
-       "why": "The opposite.",
+       "why": "The opposite. (The 5 mm cut-off is [external]; HS p.42 lists the causes of low voltage.)",
        "src": [
         "HS p.42"
        ],
        "text_he": "Low voltage: QRS < 5 מ\"מ בלידי הגפיים",
-       "why_he": "ההפך."
+       "why_he": "ההפך. (הסף של 5 מ\"מ [חיצוני]; ב-HS עמ' 42 מופיעות הסיבות למתח נמוך.)"
       },
       {
        "id": "c",
@@ -4593,12 +4593,11 @@
        "id": "d",
        "text": "Ignore it: such voltage is normal in the elderly",
        "correct": false,
-       "why": "LVH is a CV-risk marker.",
-       "src": [
-        "HS p.71"
-       ],
+       "why": "LVH is a CV-risk marker [external].",
+       "src": [],
+       "external": true,
        "text_he": "להתעלם: מתח כזה תקין אצל קשישים",
-       "why_he": "LVH הוא מדד לסיכון קרדיווסקולרי."
+       "why_he": "LVH הוא מדד לסיכון קרדיווסקולרי [חיצוני]."
       }
      ]
     }
@@ -6126,13 +6125,13 @@
        "id": "a",
        "text": "Wellens: critical LAD stenosis → admit, angiography",
        "correct": true,
-       "why": "Critical proximal LAD stenosis: admit, give antithrombotics and do angiography (no stress test). Deep symmetric TWI in V2–V3 in a pain-free patient after pain.",
+       "why": "Critical proximal LAD stenosis: admit, give antithrombotics and do angiography (no stress test [external]). Deep symmetric TWI in V2–V3 in a pain-free patient after pain.",
        "src": [
         "HS p.64"
        ],
        "cond": "wellens",
        "text_he": "Wellens: היצרות קריטית ב-LAD → אשפוז, צנתור",
-       "why_he": "היצרות קריטית של ה-LAD הפרוקסימלי: אשפוז, טיפול אנטי-תרומבוטי וצנתור (בלי מבחן מאמץ). TWI עמוק וסימטרי ב-V2–V3 אצל מטופל ללא כאב, אחרי כאב."
+       "why_he": "היצרות קריטית של ה-LAD הפרוקסימלי: אשפוז, טיפול אנטי-תרומבוטי וצנתור (בלי מבחן מאמץ [חיצוני]). TWI עמוק וסימטרי ב-V2–V3 אצל מטופל ללא כאב, אחרי כאב."
       },
       {
        "id": "b",
@@ -6201,8 +6200,8 @@
      ]
     },
     {
-     "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved.",
-     "he": "V2–V3: סוג A ‏T דו-פאזי או סוג B ‏T הפוך עמוק וסימטרי; R נשמר.",
+     "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved [external].",
+     "he": "V2–V3: סוג A ‏T דו-פאזי או סוג B ‏T הפוך עמוק וסימטרי; R נשמר [חיצוני].",
      "src": [
       "HS p.64"
      ]
@@ -6315,8 +6314,8 @@
      ]
     },
     {
-     "en": "Concave STE (V2–V5) with a J-point notch/slur, large asymmetric upright T, R preserved, no reciprocal STD, unchanged on repeat ECG.",
-     "he": "עליית ST קעורה עם חריץ בנקודת J, ‏T גדול וא-סימטרי, ‏R שמור, ללא ירידה מראה, ללא שינוי.",
+     "en": "Concave STE (V2–V5) with a J-point notch/slur, large upright T, R preserved, no reciprocal STD, unchanged on repeat ECG.",
+     "he": "עליית ST קעורה עם חריץ בנקודת J, ‏T גדול וחיובי, ‏R שמור, ללא ירידה מראה, ללא שינוי.",
      "src": [
       "AB p.19"
      ]
@@ -6547,8 +6546,8 @@
      ]
     },
     {
-     "en": "STE in aVR (≥ 1 mm, ± V1) + diffuse STD in I, II, V3–V6.",
-     "he": "עליית ST ב-aVR (≥ 1 מ\"מ, ± V1) + שקיעה מפושטת ב-I, II, V3–V6.",
+     "en": "STE in aVR (> 1 mm, ± V1) + diffuse STD in I, II, V3–V6.",
+     "he": "עליית ST ב-aVR (מעל 1 מ\"מ, ± V1) + שקיעה מפושטת ב-I, II, V3–V6.",
      "src": [
       "AB p.18"
      ]
@@ -6664,10 +6663,11 @@
      ]
     },
     {
-     "en": "Pathologic Q (> 40 ms, > 1 mm or > 25% of R) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.",
-     "he": "Q פתולוגי בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.",
+     "en": "Pathologic Q (> 40 ms wide and > 25% of R; HS p.58 also lists > 1 mm deep) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.",
+     "he": "Q פתולוגי (רחב מ-40 מ\"ש וגם עמוק מ-25% מה-R) בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.",
      "src": [
-      "AB p.15"
+      "AB p.15",
+      "HS p.58"
      ]
     }
    ]
@@ -6783,7 +6783,7 @@
     },
     {
      "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.",
-     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.",
+     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
      "src": [
       "AB p.25",
       "AB p.26",
@@ -6899,7 +6899,7 @@
     },
     {
      "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.",
-     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.",
+     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
      "src": [
       "AB p.25",
       "AB p.26",
@@ -6959,7 +6959,7 @@
        ],
        "cond": "vt_mono",
        "text_he": "VT מונומורפי: QRS רחב וסדיר, פעימות זהות לגמרי",
-       "why_he": "סינוס חלק בלי QRS/T נפרדים, בהקשר מטבולי."
+       "why_he": "גל סינוסואידלי (sine wave) חלק, בלי QRS/T נפרדים, בהקשר מטבולי."
       },
       {
        "id": "c",
@@ -7019,7 +7019,7 @@
     },
     {
      "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.",
-     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.",
+     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
      "src": [
       "AB p.25",
       "AB p.26",
@@ -7073,13 +7073,13 @@
        "id": "b",
        "text": "The SA node stops firing because of the high K⁺",
        "correct": false,
-       "why": "It still fires; the impulse reaches the ventricles through internodal tracts.",
+       "why": "It still fires; the impulse still reaches the ventricles (sinoventricular conduction).",
        "src": [
         "AB p.25",
         "HS p.50"
        ],
        "text_he": "ה-SA node מפסיק לירות לגמרי בגלל K⁺ גבוה",
-       "why_he": "הוא עדיין יורה; הדחף מגיע לחדרים דרך internodal tracts."
+       "why_he": "הוא עדיין יורה; הדחף עדיין מגיע לחדרים (הולכה sinoventricular)."
       },
       {
        "id": "c",
@@ -7139,7 +7139,7 @@
     },
     {
      "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.",
-     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.",
+     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
      "src": [
       "AB p.25",
       "AB p.26",
@@ -7257,10 +7257,11 @@
      ]
     },
     {
-     "en": "Broad flat T, prominent U (U > T), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
-     "he": "T שטוח ורחב, ‏U בולט, שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
+     "en": "Broad flat T, prominent U (may exceed T, figure AB p.24), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
+     "he": "T שטוח ורחב, ‏U בולט (יכול לעלות על ה-T), שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
      "src": [
       "AB p.23",
+      "AB p.24",
       "HS p.65"
      ]
     }
@@ -14038,16 +14039,16 @@
      ]
     },
     {
-     "en": "ST vector points anterior and LEFT-superior: toward V3–V6, I, aVL and away from III/aVF.",
-     "he": "וקטור ה-ST קדמי ושמאלי-עליון: לכיוון V3–V6, ‏I, ‏aVL ומרחק מ-III/aVF.",
+     "en": "ST vector points anterior and LEFT-superior: toward V2–V6, I, aVL and away from III/aVF.",
+     "he": "וקטור ה-ST פונה קדימה, שמאלה ולמעלה: לכיוון V2–V6, ‏I, ‏aVL והרחק מ-III/aVF.",
      "src": [
       "AB p.16",
-      "HS p.60"
+      "HS p.61"
      ]
     },
     {
-     "en": "STE in V3–V6, I, aVL; V1 spared; reciprocal STD in III and aVF.",
-     "he": "עליית ST ב-V3–V6, ‏I, ‏aVL; ‏V1 נחסך; ירידה מראה ב-III ו-aVF.",
+     "en": "STE in V2–V6, I, aVL; V1 spared; reciprocal STD in II, III and aVF.",
+     "he": "עליית ST ב-V2–V6, ‏I, ‏aVL; ‏V1 נחסך; ירידה מראה ב-II, ‏III ו-aVF.",
      "src": [
       "AB p.16"
      ]
@@ -14125,15 +14126,15 @@
       },
       {
        "id": "d",
-       "text": "Distal LAD, past the diagonals: STE only in V3–V5",
+       "text": "Mid LAD (after D1): STE only in V2–V4",
        "correct": false,
-       "why": "A distal occlusion spares the territory of the diagonals, so I and aVL would not be elevated.",
+       "why": "A mid-LAD occlusion (after the first diagonal) spares the diagonal territory, so I and aVL would not be elevated (HS p.59: V2–V4 = mid LAD).",
        "src": [
         "AB p.17",
         "HS p.59"
        ],
-       "text_he": "LAD דיסטלי אחרי diagonals: STE רק ב-V3–V5",
-       "why_he": "חסימה דיסטלית חוסכת את אזור ה-diagonals, כך ש-I ו-aVL לא היו מורמים."
+       "text_he": "LAD אמצעי (אחרי D1): STE רק ב-V2–V4",
+       "why_he": "חסימה ב-LAD האמצעי (אחרי ה-diagonal הראשון) חוסכת את אזור ה-diagonals, כך ש-I ו-aVL לא היו מורמים (HS עמ' 59: ‏V2–V4 = LAD אמצעי)."
       }
      ]
     }
@@ -14418,8 +14419,8 @@
      ]
     },
     {
-     "en": "STE ≥1 mm in II, III, aVF (III > II suggests RCA) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.",
-     "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III>II מרמז על RCA) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.",
+     "en": "STE ≥1 mm in II, III, aVF (III > II, vs pericarditis II > III; III > II favours RCA over LCx [external]) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.",
+     "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III > II, לעומת II > III בפריקרדיטיס; III > II מכוון ל-RCA ולא ל-LCx [חיצוני]) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.",
      "src": [
       "AB p.17",
       "HS p.61",
@@ -14963,8 +14964,8 @@
      ]
     },
     {
-     "en": "STE in aVR (≥ 1 mm, ± V1) + diffuse STD in I, II, V3–V6.",
-     "he": "עליית ST ב-aVR (≥ 1 מ\"מ, ± V1) + שקיעה מפושטת ב-I, II, V3–V6.",
+     "en": "STE in aVR (> 1 mm, ± V1) + diffuse STD in I, II, V3–V6.",
+     "he": "עליית ST ב-aVR (מעל 1 מ\"מ, ± V1) + שקיעה מפושטת ב-I, II, V3–V6.",
      "src": [
       "AB p.18"
      ]
@@ -15003,13 +15004,13 @@
        "id": "a",
        "text": "Wellens type A: biphasic T in V2–V3 → proximal LAD",
        "correct": true,
-       "why": "The T goes up and then has a negative terminal part: a critical stenosis of the proximal LAD. Wellens appears after the pain has resolved. Type A (biphasic T) is the less common form; type B is deep symmetric TWI. Both point to a critical proximal LAD lesion: admit for angiography, no stress test.",
+       "why": "The T goes up and then has a negative terminal part: a critical stenosis of the proximal LAD. Wellens appears after the pain has resolved. Type A (biphasic T) is the less common form; type B is deep symmetric TWI. Both point to a critical proximal LAD lesion: admit for angiography, no stress test [external].",
        "src": [
         "HS p.64"
        ],
        "cond": "wellens",
        "text_he": "Wellens type A: T ביפאזי ב-V2–V3 → LAD פרוקסימלי",
-       "why_he": "ה-T עולה ואז יש לו חלק סופי שלילי: היצרות קריטית של ה-LAD הפרוקסימלי. Wellens מופיע אחרי שהכאב חלף. Type A (‏T ביפאזי) היא הצורה הפחות שכיחה; type B הוא TWI עמוק וסימטרי. שתיהן מצביעות על נגע קריטי ב-LAD פרוקסימלי: אשפוז לצנתור, בלי מבחן מאמץ."
+       "why_he": "ה-T עולה ואז יש לו חלק סופי שלילי: היצרות קריטית של ה-LAD הפרוקסימלי. Wellens מופיע אחרי שהכאב חלף. Type A (‏T ביפאזי) היא הצורה הפחות שכיחה; type B הוא TWI עמוק וסימטרי. שתיהן מצביעות על נגע קריטי ב-LAD פרוקסימלי: אשפוז לצנתור, בלי מבחן מאמץ [חיצוני]."
       },
       {
        "id": "b",
@@ -15103,7 +15104,7 @@
      "אק\"ג וטרופונין חוזרים."
     ],
     "neverDoHe": [
-     "לא לשלוח למבחן מאמץ.",
+     "לא לשלוח למבחן מאמץ [חיצוני].",
      "לא לשחרר כי הכאב חלף."
     ],
     "src": [
@@ -15133,8 +15134,8 @@
      ]
     },
     {
-     "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved.",
-     "he": "V2–V3: סוג A ‏T דו-פאזי או סוג B ‏T הפוך עמוק וסימטרי; R נשמר.",
+     "en": "V2–V3: type A biphasic T (up then down) or type B deep symmetric TWI; little or no STE, R preserved [external].",
+     "he": "V2–V3: סוג A ‏T דו-פאזי או סוג B ‏T הפוך עמוק וסימטרי; R נשמר [חיצוני].",
      "src": [
       "HS p.64"
      ]
@@ -15346,14 +15347,14 @@
        "id": "a",
        "text": "Benign early repolarisation: concave STE with J notch",
        "correct": true,
-       "why": "A large asymmetric T in V2–V5, R preserved, no reciprocal change, and stable over time. A normal variant of young healthy men and athletes. Concave STE is benign, the R waves are preserved, there is no reciprocal depression, and serial ECGs do not change.",
+       "why": "A large upright T in V2–V5, R preserved, no reciprocal change, and stable over time. A normal variant of young healthy men and athletes. Concave STE is benign, the R waves are preserved, there is no reciprocal depression, and serial ECGs do not change.",
        "src": [
         "AB p.19",
         "HS p.63"
        ],
        "cond": "ber",
        "text_he": "Benign early repolarisation: STE קעור עם J notch",
-       "why_he": "T גדול ואסימטרי ב-V2–V5, R שמור, בלי שינוי רציפרוקלי, ויציב לאורך זמן. וריאנט תקין של גברים צעירים בריאים וספורטאים. ‏STE קעור הוא שפיר, גלי R שמורים, אין ירידה רציפרוקלית ו-ECG סדרתיים לא משתנים."
+       "why_he": "T גדול וחיובי ב-V2–V5, R שמור, בלי שינוי רציפרוקלי, ויציב לאורך זמן. וריאנט תקין של גברים צעירים בריאים וספורטאים. ‏STE קעור הוא שפיר, גלי R שמורים, אין ירידה רציפרוקלית ו-ECG סדרתיים לא משתנים."
       },
       {
        "id": "b",
@@ -15480,8 +15481,8 @@
      ]
     },
     {
-     "en": "Concave STE (V2–V5) with a J-point notch/slur, large asymmetric upright T, R preserved, no reciprocal STD, unchanged on repeat ECG.",
-     "he": "עליית ST קעורה עם חריץ בנקודת J, ‏T גדול וא-סימטרי, ‏R שמור, ללא ירידה מראה, ללא שינוי.",
+     "en": "Concave STE (V2–V5) with a J-point notch/slur, large upright T, R preserved, no reciprocal STD, unchanged on repeat ECG.",
+     "he": "עליית ST קעורה עם חריץ בנקודת J, ‏T גדול וחיובי, ‏R שמור, ללא ירידה מראה, ללא שינוי.",
      "src": [
       "AB p.19"
      ]
@@ -15610,7 +15611,7 @@
     "do": [
      "Treat fever promptly; refer to electrophysiology; ICD for survivors of SCD.",
      "Quinidine / RVOT epicardial ablation in selected patients.",
-     "Screen first-degree relatives (AD)."
+     "Screen first-degree relatives (AD) [external]."
     ],
     "neverDo": [
      "Avoid Na-channel blockers, cocaine, heavy alcohol.",
@@ -15619,7 +15620,7 @@
     "doHe": [
      "לטפל בחום מיד; הפניה לאלקטרופיזיולוגיה; ‏ICD לשורדי דום לב.",
      "קינידין / אבלציה אפיקרדיאלית.",
-     "סקר קרובי משפחה מדרגה ראשונה."
+     "סקר קרובי משפחה מדרגה ראשונה [חיצוני]."
     ],
     "neverDoHe": [
      "להימנע מחוסמי נתרן, קוקאין ואלכוהול.",
@@ -15691,15 +15692,16 @@
        "id": "a",
        "text": "Old inferior MI: Q ≥ 40 ms in II, III, aVF, flat ST",
        "correct": true,
-       "why": "Pathological Q is ≥ 40 ms or > 25% of the R, with the ST at baseline. Necrosis is an electrical window: the electrode sees the opposite wall moving away, so the initial r is lost. A Q is pathological when ≥ 1 small box wide, > 25% of the R deep, or in leads where no Q belongs (inferior/anterior).",
+       "why": "Pathological Q is > 40 ms wide and > 25% of the R deep (AB p.15; HS p.58 also lists > 1 mm deep), with the ST at baseline. Necrosis is an electrical window: the electrode sees the opposite wall moving away, so the initial r is lost. A Q is also pathological in leads where no Q belongs (inferior/anterior).",
        "src": [
         "AB p.14",
         "AB p.15",
-        "HS p.42"
+        "HS p.42",
+        "HS p.58"
        ],
        "cond": "old_mi",
        "text_he": "Inferior MI ישן: Q ≥ 40 ms ב-II, III, aVF, ST שטוח",
-       "why_he": "Q פתולוגי הוא ≥ 40 ms או > 25% מה-R, עם ST על קו הבסיס. נמק הוא \"חלון חשמלי\": האלקטרודה רואה את הדופן הנגדית מתרחקת, ולכן ה-r ההתחלתי אובד. ‏Q פתולוגי כשרוחבו משבצת קטנה ומעלה, עומקו > 25% מה-R, או בלידים שבהם Q לא אמור להיות (תחתונים/קדמיים)."
+       "why_he": "Q פתולוגי רחב מ-40 ms וגם עמוק מ-25% מה-R (לפי HS עמ' 58 גם עומק מעל 1 מ\"מ), עם ST על קו הבסיס. נמק הוא \"חלון חשמלי\": האלקטרודה רואה את הדופן הנגדית מתרחקת, ולכן ה-r ההתחלתי אובד. ‏Q הוא פתולוגי גם בלידים שבהם Q לא אמור להיות (תחתונים/קדמיים)."
       },
       {
        "id": "b",
@@ -15828,10 +15830,11 @@
      ]
     },
     {
-     "en": "Pathologic Q (> 40 ms, > 1 mm or > 25% of R) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.",
-     "he": "Q פתולוגי בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.",
+     "en": "Pathologic Q (> 40 ms wide and > 25% of R; HS p.58 also lists > 1 mm deep) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.",
+     "he": "Q פתולוגי (רחב מ-40 מ\"ש וגם עמוק מ-25% מה-R) בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.",
      "src": [
-      "AB p.15"
+      "AB p.15",
+      "HS p.58"
      ]
     }
    ]
@@ -16006,10 +16009,11 @@
      ]
     },
     {
-     "en": "Pathologic Q (> 40 ms, > 1 mm or > 25% of R) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.",
-     "he": "Q פתולוגי בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.",
+     "en": "Pathologic Q (> 40 ms wide and > 25% of R; HS p.58 also lists > 1 mm deep) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.",
+     "he": "Q פתולוגי (רחב מ-40 מ\"ש וגם עמוק מ-25% מה-R) בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.",
      "src": [
-      "AB p.15"
+      "AB p.15",
+      "HS p.58"
      ]
     }
    ]
@@ -16539,10 +16543,11 @@
      ]
     },
     {
-     "en": "Broad flat T, prominent U (U > T), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
-     "he": "T שטוח ורחב, ‏U בולט, שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
+     "en": "Broad flat T, prominent U (may exceed T, figure AB p.24), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
+     "he": "T שטוח ורחב, ‏U בולט (יכול לעלות על ה-T), שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
      "src": [
       "AB p.23",
+      "AB p.24",
       "HS p.65"
      ]
     }
@@ -16716,10 +16721,11 @@
      ]
     },
     {
-     "en": "Broad flat T, prominent U (U > T), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
-     "he": "T שטוח ורחב, ‏U בולט, שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
+     "en": "Broad flat T, prominent U (may exceed T, figure AB p.24), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.",
+     "he": "T שטוח ורחב, ‏U בולט (יכול לעלות על ה-T), שקיעת ST מפושטת, הארכת QU; ‏QRS מתרחב בחסר קשה.",
      "src": [
       "AB p.23",
+      "AB p.24",
       "HS p.65"
      ]
     }
@@ -16898,7 +16904,7 @@
     },
     {
      "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.",
-     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.",
+     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
      "src": [
       "AB p.25",
       "AB p.26",
@@ -16947,7 +16953,7 @@
        ],
        "cond": "hyperk",
        "text_he": "T מחודד → P שטוח ו-PR ארוך → QRS רחב → sine wave",
-       "why_he": "הרצף מסתיים ב-VF / asystole. קלה: peaked T עם QT קצר. בינונית: העליות משותקות ראשונות (P נעלם, PR מתארך) וה-QRS מתחיל להתרחב. קשה: ה-QRS מתרחב עד שמתמזג עם ה-T (sine wave), ואז VF או asystole."
+       "why_he": "הרצף מסתיים ב-VF / asystole. קלה: peaked T עם QT קצר. בינונית: העליות משותקות ראשונות (P משתטח ונעלם, PR מתארך) וה-QRS מתחיל להתרחב. קשה: ה-QRS מתרחב עד שמתמזג עם ה-T (sine wave), ואז VF או asystole."
       },
       {
        "id": "b",
@@ -17078,7 +17084,7 @@
     },
     {
      "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.",
-     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.",
+     "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
      "src": [
       "AB p.25",
       "AB p.26",
@@ -17209,14 +17215,14 @@
      "Check for RVH criteria (RAD, tall R V1)."
     ],
     "neverDo": [
-     "Do not measure P height in V1 for RAE."
+     "Do not judge RAE by P width: height > 2.5 mm in II, III, aVF decides."
     ],
     "doHe": [
      "לחפש מחלת ריאות / יל\"ר ריאתי; אקו.",
      "לבדוק קריטריוני RVH."
     ],
     "neverDoHe": [
-     "לא למדוד גובה P ב-V1 לצורך RAE."
+     "לא לאבחן RAE לפי רוחב ה-P: הגובה (מעל 2.5 מ\"מ ב-II, III, aVF) קובע."
     ],
     "src": [
      "HS p.71",
@@ -17380,7 +17386,7 @@
      "Do not confuse the notched P with two P waves (2:1 block)."
     ],
     "doHe": [
-     "אקו למסתם המיטרלי.",
+     "אקו למסתם המיטרלי ול-LV; החלטה על נוגדי קרישה אם מופיע AF.",
      "לחפש מתח LVH."
     ],
     "neverDoHe": [
@@ -17388,7 +17394,7 @@
     ],
     "src": [
      "HS p.71",
-     "TA p.6",
+     "TA p.10",
      "AB p.29",
      "AB p.27"
     ]
@@ -17416,8 +17422,8 @@
      ]
     },
     {
-     "en": "P ≥ 120 ms, notched \"M\" in II; V1 biphasic with a deep wide terminal negative part.",
-     "he": "P ‏≥ 120 מ\"ש, עם חריץ \"M\" ב-II; ‏V1 דו-פאזי עם חלק סופי שלילי עמוק ורחב.",
+     "en": "P > 120 ms, notched \"M\" in II; V1 biphasic with a deep wide terminal negative part.",
+     "he": "P מעל 120 מ\"ש, עם חריץ \"M\" ב-II; ‏V1 דו-פאזי עם חלק סופי שלילי עמוק ורחב.",
      "src": [
       "AB p.27"
      ]
@@ -17803,9 +17809,8 @@
        "text": "S in V3 + R in aVL > 28 mm in men, 20 in women",
        "correct": false,
        "why": "That is the literature value [external]. The course decided that the lecture value is correct: > 24 mm for men.",
-       "src": [
-        "HS p.72"
-       ],
+       "src": [],
+       "external": true,
        "text_he": "S ב-V3 + R ב-aVL > 28 מ\"מ בגברים, > 20 בנשים",
        "why_he": "זה הערך מהספרות [external]. בקורס הוחלט שערך ההרצאה הוא הנכון: > 24 מ\"מ לגברים."
       },
@@ -18307,13 +18312,13 @@
        "id": "a",
        "text": "Apical HCM: giant TWI in V2–V6, deepest in V4",
        "correct": true,
-       "why": "It comes with LVH voltage. Apical thickening (Yamaguchi type of HCM) gives giant precordial TWI, maximal in V4. The summary notes it was not stressed in the lecture but is important.",
+       "why": "It often comes with LVH voltage [external]. Apical thickening (Yamaguchi type of HCM) gives giant precordial TWI, maximal in V4. The summary notes it was not stressed in the lecture but is important.",
        "src": [
         "HS p.73"
        ],
        "cond": "apical_hcm",
        "text_he": "Apical HCM: TWI ענק ב-V2–V6, הכי עמוק ב-V4",
-       "why_he": "יש גם מתח של LVH. עיבוי של ה-apex (סוג Yamaguchi של HCM) נותן TWI ענק בלידי החזה, מקסימלי ב-V4. בסיכום כתוב שזה לא הודגש בהרצאה אבל חשוב."
+       "why_he": "לרוב יש גם מתח של LVH [חיצוני]. עיבוי של ה-apex (סוג Yamaguchi של HCM) נותן TWI ענק בלידי החזה, מקסימלי ב-V4. בסיכום כתוב שזה לא הודגש בהרצאה אבל חשוב."
       },
       {
        "id": "b",
@@ -18396,23 +18401,20 @@
    ],
    "management": {
     "do": [
-     "Echo / cardiac MRI; screen relatives.",
-     "Rule out ACS (troponin, clinic) first."
+     "Echo / cardiac MRI; screen relatives [external].",
+     "Rule out ACS (troponin, clinic) first [external]."
     ],
     "neverDo": [
-     "Do not repeatedly send a stable pattern to the cath lab once characterised."
+     "Do not repeatedly send a stable pattern to the cath lab once characterised [external]."
     ],
     "doHe": [
-     "אקו / MRI; סקר משפחתי.",
-     "לשלול ACS קודם."
+     "אקו / MRI; סקר משפחתי [חיצוני].",
+     "לשלול ACS קודם [חיצוני]."
     ],
     "neverDoHe": [
-     "לא לשלוח שוב ושוב לצנתור."
+     "לא לשלוח שוב ושוב לצנתור [חיצוני]."
     ],
-    "src": [
-     "HS p.73",
-     "HS p.130"
-    ]
+    "src": []
    },
    "atlas": "apical_hcm",
    "lecture": null,
@@ -18427,15 +18429,13 @@
      ]
     },
     {
-     "en": "Thick apex: large QRS vector toward V4–V5; the apical subendocardium repolarises last → T vector points away from the apex.",
-     "he": "חוד עבה: וקטור QRS גדול לכיוון V4–V5; רה-פולריזציה מאוחרת ← וקטור T מתרחק מהחוד.",
-     "src": [
-      "HS p.73"
-     ]
+     "en": "Thick apex: large QRS vector toward V4–V5; the apical subendocardium repolarises last → T vector points away from the apex [external].",
+     "he": "חוד עבה: וקטור QRS גדול לכיוון V4–V5; רה-פולריזציה מאוחרת ← וקטור T מתרחק מהחוד [חיצוני].",
+     "src": []
     },
     {
-     "en": "Giant symmetric TWI in V2–V6, deepest at V4 (> 10 mm [external]), with LVH voltage.",
-     "he": "היפוך T ענק וסימטרי ב-V2–V6, עמוק ביותר ב-V4, עם מתח LVH.",
+     "en": "Giant symmetric TWI in V2–V6, deepest at V4 (> 10 mm [external]); LVH voltage is common [external].",
+     "he": "היפוך T ענק וסימטרי ב-V2–V6, עמוק ביותר ב-V4; לרוב גם מתח LVH [חיצוני].",
      "src": [
       "HS p.73"
      ]

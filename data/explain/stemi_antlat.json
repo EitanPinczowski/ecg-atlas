@@ -18,14 +18,13 @@
   "src": [
    "AB p.16",
    "AB p.15",
-   "HS p.60",
-   "AB p.13",
-   "HS p.61"
+   "HS p.61",
+   "AB p.13"
   ]
  },
  "exam": {
   "he": "קדמי וקדמי-לטרלי: עליית ST ב-V2–V6 וב-I ו-aVL — \"כמו אנטרוספטלי אבל V1 נחסך\".\nערכי סף: STE: ≥ 1 mm in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Reciprocal STD: > 0.5 mm in the opposite wall",
-  "en": "STE in V3–V6, I, aVL; V1 spared; reciprocal STD in III and aVF.\nThresholds: STE: ≥ 1 mm in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Reciprocal STD: > 0.5 mm in the opposite wall",
+  "en": "STE in V2–V6, I, aVL; V1 spared; reciprocal STD in II, III and aVF.\nThresholds: STE: ≥ 1 mm in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Reciprocal STD: > 0.5 mm in the opposite wall",
   "src": [
    "AB p.16",
    "AB p.11",
@@ -34,8 +33,8 @@
   ]
  },
  "deep": {
-  "he": "חסימה של LAD אמצעי, ענף אלכסוני או LCx פוגעת בקיר הקדמי והצדדי. וקטור ה-ST פונה קדימה, שמאלה ולמעלה, ולכן מורם ב-V3–V6, I ו-aVL, והחיבורים התחתונים, בעיקר III, רואים תמונת ראי. צניחה הדדית כזו מעלה את הספציפיות ל-STEMI.",
-  "en": "Occlusion of the mid LAD, a diagonal or the LCx injures the anterior and lateral walls. The ST vector points forward, left and up, so V3–V6, I and aVL rise while the inferior leads, especially III, see the mirror image. That reciprocal depression raises specificity for STEMI.",
+  "he": "חסימה של LAD אמצעי, ענף אלכסוני או LCx פוגעת בקיר הקדמי והצדדי. וקטור ה-ST פונה קדימה, שמאלה ולמעלה, ולכן מורם ב-V2–V6, I ו-aVL, והחיבורים התחתונים, בעיקר III, רואים תמונת ראי. צניחה הדדית כזו מעלה את הספציפיות ל-STEMI.",
+  "en": "Occlusion of the mid LAD, a diagonal or the LCx injures the anterior and lateral walls. The ST vector points forward, left and up, so V2–V6, I and aVL rise while the inferior leads, especially III, see the mirror image. That reciprocal depression raises specificity for STEMI.",
   "src": [
    "AB p.13",
    "AB p.15",
@@ -86,6 +85,7 @@
    "params": {
     "focus": "ste",
     "leads": [
+     "V2",
      "V3",
      "V4",
      "V5",
@@ -95,12 +95,12 @@
     ]
    },
    "cap": {
-    "he": "הרמה ב-V3–V6, I ו-aVL.",
-    "en": "Elevation in V3–V6, I and aVL."
+    "he": "הרמה ב-V2–V6, I ו-aVL.",
+    "en": "Elevation in V2–V6, I and aVL."
    },
    "src": [
-    "AB p.13",
-    "HS p.60"
+    "AB p.16",
+    "HS p.61"
    ]
   },
   {
@@ -132,7 +132,7 @@
     "en": "I and aVL: high lateral. V5–V6: low lateral."
    },
    "src": [
-    "HS p.60"
+    "HS p.61"
    ]
   }
  ],
@@ -162,7 +162,7 @@
    "he": "I ו-aVL מסתכלים על הקיר ה{{c1::צדדי הגבוה}}",
    "en": "I and aVL look at the {{c1::high lateral}} wall",
    "src": [
-    "HS p.60"
+    "HS p.61"
    ]
   },
   {

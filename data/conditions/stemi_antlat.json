@@ -32,16 +32,16 @@
       ]
     },
     "vectorEffect": {
-      "en": "ST vector points anterior and LEFT-superior: toward V3–V6, I, aVL and away from III/aVF.",
-      "he": "וקטור ה-ST קדמי ושמאלי-עליון: לכיוון V3–V6, ‏I, ‏aVL ומרחק מ-III/aVF.",
+      "en": "ST vector points anterior and LEFT-superior: toward V2–V6, I, aVL and away from III/aVF.",
+      "he": "וקטור ה-ST פונה קדימה, שמאלה ולמעלה: לכיוון V2–V6, ‏I, ‏aVL והרחק מ-III/aVF.",
       "src": [
         "AB p.16",
-        "HS p.60"
+        "HS p.61"
       ]
     },
     "onPaper": {
-      "en": "STE in V3–V6, I, aVL; V1 spared; reciprocal STD in III and aVF.",
-      "he": "עליית ST ב-V3–V6, ‏I, ‏aVL; ‏V1 נחסך; ירידה מראה ב-III ו-aVF.",
+      "en": "STE in V2–V6, I, aVL; V1 spared; reciprocal STD in II, III and aVF.",
+      "he": "עליית ST ב-V2–V6, ‏I, ‏aVL; ‏V1 נחסך; ירידה מראה ב-II, ‏III ו-aVF.",
       "src": [
         "AB p.16"
       ]
@@ -61,7 +61,7 @@
       "src": [
         "AB p.15",
         "AB p.16",
-        "HS p.60"
+        "HS p.61"
       ]
     },
     {
@@ -79,7 +79,6 @@
       "AB p.13",
       "AB p.15",
       "AB p.16",
-      "HS p.60",
       "HS p.61"
     ]
   },
@@ -138,8 +137,9 @@
       ]
     },
     "stT": {
-      "finding": "STE V3–V6, I, aVL (V3 ≥ 2 mm); V1 < 1 mm; reciprocal STD III, aVF.",
+      "finding": "STE V2–V6, I, aVL (V2–V3 ≥ 2 mm); V1 < 1 mm; reciprocal STD II, III, aVF.",
       "leads": [
+        "V2",
         "V3",
         "V4",
         "V5",
@@ -150,6 +150,7 @@
       ],
       "status": "ABNORMAL",
       "src": [
+        "AB p.11",
         "AB p.16"
       ]
     }
@@ -162,7 +163,7 @@
       "pericarditis",
       "ber"
     ],
-    "rule": "STE V3–V6 + I/aVL with V1 spared and reciprocal III/aVF → anterolateral STEMI. Add V1–V2 → extensive anterior. Diffuse STE with no reciprocal and PR depression → pericarditis."
+    "rule": "STE V2–V6 + I/aVL with V1 spared and reciprocal II, III, aVF → anterolateral STEMI. Add V1 → extensive anterior. Diffuse STE with no reciprocal and PR depression → pericarditis."
   },
   "thresholds": [
     {
@@ -183,6 +184,7 @@
   ],
   "leads": {
     "inspect": [
+      "V2",
       "V3",
       "V4",
       "V5",
@@ -191,6 +193,7 @@
       "aVL"
     ],
     "affected": [
+      "V2",
       "V3",
       "V4",
       "V5",
@@ -268,8 +271,8 @@
   "vignettes": [
     {
       "id": "STEMI_ANTLAT-v1",
-      "he": "בן 64, כאב חזה וזיעה. עליית ST ב-V3–V6, ‏I, ‏aVL, ‏V1 תקין, ירידה ב-III ו-aVF.",
-      "en": "64-year-old with chest pain and sweating. STE V3–V6, I, aVL, V1 normal, STD in III and aVF.",
+      "he": "בן 64, כאב חזה וזיעה. עליית ST ב-V2–V6, ‏I, ‏aVL, ‏V1 תקין, ירידה ב-II, ‏III ו-aVF.",
+      "en": "64-year-old with chest pain and sweating. STE V2–V6, I, aVL, V1 normal, STD in II, III and aVF.",
       "answer": "Anterolateral STEMI: primary PCI.",
       "src": [
         "AB p.16"
@@ -280,7 +283,7 @@
   "lookAlikes": [
     {
       "id": "stemi_ext_ant",
-      "tell": "Also V1–V2 elevated (proximal LAD)."
+      "tell": "V1 also elevated (proximal LAD)."
     },
     {
       "id": "pericarditis",

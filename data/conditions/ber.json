@@ -40,8 +40,8 @@
       ]
     },
     "onPaper": {
-      "en": "Concave STE (V2–V5) with a J-point notch/slur, large asymmetric upright T, R preserved, no reciprocal STD, unchanged on repeat ECG.",
-      "he": "עליית ST קעורה עם חריץ בנקודת J, ‏T גדול וא-סימטרי, ‏R שמור, ללא ירידה מראה, ללא שינוי.",
+      "en": "Concave STE (V2–V5) with a J-point notch/slur, large upright T, R preserved, no reciprocal STD, unchanged on repeat ECG.",
+      "he": "עליית ST קעורה עם חריץ בנקודת J, ‏T גדול וחיובי, ‏R שמור, ללא ירידה מראה, ללא שינוי.",
       "src": [
         "AB p.19"
       ]
@@ -136,7 +136,7 @@
       ]
     },
     "stT": {
-      "finding": "Concave STE ≥ 1 mm in V2–V5 with large upright asymmetric T; no reciprocal STD.",
+      "finding": "Concave STE ≥ 1 mm in V2–V5 with a large upright T; no reciprocal STD.",
       "leads": [
         "V2",
         "V3",
@@ -162,7 +162,7 @@
   "thresholds": [
     {
       "name": "STE",
-      "value": "usually modest (≤ 2–3 mm), concave",
+      "value": "usually modest and concave (≤ 2–3 mm [external])",
       "src": [
         "AB p.19",
         "HS p.63"

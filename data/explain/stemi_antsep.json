@@ -22,8 +22,8 @@
   ]
  },
  "exam": {
-  "he": "אנטרוספטלי: עליית ST ב-V1–V4 ואובדן גלי R; העורק האשם LAD.\nערכי סף: STE: ≥ 1 mm at J in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Pathologic Q: > 40 ms or > 1 mm deep / > 25% of R",
-  "en": "STE V1–V4 (≥ 2 mm in V2–V3), then Q/QS and loss of R progression in V1–V3.\nThresholds: STE: ≥ 1 mm at J in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Pathologic Q: > 40 ms or > 1 mm deep / > 25% of R",
+  "he": "אנטרוספטלי: עליית ST ב-V1–V4 ואובדן גלי R; העורק האשם LAD.\nערכי סף: STE: ≥ 1 mm at J in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Pathologic Q: > 40 ms wide and > 25% of R (AB p.15); HS p.58 also lists > 1 mm deep",
+  "en": "STE V1–V4 (≥ 2 mm in V2–V3), then Q/QS and loss of R progression in V1–V3.\nThresholds: STE: ≥ 1 mm at J in ≥ 2 contiguous leads; V2–V3 ≥ 2 mm; Pathologic Q: > 40 ms wide and > 25% of R (AB p.15); HS p.58 also lists > 1 mm deep",
   "src": [
    "AB p.16",
    "HS p.61",
@@ -74,7 +74,7 @@
     "en": "Early: tall broad T waves."
    },
    "src": [
-    "AB p.15"
+    "AB p.14"
    ]
   },
   {
@@ -89,7 +89,7 @@
     "en": "The injury current drops TP, so the ST looks raised."
    },
    "src": [
-    "AB p.10"
+    "AB p.11"
    ]
   },
   {
@@ -135,7 +135,7 @@
     "en": "Finally the T inverts and the Q stays."
    },
    "src": [
-    "AB p.15"
+    "AB p.14"
    ]
   }
  ],

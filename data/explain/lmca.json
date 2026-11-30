@@ -25,7 +25,7 @@
  },
  "exam": {
   "he": "aVR: כשיש שקיעת ST מפושטת — לחפש עליית ST ב-aVR; עלייה ב-aVR + שקיעה מפושטת = סימן בולט לאיסכמיה גלובלית.\nערכי סף: aVR STE: > 1 mm; Diffuse STD: > 0.5 mm, beyond one territory",
-  "en": "STE in aVR (≥ 1 mm, ± V1) + diffuse STD in I, II, V3–V6.\nThresholds: aVR STE: > 1 mm; Diffuse STD: > 0.5 mm, beyond one territory",
+  "en": "STE in aVR (> 1 mm, ± V1) + diffuse STD in I, II, V3–V6.\nThresholds: aVR STE: > 1 mm; Diffuse STD: > 0.5 mm, beyond one territory",
   "src": [
    "AB p.18",
    "AB p.12"

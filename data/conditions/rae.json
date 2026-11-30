@@ -221,8 +221,8 @@
     ],
     "neverDo": [
       {
-        "en": "Do not measure P height in V1 for RAE.",
-        "he": "לא למדוד גובה P ב-V1 לצורך RAE.",
+        "en": "Do not judge RAE by P width: height > 2.5 mm in II, III, aVF decides.",
+        "he": "לא לאבחן RAE לפי רוחב ה-P: הגובה (מעל 2.5 מ\"מ ב-II, III, aVF) קובע.",
         "src": [
           "AB p.27"
         ]

@@ -16,8 +16,8 @@
   },
   "risk": {
     "level": "lethal",
-    "en": "Proximal LAD (or LM) occlusion: the largest territory; shock and VF risk.",
-    "he": "חסימת LAD פרוקסימלי: השטח הגדול ביותר; סכנת שוק ו-VF.",
+    "en": "Proximal LAD (or LM) occlusion: the largest territory; shock and VF risk [external].",
+    "he": "חסימת LAD פרוקסימלי: השטח הגדול ביותר; סכנת שוק ו-VF [חיצוני].",
     "src": [
       "AB p.17",
       "HS p.59"
@@ -72,7 +72,7 @@
     }
   ],
   "digDeeper": {
-    "en": "The first diagonal supplies the high lateral wall, so an occlusion above it adds I and aVL to the anterior leads. The septal perforators supply the right bundle and part of the left anterior fascicle: a new RBBB or bifascicular block in this setting means a very proximal lesion and a large infarct. These patients are at risk of cardiogenic shock and ventricular arrhythmias; reperfusion is the treatment.",
+    "en": "The first diagonal supplies the high lateral wall, so an occlusion above it adds I and aVL to the anterior leads. The septal perforators supply the right bundle (HS p.212) and part of the left anterior fascicle [external]: a new RBBB or bifascicular block in this setting means a very proximal lesion and a large infarct. These patients are at risk of cardiogenic shock and ventricular arrhythmias [external]; reperfusion is the treatment.",
     "src": [
       "AB p.17",
       "HS p.59",

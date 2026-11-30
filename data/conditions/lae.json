@@ -16,8 +16,8 @@
   },
   "risk": {
     "level": "safe",
-    "en": "Marker of left-sided pressure (mitral stenosis, LVH); AF risk.",
-    "he": "סמן ללחץ בצד שמאל; סיכון ל-AF.",
+    "en": "Marker of left-sided pressure (mitral stenosis, LVH); AF risk [external].",
+    "he": "סמן ללחץ בצד שמאל; סיכון ל-AF [חיצוני].",
     "src": [
       "AB p.27",
       "AB p.29"
@@ -42,8 +42,8 @@
       ]
     },
     "onPaper": {
-      "en": "P ≥ 120 ms, notched \"M\" in II; V1 biphasic with a deep wide terminal negative part.",
-      "he": "P ‏≥ 120 מ\"ש, עם חריץ \"M\" ב-II; ‏V1 דו-פאזי עם חלק סופי שלילי עמוק ורחב.",
+      "en": "P > 120 ms, notched \"M\" in II; V1 biphasic with a deep wide terminal negative part.",
+      "he": "P מעל 120 מ\"ש, עם חריץ \"M\" ב-II; ‏V1 דו-פאזי עם חלק סופי שלילי עמוק ורחב.",
       "src": [
         "AB p.27"
       ]
@@ -95,7 +95,7 @@
       ]
     },
     "rhythm": {
-      "finding": "Sinus (AF risk).",
+      "finding": "Sinus (AF risk [external]).",
       "leads": [
         "II rhythm strip"
       ],
@@ -105,7 +105,7 @@
       ]
     },
     "pPr": {
-      "finding": "P ≥ 120 ms, notched in II; deep terminal negative P in V1.",
+      "finding": "P > 120 ms, notched in II; deep terminal negative P in V1.",
       "leads": [
         "II",
         "V1"
@@ -152,7 +152,7 @@
       "lae",
       "biatrial"
     ],
-    "rule": "Wide notched P (≥ 120) + deep terminal V1 → LAE. Also tall → biatrial."
+    "rule": "Wide notched P (> 120) + deep terminal V1 → LAE. Also tall → biatrial."
   },
   "thresholds": [
     {
@@ -203,10 +203,10 @@
     "do": [
       {
         "en": "Echo for mitral valve and LV; anticoagulation decision if AF appears.",
-        "he": "אקו למסתם המיטרלי.",
+        "he": "אקו למסתם המיטרלי ול-LV; החלטה על נוגדי קרישה אם מופיע AF.",
         "src": [
           "HS p.71",
-          "TA p.6"
+          "TA p.10"
         ]
       },
       {

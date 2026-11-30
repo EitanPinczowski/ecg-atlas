@@ -50,7 +50,7 @@
   "defaultBullets": [
     {
       "en": "RBBB + LAD = RBBB + LAHB (most common); RBBB + RAD = RBBB + LPHB (exclude RVH).",
-      "he": "RBBB עם ציר שמאלי = RBBB + LAHB; עם ציר ימני = RBBB + LPHB (לשלול RVH).",
+      "he": "RBBB + LAD = ‏RBBB + LAHB; ‏RBBB + RAD = ‏RBBB + LPHB.",
       "src": [
         "AB p.9",
         "HS p.70"

@@ -7,7 +7,7 @@
  "quick": {
   "he": [
    "הסימן המוקדם והקלאסי: T גבוה, צר בבסיסו, מחודד וסימטרי, בעיקר ב-V2–V4, עם QT קצר.",
-   "אחר כך העליות נכשלות ראשונות: P מתרחב, משתטח ונעלם (קצב סינו-ונטריקולרי), PR מתארך ו-QRS מתרחב; לבסוף גל סינוס ← VF/אסיסטולה.",
+   "אחר כך העליות נכשלות ראשונות: P מתרחב, משתטח ונעלם (קצב סינו-ונטריקולרי), PR מתארך ו-QRS מתרחב; לבסוף גל סינוסואידלי (sine wave) ← VF/אסיסטולה.",
    "עם שינויים באק\"ג: (1) סידן גלוקונט לייצוב הממברנה; (2) הכנסת K⁺ לתאים: אינסולין + גלוקוז, אינהלציות β-אגוניסט, ביקרבונט; (3) הוצאת K⁺."
   ],
   "en": [
@@ -23,7 +23,7 @@
   ]
  },
  "exam": {
-  "he": "הפרעת האלקטרוליטים המסוכנת ביותר. קל: גלי T גבוהים, צרים ומחודדים (המוקדם והקלאסי), בעיקר V2–V4, וקיצור QT. בינוני: השטחה והיעלמות של גלי P, הארכת PR, QRS מתחיל להתרחב. קשה: הרחבה קיצונית של QRS ← דפוס גל סינוס ← VF או אסיסטולה.\nערכי סף: Normal K⁺: 3.5–5.0 (5.5) mEq/L; Lead-II figure stages: peaked T ~7.0 · wide QRS + loss of P ~8.0 (–9) · sine wave >10 mEq/L (figure level); T wave upper limit: ≤5 mm limb, ≤10 mm chest; symmetric tall peaked = hyperK / hyperacute; QRS wide: ≥120 ms; Hyperacute vs hyperK T: if the T is narrow and pointy think hyperK (hyperacute T is broader)",
+  "he": "הפרעת האלקטרוליטים המסוכנת ביותר. קל: גלי T גבוהים, צרים ומחודדים (המוקדם והקלאסי), בעיקר V2–V4, וקיצור QT. בינוני: השטחה והיעלמות של גלי P, הארכת PR, QRS מתחיל להתרחב. קשה: הרחבה קיצונית של QRS ← דפוס גל סינוסואידלי (sine wave) ← VF או אסיסטולה.\nערכי סף: Normal K⁺: 3.5–5.0 (5.5) mEq/L; Lead-II figure stages: peaked T ~7.0 · wide QRS + loss of P ~8.0 (–9) · sine wave >10 mEq/L (figure level); T wave upper limit: ≤5 mm limb, ≤10 mm chest; symmetric tall peaked = hyperK / hyperacute; QRS wide: ≥120 ms; Hyperacute vs hyperK T: if the T is narrow and pointy think hyperK (hyperacute T is broader)",
   "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.\nThresholds: Normal K⁺: 3.5–5.0 (5.5) mEq/L; Lead-II figure stages: peaked T ~7.0 · wide QRS + loss of P ~8.0 (–9) · sine wave >10 mEq/L (figure level); T wave upper limit: ≤5 mm limb, ≤10 mm chest; symmetric tall peaked = hyperK / hyperacute; QRS wide: ≥120 ms; Hyperacute vs hyperK T: if the T is narrow and pointy think hyperK (hyperacute T is broader)",
   "src": [
    "AB p.24",
@@ -39,7 +39,7 @@
   ]
  },
  "deep": {
-  "he": "אשלגן גבוה מחוץ לתא הופך את פוטנציאל המנוחה פחות שלילי, ולכן תעלות נתרן נשארות באינאקטיבציה: פאזה 0 איטית וההולכה מואטת. במקביל מוליכות האשלגן עולה, והרפולריזציה מהירה ומסונכרנת: T גבוה וצר ו-QT קצר. תאי העליות רגישים ביותר, ולכן P נעלם ראשון, אחר כך PR ו-QRS מתרחבים, עד לגל סינוס.",
+  "he": "אשלגן גבוה מחוץ לתא הופך את פוטנציאל המנוחה פחות שלילי, ולכן תעלות נתרן נשארות באינאקטיבציה: פאזה 0 איטית וההולכה מואטת. במקביל מוליכות האשלגן עולה, והרפולריזציה מהירה ומסונכרנת: T גבוה וצר ו-QT קצר. תאי העליות רגישים ביותר, ולכן P נעלם ראשון, אחר כך PR ו-QRS מתרחבים, עד לגל סינוסואידלי (sine wave).",
   "en": "High outside potassium makes the resting potential less negative, so sodium channels stay inactivated: slow phase 0 and slow conduction. Potassium conductance rises, so repolarisation is fast and synchronous: a tall narrow T and short QT. Atrial cells are the most sensitive, so the P goes first, then PR and QRS widen, ending in a sine wave.",
   "src": [
    "AB p.24",
@@ -115,7 +115,7 @@
     "k": 10
    },
    "cap": {
-    "he": "מעל 10: גל סינוס, ואז VF או אסיסטולה.",
+    "he": "מעל 10: גל סינוסואידלי (sine wave), ואז VF או אסיסטולה.",
     "en": "Above 10: sine wave, then VF or asystole."
    },
    "src": [

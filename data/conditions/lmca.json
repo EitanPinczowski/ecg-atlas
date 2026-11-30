@@ -42,8 +42,8 @@
       ]
     },
     "onPaper": {
-      "en": "STE in aVR (≥ 1 mm, ± V1) + diffuse STD in I, II, V3–V6.",
-      "he": "עליית ST ב-aVR (≥ 1 מ\"מ, ± V1) + שקיעה מפושטת ב-I, II, V3–V6.",
+      "en": "STE in aVR (> 1 mm, ± V1) + diffuse STD in I, II, V3–V6.",
+      "he": "עליית ST ב-aVR (מעל 1 מ\"מ, ± V1) + שקיעה מפושטת ב-I, II, V3–V6.",
       "src": [
         "AB p.18"
       ]
@@ -87,14 +87,12 @@
   },
   "checklist": {
     "rate": {
-      "finding": "Often tachycardic (demand) .",
+      "finding": "Often tachycardic (demand) [external].",
       "leads": [
         "II rhythm strip"
       ],
       "status": "ABNORMAL",
-      "src": [
-        "AB p.19"
-      ]
+      "src": []
     },
     "rhythm": {
       "finding": "Sinus.",
@@ -140,7 +138,7 @@
       ]
     },
     "stT": {
-      "finding": "STE aVR ≥ 1 mm; diffuse STD ≥ 0.5 mm in I, II, aVF, V3–V6.",
+      "finding": "STE aVR > 1 mm; diffuse STD > 0.5 mm in I, II, aVF, V3–V6.",
       "leads": [
         "aVR",
         "V1",

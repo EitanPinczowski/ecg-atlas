@@ -87,7 +87,7 @@ add({ id: 'T3-LYTES-DIALYSIS', cat: 'electrolytes', tier: 3, conds: ['hyperk'],
       ['Insulin + glucose: shifts K⁺ into the cells', 1, 'Insulin with glucose, with an inhaled β-agonist or bicarbonate as options. Shift: insulin + glucose (glucose prevents hypoglycaemia), β-agonist inhalation, bicarbonate.', 'AB26 HS65'],
       ['More calcium gluconate: repeat until T normalises', 0, 'Calcium does not lower K⁺; it only buys time.', 'AB26'],
       ['Adenosine: transient AV block to slow the rate', 0, 'No role.', 'X'],
-      ['Atropine: raises the rate in the bradycardia', 0, 'Treat the cause (K⁺); atropine does not fix conduction slowed by hyperK.', 'AB25']] },
+      ['Atropine: raises the rate in the bradycardia', 0, 'Treat the cause (K⁺); atropine does not fix conduction slowed by hyperK [external].', 'X']] },
     { ask: 'Step 4 — Definitive removal?', kind: 'mgmt', opts: [
       ['Urgent haemodialysis: removes K⁺ from the body', 1, 'K binders can be added. Removal is the third step; in a dialysis patient it means dialysis.', 'AB26 HS65'],
       ['Oral K⁺ supplement: replaces the K⁺ deficit', 0, 'Wrong direction.', 'AB26'],
@@ -105,7 +105,7 @@ add({ id: 'T3-ISCH-V4R', cat: 'ischemia', tier: 3, conds: ['stemi_inf_rv'],
   steps: [
     { ask: 'Step 1 — Territory?', kind: 'dx', opts: [
       ['Inferior STEMI: STE II, III, aVF with STD in I/aVL', 1, 'STE ≥ 1 mm in II, III, aVF with mirror depression in I and aVL.', 'AB16,17', 'stemi_inf_rv'],
-      ['Anterolateral STEMI: STE V2–V6, I, aVL, STD in III', 0, 'That would elevate V3–V6, I, aVL with reciprocal III/aVF; here it is the reverse.', 'AB16', 'stemi_antlat'],
+      ['Anterolateral STEMI: STE V2–V6, I, aVL, STD in III', 0, 'That would elevate V2–V6, I, aVL with reciprocal II, III, aVF; here it is the reverse.', 'AB16', 'stemi_antlat'],
       ['Pericarditis: diffuse concave STE, PR depression', 0, 'Pericarditis has no reciprocal STD except aVR and II > III.', 'AB20 HS64', 'pericarditis'],
       ['Posterior STEMI only: STD V1–V3 with tall R wave', 0, 'Posterior MI shows STD V1–V3 with tall R; the main finding here is inferior STE.', 'AB18', 'stemi_post']] },
     { ask: 'Step 2 — What extra ECG do you record now?', kind: 'mgmt', opts: [
@@ -220,7 +220,7 @@ add({ id: 'T3-TACHY-WPW-AF', cat: 'tachy', tier: 3, conds: ['af_wpw'],
   atlas: 'af_wpw', ext: ['Vignette details invented'] });
 
 add({ id: 'T3-ISCH-CBL1', cat: 'ischemia', tier: 3, conds: ['stemi_inf_rv', 'cavb'], lecture: 'HS p.208–210 case 1',
-  stem: { he: 'בת 67, כאב חזה רטרוסטרנלי 9/10 בלילה, מקרין לזרוע שמאל וללסת, הזעה ובחילה. סוכרת, יל"ד, היפרליפידמיה, מעשנת. ל"ד 85/55, דופק נמוך, חיוורת, ורידי צוואר גודשים.', en: 'A 67-year-old woman, 9/10 retrosternal pain at night radiating to the left arm and jaw, sweating, nausea. DM, HTN, dyslipidaemia, smoker. BP 85/55, slow pulse, pale, raised JVP.' },
+  stem: { he: 'בת 67, כאב חזה רטרוסטרנלי 9/10 בלילה, מקרין לזרוע שמאל וללסת, הזעה ובחילה. סוכרת, יל"ד, היפרליפידמיה, מעשנת. ל"ד 85/55, דופק כ-100, חיוורת, ורידי צוואר גודשים.', en: 'A 67-year-old woman, 9/10 retrosternal pain at night radiating to the left arm and jaw, sweating, nausea. DM, HTN, dyslipidaemia, smoker. BP 85/55, HR ~100, pale, raised JVP.' },
   ecg: { c: ['stemi_inf_rv', { id: 'cavb', stage: 'junctional' }] },
   steps: [
     { ask: 'Step 1 — Rhythm?', kind: 'rhythm', opts: [
@@ -302,7 +302,7 @@ add({ id: 'T3-ISCH-POSTERIOR', cat: 'ischemia', tier: 3, conds: ['stemi_post'],
       ['Treat as STEMI: primary PCI to open the LCx', 1, 'Elevation in V7–V9 = acute occlusion → urgent reperfusion.', 'AB18 HS132'],
       ['Conservative NSTEMI pathway: medical therapy', 0, 'It is a STEMI equivalent.', 'AB18'],
       ['Stress test tomorrow: assess before deciding', 0, 'Unsafe.', 'X'],
-      ['Thrombolysis: contraindicated in all posterior MI', 0, 'Reperfusion is indicated; PCI is preferred.', 'HS132']] }],
+      ['Thrombolysis: contraindicated in all posterior MI', 0, 'Reperfusion is indicated; PCI is preferred, and fibrinolysis is an accepted reperfusion if PCI is unavailable.', 'HS132']] }],
   hints: [['Look at V1–V2: R or S dominant?', 'V1|V2'], ['Flip V1–V3 upside down.', 'V1|V2|V3'], ['Check the extra-leads panel.', 'V7|V8|V9']],
   proof: ['ST V2 {ST.V2} mm', 'R V2 {R.V2} mm', 'ST V8 {ST.V8} mm'],
   kw: ['posterior', 'V1', 'tall R', 'mirror', 'V7', 'V9', 'LCx'],
@@ -388,7 +388,7 @@ add({ id: 'T3-LYTES-HYPOK', cat: 'electrolytes', tier: 3, conds: ['hypok', 'tdp'
       ['Rapid IV KCl bolus: correct K⁺ within minutes', 0, 'Rapid K is "execution-like": fatal arrhythmias.', 'AB26'],
       ['Calcium gluconate: stabilises the membrane', 0, 'For hyperK.', 'AB26'],
       ['Insulin + glucose: shifts K⁺ into the cells', 0, 'Lowers K further.', 'AB26']] }],
-  hints: [['What follows the T wave?', 'V2|V3'], ['Is the STD territorial?', 'V4|V5|V6'], ['U > T.', 'V3']],
+  hints: [['What follows the T wave?', 'V2|V3'], ['Is the STD territorial?', 'V4|V5|V6'], ['Prominent U (may exceed T).', 'V3']],
   proof: ['ST V5 {ST.V5} mm', 'T V3 {T.V3} mm', 'QT {QT} ms'],
   kw: ['U wave', 'flat T', 'ST depression', 'QT', 'hypokalaemia', 'slowly'],
   mg: { do: ['Slow K + Mg replacement', 'Monitor for TdP'], no: ['Never a rapid K bolus'], src: 'AB26' },
@@ -400,7 +400,7 @@ add({ id: 'T3-CHAMB-LVH', cat: 'chambers', tier: 3, conds: ['lvh'],
   steps: [
     { ask: 'Step 1 — Voltage?', kind: 'finding', opts: [
       ['Sokolow–Lyon: S in V1 + R in V5/V6 > 35 mm', 1, 'The exam criterion for LVH.', 'AB28 HS72', 'lvh'],
-      ['Low voltage: QRS < 5 mm in all limb leads', 0, 'The opposite.', 'HS42'],
+      ['Low voltage: QRS < 5 mm in all limb leads', 0, 'The opposite. (The 5 mm cut-off is [external]; HS p.42 lists the causes of low voltage.)', 'HS42'],
       ['RVH: dominant R in V1 with R/S > 1, RAD', 0, 'V1 is deep S, not tall R.', 'AB29', 'rvh'],
       ['Normal voltage: S V1 + R V5/V6 < 35 mm', 0, 'Measure: it is > 35 mm.', 'AB28']] },
     { ask: 'Step 2 — Lateral ST/T?', kind: 'dx', opts: [
@@ -412,7 +412,7 @@ add({ id: 'T3-CHAMB-LVH', cat: 'chambers', tier: 3, conds: ['lvh'],
       ['Echo: wall thickness, AS, tighter BP control', 1, 'Confirm and treat the cause.', 'AB28 HS71'],
       ['Cath lab now: primary PCI for an acute occlusion', 0, 'No acute coronary syndrome.', 'AB28'],
       ['Thrombolysis: fibrinolytic for an acute STEMI', 0, 'No.', 'X'],
-      ['Ignore it: such voltage is normal in the elderly', 0, 'LVH is a CV-risk marker.', 'HS71']] }],
+      ['Ignore it: such voltage is normal in the elderly', 0, 'LVH is a CV-risk marker [external].', 'X']] }],
   hints: [['Add S in V1 to R in V5.', 'V1|V5'], ['Look at the lateral ST.', 'V5|V6|I|aVL'], ['7 big boxes.', 'V5']],
   proof: ['Sokolow–Lyon {SOKOLOW} mm', 'ST V5 {ST.V5} mm', 'T V6 {T.V6} mm'],
   kw: ['Sokolow', '35', 'strain', 'LVH', 'V5', 'V6'],
@@ -517,7 +517,7 @@ t2('T2-COND-LAHB', 'conduction', ['lahb', 'old_mi'], { c: ['lahb'] }, { he: 'ב�
 
 t2('T2-ISCH-WELLENS', 'ischemia', ['wellens'], { c: [{ id: 'wellens', stage: 'B' }] }, { he: 'בן 55, כאב חזה אתמול שחלף. היום ללא כאב. מוצג אק"ג.', en: '55-year-old, chest pain yesterday that resolved. Pain-free now.' },
   'Diagnosis and management?', 'mgmt', [
-    ['Wellens: critical LAD stenosis → admit, angiography', 1, 'Critical proximal LAD stenosis: admit, give antithrombotics and do angiography (no stress test). Deep symmetric TWI in V2–V3 in a pain-free patient after pain.', 'HS64', 'wellens'],
+    ['Wellens: critical LAD stenosis → admit, angiography', 1, 'Critical proximal LAD stenosis: admit, give antithrombotics and do angiography (no stress test [external]). Deep symmetric TWI in V2–V3 in a pain-free patient after pain.', 'HS64', 'wellens'],
     ['Normal variant: benign T-wave inversion → discharge', 0, 'Pain + new V2–V3 TWI is not a variant.', 'HS64'],
     ['Apical HCM: giant TWI with LVH voltage → echo only', 0, 'Apical HCM TWI is deepest V4 with LVH voltage and no pain story.', 'HS73', 'apical_hcm'],
     ['Stress test tomorrow: outpatient ischaemia work-up', 0, 'Can provoke an extensive anterior MI [external].', 'X']], { kw: ['Wellens', 'V2', 'V3', 'LAD', 'T inversion'], atlas: 'wellens-B' });
@@ -574,7 +574,7 @@ t2('T2-LYTES-SINE', 'electrolytes', ['hyperk'], { c: [{ id: 'hyperk', stage: 'si
 t2('T2-LYTES-ATRIA-FIRST', 'electrolytes', ['hyperk'], { c: [{ id: 'hyperk', stage: 'moderate' }] }, { he: 'בהיפרקלמיה בינונית גלי P נעלמים לפני שה-QRS נעצר.', en: 'In moderate hyperK the P waves vanish before the QRS stops.' },
   'Why?', 'mech', [
     ['Atria are more K⁺-sensitive: sinoventricular conduction', 1, 'Atrial muscle is more sensitive to K⁺ than ventricular muscle: the SA node still fires, but the atria no longer depolarise visibly. Post-repolarisation refractoriness paralyses the atria first.', 'AB25 HS50', 'hyperk'],
-    ['The SA node stops firing because of the high K⁺', 0, 'It still fires; the impulse reaches the ventricles through internodal tracts.', 'AB25 HS50'],
+    ['The SA node stops firing because of the high K⁺', 0, 'It still fires; the impulse still reaches the ventricles (sinoventricular conduction).', 'AB25 HS50'],
     ['Complete AV block: no conduction from atria to ventricles', 0, 'QRS follows sinus timing.', 'AB25'],
     ['AF has started: fibrillation replaces the P waves', 0, 'No fibrillatory waves.', 'HS84', 'af']], { kw: ['atria', 'P', 'sinoventricular'], atlas: 'hyperk-moderate' });
 

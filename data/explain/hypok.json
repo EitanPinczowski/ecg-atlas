@@ -23,13 +23,13 @@
  },
  "exam": {
   "he": "היפוקלמיה: T שטוח ורחב, גל U בולט מיד אחרי ה-T, שקיעת ST (בעיקר V4–V6), הארכת QT (בעצם QU), ‏QRS רחב בחסר קשה.\nערכי סף: Normal K⁺: 3.5–5.5 mEq/L; Stages (lead II figure): ~3.0 flat T, ~2.0 U > T + STD, ~1.0 severe; ST depression: > 0.5 mm, concave or horizontal, diffuse",
-  "en": "Broad flat T, prominent U (U > T), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.\nThresholds: Normal K⁺: 3.5–5.5 mEq/L; Stages (lead II figure): ~3.0 flat T, ~2.0 U > T + STD, ~1.0 severe; ST depression: > 0.5 mm, concave or horizontal, diffuse",
+  "en": "Broad flat T, prominent U (may exceed T, figure AB p.24), diffuse STD (V4–V6), QU prolongation; QRS widens if severe.\nThresholds: Normal K⁺: 3.5–5.5 mEq/L; Stages (lead II figure): ~3.0 flat T, ~2.0 U > T + STD, ~1.0 severe; ST depression: > 0.5 mm, concave or horizontal, diffuse",
   "src": [
    "AB p.23",
+   "AB p.24",
    "HS p.65",
    "AB p.20",
-   "HS p.49",
-   "AB p.24"
+   "HS p.49"
   ]
  },
  "deep": {

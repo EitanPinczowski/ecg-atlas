@@ -89,6 +89,43 @@ function checkCanonical(items, errors) {
   ];
   for (const [re, ok, name] of rules) for (const m of text.matchAll(re)) if (!ok.includes(m[1])) errors.push(`threshold ${name}: unexpected value in "${m[0]}"`);
 }
+// wording: Hebrew mistranslations, and "≥" where the lecture notes give a strict ">" (user-facing text only;
+// engine presets / acceptance checks are not shown as teaching text and are skipped)
+const X = '[\\s\\u200e\\u200f]*'; // spaces and the RLM/LRM marks the Hebrew text puts around numbers
+const WORDING = [
+  ['ectopic-he', /חוץ-רחמי/, '"חוץ-רחמי" means extra-uterine; an ectopic focus is "אקטופי"'],
+  ['sine-he', /גלי?[\s‏]+ה?סינוס(?!ואיד)|סינוס[\s‏]+חלק/, 'sine wave is "גל סינוסואידלי (sine wave)", not a sinus wave'],
+  ['avr-strict', new RegExp('aVR[^.;\\n]{0,15}?≥' + X + '1(?![\\d.])'), 'aVR STE is "> 1 mm" (AB p.18)'],
+  ['std-strict', new RegExp('(?:STD|ST depression|ST-depression|שקיעת ST|ירידת ST|שקיעה)[^≥.;\\n]{0,25}≥' + X + '0\\.5'), 'STD is "> 0.5 mm" (AB p.12)'],
+  ['rs-strict', new RegExp('R/S' + X + '≥' + X + '1(?![\\d.])'), 'R/S is "> 1" (AB p.18, HS p.72)'],
+  ['laep-strict', new RegExp('(?<![A-Za-z])P' + X + '≥' + X + '120'), 'LAE P is "> 120 ms" (AB p.27); only biatrial uses ≥ 120']
+];
+const SKIP_KEYS = new Set(['preset', 'acceptance', 'id', 'anim', 'params']);
+function walkText(o, at, cb) {
+  if (typeof o === 'string') return cb(o, at);
+  if (!o || typeof o !== 'object') return;
+  for (const [k, v] of Object.entries(o)) if (!SKIP_KEYS.has(k)) walkText(v, at + '.' + k, cb);
+}
+// items: [{ where, id, value }]; returns "wording <rule> <where>: …" errors
+function checkWording(items) {
+  const errors = [];
+  for (const it of items) walkText(it.value, it.where, (s, at) => {
+    for (const [rule, re, msg] of WORDING) {
+      if (rule === 'laep-strict' && /biatrial/.test(it.id || '')) continue;
+      const m = re.exec(s);
+      if (m) errors.push(`wording ${rule} ${at}: ${msg}: "…${s.slice(Math.max(0, m.index - 20), m.index + m[0].length + 20)}…"`);
+    }
+  });
+  return errors;
+}
+// every user-facing text: conditions, explain panels, quiz bank, UI source strings (comment lines skipped)
+function wordingItems(conds, qs) {
+  const ex = fs.readdirSync(R('data/explain')).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(R('data/explain', f), 'utf8')));
+  const ui = fs.readdirSync(R('src/ui')).filter(f => f.endsWith('.js')).map(f => ({ where: 'src/ui/' + f, id: f,
+    value: fs.readFileSync(R('src/ui', f), 'utf8').split('\n').filter(l => !/^\s*(\/\/|\/\*|\*)/.test(l)) }));
+  return [...conds.map(c => ({ where: 'condition ' + c.id, id: c.id, value: c })), ...ex.map(e => ({ where: 'explain ' + e.id, id: e.id, value: e })),
+    ...qs.map(q => ({ where: 'question ' + q.id, id: (q.conds || []).join(' '), value: q })), ...ui];
+}
 // heuristic: numbers quoted with a comparator in a flashcard should appear in that condition's card
 function checkDrift(conds, warnings) {
   for (const c of conds) {
@@ -165,16 +202,18 @@ function lint(o = {}) {
   checkDuplicates(qs, errors);
   checkLookAlikes(conds, qs, warnings);
   checkCanonical([conds, qs], errors);
+  errors.push(...checkWording(wordingItems(conds, qs)));
   checkDrift(conds, warnings);
   const numeric = checkNumeric(conds, qs, o.seeds || 20, errors, 0);
   const fair = fairness(qs); errors.push(...fair.errors);
   // known product gaps (filed in night/state/L3.requests.md): reported, not blocking
-  const KNOWN = [/^question .*: step \d+ ask en\/he$/, /^T1-CHAMB-SOKOLOW: answer key/];
+  // wording ectopic-he: the "חוץ-רחמי" text is in the PAC entry that fix/f3 rewrites; drop this pattern once fix/f3 is merged
+  const KNOWN = [/^question .*: step \d+ ask en\/he$/, /^T1-CHAMB-SOKOLOW: answer key/, /^wording ectopic-he /];
   const pending = errors.filter(e => KNOWN.some(k => k.test(e)));
   return { errors: errors.filter(e => !pending.includes(e)), pending, warnings, numeric, fair: fair.stats, conditions: conds.length, questions: qs.length };
 }
 
-module.exports = { lint, chiSquare, fairness, FAIR, bank, conditions, pages };
+module.exports = { lint, chiSquare, fairness, FAIR, bank, conditions, pages, checkWording, wordingItems, WORDING };
 if (require.main === module) {
   const r = lint();
   console.log(`content lint: ${r.conditions} conditions, ${r.questions} questions, ${r.numeric} numeric checks, ${r.errors.length} errors, ${r.warnings.length} warnings`);

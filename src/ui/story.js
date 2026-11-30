@@ -97,9 +97,9 @@
     }
     if (t >= b.off && t < stEnd) {
       const mm = +((L.st || 0) * 10).toFixed(1), lim = /^V[23]$/.test(lead) ? 2 : 1;
-      return mk('st', 'ST segment', 'מקטע ST', (mm > 0 ? '+' : '') + mm + ' mm', 'isoelectric; elevation < ' + lim + ' mm in ' + lead, mm >= lim || mm <= -1,
-        mm >= lim ? 'ST elevation: think injury current (STEMI) or its mimics.' : mm <= -1 ? 'ST depression: ischaemia, reciprocal change or strain.' : 'Plateau of the action potential; normally flat.',
-        mm >= lim ? 'עליית ST: לחשוב על זרם פגיעה (STEMI) או מצבים מחקים.' : mm <= -1 ? 'ירידת ST: איסכמיה, שינוי משקף או strain.' : 'שלב הפלטו של פוטנציאל הפעולה; בדרך כלל שטוח.', []);
+      return mk('st', 'ST segment', 'מקטע ST', (mm > 0 ? '+' : '') + mm + ' mm', 'isoelectric; elevation < ' + lim + ' mm in ' + lead + ', depression ≤ 0.5 mm', mm >= lim || mm < -0.5,
+        mm >= lim ? 'ST elevation: think injury current (STEMI) or its mimics.' : mm < -0.5 ? 'ST depression: ischaemia, reciprocal change or strain.' : 'Plateau of the action potential; normally flat.',
+        mm >= lim ? 'עליית ST: לחשוב על זרם פגיעה (STEMI) או מצבים מחקים.' : mm < -0.5 ? 'ירידת ST: איסכמיה, שינוי משקף או strain.' : 'שלב הפלטו של פוטנציאל הפעולה; בדרך כלל שטוח.', ['AB p.11', 'AB p.12']);
     }
     if (t >= stEnd && t < (b.tEnd || stEnd + 0.25)) {
       const qtc = meas.qtc != null ? r(meas.qtc) : null, lim = sex === 'M' ? 440 : 460, inv = (L.T || 0) < 0;
@@ -108,7 +108,7 @@
     }
     const hr = meas.hr != null ? r(meas.hr) : null, rr = nx ? r((nx.t - b.t) * 1000) : null;
     return mk('tp', 'TP segment (baseline) · rate', 'מקטע TP (קו בסיס) · קצב', (hr != null ? hr + ' bpm' : '—') + (rr != null ? ' · RR ' + rr + ' ms' : ''), '60–100 bpm', hr != null && (hr < 60 || hr > 100),
-      'Electrical diastole: the reference baseline for ST.', 'דיאסטולה חשמלית: קו הבסיס להשוואת ה-ST.');
+      'Electrical diastole: the reference baseline for ST.', 'דיאסטולה חשמלית: קו הבסיס להשוואת ה-ST.', ['AB p.10', 'HS p.41']);
   }
   ST.explainAt = explainAt;
 

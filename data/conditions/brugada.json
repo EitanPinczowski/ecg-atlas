@@ -3,7 +3,7 @@
   "category": "ischemia",
   "names": {
     "en": "Brugada pattern",
-    "he": "תסמונת ברוגדה",
+    "he": "תבנית ברוגדה",
     "aka": [
       "Brugada",
       "Brugada type 1",
@@ -136,7 +136,7 @@
       ]
     },
     "stT": {
-      "finding": "Coved STE ≥ 2 mm at J+20, downsloping into inverted T, in V1–V2.",
+      "finding": "Coved STE ≥ 2 mm (measured at J+20 [external]), downsloping into inverted T, in V1–V2.",
       "leads": [
         "V1",
         "V2",
@@ -221,11 +221,10 @@
         ]
       },
       {
-        "en": "Screen first-degree relatives (AD).",
-        "he": "סקר קרובי משפחה מדרגה ראשונה.",
-        "src": [
-          "HS p.173"
-        ]
+        "en": "Screen first-degree relatives (AD) [external].",
+        "he": "סקר קרובי משפחה מדרגה ראשונה [חיצוני].",
+        "src": [],
+        "external": true
       }
     ],
     "neverDo": [
@@ -279,7 +278,7 @@
     }
   ],
   "interventions": {
-    "note": "Ajmaline/procainamide/flecainide challenge unmasks type 1; fever does too.",
+    "note": "A Na-channel blocker challenge (procainamide/flecainide; ajmaline [external]) unmasks type 1; fever does too.",
     "src": [
       "HS p.173"
     ]
