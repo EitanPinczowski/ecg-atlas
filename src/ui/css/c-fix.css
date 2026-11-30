@@ -11,3 +11,5 @@
 .xp-src { align-items: center; margin-top: 6px; }
 .xp-trap { border: 1px solid var(--danger); border-inline-start-width: 4px; background: var(--danger-bg); color: var(--ink); border-radius: var(--r); padding: 8px 10px; display: grid; gap: 4px; }
 .xp-trap > b { color: var(--danger); }
+/* keyboard-only hints are noise on a touch screen */
+@media (pointer: coarse) { .kbonly { display: none; } }
