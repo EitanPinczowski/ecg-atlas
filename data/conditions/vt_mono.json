@@ -305,7 +305,7 @@
       "av": {
         "mode": "dissociation",
         "escRate": [
-          140,
+          150,
           200
         ],
         "escWide": false
