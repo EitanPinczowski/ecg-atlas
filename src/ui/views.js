@@ -145,10 +145,10 @@
     const f = (v, d = 0) => v == null || !isFinite(v) ? '–' : (+v).toFixed(d), ste = m.flags.ste;
     const ids = cs.map(c => c.id || c);
     $('#sbRead').innerHTML = `<h2 class="sec">Machine reading (from the measured signal)</h2><table class="meas"><tbody>
-      <tr><td>Rate / rhythm</td><td>${f(m.hr)} bpm</td><td>${m.rrCV > 0.08 ? 'irregular' : 'regular'}; ${m.pWaves.present ? 'P before QRS' : m.pWaves.fraction ? 'P not 1:1' : 'no P waves'}${m.atrial ? ` · atrial ${f(m.atrial.rate)}/min` : ''}</td></tr>
+      <tr><td>Rate / rhythm</td><td>${f(m.hr)} bpm</td><td>${m.rrCV == null ? '—' : m.rrCV > 0.08 ? 'irregular' : 'regular'}; ${m.pWaves.present ? 'P before QRS' : m.pWaves.fraction ? 'P not 1:1' : 'no P waves'}${m.atrial ? ` · atrial ${f(m.atrial.rate)}/min` : ''}</td></tr>
       <tr><td>PR / QRS</td><td>${m.pWaves.present ? f(m.pr) : '–'} / ${f(m.qrs)} ms</td><td>${m.qrs >= 120 ? 'wide QRS' : 'narrow'}${m.pr > 200 && m.pWaves.present ? ', long PR' : ''}${m.pr < 120 && m.pWaves.present ? ', short PR' : ''}</td></tr>
       <tr><td>QTc</td><td>${f(m.qtc)} ms</td><td>${m.qrs >= 120 ? `JTc ${f(m.jtc)} (wide QRS)` : ''}</td></tr>
-      <tr><td>Axis</td><td>${m.axis}°</td><td>${m.axis < -30 ? 'LAD' : m.axis > 90 ? 'RAD' : 'normal'}</td></tr>
+      <tr><td>Axis</td><td>${m.axis == null ? "—" : m.axis + "°"}</td><td>${m.axis == null ? "—" : m.axis < -30 ? 'LAD' : m.axis > 90 ? 'RAD' : 'normal'}</td></tr>
       <tr><td>ST</td><td>${ste.met ? 'STE criteria met' : 'no STE criteria'}</td><td>${esc(ste.pairs.join(', '))} ${ste.depressed.length ? '· STD ' + esc(ste.depressed.join(', ')) : ''}</td></tr>
       <tr><td>Voltage</td><td>Sokolow ${f(m.sokolow, 0)} mm</td><td>${m.flags.lvhSokolow ? 'LVH voltage' : ''}</td></tr></tbody></table>
       ${err ? `<p class="flag">That combination could not be generated (${esc(err)}).</p>` : ''}
