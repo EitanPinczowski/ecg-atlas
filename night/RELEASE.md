@@ -9,7 +9,7 @@ ID `REL`. MAIN repo. Read `night/COMMON.md` first.
 
    If time or usage is short: run Chromium + WebKit only, and note what was skipped.
 3. Apply the pending Hebrew-guide requests to `מדריך-שימוש.md` (natural, short Hebrew; match the real button labels in `src/ui/i18n*`).
-4. Publish to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr (read first; capabilities `{"downloads": true}`). **Publish the latest GREEN `main` even if some lanes are unfinished.** Run `node tools/smoke-live.js`; roll back on failure.
+4. Publish to https://claude.ai/artifact/4B4h8Kmy4oLuKxj9WtBqkr (read first; capabilities `{"downloads": true}`). **Publish the latest GREEN `main` even if some lanes are unfinished.** Run `node tools/smoke-live.js`; exit 0 = ok, **1 = real app failure (page error, app missing, wrong version tag, quiz not opening): roll back**, **2 = inconclusive (host bot check "Just a moment..."): do NOT roll back; report "inconclusive (host check)" and verify by hand**. WebKit iPhone must pass (exit 0 or 2 only if the host check blocked it too).
 5. (The watchdog is already disabled.)
 6. Write the **morning summary** at the top of `PROJECT.md`:
    - what shipped (by feature, in plain words);

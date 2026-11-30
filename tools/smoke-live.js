@@ -1,5 +1,6 @@
 // E9 post-publish smoke test of the LIVE shared link: home screen + one quiz item + version tag.
-//   node tools/smoke-live.js [url]      exit 0 = ok, 1 = rollback
+//   node tools/smoke-live.js [url]
+//   exit 0 = ok, 1 = real app failure (rollback), 2 = inconclusive (the host served a bot check / interstitial)
 // The version tag is <meta name="ecg-version" content="…">; it is compared with the one in dist/.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -8,12 +9,25 @@ const dist = path.join(__dirname, '..', 'dist', 'ecg-study.html');
 const tag = html => (/<meta name="ecg-version" content="([^"]+)"/.exec(html) || [])[1];
 const want = fs.existsSync(dist) ? tag(fs.readFileSync(dist, 'utf8')) : undefined;
 
+class Inconclusive extends Error {}
+// the host's bot check ("Just a moment...", challenge iframe, cf-* markers) instead of the app
+async function hostCheck(page) {
+  return page.evaluate(() => {
+    const t = (document.title || '') + ' ' + ((document.body && document.body.innerText) || '').slice(0, 2000);
+    if (/just a moment|checking your browser|verify you are human|attention required/i.test(t)) return true;
+    if (document.querySelector('iframe[src*="challenges.cloudflare.com"], iframe[title*="challenge" i], #challenge-form, #cf-challenge-running, [id^="cf-"], [class*="cf-chl"], script[src*="/cdn-cgi/challenge-platform"]')) return !window.ECGUI;
+    return false;
+  }).catch(() => false);
+}
+
 // the app may be the page itself or inside the host's (nested) iframe
 async function appFrame(page) {
   for (let i = 0; i < 120; i++) {
     for (const f of page.frames()) if (await f.evaluate(() => !!(window.ECGUI && document.querySelector('button'))).catch(() => false)) return f;
+    if (i % 4 === 3 && await hostCheck(page)) throw new Inconclusive('host check page ("Just a moment...") instead of the app');
     await page.waitForTimeout(500);
   }
+  if (await hostCheck(page)) throw new Inconclusive('host check page instead of the app');
   throw new Error('the app did not appear within 60 s (title: ' + await page.title() + ')');
 }
 
@@ -42,7 +56,7 @@ async function check(pw, engine, device) {
 (async () => {
   const pw = require('playwright');
   const runs = [['webkit', pw.devices['iPhone 14'], 'WebKit iPhone'], ['chromium', { viewport: { width: 1366, height: 768 } }, 'Chromium desktop']];
-  let bad = 0;
+  let bad = 0, inc = 0;
   for (const [engine, device, name] of runs) {
     try { await check(pw, engine, device); console.log('ok   ' + name); }
     catch (e) { bad++; console.log('FAIL ' + name + ': ' + e.message.split('\n')[0]); }
