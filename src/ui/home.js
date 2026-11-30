@@ -33,7 +33,7 @@
   applyTs(store.get('ts', 0)); applyAdv(store.get('adv', false));
 
   // ---------------- progress code ----------------
-  const PREF = /^ecg\.(quiz|uiLang|lang|theme|ts|adv|tourDone|lastSync)$/;
+  const PREF = /^ecg\.(quiz|uiLang|lang|theme|ts|adv|tourDone|tourV|lastSync)$/;
   function collect() {
     const extra = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^ecg\./.test(k) && !PREF.test(k)) extra[k] = JSON.parse(localStorage.getItem(k)); } } catch (e) { /* storage blocked */ }
     return { quiz: Q()._db(), extra, at: Date.now() };
@@ -100,6 +100,7 @@
         <section class="hexam"><label for="hExam"><b>${P2('Exam date', 'תאריך המבחן')}</b></label><input type="date" id="hExam" value="${esc(A.examDate())}"><span class="chip big">${esc(QC.countdownText(d, he()))}</span></section>
         <section class="hts"><b>${P2('Text size', 'גודל טקסט')}</b><div class="seg" role="group" aria-label="${P2('Text size', 'גודל טקסט')}">${['A', 'A+', 'A++'].map((l, i) => `<button class="btn" data-ts="${i}" style="font-size:${14 + i * 3}px">${l}</button>`).join('')}</div></section>
       </div>
+      ${store.get('tourDone', false) && store.get('tourV', 1) < TOUR_V ? `<p class="remind whatsnew">✨ ${P2('New: review cards like Anki, explanations, mock exam.', 'חדש: כרטיסיות חזרה כמו באנקי, הסברים, מבחן לדוגמה.')} <button class="linkbtn" data-home="tour">${P2('Take the 1-minute tour', 'לסיור של דקה')}</button> · <button class="linkbtn" data-home="tourno">${P2('Not now', 'לא עכשיו')}</button></p>` : ''}
       ${stale ? `<p class="remind">☁ ${P2('Last synced: ', 'סונכרן לאחרונה: ')}${synced()}. ${P2('Studying on another device too? Copy your progress code below.', 'לומדת גם במכשיר אחר? העתיקי את קוד ההתקדמות למטה.')}</p>` : ''}
       ${(window.ECGUI.homeCards || []).length ? `<div class="hcards hextra">${window.ECGUI.homeCards.map(c => { try { return `<div class="hside" data-card="${esc(c.id)}">${c.render()}</div>`; } catch (e) { return ''; } }).join('')}</div>` : ''}
       ${syncHtml()}
@@ -130,21 +131,31 @@
   Object.assign(A.views, { home: { render: el => home(el), click: () => false }, help: { render: el => help(el), click: () => false } });
 
   // ---------------- tour ----------------
+  // [route, selectors (first visible one is highlighted; none visible → the card sits mid-screen), English, Hebrew]
+  const TOUR_V = 2; // raise when the tour changes: people who saw an older one get a small "what's new" banner on Home
   const TOUR = [
-    ['home', '.hero', 'Start here every day: Today\'s session picks what to study for you (15 minutes).', 'מתחילים כאן כל יום: הסשן של היום בוחר בשבילך מה ללמוד (15 דקות).'],
-    ['atlas-normal', '#paperwrap', 'This is the ECG tracing. Swipe inside it to move, pinch or use ＋/− to zoom. On a phone, choose a lead group above it.', 'זה האק"ג. מחליקים בתוכו כדי לזוז, צובטים או לוחצים ＋/− כדי להגדיל. בטלפון בוחרים קבוצת חיבורים מעליו.'],
+    ['home', '.hero', 'Start here every day: Today\'s session picks what to study (about 15 minutes). The counter at the top shows the days left to the exam.', 'מתחילים כאן כל יום: הסשן של היום בוחר בשבילך מה ללמוד (בערך 15 דקות). המונה למעלה מראה כמה ימים נשארו למבחן.'],
+    ['review', '#rvCard, .rv', 'Review cards, like Anki: think of the answer, tap Show answer, then grade yourself. Again = soon, Hard = a bit later, Good = in a few days, Easy = much later. Each button shows when the card comes back.', 'כרטיסיות חזרה, כמו באנקי: חושבים על התשובה, לוחצים "הצג תשובה" ומדרגים: שוב = עוד מעט, קשה = קצת אחר כך, טוב = בעוד כמה ימים, קל = הרבה יותר מאוחר. על כל כפתור כתוב מתי הכרטיס יחזור.'],
+    ['decks', '.dk-list, .rv', 'Decks by topic. Blue = new cards, red = in learning, green = due today. "My mistakes" and "High-yield" are ready-made decks.', 'חבילות לפי נושא. כחול = כרטיסים חדשים, אדום = בלמידה, ירוק = לחזרה היום. "הטעויות שלי" ו"תשואה גבוהה" הן חבילות מוכנות.'],
+    ['atlas-normal', '#paperwrap', 'This is the ECG tracing. Swipe inside it to move, pinch or use ＋/− to zoom. Tap any wave to have it explained, with its value on this tracing.', 'זה האק"ג. מחליקים בתוכו כדי לזוז, צובטים או לוחצים ＋/− כדי להגדיל. נגיעה בכל גל מסבירה אותו, עם הערך שלו באק"ג הזה.'],
     ['atlas-normal', '#bCal', 'To measure, tap Calipers and drag a finger (or the Pencil) across an interval. The ms and the rate appear under the paper.', 'כדי למדוד, לוחצים על מחוגה וגוררים אצבע (או עט) לאורך מרווח. המילישניות והדופק מופיעים מתחת לנייר.'],
-    ['atlas-normal', '#panel', 'The checklist: for each step say Normal or Abnormal and the answer appears. In the quiz, the Hint button lights up the leads to look at.', 'הצ׳ק-ליסט: בכל שלב אומרים תקין או לא תקין והתשובה מופיעה. בבוחן, כפתור הרמז מדגיש את החיבורים שצריך לבדוק.'],
-    ['home', '.sync', 'Progress is saved automatically on this device. To move it to the iPad or phone, copy the progress code and paste it there.', 'ההתקדמות נשמרת אוטומטית במכשיר הזה. כדי להעביר אותה לאייפד או לטלפון, מעתיקים את קוד ההתקדמות ומדביקים שם.']];
+    ['atlas-normal', '[data-tourstop="explain"], a[href^="#story-"], #panel', 'Every condition is explained three ways: 30 seconds, the exam answer, and a deep dive, plus the common trap. "Watch it happen" shows it step by step.', 'כל מצב מוסבר בשלוש רמות: 30 שניות, תשובת מבחן, ולעומק, ועוד המלכודת הנפוצה. "לראות את זה קורה" מראה אותו שלב אחרי שלב.'],
+    ['atlas-normal', '#panel', 'The checklist: for each step say Normal or Abnormal and the answer appears. In the quiz, after a wrong answer, "Why not?" shows the difference on the same tracing.', 'הצ׳ק-ליסט: בכל שלב אומרים תקין או לא תקין והתשובה מופיעה. בבוחן, אחרי תשובה שגויה, "למה לא?" מראה את ההבדל על אותו אק"ג.'],
+    ['home', '[data-card="l4-mock"], [data-home="exam"]', 'Exam practice: a mock exam like the real one (about 10 ECGs). From the day before the exam, exam-eve mode shows a one-page summary and only the cards you got wrong.', 'תרגול מבחן: מבחן לדוגמה כמו האמיתי (בערך 10 אק"גים). מהיום שלפני המבחן, מצב ערב מבחן מראה דף סיכום אחד ורק את הכרטיסים שטעית בהם.'],
+    ['home', '.sync', 'Progress is saved on this device. To continue on the iPad or phone, copy the progress code and paste it there: both devices\' reviews are kept. The Anki screen exports the cards to the Anki app.', 'ההתקדמות נשמרת במכשיר הזה. כדי להמשיך באייפד או בטלפון, מעתיקים את קוד ההתקדמות ומדביקים שם: החזרות משני המכשירים נשמרות. במסך אנקי אפשר לייצא את הכרטיסים לאפליקציית Anki.']];
   let tourI = -1;
+  const visible = el => !!el && !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length) && getComputedStyle(el).visibility !== 'hidden';
+  const tourTarget = sel => sel.split(',').map(s => document.querySelector(s.trim())).find(visible) || null;
   function tourShow() {
     document.querySelectorAll('.tourhl').forEach(x => x.classList.remove('tourhl'));
-    let ov = $('#tour'); if (tourI < 0 || tourI >= TOUR.length) { if (ov) ov.remove(); tourI = -1; store.set('tourDone', true); return; }
+    let ov = $('#tour'); if (tourI < 0 || tourI >= TOUR.length) { if (ov) ov.remove(); tourI = -1; store.set('tourDone', true); store.set('tourV', TOUR_V); return; }
     const [route, sel, en, hb] = TOUR[tourI];
     if (location.hash.slice(1) !== route) location.hash = route;
     setTimeout(() => {
-      const t = $(sel); if (t) { t.classList.add('tourhl'); t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      const t = tourTarget(sel); if (t) { t.classList.add('tourhl'); t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
       if (!ov) { ov = document.createElement('div'); ov.id = 'tour'; ov.className = 'tour'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'false'); document.body.appendChild(ov); }
+      ov.classList.toggle('mid', !t); // nothing to point at on this screen: show the card in the middle instead of skipping the step
+      Object.assign(ov.style, t ? { top: '', bottom: '', transform: '' } : { top: '50%', bottom: 'auto', transform: 'translateY(-50%)' }); // inline so it doesn't depend on the stylesheet
       ov.setAttribute('aria-label', P2('Tour', 'סיור'));
       ov.innerHTML = `<p class="tstep">${tourI + 1} / ${TOUR.length}</p><p>${esc(P2(en, hb))}</p><div class="seg"><button class="btn on" data-tour="next">${tourI === TOUR.length - 1 ? P2('Done', 'סיום') : P2('Next', 'הבא')}</button>${tourI ? `<button class="btn" data-tour="back">${P2('Back', 'הקודם')}</button>` : ''}<button class="btn" data-tour="skip">${P2('Skip tour', 'דילוג על הסיור')}</button></div>`;
       const b = ov.querySelector('[data-tour=next]'); if (b) b.focus({ preventScroll: true });
@@ -165,7 +176,7 @@
     else if (ds.home) {
       const k = ds.home;
       if (k === 'today') Q().start('today'); else if (k === 'exam') Q().start('exam');
-      else if (k === 'practice') location.hash = 'quiz'; else if (k === 'learn') location.hash = 'atlas-' + A.S.id; else if (k === 'tour') tour(0);
+      else if (k === 'practice') location.hash = 'quiz'; else if (k === 'learn') location.hash = 'atlas-' + A.S.id; else if (k === 'tour') tour(0); else if (k === 'tourno') { store.set('tourV', TOUR_V); home($('#pageView')); }
     } else return;
     e.stopPropagation();
   }, true);
