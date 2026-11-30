@@ -38,13 +38,21 @@
     const extra = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^ecg\./.test(k) && !PREF.test(k)) extra[k] = JSON.parse(localStorage.getItem(k)); } } catch (e) { /* storage blocked */ }
     return { quiz: Q()._db(), extra, at: Date.now() };
   }
+  const EXAMK = /^ecg\.examDate(Set|At)?$/; // resolved by mergeExamDate, never blindly merged
   function mergeExtra(extra) {
     for (const [k, v] of Object.entries(extra || {})) {
-      if (!/^ecg\./.test(k) || PREF.test(k)) continue;
+      if (!/^ecg\./.test(k) || PREF.test(k) || EXAMK.test(k)) continue;
       let cur = null; try { cur = JSON.parse(localStorage.getItem(k)); } catch (e) { cur = null; }
-      const out = cur == null ? v : (cur && v && typeof cur === 'object' && typeof v === 'object' && !Array.isArray(cur)) ? Object.assign({}, v, cur) : cur;
+      const out = QC.mergeStored(k, cur, v); // deep merge: review cards, logs, notes, flags from both devices are kept
       try { localStorage.setItem(k, JSON.stringify(out)); } catch (e) { /* storage blocked */ }
     }
+  }
+  // the exam date the person set last wins; an old code (or a default) never overrides a date set by hand
+  function mergeExamDate(x) {
+    const ex = x.extra || {}, inc = { date: ex['ecg.examDate'] || (x.quiz && x.quiz.examDate), set: !!ex['ecg.examDateSet'], at: ex['ecg.examDateAt'] || 0 };
+    const cur = { date: A.examDate(), set: !!store.get('examDateSet', false), at: store.get('examDateAt', 0) };
+    const win = QC.pickExamDate(cur, inc);
+    if (win !== cur.date) A.setExamDate(win, inc.set ? { at: inc.at || Date.now() } : { auto: true }); else A.setExamDate(win, { auto: true }); // also re-mirrors the quiz db
   }
   const synced = () => { const t = store.get('lastSync', 0); if (!t) return P2('never', 'אף פעם'); const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? P2('today', 'היום') : d === 1 ? P2('yesterday', 'אתמול') : P2(d + ' days ago', 'לפני ' + d + ' ימים'); };
   function syncHtml() {
@@ -62,7 +70,7 @@
       notice(ok ? P2('Copied. Paste it on the other device (Home → Paste progress code).', 'הועתק. הדביקו אותו במכשיר השני (בית ← הדבקת קוד התקדמות).') : P2('The code is selected below: copy it by hand (long-press → Copy).', 'הקוד מסומן למטה: העתיקו אותו ידנית (לחיצה ארוכה ← העתק).'), { kind: 'ok' });
     } else if (k === 'paste') { const p = $('#syncPaste', root); p.hidden = !p.hidden; if (!p.hidden) $('#syncIn', root).focus(); }
     else if (k === 'merge') {
-      try { const x = QC.decodeProgress($('#syncIn', root).value); const db = QC.merge(Q()._db(), x.quiz); Q()._setDb(db); mergeExtra(x.extra); if (x.quiz.examDate) store.set('examDate', x.quiz.examDate); store.set('lastSync', Date.now());
+      try { const x = QC.decodeProgress($('#syncIn', root).value); const db = QC.merge(Q()._db(), x.quiz); Q()._setDb(db); mergeExtra(x.extra); mergeExamDate(x); store.set('lastSync', Date.now());
         notice(P2(`Merged. ${db.attempts.length} answers in total on this device.`, `מוזג. בסך הכול ${db.attempts.length} תשובות במכשיר הזה.`), { kind: 'ok' }); A.countdown(); A.route(); }
       catch (e) { notice(P2('That does not look like a progress code. Copy the whole code (it starts with ECG1.) and try again.', 'זה לא נראה כמו קוד התקדמות. העתיקו את כל הקוד (מתחיל ב-ECG1.) ונסו שוב.'), { kind: 'bad' }); }
     }
@@ -76,11 +84,11 @@
   }
   function ring(p) { const r = 34, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 80 80" role="img" aria-label="${Math.round(p * 100)}%"><circle cx="40" cy="40" r="${r}" class="rbg"/><circle cx="40" cy="40" r="${r}" class="rfg" stroke-dasharray="${(p * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle">${Math.round(p * 100)}%</text></svg>`; }
   function home(el) {
-    const db = Q()._db(), d = QC.daysLeft(store.get('examDate', db.examDate || ECGQuizCore.EXAM_DEFAULT), Date.now()), m = mastery(db);
+    const db = Q()._db(), d = A.daysToExam(), m = mastery(db);
     const due = QC.queue(window.ECG_DATA.questions, db, { n: 999 }).filter(id => db.sr[id]).length, last2 = d >= 0 && d <= 2;
     const last = store.get('lastSync', 0), stale = db.attempts.length && (!last || Date.now() - last > 2 * 864e5);
     el.innerHTML = `<div class="home">
-      <h1>${P2('Start here', 'מתחילים כאן')} <span class="chip big dleft">${d >= 0 ? P2(d + ' days left', 'נותרו ' + d + ' ימים') : P2('Exam date passed', 'תאריך המבחן עבר')}</span></h1>
+      <h1>${P2('Start here', 'מתחילים כאן')} <span class="chip big dleft">${esc(QC.countdownText(d, he()))}</span></h1>
       <button class="hero" data-home="today"><span class="hico" aria-hidden="true">▶</span><span><b>${P2("Today's session (15 min)", 'הסשן של היום (15 דק׳)')}</b><small>${last2 ? P2(`${due} reviews due · last days before the exam: review only, no new conditions`, `${due} חזרות ממתינות · הימים האחרונים לפני המבחן: רק חזרה, בלי מצבים חדשים`) : P2(`${due} reviews due · your weakest topic · new High-yield cases`, `${due} חזרות ממתינות · הנושא החלש שלך · מקרים חדשים בתשואה גבוהה`)}</small></span></button>
       <div class="hcards">
         <button class="hcard" data-home="learn"><span class="hico" aria-hidden="true">♥</span><b>${P2('Learn', 'ללמוד')}</b><small>${P2('Atlas: pick a condition, look, go through the checklist, reveal.', 'אטלס: בוחרים מצב, מסתכלים, עוברים על הצ׳ק-ליסט וחושפים.')}</small></button>
@@ -89,7 +97,7 @@
       </div>
       <div class="hside">
         <section class="hprog">${ring(m.p)}<div><b>${P2('High-yield mastered', 'נושאים בתשואה גבוהה שנשלטו')}</b><p class="note">${P2(`${m.done} of ${m.n} conditions ready (memory × accuracy × calibration ≥ 60%). ${db.attempts.length} answers so far.`, `${m.done} מתוך ${m.n} מצבים מוכנים (זיכרון × דיוק × כיול ≥ 60%). ${db.attempts.length} תשובות עד עכשיו.`)}</p></div></section>
-        <section class="hexam"><label for="hExam"><b>${P2('Exam date', 'תאריך המבחן')}</b></label><input type="date" id="hExam" value="${esc(store.get('examDate', db.examDate || ECGQuizCore.EXAM_DEFAULT))}"><span class="chip big">${d >= 0 ? P2(d + ' days left', 'נותרו ' + d + ' ימים') : P2('Exam date passed', 'תאריך המבחן עבר')}</span></section>
+        <section class="hexam"><label for="hExam"><b>${P2('Exam date', 'תאריך המבחן')}</b></label><input type="date" id="hExam" value="${esc(A.examDate())}"><span class="chip big">${esc(QC.countdownText(d, he()))}</span></section>
         <section class="hts"><b>${P2('Text size', 'גודל טקסט')}</b><div class="seg" role="group" aria-label="${P2('Text size', 'גודל טקסט')}">${['A', 'A+', 'A++'].map((l, i) => `<button class="btn" data-ts="${i}" style="font-size:${14 + i * 3}px">${l}</button>`).join('')}</div></section>
       </div>
       ${stale ? `<p class="remind">☁ ${P2('Last synced: ', 'סונכרן לאחרונה: ')}${synced()}. ${P2('Studying on another device too? Copy your progress code below.', 'לומדת גם במכשיר אחר? העתיקי את קוד ההתקדמות למטה.')}</p>` : ''}
@@ -162,7 +170,7 @@
     e.stopPropagation();
   }, true);
   document.addEventListener('change', e => {
-    if (e.target.id === 'hExam' && e.target.value) { store.set('examDateSet', true); store.set('examDate', e.target.value); Q().setExamDate(e.target.value); A.countdown(); home($('#pageView')); }
+    if (e.target.id === 'hExam' && e.target.value) { A.setExamDate(e.target.value); home($('#pageView')); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && tourI >= 0) tour(-1); });
   if (!store.get('tourDone', false)) setTimeout(() => { if (!/^#(quiz|lab|atlas)/.test(location.hash) || location.hash === '' ) tour(0); }, 400);

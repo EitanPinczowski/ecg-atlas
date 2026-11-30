@@ -18,9 +18,9 @@
   function load() { let db = null; try { db = JSON.parse(localStorage.getItem('ecg.quiz') || 'null'); } catch (e) { db = null; } return QC.validDb(db) ? db : { v: 1, attempts: [], sr: {}, examDate: store.get('examDate', ECGQuizCore.EXAM_DEFAULT) }; }
   function save(db) { try { localStorage.setItem('ecg.quiz', JSON.stringify(db)); } catch (e) { /* storage full or blocked: keep in memory */ } }
   let DB = load();
-  const examDate = () => DB.examDate || store.get('examDate', ECGQuizCore.EXAM_DEFAULT);
-  if (!store.get('examDateSet', false) && (DB.examDate === '2026-12-12' || store.get('examDate', null) === '2026-12-12')) { DB.examDate = ECGQuizCore.EXAM_DEFAULT; store.set('examDate', ECGQuizCore.EXAM_DEFAULT); save(DB); setTimeout(A.countdown, 0); } // old default → 13 Dec
-  const dLeft = () => QC.daysLeft(examDate(), Date.now());
+  const examDate = () => A.examDate(); // one source for every screen (store); DB.examDate is only a mirror
+  if (DB.examDate !== examDate()) { DB.examDate = examDate(); save(DB); } // keep the mirror in step (old 12-Dec default is migrated in A.examDate)
+  const dLeft = () => A.daysToExam();
 
   // ---------------- session ----------------
   let SS = null; // { mode, ids, i, results, cur, timer… }
@@ -55,7 +55,7 @@
         <div class="qcard"><h2>Flash</h2><p>The ECG shows for 4 seconds, then disappears. Train the gestalt.</p><button class="btn on" data-qstart="flash">Start flash</button></div>
         <div class="qcard"><h2>Tracker</h2><p>${DB.attempts.length} attempts. Heatmap, calibration, confusion matrix, error types.</p><button class="btn" data-qgo="tracker">Open tracker</button></div>
       </div>
-      <div class="qfoot"><label>Exam date <input type="date" id="qExam" value="${esc(examDate())}"></label> <span class="chip">${d >= 0 ? d + ' days left' : 'exam date passed'}</span>
+      <div class="qfoot"><label>Exam date <input type="date" id="qExam" value="${esc(examDate())}"></label> <span class="chip">${esc(QC.countdownText(d, A.S.lang === 'he'))}</span>
         <button class="btn" id="qExport">Export progress (JSON)</button><label class="btn" for="qImport">Import…</label><input type="file" id="qImport" accept="application/json,.json" hidden></div></div>`;
   }
 
@@ -227,7 +227,7 @@
     const confRows = Object.entries(st.confusion).flatMap(([t, r]) => Object.entries(r).map(([c, n]) => [t, c, n])).sort((a, b) => b[2] - a[2]);
     const tagRows = Object.entries(st.tags).sort((a, b) => b[1] - a[1]);
     const wk = QC.queue(QS, DB, { yieldOf, n: 8 });
-    el.innerHTML = `<div class="qrun tracker"><div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span>${st.n} attempts · exam in ${dLeft()} days</span></div>
+    el.innerHTML = `<div class="qrun tracker"><div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span>${st.n} attempts · ${esc(QC.countdownText(dLeft(), A.S.lang === 'he'))}</span></div>
       <section><h2 class="sec">Heatmap: accuracy by category × tier</h2><table class="meas heat"><thead><tr><th></th><th>Tier 1</th><th>Tier 2</th><th>Tier 3</th></tr></thead><tbody>${CATS.map(([k, l]) => `<tr><td>${l}</td>${[1, 2, 3].map(t => heatCell(st.heat[k] && st.heat[k][t])).join('')}</tr>`).join('')}</tbody></table></section>
       <section class="twocol"><div><h2 class="sec">Hinted vs unaided</h2><table class="meas"><tbody><tr><td>Unaided</td><td>${pc(st.unaided.acc)}</td><td>${st.unaided.n}</td></tr><tr><td>With hints</td><td>${pc(st.hinted.acc)}</td><td>${st.hinted.n}</td></tr></tbody></table><p class="legend">Only unaided accuracy predicts the exam.</p></div>
         <div><h2 class="sec">Calibration (per step)</h2><table class="meas"><tbody>${CONF.map(([k, l]) => { const c = st.calibration[k]; const gap = c.acc == null ? '' : c.acc < QC.CAL_TARGET[k] - 0.15 ? '<span class="flag">over-confident</span>' : c.acc > QC.CAL_TARGET[k] + 0.25 ? 'under-confident' : 'calibrated'; return `<tr><td>${l}</td><td>${pc(c.acc)}</td><td>${c.n}</td><td>${gap}</td></tr>`; }).join('')}</tbody></table><p class="legend">Target: Sure ≥ 90%, Think so ≈ 70%, Guess ≈ 35%.</p></div></section>
@@ -285,7 +285,7 @@
     if (e.target.id === 'qReading' && SS && SS.cur) { SS.cur.reading = e.target.value; const b = $('#qReadOk'); if (b) b.disabled = SS.cur.reading.trim().length < 15; }
   });
   document.addEventListener('change', e => {
-    if (e.target.id === 'qExam') { store.set('examDateSet', true); DB.examDate = e.target.value; store.set('examDate', e.target.value); save(DB); A.countdown(); home($('#quizView')); }
+    if (e.target.id === 'qExam') { A.setExamDate(e.target.value); home($('#quizView')); }
     if (e.target.id === 'qImport' && e.target.files[0]) importDb(e.target.files[0]);
   });
   document.addEventListener('keydown', e => {

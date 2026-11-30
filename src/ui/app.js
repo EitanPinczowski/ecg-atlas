@@ -451,8 +451,30 @@
     go(id) { location.hash = 'atlas-' + id; }, route: () => route(), drawAll: () => drawAll(),
     setLang(l) { S.lang = l === 'he' ? 'he' : 'en'; store.set('lang', S.lang); if (window.ECGI18n) ECGI18n.set(S.lang); route(); countdown(); } };
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
-  function countdown() { const ex = new Date(store.get('examDate', ECGQuizCore.EXAM_DEFAULT) + 'T08:00:00'), d = Math.ceil((ex - new Date()) / 864e5); const el = $('#countdown'); if (el) { el.textContent = d >= 0 ? `Exam in ${d} d` : 'Exam passed'; el.title = 'Exam date (set in Quiz → Tracker): ' + store.get('examDate', ECGQuizCore.EXAM_DEFAULT); } }
-  API.countdown = countdown;
+  // the ONE exam date every screen reads (store 'examDate'; the quiz db keeps a mirror). Old 12-Dec default → 13 Dec unless set by hand.
+  function examDate() {
+    let d = store.get('examDate', null);
+    if (!d) { try { const q = JSON.parse(localStorage.getItem('ecg.quiz') || 'null'); d = q && q.examDate; } catch (e) { d = null; } }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '') || (d === '2026-12-12' && !store.get('examDateSet', false))) d = ECGQuizCore.EXAM_DEFAULT;
+    return d;
+  }
+  function setExamDate(d, o) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return;
+    store.set('examDate', d);
+    if (!(o && o.auto)) { store.set('examDateSet', true); store.set('examDateAt', (o && o.at) || Date.now()); }
+    if (window.ECGQuiz && ECGQuiz.setExamDate) ECGQuiz.setExamDate(d);
+    countdown();
+  }
+  const daysToExam = now => ECGQuizCore.daysLeft(examDate(), now == null ? Date.now() : now);
+  function countdown() {
+    const el = $('#countdown'); if (!el) return; const he = S.lang === 'he';
+    el.textContent = ECGQuizCore.countdownText(daysToExam(), he); el.setAttribute('data-noi18n', '');
+    el.title = (he ? 'תאריך המבחן (משנים בדף הבית): ' : 'Exam date (change it on Home): ') + examDate();
+  }
+  API.countdown = countdown; API.examDate = examDate; API.setExamDate = setExamDate; API.daysToExam = daysToExam;
+  // the day changes at midnight, also while the page stays open (phone/iPad wake from sleep)
+  let lastDay = null; const tick = () => { const k = new Date().toDateString(); if (k !== lastDay) { lastDay = k; countdown(); } };
+  setInterval(tick, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   // ---------- extension API for later modules (src/ui/*.js, src/ui/i18n/*.js) ----------
   window.ECGUI = Object.assign(window.ECGUI || {}, {
     homeCards: [],
