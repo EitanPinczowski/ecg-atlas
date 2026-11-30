@@ -73,8 +73,8 @@ test('tap-to-explain: P, PR, QRS/delta, ST, T/QTc, TP from the measured tracing'
   // STD flagged beyond 0.5 mm (AB p.12), cites AB p.11–12; TP bubble cites AB p.10 + HS p.41
   const dep = v => ({ beats: [{ on: 1, off: 1.1, tEnd: 1.4, t: 1, qrs: 90, pr: 160, pOn: 0.84, lead: { II: { st: v } } }], qtc: 400, hr: 70 });
   assert.ok(ST.explainAt(dep(-0.06), 'II', 1.12).abnormal); assert.ok(!ST.explainAt(dep(-0.05), 'II', 1.12).abnormal);
-  assert.deepStrictEqual(ST.explainAt(dep(-0.06), 'II', 1.12).src, ['AB p.11', 'AB p.12']);
-  assert.deepStrictEqual(ST.explainAt(dep(0), 'II', 1.6).src, ['AB p.10', 'HS p.41']);
+  assert.deepStrictEqual([...ST.explainAt(dep(-0.06), 'II', 1.12).src], ['AB p.11', 'AB p.12']);
+  assert.deepStrictEqual([...ST.explainAt(dep(0), 'II', 1.6).src], ['AB p.10', 'HS p.41']);
   assert.strictEqual(ST.explainAt({ beats: [] }, 'II', 1), null);
 });
 
