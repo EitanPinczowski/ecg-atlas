@@ -9,6 +9,8 @@ const X = require('./helpers/matrix.js');
 
 const DIR = path.join(__dirname, 'helpers', 'baselines');
 const UPDATE = !!process.env.UPDATE_BASELINES;
+// Baselines are rendered on the Windows release laptop; Linux CI renders fonts differently, so pixel diffs there are noise.
+const OTHER_OS = process.platform !== 'win32' && !UPDATE && !process.env.VISUAL_ANY_OS;
 const CLASSES = { phone: 'iPhone 14', tablet: 'iPad 10', desktop: 'laptop 1366' };
 const SCREENS = [];
 for (const lang of ['he', 'en']) {
@@ -43,6 +45,7 @@ async function diff(a, b) {
 for (const [cls, device] of Object.entries(CLASSES)) for (const sc of SCREENS) {
   const file = path.join(DIR, `${cls}-${sc.route}-${sc.lang}-${sc.theme}.png`);
   test(`visual ${cls} ${sc.route} ${sc.lang} ${sc.theme}`, async t => {
+    if (OTHER_OS) return t.skip('baselines are from Windows; visual regression runs on the release laptop');
     if (!UPDATE && !fs.existsSync(file)) return t.skip('no baseline (the release run creates them with UPDATE_BASELINES=1)');
     if (browser === undefined) browser = await H.launch();
     if (!browser) return t.skip('Chromium not installed');
