@@ -38,7 +38,7 @@
   }
 
   // exam eve = from 00:00 of the day before the exam, until the exam day ends
-  function isExamEve(examDate, now) { const d = new Date(examDate + 'T00:00:00').getTime(); return now >= d - DAY && now < d + DAY; }
+  function isExamEve(examDate, now) { const p = String(examDate).split('-').map(Number), n = new Date(now), d = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / DAY); return d === 0 || d === 1; } // same calendar-day count as ECGQuizCore.daysLeft
 
   // cards ever answered Again (review log grade 1, or lapses) and quiz questions ever answered wrong
   function againIds(srs, quizDb) {
@@ -78,7 +78,7 @@
   const qById = id => data().questions.find(q => q.id === id);
   const cond = id => A.COND[id];
   const cname = id => { const n = cond(id) && cond(id).names; return n ? (he() ? n.he : n.en) : id; };
-  const examDate = () => { const db = window.ECGQuiz && ECGQuiz._db(); return (db && db.examDate) || A.store.get('examDate', window.ECGQuizCore.EXAM_DEFAULT); };
+  const examDate = () => (A.examDate ? A.examDate() : A.store.get('examDate', window.ECGQuizCore.EXAM_DEFAULT));
   const chips = src => (src && src.length ? A.srcChips(src) : '');
   const wrap = html => `<section class="mk" data-noi18n dir="${he() ? 'rtl' : 'ltr'}" lang="${he() ? 'he' : 'en'}" style="max-width:1100px;margin:0 auto;padding:0 8px">${html}</section>`;
   const paper = id => `<div class="paperwrap" dir="ltr"><canvas id="${id}"></canvas></div>`;

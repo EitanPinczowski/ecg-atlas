@@ -17,7 +17,7 @@
   const span = s => '<span' + (isHe(s) ? ' class="he" lang="he" dir="rtl"' : ' data-noi18n') + '>' + esc(s) + '</span>';
 
   function settings(st) {
-    const ex = A.store.get('examDate', null), o = Object.assign({}, st.settings || {});
+    const ex = A.examDate ? A.examDate() : A.store.get('examDate', null), o = Object.assign({}, st.settings || {});
     if (ex) o.examAt = new Date(ex + 'T08:00:00').getTime();
     return o;
   }

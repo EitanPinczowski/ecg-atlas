@@ -34,7 +34,51 @@
   // exam date (user-confirmed): 13 Dec 2026, 08:00. The viewer can change it; old saved defaults (12 Dec) are migrated.
   const EXAM_DEFAULT = '2026-12-13';
   const examAt = d => new Date((d || EXAM_DEFAULT) + 'T08:00:00').getTime();
-  function daysLeft(examDate, now) { const d = new Date(examDate + 'T08:00:00').getTime(); return Math.ceil((d - now) / DAY); }
+  // calendar days from today (local) to the exam day: the eve = 1, the exam day = 0, after it < 0. Changes at midnight, never at 08:00.
+  function daysLeft(examDate, now) {
+    const p = String(examDate || EXAM_DEFAULT).split('-').map(Number), n = new Date(now == null ? Date.now() : now);
+    return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / DAY);
+  }
+  // one wording for every counter on every screen
+  function countdownText(d, he) {
+    if (d < 0) return he ? 'תאריך המבחן עבר' : 'Exam date passed';
+    if (d === 0) return he ? 'המבחן היום' : 'Exam today';
+    if (d === 1) return he ? 'המבחן מחר' : 'Exam tomorrow';
+    return he ? `עוד ${d} ימים למבחן` : `${d} days to the exam`;
+  }
+  // which exam date wins when a progress code is pasted: the one set last (at); a date set by hand (set) beats a default
+  function pickExamDate(cur, inc) {
+    cur = cur || {}; inc = inc || {};
+    if (!inc.date) return cur.date || EXAM_DEFAULT;
+    if (!cur.date) return inc.date;
+    if (cur.set && !inc.set) return cur.date;
+    if (inc.set && !cur.set) return inc.date;
+    return (inc.at || 0) > (cur.at || 0) ? inc.date : cur.date;
+  }
+  // merge one stored value from another device into this one, losing nothing.
+  // srs: per card the newer review wins, logs unioned; arrays: union without duplicates; objects: deep, this device wins on conflicts.
+  const jkey = x => JSON.stringify(x);
+  function unionArr(a, b) { const seen = new Set(), out = []; for (const x of [...(a || []), ...(b || [])]) { const k = jkey(x); if (!seen.has(k)) { seen.add(k); out.push(x); } } return out; }
+  function newerCard(a, b) { if (!a) return b; if (!b) return a; const ka = [a.last || 0, a.reps || 0, a.lapses || 0], kb = [b.last || 0, b.reps || 0, b.lapses || 0]; for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] > kb[i] ? a : b; return jkey(a) <= jkey(b) ? a : b; }
+  function deepMerge(cur, inc) {
+    if (cur == null) return inc; if (inc == null) return cur;
+    if (Array.isArray(cur) && Array.isArray(inc)) return unionArr(cur, inc);
+    if (typeof cur === 'object' && typeof inc === 'object' && !Array.isArray(cur) && !Array.isArray(inc)) {
+      const out = Object.assign({}, cur); for (const k of Object.keys(inc)) out[k] = k in cur ? deepMerge(cur[k], inc[k]) : inc[k]; return out;
+    }
+    return cur;
+  }
+  function mergeSrs(cur, inc) {
+    cur = cur || {}; inc = inc || {}; const out = deepMerge(cur, inc), cards = {};
+    for (const id of new Set([...Object.keys(cur.cards || {}), ...Object.keys(inc.cards || {})])) cards[id] = newerCard((cur.cards || {})[id], (inc.cards || {})[id]);
+    out.cards = cards;
+    const lk = e => e && [e.t, e.id, e.g].join('|'), seen = new Set(), log = [];
+    for (const e of [...(cur.log || []), ...(inc.log || [])]) { const k = lk(e); if (!seen.has(k)) { seen.add(k); log.push(e); } }
+    out.log = log.sort((a, b) => (a.t || 0) - (b.t || 0) || (lk(a) < lk(b) ? -1 : 1));
+    out.undo = cur.undo || []; out.settings = Object.assign({}, inc.settings || {}, cur.settings || {});
+    return out;
+  }
+  function mergeStored(key, cur, inc) { if (cur == null) return inc; if (inc == null) return cur; return /(^|\.)srs$/.test(key) ? mergeSrs(cur, inc) : deepMerge(cur, inc); }
   // spaced-repetition update. rec: {box, due, n, ok, last}
   // o.examAt (ms) + o.high: High-yield items get ≥ 3 reviews before the exam (interval ≤ time left ÷ (reviews still needed + 1))
   function srUpdate(rec, f, now, dLeft, o) {
@@ -166,6 +210,6 @@
     return { R, acc, cal, score: R * acc * cal, n: att.length };
   }
 
-  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, srUpdate, queue, stats, CAL_TARGET, validDb, merge, EXAM_DEFAULT, examAt, todayQueue, encodeProgress, decodeProgress, scoreReading, rhythmOf, readiness };
+  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, countdownText, pickExamDate, mergeStored, srUpdate, queue, stats, CAL_TARGET, validDb, merge, EXAM_DEFAULT, examAt, todayQueue, encodeProgress, decodeProgress, scoreReading, rhythmOf, readiness };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
 })(typeof self !== 'undefined' ? self : this);
