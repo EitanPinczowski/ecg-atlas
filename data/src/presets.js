@@ -121,11 +121,11 @@ module.exports = {
     acc: ['wide (≥ 120) regular (CV < 0.04) tachycardia 130–220', 'P waves dissociated (not consistently before QRS)', 'LBBB-like (V1 negative) → RV origin; RBBB-like (V1 positive) → LV origin']
   },
   svt_aberr: {
-    preset: { base: 'normal', include: ['avnrt', 'rbbb'], rhythm: { atrial: { type: 'svt', rate: [150, 175], rp: [15, 35] } }, ladder: L4 },
+    preset: { base: 'normal', include: ['avnrt', 'rbbb'], morph: { vectors: { qm: [[0.6, 1.1], [0.8, 1.2], [-0.25, -0.1]] } }, rhythm: { atrial: { type: 'svt', rate: [152, 168], rp: [15, 35] } }, ladder: L4 },
     acc: ['regular tachycardia > 150 with typical RBBB morphology (rSR′ V1, slurred S V6), QRS ≥ 120', 'adenosine terminates it (AV-node dependent)']
   },
   af_bbb: {
-    preset: { base: 'normal', defaultStage: 'lbbb', stageLabel: 'Bundle', stageOrder: ['lbbb', 'rbbb'], stages: { lbbb: { include: ['af', 'lbbb'] }, rbbb: { include: ['af', 'rbbb'] } }, ladder: { rows: ['SA', 'A', 'AV', 'V'], blockedAt: 'AV', chaoticA: true } },
+    preset: { base: 'normal', defaultStage: 'lbbb', stageLabel: 'Bundle', stageOrder: ['lbbb', 'rbbb'], stages: { lbbb: { include: ['af', 'lbbb'], rhythm: { atrial: { type: 'af', rate: [75, 120], fAmp: [0.03, 0.05], minRR: 0.46 } } }, rbbb: { include: ['af', 'rbbb'], rhythm: { atrial: { type: 'af', rate: [75, 120], fAmp: [0.03, 0.05], minRR: 0.46 } } } }, ladder: { rows: ['SA', 'A', 'AV', 'V'], blockedAt: 'AV', chaoticA: true } },
     acc: ['irregularly irregular (CV ≥ 0.08), no P waves', 'every QRS wide (≥ 120) with a FIXED width (per-beat SD < 20 ms)', 'mean rate < 170']
   },
   tdp: {
@@ -139,7 +139,7 @@ module.exports = {
   rbbb: {
     preset: { base: 'normal', morph: { qShape: { ic: 0.13, is: 0.05, mc: 0.38, ms: 0.1, tc: 0.78, ts: 0.11 }, vectors: { qt: [[-0.6, -0.45], [0.05, 0.15], [0.75, 0.95]] }, tAdd: [{ dir: [0.5, 0, -0.85], mag: [0.25, 0.35] }] },
       defaultStage: 'complete', stageLabel: 'Form', stageOrder: ['complete', 'incomplete'], stageTimes: { complete: 'QRS ≥ 120', incomplete: 'QRS 110–119' },
-      stages: { complete: { qrsDur: [125, 150] }, incomplete: { qrsDur: [98, 108] } }, ladder: L4 },
+      stages: { complete: { qrsDur: [125, 150] }, incomplete: { qrsDur: [96, 104] } }, ladder: L4 },
     acc: ['QRS ≥ 120 (complete) / 100–119 (incomplete)', 'V1 rSR′ (terminal R′ > initial r)', 'wide slurred S in I and V6', 'T discordant (negative) in V1']
   },
   lahb: {
@@ -209,7 +209,7 @@ module.exports = {
     acc: ['concave STE ≥ 1 mm in V4–V5 with a J-point notch', 'no reciprocal STD (≤ −0.5 mm) in any lead', 'large upright asymmetric T in V2–V4, R preserved']
   },
   brugada: {
-    preset: { base: 'normal', morph: { coved: { V1: [0.3, 0.4], V2: [0.35, 0.45] }, tPlus: { V1: [-0.55, -0.4], V2: [-0.65, -0.5] } },
+    preset: { base: 'normal', morph: { coved: { V1: [0.3, 0.4], V2: [0.35, 0.45] }, tPlus: { V1: [-0.55, -0.4], V2: [-0.75, -0.6] } },
       variants: { high: { coved: { V1: [0.1, 0.15], V2: [0.1, 0.15], V3: [0.15, 0.22] } } }, ladder: L4 },
     acc: ['type 1: coved STE ≥ 2 mm at J+20 in V1–V2, downsloping', 'T inverted in V1–V2']
   },
@@ -234,7 +234,7 @@ module.exports = {
     acc: ['T flattens (V2–V4 T < normal) and U wave > T (moderate/severe)', 'ST depression V4–V6 ≥ 0.5 mm (severe)', 'QRS widens in severe']
   },
   rae: {
-    preset: { base: 'normal', morph: { vectors: { pRA: [[0.02, 0.05], [0.28, 0.34], [0.2, 0.26]] } }, ladder: L4 },
+    preset: { base: 'normal', morph: { vectors: { pRA: [[0.02, 0.05], [0.28, 0.34], [0.25, 0.31]] } }, ladder: L4 },
     acc: ['P in II > 2.5 mm (0.25 mV), peaked', 'P duration ≤ 120 ms', 'tall initial P component in V1']
   },
   lae: {

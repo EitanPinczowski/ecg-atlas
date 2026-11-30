@@ -87,11 +87,6 @@
   "phase1 stemi_inf_rv evolution: hyperacute → hours → days → weeks"
  ],
  "0-full": [
-  "svt_aberr: SVT + RBBB",
-  "af_bbb: AF + fixed BBB",
-  "rbbb: incomplete",
-  "brugada: type 1 coved",
-  "rae: P pulmonale",
   "phase1 af: no P, irregular RR, narrow QRS",
   "phase1 stemi_inf_rv evolution: hyperacute → hours → days → weeks"
  ]

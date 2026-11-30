@@ -279,13 +279,41 @@
         "include": [
           "af",
           "lbbb"
-        ]
+        ],
+        "rhythm": {
+          "atrial": {
+            "type": "af",
+            "rate": [
+              75,
+              120
+            ],
+            "fAmp": [
+              0.03,
+              0.05
+            ],
+            "minRR": 0.46
+          }
+        }
       },
       "rbbb": {
         "include": [
           "af",
           "rbbb"
-        ]
+        ],
+        "rhythm": {
+          "atrial": {
+            "type": "af",
+            "rate": [
+              75,
+              120
+            ],
+            "fAmp": [
+              0.03,
+              0.05
+            ],
+            "minRR": 0.46
+          }
+        }
       }
     },
     "ladder": {
