@@ -308,7 +308,7 @@
     }
   },
   "acceptance": [
-    "P ≥ 120 ms, notched (two humps) in II",
+    "P > 120 ms, notched (two humps) in II",
     "deep terminal negative P in V1 (≤ −0.08 mV)"
   ],
   "flashcards": [

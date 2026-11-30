@@ -17,6 +17,7 @@
     const spikes = [];
     { const x = L.II, y = L.aVF; for (let i = 2; i < n - 2; i++) { const d = Math.abs(x[i] - (x[i - 2] + x[i + 2]) / 2) + Math.abs(y[i] - (y[i - 2] + y[i + 2]) / 2); if (d > 0.5 && (!spikes.length || i - spikes[spikes.length - 1] > 10)) spikes.push(i); } }
     for (const i of spikes) for (let j = Math.max(0, i - 4); j <= Math.min(n - 1, i + 4); j++) sp[j] = 0;
+    const sp0 = Float32Array.from(sp); // raw spatial slope (before the max filter), for the TP search
     { const h = 5, f = new Float32Array(n); for (let i = 0; i < n; i++) { let m = 0; for (let j = Math.max(0, i - h); j <= Math.min(n - 1, i + h); j++) if (sp[j] > m) m = sp[j]; f[i] = m; } sp.set(f); }
     const qb = ecg.beats.filter(b => b.q != null && b.q < n / fs - 0.06).sort((a, b) => a.q - b.q);
     const leadsAll = Object.keys(L);
@@ -33,7 +34,7 @@
       let off = pi, quiet = 0;
       for (let i = pi; i < Math.min(nextQ - I(0.05), pi + I(0.22)); i++) { if (sp[i] < thr) { if (++quiet >= 3) { off = i - 3; break; } } else if (i > pi + I(0.05) && valley(i, i + 3)) { off = i; break; } else { quiet = 0; off = i; } }
       on = Math.min(pi, on + 5); off = Math.max(pi, off - 5);
-      return { t: b.q, pk: pi / fs, conducted: b.conducted, aberrant: !!b.aberrant, ectopic: !!(b.pvc || b.poly != null), on: on / fs, off: off / fs, qrs: (off - on) / fs * 1000, i0: on, i1: off, nextQ, complete: a > I(0.05) && off + I(0.45) < n };
+      return { t: b.q, pk: pi / fs, pkS: pk, conducted: b.conducted, aberrant: !!b.aberrant, ectopic: !!(b.pvc || b.poly != null), on: on / fs, off: off / fs, qrs: (off - on) / fs * 1000, i0: on, i1: off, nextQ, complete: a > I(0.05) && off + I(0.45) < n };
     });
     // ---- pass 2: P waves. Subtract a median QRST template (aligned on QRS onset, cut at its own T end) of the
     // previous beat, then search the residual in all 12 leads. This finds P waves buried in the preceding T.
@@ -72,12 +73,37 @@
       let pa = 0; for (let i = po; i <= pkI; i++) pa = Math.max(pa, res.II[i]);
       return { pOn: (ws + po) / fs, pr: (bm.i0 - ws - po) / fs * 1000, pAmp: pa };
     }
-    // ---- pass 3: per-lead amplitudes, ST, T (baseline = PR segment just before QRS onset)
+    // ---- pass 3: per-lead amplitudes (baseline = PR segment just before QRS onset); ST and T end against the TP
+    // baseline (the isoelectric stretch after the T wave, before the next P): the PR segment is depressed in pericarditis
+    // and carries the P tail in atrial enlargement, so it is the wrong zero for the ST level and the T end.
+    const tpW = I(0.02);
+    // After J the 12-lead slope runs: [flat ST] → T hump → TP (flat) → P hump → PR (flat) → QRS. The TP is the first flat
+    // stretch (≥ 40 ms, 30 ms when RR < 0.62 s: a T peak is flat for 20 ms in some leads, LVH strain) after the first hump (≥ 20 ms), starting ≥ 90 ms before the next QRS (so not the PR segment).
+    // No such stretch (tachycardia, P on T, AF) → −1 and the PR baseline is kept.
+    const tpBase = (k, from) => {
+      const bm = out[k], nOn = k + 1 < out.length ? out[k + 1].i0 : n - 1, last = nOn - I(0.09), thr = 0.006 * bm.pkS, tpRun = I((nOn - bm.i0) / fs < 0.62 ? 0.03 : 0.04);
+      // Candidates: flat runs after the first hump that start early enough. The TP is the last one that a hump (the P wave)
+      // follows: a flat dip between T and U (hypokalemia) is followed by the TP, and the PR run has no hump after it.
+      // With no hump after any run (AF, P buried in the T) the first run is kept.
+      const cand = [];
+      let hump = 0, humped = false, run = 0, lastHumpI = -1;
+      for (let i = from; i < Math.min(nOn, last + tpRun); i++) {
+        if (sp0[i] >= thr) { run = 0; if (++hump === I(0.02) && humped) lastHumpI = i; if (hump >= I(0.02)) humped = true; continue; }
+        hump = 0; if (humped && ++run === tpRun && i - run + 1 <= last) { cand.push(i - run + 1); }
+      }
+      return cand.length ? (cand.filter(c => lastHumpI > c).pop() ?? cand[0]) : -1;
+    };
     for (let k = 0; k < out.length; k++) {
       const bm = out[k], on = bm.i0, off = bm.i1, nextQ = bm.nextQ, bl0 = Math.max(0, on - I(0.012));
       bm.lead = {};
+      const tw0 = off + I(0.04), tp0 = tpBase(k, tw0);
+      // the T wave is searched only up to the TP (a big next P wave, e.g. biatrial enlargement, is not taken for the T)
+      const tw1 = tp0 >= 0 ? tp0 + tpW : Math.min(nextQ - I(0.05), off + I(0.6));
+      bm.tp = tp0 >= 0 ? tp0 / fs : null;
       for (const l of leadsAll) {
         const x = L[l], bl = x[bl0];
+        let blT = bl;
+        if (tp0 >= 0) { const s = Array.from(x.subarray(tp0, tp0 + tpW)).sort((a, b) => a - b); blT = s[s.length >> 1]; }
         let R = 0, S = 0, ri = on;
         for (let i = on; i <= off; i++) { const v = x[i] - bl; if (v > R) { R = v; ri = i; } if (v < S) S = v; }
         let Q = 0, qi = on; for (let i = on; i < ri; i++) if (x[i] - bl < Q) { Q = x[i] - bl; qi = i; }
@@ -87,15 +113,21 @@
         let si = on; for (let i = on; i <= off; i++) if (x[i] - bl <= S) { si = i; break; }
         let r0 = 0; for (let i = on; i < si; i++) r0 = Math.max(r0, x[i] - bl);
         let net = 0; for (let i = on; i <= off; i++) net += x[i] - bl;
-        const st = x[Math.min(n - 1, off + I(0.02))] - bl;
-        const tw0 = off + I(0.04), tw1 = Math.min(nextQ - I(0.05), off + I(0.6));
+        const st = x[Math.min(n - 1, off + I(0.02))] - blT;
         let T = 0, ti = tw0;
         for (let i = tw0; i <= tw1; i++) { const v = x[i] - bl; if (Math.abs(v) > Math.abs(T)) { T = v; ti = i; } }
-        let te = ti; while (te < tw1 && Math.abs(x[te] - bl) > 0.05 * Math.abs(T) && Math.abs(x[te + 1] - bl) <= Math.abs(x[te] - bl) + 1e-4) te++;
+        // T end: walk down the T from its peak (TP baseline) to 5% of its height; stop early where the signal goes flat
+        const tEndMax = tw1;
+        let Tt = 0, tt = tw0; for (let i = tw0; i <= tEndMax; i++) { const v = x[i] - blT; if (Math.abs(v) > Math.abs(Tt)) { Tt = v; tt = i; } }
+        const aT = Math.abs(Tt), fl = I(0.02), flat = i => i + fl < n && Math.abs(x[i + fl] - x[i]) < 0.01 * aT && Math.abs(x[i] - blT) < 0.25 * aT;
+        let te = tt; while (te < tEndMax && Math.abs(x[te] - blT) > 0.05 * aT && Math.abs(x[te + 1] - blT) <= Math.abs(x[te] - blT) + 1e-4 && !flat(te)) te++;
         let h0 = ti, h1 = ti; while (h0 > tw0 && Math.abs(x[h0] - bl) > 0.5 * Math.abs(T)) h0--; while (h1 < tw1 && Math.abs(x[h1] - bl) > 0.5 * Math.abs(T)) h1++;
         bm.lead[l] = { R, S, Q, qDur, r0, net: net / fs * 1000, st, T, tEnd: te / fs, tFwhm: (h1 - h0) / fs * 1000, rPeakTime: (ri - on) / fs * 1000 };
       }
-      bm.tEnd = ['II', 'V2', 'V3', 'V5'].map(l => bm.lead[l]).sort((a, b) => Math.abs(b.T) - Math.abs(a.T))[0].tEnd;
+      // QT ends at the latest T end among the leads with a clear T (≥ half the biggest): one lead whose ST depression
+      // crosses into an upright T must not cut the QT short (left main)
+      { const ds = ['II', 'V2', 'V3', 'V5'].map(l => bm.lead[l]), big = Math.max(...ds.map(d => Math.abs(d.T)));
+        bm.tEnd = Math.max(...ds.filter(d => Math.abs(d.T) >= 0.5 * big).map(d => d.tEnd)); }
       bm.qt = (bm.tEnd - bm.on) * 1000;
     }
     // ---- P search.
@@ -210,7 +242,7 @@
     const qtc = qt / Math.sqrt(rrS), qtcF = qt / Math.cbrt(rrS);
     // JT-based correction for wide QRS [external]: JT = QT − QRS; modified QT (Bogossian) = QT − 50% of QRS, then Bazett
     const jt = qt - qrs, jtc = jt / Math.sqrt(rrS), qtcMod = (qt - 0.5 * qrs) / Math.sqrt(rrS);
-    const axis = Math.round(Math.atan2(leads.aVF.net / (Math.sqrt(3) / 2), leads.I.net) * 180 / Math.PI);
+    const axis = !out.length || !use.length ? null : Math.round(Math.atan2(leads.aVF.net / (Math.sqrt(3) / 2), leads.I.net) * 180 / Math.PI);
     const prs = out.filter(b => b.pr != null).map(b => b.pr);
     const pFrac = out.length ? prs.length / out.length : 0;
     const sokolow = mm(Math.abs(leads.V1.S) + Math.max(leads.V5.R, leads.V6.R));
@@ -218,7 +250,7 @@
     const sex = o.sex === 'F' ? 'F' : 'M';
     const stMm = {}; for (const l of Object.keys(L)) stMm[l] = +(mm(leads[l].st)).toFixed(2);
     return {
-      beats: out, rr, hr, rrCV: rr.length > 1 ? sd(rr) / mean(rr) : 0,
+      beats: out, rr, hr, rrCV: out.length === 0 ? null : rr.length > 1 ? sd(rr) / mean(rr) : 0,
       pr: med(prs), pWaves: { fraction: pFrac, prSD: prs.length > 1 ? sd(prs) : 0, present: pFrac >= 0.8 && (prs.length < 2 || sd(prs) < 25) },
       qrs, qt, qtc, qtcF, jt, jtc, qtcMod, axis, atrial: scan, spikes: spikes.map(i => i / fs), leads, stMm, sokolow, cornell,
       flags: {

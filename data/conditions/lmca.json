@@ -347,8 +347,8 @@
     }
   },
   "acceptance": [
-    "STE in aVR ≥ 1 mm",
-    "diffuse STD ≥ 0.5 mm in ≥ 5 of I, II, aVF, V3–V6",
+    "STE in aVR > 1 mm",
+    "diffuse STD > 0.5 mm in ≥ 5 of I, II, aVF, V3–V6",
     "variant: new RBBB + LAHB (HS p.211 case)"
   ],
   "flashcards": [

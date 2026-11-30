@@ -22,11 +22,11 @@
 
   // ---------- routing: #atlas-<id>[-<variant|stage>] | #quiz ----------
   function parseHash() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { /* malformed %-escape: use the raw text (C18) */ }
     if (/^quiz/.test(h)) return { mode: 'quiz', sub: h.slice(5) };
     if (!h || /^home/.test(h)) return { mode: 'page', view: 'home', sub: '' };
     if (/^(traps|trees|sandbox|ref|terms|lab|help)/.test(h) || (API.views[h.split('-')[0]] && API.views[h.split('-')[0]].custom)) { const [v, ...rest] = h.split('-'); return { mode: 'page', view: v, sub: rest.join('-') }; }
-    const m = h.match(/^atlas[-/]([a-z0-9_]+)(?:[-?](?:view=)?([a-z0-9_]+))?/i);
+    const m = h.match(/^atlas[-/]([a-z0-9_]+)(?:[-?](?:view=)?([a-z0-9_:]+))?/i);
     return m && COND[m[1]] ? { mode: 'atlas', id: m[1], sub: m[2] } : { mode: 'atlas' };
   }
   function setHash() { const sub = S.variant || (S.stage && S.stage !== (COND[S.id].preset.defaultStage) ? S.stage : ''); const h = '#atlas-' + S.id + (sub ? '-' + sub : ''); if (location.hash !== h) history.replaceState(null, '', h); }
@@ -131,7 +131,7 @@
   }
   function sizeCanvasK(cv, wmm, hmm, k) { cv.style.width = (wmm * k) + 'px'; cv.style.height = (hmm * k) + 'px'; cv.width = Math.round(wmm * k * dpr); cv.height = Math.round(hmm * k * dpr); const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return ctx; }
   function drawZoom() {
-    const box = $('#zoom'); if (!S.zoom) { box.hidden = true; return; }
+    const box = $('#zoom'); if (!S.zoom || !ecg || !meas) { box.hidden = true; return; } // text first: no tracing yet (C9)
     box.hidden = false;
     const L = S.zoom, o = OPP[L], th = theme(), lm = meas.leads[L], ln = measN && measN.leads[L], f = (v, d = 1) => v == null || !isFinite(v) ? '–' : (+v).toFixed(d);
     const b = meas.beats.find(x => x.complete) || meas.beats[0], t0 = Math.max(0, (b ? b.t : 1) - 0.45), t1 = Math.min(ecg.dur, t0 + 2.6);
@@ -199,9 +199,9 @@
       drawOverlay();
     });
     const cellAt = (cvs, e) => { const r = cvs.getBoundingClientRect(), xm = (e.clientX - r.left) / mmPx, ym = (e.clientY - r.top) / mmPx; const c = P.layout().cells.find(c => !c.rhythm && xm >= c.x && xm < c.x + c.w && ym >= c.top && ym < c.top + c.h); return c ? c.lead : (ym >= 90 && ym < 120 ? 'II' : null); };
-    const zoomAt = (cvs, e) => { if (!document.body.classList.contains('adv') || moved) return; const l = cellAt(cvs, e); if (l) { S.zoom = l; drawZoom(); $('#zoom').scrollIntoView({ block: 'nearest' }); } };
+    const zoomAt = (cvs, e) => { if (!ecg || !meas || !document.body.classList.contains('adv') || moved) return; const l = cellAt(cvs, e); if (l) { S.zoom = l; drawZoom(); $('#zoom').scrollIntoView({ block: 'nearest' }); } };
     $('#ecg').addEventListener('click', e => zoomAt($('#ecg'), e));
-    $('#extra').addEventListener('click', e => { const r = $('#extra').getBoundingClientRect(), xm = (e.clientX - r.left) / mmPx, i = Math.floor((xm - P.MARGIN) / 62.5); if (E.EXTRA[i]) { S.zoom = E.EXTRA[i]; drawZoom(); } });
+    $('#extra').addEventListener('click', e => { const r = $('#extra').getBoundingClientRect(), xm = (e.clientX - r.left) / mmPx, i = Math.floor((xm - P.MARGIN) / 62.5); if (ecg && meas && E.EXTRA[i]) { S.zoom = E.EXTRA[i]; drawZoom(); } });
     cv.addEventListener('click', e => { if (S.cols && !S.tool) zoomAt(cv, e); });
     cv.addEventListener('pointermove', e => {
       if (S.cols && !S.tool) { const r = cv.getBoundingClientRect(); S.colT = Math.max(0, ((e.clientX - r.left) / mmPx - P.MARGIN) / 25); drawOverlay(); return; }
@@ -234,13 +234,13 @@
     if (!meas) return '<p class="legend">Measuring…</p>';
     const m = meas, f = (v, d = 0) => v == null || !isFinite(v) ? '–' : v.toFixed(d), ste = m.flags.ste;
     const rows = [
-      ['Heart rate', `${f(m.hr)} bpm`, m.rrCV > 0.08 ? '<span class="flag">irregular R–R</span>' : 'regular'],
+      ['Heart rate', `${f(m.hr)} bpm`, m.rrCV == null ? '—' : m.rrCV > 0.08 ? '<span class="flag">irregular R–R</span>' : 'regular'],
       ['PR', m.pWaves.present ? `${f(m.pr)} ms` : '–', m.pWaves.present ? (m.pr > 200 ? '<span class="flag">&gt;200</span>' : m.pr < 120 ? '<span class="flag">&lt;120</span>' : '120–200') : (m.pWaves.fraction ? 'variable / not every beat' : 'no P waves')],
       ['QRS', `${f(m.qrs)} ms`, m.flags.wideQrs ? '<span class="flag">≥120 wide</span>' : '&lt;120'],
       ['QT / QTc Bazett', `${f(m.qt)} / ${f(m.qtc)} ms`, m.flags.qtcLong ? `<span class="flag">long (&gt;${S.sex === 'F' ? 460 : 440} ${S.sex})</span>` : `≤${S.sex === 'F' ? 460 : 440} (${S.sex})`],
       ['QTc Fridericia', `${f(m.qtcF)} ms`, '<span class="chip ext">external</span>'],
       ...(m.qrs >= 120 ? [['Wide QRS: JT / JTc', `${f(m.jt)} / ${f(m.jtc)} ms`, 'QT includes the wide QRS → use JT (=QT−QRS); JTc ≲ 360 normal <span class="chip ext">external</span>'], ['Modified QTc (QT − ½QRS)', `${f(m.qtcMod)} ms`, 'Bogossian, compare with 440/460 <span class="chip ext">external</span>']] : []),
-      ['Frontal axis', `${m.axis}°`, m.axis >= -30 && m.axis <= 90 ? 'normal (−30 to +90)' : m.axis < -30 && m.axis >= -90 ? '<span class="flag">LAD</span>' : m.axis > 90 && m.axis <= 180 ? '<span class="flag">RAD</span>' : '<span class="flag">extreme</span>'],
+      ['Frontal axis', m.axis == null ? '—' : `${m.axis}°`, m.axis == null ? '—' : m.axis >= -30 && m.axis <= 90 ? 'normal (−30 to +90)' : m.axis < -30 && m.axis >= -90 ? '<span class="flag">LAD</span>' : m.axis > 90 && m.axis <= 180 ? '<span class="flag">RAD</span>' : '<span class="flag">extreme</span>'],
       ['Sokolow–Lyon', `${f(m.sokolow, 1)} mm`, m.flags.lvhSokolow ? '<span class="flag">&gt;35 LVH</span>' : '≤35'],
       ['Cornell', `${f(m.cornell, 1)} mm`, (m.flags.lvhCornell ? '<span class="flag">LVH</span> ' : '') + `lecture &gt;${S.sex === 'F' ? 20 : 24} (${S.sex}); literature &gt;28 M <span class="chip ext">external</span>`],
       ['ST criteria', ste.met ? `<span class="flag">STE ${esc(ste.pairs.join(', '))}</span>` : 'not met', `STE ≥1 mm in 2 contiguous; V2–V3 ≥2 mm. STD: ${esc(ste.depressed.join(', ') || 'none')}`]
@@ -250,6 +250,7 @@
   }
   function axisHtml() {
     if (!meas) return '';
+    if (meas.axis == null) return '<div><h2 class="sec">Axis finder</h2><div class="legend">No QRS complexes in this tracing: axis undefined (—).</div></div>';
     const a = meas.axis, quad = a >= -30 && a <= 90 ? 'Normal' : a < -30 && a >= -90 ? 'LAD' : a > 90 && a <= 180 ? 'RAD' : 'Extreme';
     const I = meas.leads.I.net, F = meas.leads.aVF.net, sg = v => v >= 0 ? '+' : '−';
     if (!S.axisPred) return `<div><h2 class="sec">Axis finder</h2><div class="legend" style="margin:4px 0">Look at the net QRS in I and aVF, then predict:</div><div class="seg">${['Normal', 'LAD', 'RAD', 'Extreme'].map(q => `<button class="btn" data-axis="${q}">${q}</button>`).join('')}</div></div>`;
@@ -363,9 +364,9 @@
   function renderAll() {
     const tok = ++rTok, sw = lastId !== null && lastId !== S.id; lastId = S.id;
     const tip = $('.tx-bubble'); if (tip) tip.remove();
-    if (!sw) { gen(); renderTabs(); renderPanel(); drawAll(); explainTap(); return; }
+    if (!sw) { $('#atlasView').classList.remove('tracing-wait'); gen(); renderTabs(); renderPanel(); drawAll(); explainTap(); return; }
     ecg = clean = normal = meas = measN = null; renderTabs(); renderPanel(); $('#atlasView').classList.add('tracing-wait');
-    requestAnimationFrame(() => requestAnimationFrame(() => { if (tok !== rTok) return; gen(); renderPanel(); drawAll(); explainTap(); $('#atlasView').classList.remove('tracing-wait'); }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (tok !== rTok) return; try { gen(); renderPanel(); drawAll(); explainTap(); } finally { $('#atlasView').classList.remove('tracing-wait'); } }));
   }
   // F4 tap-to-explain on the main tracing (src/ui/story.js); off while a tool, the columns or an unanswered blind case is active
   function explainTap() { if (window.ECGStory && ECGStory.attachExplain) ECGStory.attachExplain($('#ecg'), () => (S.tool || S.cols || (S.blind && !S.blindGuess) ? null : { cells: P.layout().cells, k: mmPx, meas, sex: S.sex })); }

@@ -122,10 +122,10 @@ const C = {
     ok(L.I.r0 >= 0.03 && L.I.net < 0, `I r ${fx(L.I.r0)} net ${fx(L.I.net)}`); ok(L.III.Q < -0.02 && L.III.R > L.II.R, `III q ${fx(L.III.Q)} R ${fx(L.III.R)} II R ${fx(L.II.R)}`);
   }]],
   bifasc: [['RBBB+LAHB / RBBB+LPHB', s => {
-    const a = M.measure(g(s, [{ id: 'bifasc', stage: 'rbbb_lahb' }])); isRbbb(a); ok(a.axis <= -45 && a.axis >= -110, `LAHB axis ${a.axis}`);
+    const a = M.measure(g(s, [{ id: 'bifasc', stage: 'rbbb_lahb' }])); isRbbb(a); ok(a.axis <= -45 && a.axis >= -90, `LAHB axis ${a.axis}`);
     const b = M.measure(g(s, [{ id: 'bifasc', stage: 'rbbb_lphb' }])); ok(b.qrs >= 120 && rsr(b), 'RBBB in LPHB combo'); ok(b.axis > 90 && b.axis <= 180, `LPHB axis ${b.axis}`);
   }]],
-  trifasc: [['RBBB+LAHB+1st AVB', s => { const { m } = gm(s, ['trifasc']); isRbbb(m); ok(m.axis <= -45 && m.axis >= -110, `axis ${m.axis}`); ok(m.pr > 200, `PR ${m.pr}`); }]],
+  trifasc: [['RBBB+LAHB+1st AVB', s => { const { m } = gm(s, ['trifasc']); isRbbb(m); ok(m.axis <= -45 && m.axis >= -90, `axis ${m.axis}`); ok(m.pr > 200, `PR ${m.pr}`); }]],
   ivcd: [['wide, no BBB pattern', s => { const { m } = gm(s, ['ivcd']); ok(m.qrs >= 120, `QRS ${m.qrs}`); ok(!rsr(m), 'V1 R′'); ok(m.leads.V6.Q < -0.02, `V6 q ${fx(m.leads.V6.Q)}`); }]],
   vpaced: [['paced modes', s => {
     const d = gm(s, [{ id: 'vpaced', stage: 'ddd' }]), nq = d.e.beats.filter(b => b.q != null).length; ok(Math.abs(d.m.spikes.length - 2 * nq) <= 2, `DDD spikes ${d.m.spikes.length} vs ${2 * nq}`); ok(d.m.qrs >= 120 && d.m.leads.V1.net < 0, `DDD QRS ${d.m.qrs}`);
@@ -135,13 +135,13 @@ const C = {
   nstemi: [['STD, no STE', s => { const { m } = gm(s, ['nstemi']); const d = stdIn(m, ['V2', 'V3', 'V4', 'V5', 'V6'], -0.5); ok(d.length >= 2, `STD ${d}`); ok(!m.flags.ste.met, 'STE'); ok(m.leads.V4.T < 0.15, `T V4 ${fx(m.leads.V4.T)}`); }]],
   stemi_antsep: [['acute', s => { const { m } = gm(s, ['stemi_antsep']), st = m.stMm; ok(st.V2 >= 2 && st.V3 >= 2 && st.V1 >= 1 && st.V4 >= 1 && st.V6 < 1 && m.flags.ste.met, `V1 ${st.V1} V2 ${st.V2} V3 ${st.V3} V4 ${st.V4} V6 ${st.V6}`); }],
     ['hours: Q', s => { const m = M.measure(g(s, [{ id: 'stemi_antsep', stage: 'hours' }])); ok(['V1', 'V2', 'V3'].filter(l => m.leads[l].Q <= -0.1).length >= 2, `Q ${['V1', 'V2', 'V3'].map(l => fx(m.leads[l].Q))}`); }]],
-  stemi_antlat: [['acute', s => { const { m } = gm(s, ['stemi_antlat']), st = m.stMm; ok(steIn(m, ['V4', 'V5', 'V6', 'I', 'aVL'], 1).length === 5 && st.V3 >= 2, `STE ${JSON.stringify(st)}`); ok(st.V1 < 1, `V1 ${st.V1}`); ok(st.III <= -1 && st.aVF <= -0.5, `recip III ${st.III} aVF ${st.aVF}`); }]],
+  stemi_antlat: [['acute', s => { const { m } = gm(s, ['stemi_antlat']), st = m.stMm; ok(steIn(m, ['V2', 'V3', 'V4', 'V5', 'V6', 'I', 'aVL'], 1).length === 7 && st.V2 >= 2 && st.V3 >= 2, `STE ${JSON.stringify(st)}`); ok(st.V1 < 1, `V1 ${st.V1}`); ok(st.III <= -1 && st.aVF <= -0.5 && st.II <= -0.3, `recip II ${st.II} III ${st.III} aVF ${st.aVF}`); }]],
   stemi_ext_ant: [['acute', s => { const { m } = gm(s, ['stemi_ext_ant']), st = m.stMm; ok(steIn(m, ['V1', 'V4', 'V5', 'V6', 'I', 'aVL'], 1).length === 6 && st.V2 >= 2 && st.V3 >= 2, `STE ${JSON.stringify(st)}`); ok(st.III <= -1, `III ${st.III}`); }]],
   stemi_post: [['posterior', s => {
     const { m } = gm(s, ['stemi_post']), st = m.stMm, L = m.leads; ok(st.V2 <= -1 && st.V1 <= -0.5, `V1 ${st.V1} V2 ${st.V2}`); ok(['V1', 'V2'].some(l => L[l].R >= Math.abs(L[l].S)), `R/S V1 ${fx(L.V1.R)}/${fx(L.V1.S)} V2 ${fx(L.V2.R)}/${fx(L.V2.S)}`);
     ok(L.V2.T > 0, `T V2 ${fx(L.V2.T)}`); ok(steIn(m, ['V7', 'V8', 'V9'], 0.5).length >= 2, `V7-9 ${st.V7} ${st.V8} ${st.V9}`);
   }], ['+ inferior', s => { const m = M.measure(g(s, [{ id: 'stemi_post', variant: 'inferior' }])), st = m.stMm; ok(st.II >= 1 && st.III >= 1 && st.aVF >= 1, `inf ${st.II} ${st.III} ${st.aVF}`); ok(st.V2 <= -0.5, `V2 ${st.V2}`); }]],
-  lmca: [['aVR + diffuse STD', s => { const { m } = gm(s, ['lmca']); ok(m.stMm.aVR >= 1, `aVR ${m.stMm.aVR}`); const d = stdIn(m, ['I', 'II', 'aVF', 'V3', 'V4', 'V5', 'V6'], -0.5); ok(d.length >= 5, `STD ${d}`); }],
+  lmca: [['aVR + diffuse STD', s => { const { m } = gm(s, ['lmca']); ok(m.stMm.aVR > 1, `aVR ${m.stMm.aVR}`); const d = ['I', 'II', 'aVF', 'V3', 'V4', 'V5', 'V6'].filter(l => m.stMm[l] < -0.5); ok(d.length >= 5, `STD ${d}`); }],
     ['+ RBBB/LAHB', s => { const m = M.measure(g(s, [{ id: 'lmca', variant: 'rbbb_lahb' }])); ok(m.qrs >= 120 && m.axis <= -45, `QRS ${m.qrs} axis ${m.axis}`); }]],
   wellens: [['A biphasic', s => {
     const e = g(s, [{ id: 'wellens', stage: 'A' }]), m = M.measure(e); ok(!m.flags.ste.met, 'STE');
@@ -167,7 +167,7 @@ const C = {
   }]],
   rae: [['P pulmonale', s => { const { e, m } = gm(s, ['rae']); { const b = e.beats[3]; let mx = 0; for (let t = b.p; t < b.p + 0.12; t += 0.002) mx = Math.max(mx, at(e, 'II', t) - at(e, 'II', b.p - 0.005)); ok(mx > 0.25, `P II ${fx(mx)}`); } ok(e.params.pDur <= 120, 'P dur'); const b = e.beats[2]; let v1 = 0; for (let t = b.p; t < b.p + 0.06; t += 0.002) v1 = Math.max(v1, at(e, 'V1', t) - at(e, 'V1', b.p - 0.004)); ok(v1 >= 0.1, `V1 init ${fx(v1)}`); }]],
   lae: [['P mitrale', s => {
-    const e = g(s, ['lae']), b = e.beats[2], pd = e.params.pDur / 1000; ok(e.params.pDur >= 120, 'P dur');
+    const e = g(s, ['lae']), b = e.beats[2], pd = e.params.pDur / 1000; ok(e.params.pDur > 120, 'P dur');
     const v = []; for (let t = b.p; t < b.p + pd; t += 0.002) v.push(at(e, 'II', t)); let pk = 0; for (let i = 2; i < v.length - 2; i++) if (v[i] > v[i - 1] && v[i] >= v[i + 1] && v[i] > 0.04) pk++; ok(pk >= 2, `II humps ${pk}`);
     let mn = 9; for (let t = b.p + 0.5 * pd; t < b.p + pd; t += 0.002) mn = Math.min(mn, at(e, 'V1', t)); ok(mn <= -0.08, `V1 terminal ${fx(mn)}`);
   }]],
