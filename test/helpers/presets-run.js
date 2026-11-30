@@ -32,8 +32,7 @@ function runLevel(noise) {
   const gaps = JSON.parse(fs.readFileSync(path.join(__dirname, 'e2-known.json'), 'utf8'));
   // "<level>-full" gaps only show up beyond 50 seeds, so the default run still enforces those checks
   const known = new Set([...(gaps[noise] || []), ...(SEEDS > 50 ? gaps[noise + '-full'] || [] : [])]);
-  const raw = E.generate;
-  if (noise) E.generate = o => raw(Object.assign({ noise }, o));
+  if (noise) return noiseLevel(noise);
 
   const test = (name, fn) => nodeTest.test(`r${noise} ${name}`, known.has(name) ? { todo: 'known gap on noisy tracings' } : {}, fn);
 
@@ -53,6 +52,37 @@ function runLevel(noise) {
     const conds = loadConds();
     assert.equal(conds.length, 54);
     for (const c of conds) assert.ok(C[c.id] || PHASE1.includes(c.id), 'no check for ' + c.id);
+  });
+}
+
+// Realism > 0. The app draws the noisy tracing but measures, explains and grades the CLEAN one (src/ui/app.js gen():
+// `meas = M.measure(clean)`), and the quiz never adds noise. So at realism > 0 the acceptance checks are not re-run on the
+// noisy signal (r0 already gates them on the clean twin); instead every preset × seed must show that noise is cosmetic:
+// the same beats and rhythm as the clean tracing, finite samples, and noise small next to the complexes.
+const MAX_NOISE_RATIO = 0.35; // largest |noisy − clean| ÷ largest |clean| in II, V2, V5 (measured worst case ≈ 0.23, VF at realism 1)
+function noiseLevel(noise) {
+  const conds = loadConds();
+  for (const c of conds) {
+    nodeTest.test(`r${noise} ${c.id}: noise is cosmetic (same beats and rhythm, bounded amplitude)`, () => {
+      const bad = [];
+      for (let s = 1; s <= SEEDS; s++) {
+        const o = { seed: s, conditions: [{ id: c.id }] }, a = E.generate(o), b = E.generate(Object.assign({ noise }, o));
+        if (JSON.stringify(a.beats) !== JSON.stringify(b.beats) || JSON.stringify(a.rhythm) !== JSON.stringify(b.rhythm)) { bad.push(`seed ${s}: beats/rhythm changed`); continue; }
+        let peak = 0, diff = 0;
+        for (const L of ['II', 'V2', 'V5']) {
+          const A = a.leads[L], B = b.leads[L];
+          if (!A || !B || A.length !== B.length) { bad.push(`seed ${s}: lead ${L} missing`); break; }
+          for (let i = 0; i < A.length; i++) { if (!Number.isFinite(B[i])) { bad.push(`seed ${s}: non-finite sample in ${L}`); break; } peak = Math.max(peak, Math.abs(A[i])); diff = Math.max(diff, Math.abs(A[i] - B[i])); }
+        }
+        if (diff === 0) bad.push(`seed ${s}: no noise added`);
+        else if (diff / Math.max(peak, 0.05) > MAX_NOISE_RATIO) bad.push(`seed ${s}: noise ${(diff / peak).toFixed(2)} of peak`);
+      }
+      assert.equal(bad.length, 0, `${bad.length}/${SEEDS} failed: ${bad.slice(0, 3).join(' | ')}`);
+    });
+  }
+  nodeTest.test(`r${noise} the app measures the clean tracing, not the noisy one`, () => {
+    const app = fs.readFileSync(path.join(ROOT, 'src', 'ui', 'app.js'), 'utf8');
+    assert.match(app, /meas = M\.measure\(clean\b/);
   });
 }
 
