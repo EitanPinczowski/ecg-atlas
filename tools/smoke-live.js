@@ -1,6 +1,7 @@
 // E9 post-publish smoke test of the LIVE shared link: home screen + one quiz item + version tag.
 //   node tools/smoke-live.js [url]
-//   exit 0 = ok, 1 = real app failure (rollback), 2 = inconclusive (the host served a bot check / interstitial)
+//   exit 0 = ok, 1 = real app failure (rollback), 2 = inconclusive (bot check / interstitial, or playwright or a browser
+//   that cannot be loaded or launched here: that says nothing about the live app, so it must never trigger a rollback)
 // The version tag is <meta name="ecg-version" content="…">; it is compared with the one in dist/.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -32,7 +33,7 @@ async function appFrame(page) {
 }
 
 async function check(pw, engine, device) {
-  const browser = await pw[engine].launch();
+  let browser; try { browser = await pw[engine].launch(); } catch (e) { throw new Inconclusive('cannot launch ' + engine + ': ' + String(e.message).split('\n')[0]); }
   try {
     const context = await browser.newContext(device);
     const page = await context.newPage();
@@ -54,14 +55,14 @@ async function check(pw, engine, device) {
 }
 
 (async () => {
-  const pw = require('playwright');
+  let pw; try { pw = require(process.env.SMOKE_PW_MODULE || 'playwright'); } catch (e) { console.log('INCONCLUSIVE playwright is not installed: ' + String(e.message).split('\n')[0]); process.exit(2); }
   const runs = [['webkit', pw.devices['iPhone 14'], 'WebKit iPhone'], ['chromium', { viewport: { width: 1366, height: 768 } }, 'Chromium desktop']];
   let bad = 0, inc = 0;
   for (const [engine, device, name] of runs) {
     try { await check(pw, engine, device); console.log('ok   ' + name); }
     catch (e) {
       // a host bot check only makes the desktop run inconclusive; WebKit iPhone must really pass
-      if (e instanceof Inconclusive && engine !== 'webkit') { inc++; console.log('INCONCLUSIVE ' + name + ': ' + e.message.split('\n')[0]); }
+      if (e instanceof Inconclusive && (engine !== 'webkit' || /^cannot launch/.test(e.message))) { inc++; console.log('INCONCLUSIVE ' + name + ': ' + e.message.split('\n')[0]); }
       else { bad++; console.log('FAIL ' + name + ': ' + e.message.split('\n')[0]); }
     }
   }
