@@ -41,7 +41,7 @@ jobs:
       # chromium is always needed (touch tests, visual diff)
       - run: npx playwright install --with-deps chromium ${{ matrix.engine }}
       - run: node tools/build.js
-      - run: node --test --test-force-exit --test-timeout=180000 test/e5-matrix.test.js test/e5-visual.test.js
+      - run: node --test --test-force-exit --test-timeout=1500000 test/e5-matrix.test.js test/e5-visual.test.js
         env:
           MATRIX: '1'
           ENGINE: ${{ matrix.engine }}

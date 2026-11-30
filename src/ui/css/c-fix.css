@@ -51,3 +51,6 @@ select { max-width: 100%; text-overflow: ellipsis; }
 .paperwrap:focus-visible { outline-offset: -3px; }
 /* measurement tables wrap instead of scrolling sideways on phones */
 @media (max-width: 600px) { #panel table.meas { display: table; table-layout: fixed; } #panel table.meas td { white-space: normal; overflow-wrap: anywhere; } }
+/* Firefox: grid tracks of 1fr keep the canvas's min-content width (418 px) and push the page 6 px sideways at 375 px; let them shrink */
+.twocol { min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } @media (max-width: 1100px) { .twocol { grid-template-columns: minmax(0, 1fr); } }
+.pmain > *, .pagegrid > * { min-width: 0; }
