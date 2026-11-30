@@ -39,10 +39,12 @@ test('first render < 2.5 s (4× CPU)', async t => {
   } finally { await x.context.close(); }
 });
 
-// todo: ~900 ms median on 29 Nov (night/state/L3.requests.md)
-test('Atlas page switch < 200 ms (median over 12 pages, 4× CPU)', { todo: 'known product gap' }, async t => {
+// Text first: the panel text paints at once, the tracing two frames later (night/state/fixC.requests.md #2, needs app.js).
+// Until app.js sets ECGApp.textFirst the timing is reported as todo; revisits are cached either way (test/c-perf.test.js).
+test('Atlas page switch < 200 ms (median over 12 pages, 4× CPU)', async t => {
   const x = await phone(t, 'atlas-normal'); if (!x) return;
   try {
+    if (!(await x.page.evaluate(() => !!(window.ECGApp && ECGApp.textFirst)))) t.todo('app.js text-first render not applied yet (fixC.requests.md #2)');
     const times = [];
     for (const id of IDS.filter(i => i !== 'normal').slice(0, 12)) { // same hash would fire no event
       times.push(await x.page.evaluate(id => new Promise(res => {

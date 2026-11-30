@@ -9,7 +9,7 @@ const LAB = 'no horizontal scroll on the Lab';
 const ATLAS150 = 'no horizontal scroll on the Atlas at 150% text'; // seen with Linux fonts (CI)
 const soft = { 'touch targets ≥44 px': new Map(), 'no clipped text': new Map(), [LAB]: new Map(), [ATLAS150]: new Map() };
 // Product gaps found on 29 Nov; see night/state/L3.requests.md. Remove a name once the product is fixed.
-const KNOWN = new Set(['touch targets ≥44 px', LAB, ATLAS150]);
+const KNOWN = new Set([]); // fixed in fix/c (touch targets, Lab and Atlas overflow)
 
 const browsers = {};
 const get = async engine => (engine in browsers ? browsers[engine] : (browsers[engine] = await H.launch(engine)));

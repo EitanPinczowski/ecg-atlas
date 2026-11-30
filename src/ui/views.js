@@ -208,10 +208,10 @@
   }
   terms.render = function (el) {
     page = terms; const st = terms.st; if (!st.cur) nextCard(); const c = st.cur, s = st.stats;
-    el.innerHTML = `<div class="terms"><h1>Hebrew lecture terms</h1><p class="legend">${CARDS.length} cards from the Atlas pages. ${s.due} due · ${s.known}/${s.pool} learned (box ≥ 3). Space flips, 1 = again, 2 = good.</p>
-      <div class="seg"><select id="termCat" aria-label="Category"><option value="">All categories</option>${A.CATS.map(([k, en]) => `<option value="${k}" ${st.cat === k ? 'selected' : ''}>${esc(en)}</option>`).join('')}</select>
+    el.innerHTML = `<div class="terms"><h1>Hebrew lecture terms</h1><p class="legend"><span>${CARDS.length} cards from the Atlas pages.</span> <span>${s.due} due</span> · <span>${s.known}/${s.pool} learned (box ≥ 3)</span> <span class="kbonly">Space flips, 1 = again, 2 = good.</span></p>
+      <div class="seg"><select id="termCat" aria-label="Category"><option value="">All categories</option>${A.CATS.map(([k, en, he]) => `<option value="${k}" ${st.cat === k ? 'selected' : ''}>${esc(A.S.lang === 'he' && he ? he : en)}</option>`).join('')}</select>
       <button class="btn ${st.dir === 'he' ? 'on' : ''}" data-tdir="he">עברית → English</button><button class="btn ${st.dir === 'en' ? 'on' : ''}" data-tdir="en">English → עברית</button></div>
-      ${c ? `<button class="bigcard" id="termFlip"><span class="${st.dir === 'he' ? 'he' : ''}" ${st.dir === 'he' ? 'lang="he" dir="rtl"' : ''}>${esc(st.dir === 'he' ? c.he : c.en)}</span>${st.flip ? `<span class="${st.dir === 'he' ? '' : 'he'}" ${st.dir === 'en' ? 'lang="he" dir="rtl"' : ''}>${esc(st.dir === 'he' ? c.en : c.he)}</span><span class="legend">${esc(name(c.id))} ${srcChips(c.src)}</span>` : '<span class="legend">Say it, then flip</span>'}</button>
+      ${c ? `<button class="bigcard" id="termFlip"><span class="${st.dir === 'he' ? 'he' : ''}" ${st.dir === 'he' ? 'lang="he" dir="rtl"' : ''}>${esc(st.dir === 'he' ? c.he : c.en)}</span>${st.flip ? `<span class="${st.dir === 'he' ? '' : 'he'}" ${st.dir === 'en' ? 'lang="he" dir="rtl"' : ''}>${esc(st.dir === 'he' ? c.en : c.he)}</span><span class="legend">${A.S.lang === 'he' ? `<span class="he" lang="he" dir="rtl">${esc(COND[c.id].names.he)}</span>` : esc(name(c.id))} ${srcChips(c.src)}</span>` : '<span class="legend">Say it, then flip</span>'}</button>
       ${st.flip ? `<div class="seg"><button class="btn wrong" data-tgrade="0">1 · Again</button><button class="btn right" data-tgrade="1">2 · Good</button><button class="linkbtn" data-cond="${c.id}">Open page</button></div>` : ''}` : '<p>Nothing due in this category. Come back later or pick another category.</p>'}</div>`;
   };
   function grade(ok) {

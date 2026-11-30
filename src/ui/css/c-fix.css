@@ -1,0 +1,53 @@
+/* fix/c: explanation panel (src/ui/c-explain.js) */
+.xp { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 10px 12px; min-width: 0; }
+.xp .sec { margin: 0; }
+.xp-analogy { margin: 0; font-style: italic; }
+.xp-analogy b { font-style: normal; margin-inline-end: 6px; color: var(--accent); }
+.xp-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.xp-tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.xp-panel { min-width: 0; }
+.xp-panel .xp-t { white-space: pre-line; display: block; }
+.xp-panel .bul { margin: 0; white-space: normal; }
+.xp-src { align-items: center; margin-top: 6px; }
+.xp-trap { border: 1px solid var(--danger); border-inline-start-width: 4px; background: var(--danger-bg); color: var(--ink); border-radius: var(--r); padding: 8px 10px; display: grid; gap: 4px; }
+.xp-trap > b { color: var(--danger); }
+/* keyboard-only hints are noise on a touch screen */
+@media (pointer: coarse) { .kbonly { display: none; } }
+/* ---------- touch targets ≥44×44 px ---------- */
+.btn, .tab, .vtab, .cat, .bnav button { min-width: 44px; }
+.tab, .vtab { display: inline-flex; align-items: center; justify-content: center; }
+.tab, .vtab, .cat { flex-shrink: 0; }
+select, input[type="text"], input[type="search"], input[type="date"], input[type="number"], input:not([type]) { min-height: 44px; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+summary::before { content: "▸"; margin-inline-end: 6px; } details[open] > summary::before { content: "▾"; }
+summary::-webkit-details-marker { display: none; } summary { list-style: none; }
+label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+@media (pointer: coarse) {
+  input[type="range"] { min-height: 44px; }
+  button.chip { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: 0 12px; }
+  button.n { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+  .bigcard, .card { min-width: 44px; }
+}
+/* ---------- no sideways page scroll on phones / at A++ ---------- */
+select { max-width: 100%; text-overflow: ellipsis; }
+.pagegrid > *, .pmain, .panel, #panel, main, .xp, .seg, .chips, .tools, .tabs, .cats { min-width: 0; }
+.paperwrap { max-width: 100%; }
+.seg, .tools, .tabs, nav.modes { flex-wrap: wrap; }
+.morph { grid-template-columns: minmax(0, max-content) minmax(120px, 1fr) minmax(0, max-content); }
+@media (pointer: coarse) { a[href]:not(.skip) { display: inline-flex; align-items: center; min-height: 44px; } }
+/* text-first page switch (ECGApp.textFirst): the old tracing fades while the new one is generated */
+#atlasView.tracing-wait #paperwrap canvas { opacity: .2; }
+@media (prefers-reduced-motion: no-preference) { #paperwrap canvas { transition: opacity .12s; } }
+/* ---------- Atlas accessibility: contrast ≥4.5:1, visible focus ---------- */
+:root { --warn-ink: #7f4a00; --normal-ink: #156b2d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warn-ink: var(--warn); --normal-ink: var(--normal); } }
+:root[data-theme="dark"] { --warn-ink: var(--warn); --normal-ink: var(--normal); }
+.cat .n, .btn-sub, .btn kbd { opacity: 1; }
+.btn kbd { color: inherit; }
+.k-nor { color: var(--normal-ink); }
+.risk.urgent { color: var(--warn-ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn.on:focus-visible, .btn[aria-pressed="true"]:focus-visible, .cat.on:focus-visible, .xp-tab[aria-selected="true"]:focus-visible { outline-color: var(--ink); }
+.paperwrap:focus-visible { outline-offset: -3px; }
+/* measurement tables wrap instead of scrolling sideways on phones */
+@media (max-width: 600px) { #panel table.meas { display: table; table-layout: fixed; } #panel table.meas td { white-space: normal; overflow-wrap: anywhere; } }
