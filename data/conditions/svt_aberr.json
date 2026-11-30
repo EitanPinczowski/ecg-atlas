@@ -40,7 +40,7 @@
     },
     "onPaper": {
       "en": "Wide regular tachycardia with a TYPICAL BBB morphology (rSR′ V1 + slurred S V6 here).",
-      "he": "רחבה וסדירה עם צורת BBB טיפוסית.",
+      "he": "טכיקרדיה רחבה וסדירה עם צורת BBB טיפוסית (כאן rSR′ ב-V1 ו-S מרוח ב-V6).",
       "src": [
         "TA p.3"
       ]
@@ -79,13 +79,14 @@
   },
   "checklist": {
     "rate": {
-      "finding": "> 150 (the SVT rate).",
+      "finding": "> 150 (the SVT rate) [external].",
       "leads": [
         "II rhythm strip"
       ],
       "status": "ABNORMAL",
-      "src": [
-        "TA p.3"
+      "src": [],
+      "external": [
+        "rate > 150 [external]"
       ]
     },
     "rhythm": {

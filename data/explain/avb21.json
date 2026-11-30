@@ -22,7 +22,7 @@
   ]
  },
  "exam": {
-  "he": "ב-2:1 אי אפשר למדוד התארכות PR — מסתכלים על ה-QRS: צר ו-PR ארוך = מוביץ 1; רחב ו-PR תקין = מוביץ 2.\nערכי סף: A:V ratio: 2:1; Type I clue: PR > 200 ms, narrow QRS; Type II clue: normal PR, wide QRS; Carotid massage: auscultate for bruit first; avoid if > 65",
+  "he": "שני גלי P לכל QRS (אחד לעתים חבוי ב-T); קצב חדרי = חצי מהעלייתי.\nערכי סף: יחס A:V ‏2:1; רמז לסוג I: ‏PR מעל 200 ms, ‏QRS צר; רמז לסוג II: ‏PR תקין, ‏QRS רחב; עיסוי קרוטיד: קודם האזנה לאוושה; לא מעל גיל 65",
   "en": "Two P waves per QRS (one often hidden in the T); ventricular rate = half the atrial rate.\nThresholds: A:V ratio: 2:1; Type I clue: PR > 200 ms, narrow QRS; Type II clue: normal PR, wide QRS; Carotid massage: auscultate for bruit first; avoid if > 65",
   "src": [
    "BR p.3",
@@ -30,11 +30,12 @@
   ]
  },
  "deep": {
-  "he": "התמרונים עובדים כי רק צומת ה-AV מעוצבב אוטונומית. פעילות סימפתטית או אטרופין מאיצים את הסינוס וגם משפרים את ההולכה בצומת, ולכן חסם צומתי משתפר (1:1), בעוד שחסם אינפרא-נודלי רק מקבל יותר דחפים ומפיל יותר (3:1). גירוי וגאלי עושה הפוך. את ה-P המוסתר מוצאים לפי מרווח P-P: הוא יושב בדיוק באמצע ה-R-R.",
-  "en": "The manoeuvres work because only the AV node has autonomic innervation. Sympathetic drive or atropine speeds the sinus and improves nodal conduction, so a nodal block improves (1:1) while an infranodal one just receives more impulses and drops more (3:1). Vagal stimulation does the opposite. Find the hidden P by marching P–P: it sits exactly halfway along R–R.",
+  "he": "התמרונים עובדים כי רק הצמתים (SA ו-AV) מקבלים עצבוב אוטונומי, ולא מערכת His–Purkinje. פעילות סימפתטית או אטרופין מאיצים את הסינוס וגם משפרים את ההולכה בצומת, ולכן חסם צומתי משתפר (1:1), בעוד שחסם אינפרא-נודלי רק מקבל יותר דחפים ומפיל יותר (3:1). גירוי וגאלי עושה הפוך. את ה-P המוסתר מוצאים לפי מרווח P-P: הוא יושב בדיוק באמצע ה-R-R.",
+  "en": "The manoeuvres work because only the nodes (SA and AV), not the His–Purkinje system, have autonomic innervation. Sympathetic drive or atropine speeds the sinus and improves nodal conduction, so a nodal block improves (1:1) while an infranodal one just receives more impulses and drops more (3:1). Vagal stimulation does the opposite. Find the hidden P by marching P–P: it sits exactly halfway along R–R.",
   "src": [
    "BR p.3",
    "HS p.78",
+   "HS p.79",
    "HS p.80"
   ]
  },

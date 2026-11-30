@@ -16,9 +16,10 @@
   },
   "risk": {
     "level": "safe",
-    "en": "Benign. Frequent PACs can trigger AF/SVT.",
-    "he": "שפיר. PAC תכופים יכולים להצית AF או SVT.",
+    "en": "Benign. A PAC can start re-entry SVT (TA p.2); frequent PACs triggering AF is [external].",
+    "he": "שפיר. PAC יכול להתחיל SVT ממעגל חזרה (TA p.2); ש-PAC תכופים מציתים AF [חיצוני].",
     "src": [
+      "TA p.2",
       "TA p.4",
       "HS p.82"
     ]
@@ -26,7 +27,7 @@
   "causalChain": {
     "whatBreaks": {
       "en": "An ectopic atrial focus fires before the next sinus beat.",
-      "he": "מוקד עלייתי חוץ-רחמי יורה לפני פעימת הסינוס הבאה.",
+      "he": "מוקד עלייתי אקטופי יורה לפני פעימת הסינוס הבאה.",
       "src": [
         "TA p.4"
       ]
@@ -327,7 +328,7 @@
       "note": "Hebrew clinical term; English gloss. Page = where the concept is taught."
     },
     {
-      "he": "מוקד חוץ-רחמי",
+      "he": "מוקד אקטופי",
       "en": "Ectopic focus",
       "src": [
         "TA p.4"

@@ -80,13 +80,14 @@
   },
   "checklist": {
     "rate": {
-      "finding": "150–250.",
+      "finding": "150–250 [external].",
       "leads": [
         "II rhythm strip"
       ],
       "status": "ABNORMAL",
-      "src": [
-        "TA p.3"
+      "src": [],
+      "external": [
+        "rate 150–250 [external]"
       ]
     },
     "rhythm": {
@@ -200,19 +201,16 @@
   "clinical": {
     "do": [
       {
-        "en": "Unstable → synchronized cardioversion.",
-        "he": "לא יציב ← היפוך מסונכרן.",
-        "src": [
-          "TA p.8"
-        ]
+        "en": "Unstable → synchronized cardioversion (extrapolated from pre-excited AF) [external].",
+        "he": "לא יציב ← היפוך מסונכרן (הסקה מטיפול ב-AF עם טרום-עירור) [חיצוני].",
+        "src": [],
+        "external": true
       },
       {
-        "en": "Stable → procainamide; definitive → ablation.",
-        "he": "יציב ← פרוקאינאמיד; סופי ← אבלציה.",
-        "src": [
-          "TA p.8",
-          "HS p.88"
-        ]
+        "en": "Stable → procainamide; definitive → ablation (extrapolated from pre-excited AF) [external].",
+        "he": "יציב ← פרוקאינאמיד; סופי ← אבלציה (הסקה מטיפול ב-AF עם טרום-עירור) [חיצוני].",
+        "src": [],
+        "external": true
       }
     ],
     "neverDo": [
@@ -258,10 +256,8 @@
     }
   ],
   "interventions": {
-    "adenosine": "May terminate it (AV node is the return limb) — but only with a certain diagnosis.",
-    "src": [
-      "HS p.87"
-    ]
+    "adenosine": "May terminate it (AV node is the return limb) — but only with a certain diagnosis [external].",
+    "src": []
   },
   "lecturerWords": {
     "he": "אנטידרומי: למטה במסלול העוקף ולמעלה בצומת — QRS רחב, קשה מאוד להבדיל מ-VT; מסתכלים על אק\"ג סינוס קודם.",

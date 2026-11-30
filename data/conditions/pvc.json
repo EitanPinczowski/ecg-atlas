@@ -16,8 +16,8 @@
   },
   "risk": {
     "level": "safe",
-    "en": "Usually benign; dangerous when frequent with structural disease, or R-on-T with long QT (TdP).",
-    "he": "לרוב שפיר; מסוכן כשתכוף עם מחלה מבנית או R על T עם QT ארוך.",
+    "en": "Usually benign; dangerous when frequent with structural disease [external], or R-on-T with long QT (TdP).",
+    "he": "לרוב שפיר; מסוכן כשתכוף עם מחלה מבנית [חיצוני], או R על T עם QT ארוך (TdP).",
     "src": [
       "TA p.5",
       "HS p.43"
@@ -215,8 +215,8 @@
   "clinical": {
     "do": [
       {
-        "en": "Check K⁺/Mg²⁺, ischaemia, QT; echo if frequent.",
-        "he": "לבדוק אשלגן/מגנזיום, איסכמיה, QT; אקו אם תכופות.",
+        "en": "Check K⁺/Mg²⁺, ischaemia, QT; echo if frequent [external].",
+        "he": "לבדוק אשלגן/מגנזיום, איסכמיה, QT; אקו אם תכופות [חיצוני].",
         "src": [
           "AB p.24",
           "HS p.43"
@@ -259,7 +259,7 @@
     },
     {
       "id": "vt_mono",
-      "tell": "≥3 PVCs in a row at > 100 = VT."
+      "tell": "≥3 PVCs in a row at > 100 = VT [external]."
     }
   ],
   "interventions": {

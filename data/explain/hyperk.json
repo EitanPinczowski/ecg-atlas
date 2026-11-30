@@ -23,10 +23,9 @@
   ]
  },
  "exam": {
-  "he": "הפרעת האלקטרוליטים המסוכנת ביותר. קל: גלי T גבוהים, צרים ומחודדים (המוקדם והקלאסי), בעיקר V2–V4, וקיצור QT. בינוני: השטחה והיעלמות של גלי P, הארכת PR, QRS מתחיל להתרחב. קשה: הרחבה קיצונית של QRS ← דפוס גל סינוס ← VF או אסיסטולה.\nערכי סף: Normal K⁺: 3.5–5.0 (5.5) mEq/L; Lead-II figure stages: peaked T ~7.0 · wide QRS + loss of P ~8.0 (–9) · sine wave >10 mEq/L (figure level); T wave upper limit: ≤5 mm limb, ≤10 mm chest; symmetric tall peaked = hyperK / hyperacute; QRS wide: ≥120 ms; Hyperacute vs hyperK T: if the T is narrow and pointy think hyperK (hyperacute T is broader)",
+  "he": "קל: T גבוה, צר, מחודד וסימטרי (V2–V4), QT קצר ← בינוני: P משתטח/נעלם, PR מתארך, QRS מתרחב ← קשה: QRS רחב מאוד ← גל סינוס ← VF/אסיסטולה.\nערכי סף: K⁺ תקין: ‏3.5–5.0 (5.5) mEq/L; שלבים באיור (ליד II): ‏T מחודד בכ-7.0 · ‏QRS רחב והיעלמות P בכ-8.0 (‏–9) · גל סינוסואידלי (sine wave) מעל 10 mEq/L (לפי האיור); גבול עליון ל-T: עד 5 מ\"מ בגפיים, עד 10 מ\"מ בחזה; T גבוה, מחודד וסימטרי = hyperK או hyperacute; QRS רחב: ‏120 ms ומעלה; T היפראקוטי מול hyperK: ‏T צר ומחודד ← לחשוב על hyperK (ה-T ההיפראקוטי רחב יותר)",
   "en": "Mild: tall, narrow, peaked, symmetric T (V2–V4), short QT → moderate: P flattens/disappears, PR ↑, QRS widens → severe: very wide QRS → sine wave → VF/asystole.\nThresholds: Normal K⁺: 3.5–5.0 (5.5) mEq/L; Lead-II figure stages: peaked T ~7.0 · wide QRS + loss of P ~8.0 (–9) · sine wave >10 mEq/L (figure level); T wave upper limit: ≤5 mm limb, ≤10 mm chest; symmetric tall peaked = hyperK / hyperacute; QRS wide: ≥120 ms; Hyperacute vs hyperK T: if the T is narrow and pointy think hyperK (hyperacute T is broader)",
   "src": [
-   "AB p.24",
    "AB p.25",
    "AB p.26",
    "HS p.50",

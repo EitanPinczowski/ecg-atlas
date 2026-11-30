@@ -26,7 +26,7 @@
   ]
  },
  "exam": {
-  "he": "שקיעת ST מעל 0.5 מ\"מ בשני חיבורים לפחות באותה טריטוריה; אופקית ויורדת = קשר גבוה לאיסכמיה, עולה = לא ספציפית.\nערכי סף: ST depression: > 0.5 mm in ≥ 2 contiguous leads (same territory); Morphology: horizontal / downsloping = ischaemic; upsloping = nonspecific; Reference: TP segment, not PR",
+  "he": "שקיעת ST אופקית או יורדת מעל 0.5 מ\"מ בשני חיבורים סמוכים לפחות, לעיתים עם T שטוח/הפוך; אין עליית ST טריטוריאלית.\nערכי סף: שקיעת ST: מעל 0.5 מ\"מ ב-2 לידים סמוכים או יותר (אותה טריטוריה); צורה: אופקית / יורדת = איסכמית; עולה = לא ספציפית; קו ייחוס: מקטע TP, לא PR",
   "en": "Horizontal or downsloping STD > 0.5 mm in ≥ 2 contiguous leads, often with T flattening/inversion; no territorial STE.\nThresholds: ST depression: > 0.5 mm in ≥ 2 contiguous leads (same territory); Morphology: horizontal / downsloping = ischaemic; upsloping = nonspecific; Reference: TP segment, not PR",
   "src": [
    "AB p.12",

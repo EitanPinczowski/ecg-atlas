@@ -24,11 +24,10 @@
   ]
  },
  "exam": {
-  "he": "אוטם תחתון וחדר ימין: עליית ST ב-II, III, aVF וירידה הדדית ב-I, aVL. בכל אוטם תחתון חובה לבצע חיבורים ימניים, במיוחד V4R (הרגיש והספציפי ביותר). לעולם לא לתת ניטרטים באוטם תחתון/חדר ימין!\nערכי סף: STE (limb leads, V1, V4–V6): ≥1 mm at the J point in ≥2 contiguous leads; STE in V2–V3: ≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men <40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'; Significant STD: >0.5 mm, horizontal or downsloping, ≥2 leads; Reference line: TP segment (not PR); Culprit artery: inferior STE = RCA in ~80%, otherwise LCx (depends on dominance); III > II: suggests RCA (vs pericarditis II > III)",
+  "he": "עליית ST ≥1 מ\"מ ב-II, III, aVF (III>II מרמז על RCA) + ירידה מראה ב-I ו-aVL; עליית ST ב-V4R מאשרת מעורבות חדר ימין.\nערכי סף: STE (לידי גפיים, V1, ‏V4–V6): ‏1 מ\"מ ומעלה בנקודת J ב-2 לידים סמוכים או יותר; STE ב-V2–V3: ‏2 מ\"מ ומעלה (4th UDMI: ‏2 מ\"מ ומעלה בגברים מגיל 40, ‏2.5 מ\"מ בגברים מתחת ל-40, ‏1.5 מ\"מ בנשים [חיצוני]); ב-HS p.44 כלל ישן: \"מעל 2 מ\"מ בלידי החזה\"; STD משמעותי: מעל 0.5 מ\"מ, אופקי או יורד, ב-2 לידים או יותר; קו ייחוס: מקטע TP (לא PR); העורק האחראי: ‏STE תחתון = ‏RCA בכ-80%, אחרת LCx (תלוי בדומיננטיות); III גדול מ-II: מרמז על RCA (לעומת pericarditis, שבה II גדול מ-III)",
   "en": "STE ≥1 mm in II, III, aVF (III > II suggests RCA) + reciprocal STD in I and aVL; STE in V4R confirms RV involvement.\nThresholds: STE (limb leads, V1, V4–V6): ≥1 mm at the J point in ≥2 contiguous leads; STE in V2–V3: ≥2 mm (4th UDMI: ≥2 mm men ≥40, ≥2.5 mm men <40, ≥1.5 mm women [external]); HS p.44 older rule '>2 mm in chest leads'; Significant STD: >0.5 mm, horizontal or downsloping, ≥2 leads; Reference line: TP segment (not PR); Culprit artery: inferior STE = RCA in ~80%, otherwise LCx (depends on dominance); III > II: suggests RCA (vs pericarditis II > III)",
   "src": [
    "AB p.17",
-   "HS p.210",
    "HS p.61",
    "HS p.64",
    "AB p.11",

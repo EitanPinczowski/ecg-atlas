@@ -7,8 +7,8 @@
  "quick": {
   "he": [
    "רחבה וסדירה מעל 100: \"VT עד שיוכח אחרת\".",
-   "ממושך מעל 30 שניות או לא יציב.",
-   "מקור: LBBB-like ← RV; ‏RBBB-like ← LV."
+   "ממושך: מעל 30 שניות או לא יציב; מונומורפי מול פולימורפי.",
+   "מקור: דמוי LBBB ← RV/מחיצה; דמוי RBBB ← LV."
   ],
   "en": [
    "Wide regular tachycardia > 100: \"VT until proven otherwise\".",
@@ -21,16 +21,16 @@
   ]
  },
  "exam": {
-  "he": "טכיקרדיה רחבה וסדירה מעל 100 — VT עד שיוכח אחרת; ‏LBBB-like ‏= מקור RV, ‏RBBB-like ‏= מקור LV.\nערכי סף: Rate: > 100; Sustained: > 30 s or haemodynamic compromise; QRS: ≥ 120",
-  "en": "Wide regular tachycardia; P waves (if visible) unrelated; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.\nThresholds: Rate: > 100; Sustained: > 30 s or haemodynamic compromise; QRS: ≥ 120",
+  "he": "טכיקרדיה רחבה וסדירה; גלי P (אם נראים) בלי קשר ל-QRS [חיצוני]; דמוי LBBB (‏S עמוק ב-V1) = מקור ב-RV/מחיצה, דמוי RBBB (‏R/S > 1 ב-V1) = מקור ב-LV.\nערכי סף: דופק: מעל 100; ממושכת (sustained): מעל 30 שניות או פגיעה המודינמית; QRS: ‏120 ms ומעלה",
+  "en": "Wide regular tachycardia; P waves (if visible) unrelated [external]; LBBB-like (deep S V1) = RV/septum, RBBB-like (R/S > 1 V1) = LV.\nThresholds: Rate: > 100; Sustained: > 30 s or haemodynamic compromise; QRS: ≥ 120",
   "src": [
    "TA p.3",
    "HS p.90"
   ]
  },
  "deep": {
-  "he": "מוקד בחדר או מעגל חזרה סביב צלקת יורה מעל 100 בדקה. ההפעלה מתפשטת מתא לתא, ולכן QRS רחב וחוזר באותה צורה. מוקד בחדר ימין נותן מראה דמוי LBBB, ומוקד בחדר שמאל מראה דמוי RBBB. העליות לרוב ממשיכות בקצב משלהן.",
-  "en": "A ventricular focus or scar re-entry loop fires above 100/min. Activation spreads cell to cell, giving a wide QRS of the same shape every beat. A right ventricular origin looks like LBBB, a left one like RBBB. The atria usually keep their own rhythm.",
+  "he": "מוקד בחדר או מעגל חזרה סביב צלקת יורה מעל 100 בדקה. ההפעלה מתפשטת מתא לתא, ולכן QRS רחב וחוזר באותה צורה. מוקד בחדר ימין נותן מראה דמוי LBBB, ומוקד בחדר שמאל מראה דמוי RBBB. העליות לרוב ממשיכות בקצב משלהן (דיסוציאציה עלייתית-חדרית) [חיצוני].",
+  "en": "A ventricular focus or scar re-entry loop fires above 100/min. Activation spreads cell to cell, giving a wide QRS of the same shape every beat. A right ventricular origin looks like LBBB, a left one like RBBB. The atria usually keep their own rhythm (AV dissociation) [external].",
   "src": [
    "TA p.3",
    "HS p.90"

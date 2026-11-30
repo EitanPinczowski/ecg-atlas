@@ -7,7 +7,7 @@
  "quick": {
   "he": [
    "PR קבוע, נפילה פתאומית של QRS; ה-PR אחרי הנפילה זהה.",
-   "ברמת היס-פורקינייה ← QRS לרוב רחב; פתולוגי.",
+   "ברמת היס-פורקינייה ← QRS לרוב רחב; פתולוגי (מחלה מבנית, אוטם קדמי, פיברוזיס).",
    "קוצב גם ללא תסמינים; אטרופין עלול להחמיר."
   ],
   "en": [
@@ -23,7 +23,7 @@
   ]
  },
  "exam": {
-  "he": "מוביץ 2: PR לא מתארך, P לא מולך פתאום — פתולוגי, דורש קוצב גם ביציב!\nערכי סף: PR: constant (normal or prolonged); QRS: usually wide ≥ 120; High-grade block: ≥ 2 consecutive drops (e.g. 3:1) = type II",
+  "he": "PR קבוע (תקין או ארוך), ואז P ללא QRS; ‏QRS לרוב רחב.\nערכי סף: PR: קבוע (תקין או מוארך); QRS: לרוב רחב, ‏120 ms ומעלה; חסם בדרגה גבוהה: 2 נפילות רצופות או יותר (למשל 3:1) = סוג II",
   "en": "Constant PR (normal or long), then a P with no QRS; QRS usually wide.\nThresholds: PR: constant (normal or prolonged); QRS: usually wide ≥ 120; High-grade block: ≥ 2 consecutive drops (e.g. 3:1) = type II",
   "src": [
    "BR p.3",

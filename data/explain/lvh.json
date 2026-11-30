@@ -21,11 +21,11 @@
   ]
  },
  "exam": {
-  "he": "סוקולוב-ליון: ‏S ב-V1 ‏+ ‏R ב-V5 (או V6) מעל 35 מ\"מ — \"אלה הקריטריונים היחידים שצריך לדעת למבחן\".\nערכי סף: Sokolow–Lyon: S V1 + R V5/V6 > 35 mm; R aVL: > 11–12 mm; Cornell (lecture): S V3 + R aVL > 24 mm men / > 20 mm women",
+  "he": "R גבוה ב-V5–V6, ‏S עמוק ב-V1 (סוקולוב מעל 35); ‏strain: שקיעה יורדת + היפוך T א-סימטרי.\nערכי סף: Sokolow–Lyon: ‏S ב-V1 + ‏R ב-V5/V6 מעל 35 מ\"מ; R ב-aVL: מעל 11–12 מ\"מ; Cornell (בהרצאה): ‏S ב-V3 + ‏R ב-aVL מעל 24 מ\"מ בגברים / מעל 20 מ\"מ בנשים",
   "en": "Tall R V5–V6, deep S V1 (Sokolow > 35 mm); strain: downsloping STD + asymmetric TWI in I, aVL, V5–V6.\nThresholds: Sokolow–Lyon: S V1 + R V5/V6 > 35 mm; R aVL: > 11–12 mm; Cornell (lecture): S V3 + R aVL > 24 mm men / > 20 mm women",
   "src": [
-   "HS p.72",
-   "AB p.28"
+   "AB p.28",
+   "HS p.72"
   ]
  },
  "deep": {

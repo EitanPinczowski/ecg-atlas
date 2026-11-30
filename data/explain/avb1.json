@@ -23,7 +23,7 @@
   ]
  },
  "exam": {
-  "he": "PR מעל 200 מ\"ש, כל P מולך ל-QRS; לרוב פיזיולוגי — לא התוויה לקוצב.\nערכי סף: PR: > 200 ms (> 5 small boxes); Conduction: every P → QRS",
+  "he": "PR מעל 200, קבוע, כל P מולך; QRS צר.\nערכי סף: PR: מעל 200 ms (יותר מ-5 משבצות קטנות); הולכה: כל P ← QRS",
   "en": "PR > 200 ms, constant, every P conducted; narrow QRS.\nThresholds: PR: > 200 ms (> 5 small boxes); Conduction: every P → QRS",
   "src": [
    "BR p.3",

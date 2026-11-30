@@ -23,10 +23,9 @@
   ]
  },
  "exam": {
-  "he": "ימים–שבועות: ST חוזר לבסיס + היפוך T + Q; ‏T עשוי להתנרמל; ‏Q נשאר = צלקת חשמלית, אוטם ישן.\nערכי סף: Pathologic Q: > 40 ms or > 1 mm deep, or > 25% of R (Q/R < 15% V4–V6 as written HS p.58); Aneurysm: STE persisting weeks after MI",
+  "he": "Q פתולוגי בטריטוריה, ST חזר לבסיס; עליית ST שנשארת = מפרצת.\nערכי סף: Q פתולוגי: רחב מ-40 ms או עמוק מ-1 מ\"מ, או מעל 25% מה-R (‏Q/R מתחת ל-15% ב-V4–V6 כפי שכתוב ב-HS p.58); מפרצת: ‏STE שנמשך שבועות אחרי MI",
   "en": "Pathologic Q (> 40 ms, > 1 mm or > 25% of R) in a territory, ST back to baseline, T upright or inverted; persistent STE = aneurysm.\nThresholds: Pathologic Q: > 40 ms or > 1 mm deep, or > 25% of R (Q/R < 15% V4–V6 as written HS p.58); Aneurysm: STE persisting weeks after MI",
   "src": [
-   "AB p.14",
    "AB p.15",
    "HS p.58"
   ]

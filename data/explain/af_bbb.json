@@ -22,7 +22,7 @@
   ]
  },
  "exam": {
-  "he": "AF עם BBB: כאוס לא סדיר + BBB קבוע — כל פעימה איטית ורחבה באותה צורה.\nערכי סף: QRS: ≥ 120, constant",
+  "he": "לא סדיר לחלוטין, אין P, כל QRS רחב ובאותה צורה בדיוק; הקצב לרוב מתחת ל-200.\nערכי סף: QRS: ‏120 ms ומעלה, בצורה קבועה",
   "en": "Irregularly irregular, no P, every QRS wide with the SAME shape; rate usually < 200.\nThresholds: QRS: ≥ 120, constant",
   "src": [
    "TA p.4"

@@ -22,16 +22,16 @@
   ]
  },
  "exam": {
-  "he": "LPHB: נדיר — כמעט תמיד פתולוגי! ‏RAD לאחר שלילת RVH, ‏cor pulmonale ואוטם צידי.\nערכי סף: Axis: +90° to 180°; QRS: ≤ 120 (unless RBBB too)",
+  "he": "RAD ‏90+ עד 180; ‏rS ב-I ו-aVL; ‏qR ב-II, ‏III, ‏aVF.\nערכי סף: ציר: ‏+90° עד 180°; QRS: עד 120 (אלא אם יש גם RBBB)",
   "en": "RAD +90 to 180; rS in I and aVL; qR in II, III, aVF with R III > R II.\nThresholds: Axis: +90° to 180°; QRS: ≤ 120 (unless RBBB too)",
   "src": [
-   "HS p.70",
-   "AB p.8"
+   "AB p.8",
+   "HS p.70"
   ]
  },
  "deep": {
-  "he": "הענף האחורי-תחתון קצר, עבה ובעל אספקת דם כפולה, ולכן חסימתו מעידה על מחלה נרחבת. ההפעלה מתחילה למעלה-שמאלה דרך הענף הקדמי (r קטן ב-I) ואז פונה למטה וימינה: ציר ימני, rS ב-I ו-aVL ו-qR בתחתונים.",
-  "en": "The posterior-inferior fascicle is short, thick and has a double blood supply, so blocking it implies extensive disease. Activation starts up and left through the anterior fascicle (small r in I), then swings down and right: right axis, rS in I and aVL, qR inferiorly.",
+  "he": "הענף האחורי-תחתון עבה ורחב יותר ושוכן ליד המחיצה המוגנת יחסית, ולכן חסימתו מעידה על מחלה נרחבת או איסכמיה קשה [אורך קצר ואספקת דם כפולה: חיצוני]. ההפעלה מתחילה למעלה-שמאלה דרך הענף הקדמי (r קטן ב-I) ואז פונה למטה וימינה: ציר ימני, rS ב-I ו-aVL ו-qR בתחתונים.",
+  "en": "The posterior-inferior fascicle is thicker and wider and lies near the relatively protected septum, so blocking it implies extensive disease or severe ischaemia [short length and double blood supply: external]. Activation starts up and left through the anterior fascicle (small r in I), then swings down and right: right axis, rS in I and aVL, qR inferiorly.",
   "src": [
    "AB p.8",
    "HS p.70"

@@ -25,10 +25,9 @@
   ]
  },
  "exam": {
-  "he": "P לפני כל QRS, ‏QRS אחרי כל P, ‏P חיובי ב-II ‏ו-I — זה סינוס.\nערכי סף: PR: 120–200 ms; QRS: < 120 ms (most < 100–110); QTc: ≤ 440 ms men / ≤ 460 ms women (BR p.2 and HS p.51 use 450 for men); P wave: ≤ 120 ms and ≤ 2.5 mm; Axis: −30° to +90°; T amplitude: ≤ 5 mm limb, ≤ 10 mm chest",
+  "he": "P חיובי לפני כל QRS, ‏PR ‏120–200, ‏QRS מתחת ל-120 (לרוב מתחת ל-100), QTc עד 440 בגברים / 460 בנשים, התקדמות R מ-V1 ל-V5, ST איזואלקטרי, T באותו כיוון.\nערכי סף: PR: ‏120–200 ms; QRS: מתחת ל-120 ms (ברוב האנשים מתחת ל-100–110); QTc: עד 440 ms בגברים / עד 460 ms בנשים (ב-BR p.2 וב-HS p.51 מופיע 450 לגברים); גל P: עד 120 ms ועד 2.5 מ\"מ; ציר: ‏−30° עד +90°; גובה T: עד 5 מ\"מ בלידי הגפיים, עד 10 מ\"מ בלידי החזה",
   "en": "Upright P before every QRS, PR 120–200 ms, QRS < 120 (mostly < 100), QTc ≤ 440 M / 460 F, R progression V1→V5, ST isoelectric, T concordant.\nThresholds: PR: 120–200 ms; QRS: < 120 ms (most < 100–110); QTc: ≤ 440 ms men / ≤ 460 ms women (BR p.2 and HS p.51 use 450 for men); P wave: ≤ 120 ms and ≤ 2.5 mm; Axis: −30° to +90°; T amplitude: ≤ 5 mm limb, ≤ 10 mm chest",
   "src": [
-   "HS p.41",
    "BR p.2",
    "HS p.37",
    "HS p.43",

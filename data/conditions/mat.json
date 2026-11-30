@@ -7,7 +7,7 @@
     "aka": [
       "MAT",
       "Multifocal atrial tachycardia",
-      "wandering pacemaker (< 100)"
+      "wandering pacemaker (< 100 [external])"
     ]
   },
   "examYield": {
@@ -65,8 +65,8 @@
       ]
     },
     {
-      "en": "Same picture < 100 = wandering atrial pacemaker.",
-      "he": "אותה תמונה מתחת ל-100 = קוצב נודד.",
+      "en": "Same picture < 100 = wandering atrial pacemaker (the < 100 cut-off is [external]).",
+      "he": "אותה תמונה מתחת ל-100 = קוצב נודד (הסף של 100 [חיצוני]).",
       "src": [
         "HS p.47"
       ]
@@ -179,9 +179,10 @@
     },
     {
       "name": "Rate",
-      "value": "> 100 (< 100 = wandering pacemaker)",
+      "value": "> 100 (< 100 = wandering pacemaker [external])",
       "src": [
-        "HS p.47"
+        "TA p.3",
+        "HS p.84"
       ]
     }
   ],
@@ -213,8 +214,8 @@
   "clinical": {
     "do": [
       {
-        "en": "Treat the lung disease and hypoxaemia; correct K/Mg.",
-        "he": "לטפל במחלת הריאות ובהיפוקסמיה.",
+        "en": "Treat the lung disease and hypoxaemia; correct K/Mg [external].",
+        "he": "לטפל במחלת הריאות ובהיפוקסמיה; לתקן אשלגן/מגנזיום [חיצוני].",
         "src": [
           "TA p.3"
         ]
@@ -264,7 +265,7 @@
     }
   ],
   "interventions": {
-    "note": "Adenosine does not terminate it.",
+    "note": "Adenosine does not terminate it [external].",
     "src": []
   },
   "lecturerWords": {

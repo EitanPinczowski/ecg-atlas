@@ -22,11 +22,11 @@
   ]
  },
  "exam": {
-  "he": "LAHB: ‏LAD ‏45- עד 90-, ‏rS ב-II, ‏III, ‏aVF — לוודא שיש r קטן, אחרת אולי אוטם תחתון!\nערכי סף: Axis: −45° to −90°; QRS: ~100–120 (usually < 120); R-peak time aVL: > 45 ms (handwritten note)",
+  "he": "LAD ‏−45° עד −90°; ‏rS ב-II, ‏III, ‏aVF (יש r קטן); ‏qR ב-aVL; ‏QRS כ-100–120.\nערכי סף: ציר: ‏−45° עד −90°; QRS: כ-100–120 (לרוב מתחת ל-120); זמן עד שיא R ב-aVL: מעל 45 ms (הערה בכתב יד)",
   "en": "LAD −45 to −90; rS in II, III, aVF (small r present); qR in aVL; QRS ~100–120.\nThresholds: Axis: −45° to −90°; QRS: ~100–120 (usually < 120); R-peak time aVL: > 45 ms (handwritten note)",
   "src": [
-   "HS p.69",
-   "AB p.7"
+   "AB p.7",
+   "HS p.69"
   ]
  },
  "deep": {

@@ -16,9 +16,10 @@
   },
   "risk": {
     "level": "urgent",
-    "en": "Stroke risk like AF; 1:1 conduction (rare) can be dangerous.",
-    "he": "סיכון לשבץ כמו AF.",
+    "en": "Stroke risk like AF (HS p.89); 1:1 conduction is rare (HS p.84) but dangerous [external].",
+    "he": "סיכון לשבץ כמו AF; הולכה 1:1 נדירה אך מסוכנת [חיצוני].",
     "src": [
+      "HS p.84",
       "HS p.89"
     ]
   },
@@ -33,14 +34,14 @@
     },
     "vectorEffect": {
       "en": "A continuously rotating atrial vector → F waves with no isoelectric baseline; the AV node passes every 2nd (or 3rd, 4th) wave.",
-      "he": "וקטור עלייתי מסתובב ברציפות ← גלי F ללא קו בסיס; הצומת מעביר כל גל שני.",
+      "he": "וקטור עלייתי מסתובב ברציפות ← גלי F ללא קו בסיס; הצומת מעביר כל גל שני (או שלישי, רביעי).",
       "src": [
         "TA p.9"
       ]
     },
     "onPaper": {
       "en": "Sawtooth F waves in II, III, aVF and V1 at 300; regular QRS at 150 (2:1), 100 (3:1), 75 (4:1) or irregular (variable).",
-      "he": "גלי F בצורת מסור ב-II, ‏III, ‏aVF ו-V1 ב-300; ‏QRS סדיר ב-150 (2:1) או לא סדיר (משתנה).",
+      "he": "גלי F בצורת מסור ב-II, ‏III, ‏aVF ו-V1 ב-300; ‏QRS סדיר ב-150 (2:1), ‏100 (3:1), ‏75 (4:1) או לא סדיר (חסם משתנה).",
       "src": [
         "TA p.9",
         "HS p.84"
@@ -109,7 +110,7 @@
       ]
     },
     "pPr": {
-      "finding": "No P; sawtooth F waves, negative in II/III/aVF, positive in V1.",
+      "finding": "No P; sawtooth F waves in II/III/aVF and V1 (negative inferiorly, positive in V1 [external]).",
       "leads": [
         "II",
         "III",
@@ -120,6 +121,9 @@
       "src": [
         "TA p.9",
         "TA p.10"
+      ],
+      "external": [
+        "F-wave polarity [external]"
       ]
     },
     "qrs": {
@@ -256,8 +260,8 @@
         ]
       },
       {
-        "en": "Rhythm control: DCC (very effective) or CTI ablation.",
-        "he": "בקרת מקצב: היפוך או אבלציה של ה-CTI.",
+        "en": "Rhythm control: DCC or CTI ablation (high success rate).",
+        "he": "בקרת מקצב: היפוך חשמלי (DCC) או אבלציה של ה-CTI (שיעור הצלחה גבוה).",
         "src": [
           "TA p.10"
         ]

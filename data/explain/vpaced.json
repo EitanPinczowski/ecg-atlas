@@ -21,11 +21,11 @@
   ]
  },
  "exam": {
-  "he": "קיצוב חדרי: אלקטרודה ב-RV ← QRS רחב \"דמוי LBBB\" עם חוד קיצוב לפניו.\nערכי סף: Morphology: LBBB-like with RV pacing",
+  "he": "חוד צר ואנכי ← QRS רחב דמוי LBBB; קיצוב עלייתי: חוד ← P ← ‏QRS תקין; דו-חדרי: חודים לפני ה-P ולפני ה-QRS.\nערכי סף: צורה: דמוית LBBB בקיצוב RV",
   "en": "Narrow vertical spike → wide LBBB-like QRS; atrial pacing: spike → P → normal QRS; dual: spikes before P and QRS.\nThresholds: Morphology: LBBB-like with RV pacing",
   "src": [
-   "HS p.70",
-   "HS p.80"
+   "HS p.80",
+   "HS p.70"
   ]
  },
  "deep": {

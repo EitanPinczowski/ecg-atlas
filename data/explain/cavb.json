@@ -23,11 +23,11 @@
   ]
  },
  "exam": {
-  "he": "חסם מלא: אין קשר בין P ל-QRS; מפלט צומתי 40–60 צר, חדרי 20–40 רחב; דורש קוצב.\nערכי סף: Junctional escape: 40–60 bpm, narrow; Ventricular escape: 20–40 bpm, wide; Lecture figure: P 90/min regular, QRS 38/min wide",
+  "he": "P-P סדיר, ‏R-R סדיר ואיטי, ‏PR משתנה באקראי; גלי P \"צועדים\" דרך ה-QRS וה-T.\nערכי סף: מפלט צומתי: ‏40–60 לדקה, צר; מפלט חדרי: ‏20–40 לדקה, רחב; איור מההרצאה: P סדיר 90 לדקה, ‏QRS רחב 38 לדקה",
   "en": "Regular P–P, regular (slow) R–R, PR varies at random; P waves march through QRS and T.\nThresholds: Junctional escape: 40–60 bpm, narrow; Ventricular escape: 20–40 bpm, wide; Lecture figure: P 90/min regular, QRS 38/min wide",
   "src": [
-   "BR p.3",
    "BR p.4",
+   "BR p.3",
    "HS p.41"
   ]
  },
@@ -44,9 +44,7 @@
  "trap": {
   "he": "לדכא את קצב המפלט עם תרופה אנטי-אריתמית כי הפעימות רחבות. המפלט הוא מה שמחזיק את החולה.",
   "en": "Suppressing the escape rhythm with an antiarrhythmic because the beats are wide. The escape is what keeps the patient alive.",
-  "src": [
-   "HS p.74"
-  ]
+  "external": true
  },
  "story": [
   {

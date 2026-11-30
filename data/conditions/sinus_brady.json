@@ -73,17 +73,18 @@
     }
   ],
   "digDeeper": {
-    "en": "Sinus bradycardia is a rate problem at the very top of the conduction system: the P wave and everything after it are normal. Look for the reversible list (drugs, hyperK, ischaemia, hypothyroidism) before thinking of a pacemaker; it rarely needs pacing. If unstable, the acute ladder is atropine-responsive nodal tissue → dopamine/adrenaline → external or transvenous pacing.",
+    "en": "Sinus bradycardia is a rate problem at the very top of the conduction system: the P wave and everything after it are normal. Look for the reversible list (drugs, hyperK, ischaemia, hypothyroidism) before thinking of a pacemaker; it rarely needs pacing. If unstable: dopamine or adrenaline, then external (pads) or temporary transvenous pacing (BR p.7). Atropine acts only on nodal tissue (HS p.80); its use in sinus bradycardia is not in the lecture ladder [external].",
     "src": [
       "BR p.5",
       "BR p.7",
       "HS p.74",
-      "HS p.75"
+      "HS p.75",
+      "HS p.80"
     ]
   },
   "checklist": {
     "rate": {
-      "finding": "Rate < 60 (≥ 6 big boxes between R waves).",
+      "finding": "Rate < 60 (R–R > 5 big boxes).",
       "leads": [
         "II rhythm strip"
       ],
@@ -199,7 +200,7 @@
     ],
     "affected": [],
     "reciprocal": [],
-    "artery": "Inferior MI (RCA → SA-node branch) is one cause",
+    "artery": "Inferior MI is one cause (BR p.5); RCA → SA-node branch [external]",
     "artery_src": [
       "BR p.5"
     ]

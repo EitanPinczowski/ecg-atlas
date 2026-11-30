@@ -3,7 +3,7 @@
   "category": "conduction",
   "names": {
     "en": "Left anterior hemiblock (LAFB)",
-    "he": "חסם המיסיב קדמי שמאלי",
+    "he": "חסם הסיב הקדמי השמאלי (המיבלוק קדמי שמאלי)",
     "aka": [
       "LAHB",
       "LAFB",
@@ -40,7 +40,7 @@
     },
     "onPaper": {
       "en": "LAD −45 to −90; rS in II, III, aVF (small r present); qR in aVL; QRS ~100–120.",
-      "he": "LAD ‏45- עד 90-; ‏rS ב-II, ‏III, ‏aVF; ‏qR ב-aVL.",
+      "he": "LAD ‏−45° עד −90°; ‏rS ב-II, ‏III, ‏aVF (יש r קטן); ‏qR ב-aVL; ‏QRS כ-100–120.",
       "src": [
         "AB p.7",
         "HS p.69"

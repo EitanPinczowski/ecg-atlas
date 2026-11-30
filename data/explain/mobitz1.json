@@ -25,7 +25,7 @@
   ]
  },
  "exam": {
-  "he": "מקטע PR שהולך ומתארך, בשלב מסוים, לאחר גל P לא יופיע QRS, ומיד לאחר מכן יהיה מקטע PR קצר, וחוזר חלילה. לרוב בעיה פיזיולוגית (כמעט תמיד של ה-AV node), נפוצה באוכלוסייה ולרוב שפירה, ללא מופע קליני.\nערכי סף: PR, normal: 120–200 ms (3–5 small boxes); PR in Mobitz I: increases each beat, can exceed 200 ms before the drop; shortest after the drop; QRS: narrow, <110–120 ms",
+  "he": "מקטע PR מתארך מפעימה לפעימה ← גל P ללא QRS ← ה-PR הבא שוב קצר. ה-QRS נשאר צר.\nערכי סף: PR תקין: ‏120–200 ms (‏3–5 משבצות קטנות); PR ב-Mobitz I: מתארך בכל פעימה, יכול לעבור 200 ms לפני הנפילה; הקצר ביותר אחרי הנפילה; QRS: צר, מתחת ל-110–120 ms",
   "en": "PR gets longer beat by beat → a P wave with no QRS → the next PR is short again. QRS stays narrow.\nThresholds: PR, normal: 120–200 ms (3–5 small boxes); PR in Mobitz I: increases each beat, can exceed 200 ms before the drop; shortest after the drop; QRS: narrow, <110–120 ms",
   "src": [
    "BR p.3",

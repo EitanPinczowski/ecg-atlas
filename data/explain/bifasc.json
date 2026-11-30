@@ -22,7 +22,7 @@
   ]
  },
  "exam": {
-  "he": "ביפסיקולרי: RBBB מלא + חסם בסיב אחד (לרוב LAHB) — ‏rSR′ עם סטיית ציר.\nערכי סף: QRS: ≥ 120 (RBBB); LAHB axis: −45° to −90°; LPHB axis: +90° to 180°",
+  "he": "דפוס RBBB (‏rSR′ ב-V1, ‏QRS ‏≥120) עם LAD (‏+LAHB) או RAD (‏+LPHB).\nערכי סף: QRS: ‏120 ms ומעלה (RBBB); ציר ב-LAHB: ‏−45° עד −90°; ציר ב-LPHB: ‏+90° עד 180°",
   "en": "RBBB pattern (rSR′ V1, QRS ≥ 120) with LAD (+LAHB) or RAD (+LPHB).\nThresholds: QRS: ≥ 120 (RBBB); LAHB axis: −45° to −90°; LPHB axis: +90° to 180°",
   "src": [
    "AB p.9",
@@ -108,8 +108,8 @@
     "focus": "risk"
    },
    "cap": {
-    "he": "נשאר מסלול אחד: סינקופה מחייבת הערכה לקוצב.",
-    "en": "One route is left: syncope needs pacing evaluation."
+    "he": "נשאר מסלול אחד: סיכון גבוה לחסם מלא, ולרוב צריך קוצב קבוע. התעלפות ← הערכה לקוצב [חיצוני — הנחיות].",
+    "en": "One route is left: high risk of complete block, usually a permanent pacemaker. Syncope → pacing evaluation [external — guideline]."
    },
    "src": [
     "AB p.9"

@@ -3,7 +3,7 @@
   "category": "conduction",
   "names": {
     "en": "Left posterior hemiblock (LPFB)",
-    "he": "חסם המיסיב אחורי שמאלי",
+    "he": "חסם הסיב האחורי השמאלי (המיבלוק אחורי שמאלי)",
     "aka": [
       "LPHB",
       "LPFB",
@@ -33,7 +33,7 @@
     },
     "vectorEffect": {
       "en": "LV activation starts superior-left via the anterior fascicle (small r in I), then swings inferior-right.",
-      "he": "ההפעלה מתחילה למעלה-שמאלה, ואז פונה למטה-ימינה.",
+      "he": "הפעלת ה-LV מתחילה למעלה-שמאלה דרך הסיב הקדמי (r קטן ב-I), ואז פונה למטה-ימינה.",
       "src": [
         "AB p.8",
         "HS p.70"
@@ -74,7 +74,7 @@
     }
   ],
   "digDeeper": {
-    "en": "The posterior fascicle is short, thick and has a double blood supply near the protected septum, so blocking it implies serious, diffuse disease. Because many things shift the axis to the right (RV overload, lateral MI, young/thin people), LPHB is called only after excluding them. With RBBB, an RAD suggests LPHB (bifascicular) once RVH is excluded.",
+    "en": "The posterior fascicle is thicker and wider and lies near the relatively protected septum (AB p.8), so blocking it implies serious, diffuse disease or severe ischaemia [its short length and double blood supply: external]. Because many things shift the axis to the right (RV overload, lateral MI, young/thin people), LPHB is called only after excluding them. With RBBB, an RAD suggests LPHB (bifascicular) once RVH is excluded.",
     "src": [
       "AB p.8",
       "HS p.40",
@@ -222,7 +222,7 @@
       }
     ],
     "pacing": {
-      "rule": "No (isolated); with RBBB and syncope → evaluate for pacing.",
+      "rule": "No (isolated). With RBBB it is a bifascicular block with a high risk of CAVB, usually needing a permanent pacemaker (AB p.9); syncope → pacing evaluation [external — guideline].",
       "src": [
         "AB p.9"
       ]

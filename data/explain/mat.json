@@ -8,12 +8,12 @@
   "he": [
    "3 צורות P לפחות, לא סדיר, מעל 100.",
    "מטופל טיפוסי: COPD, מחלת ריאות כרונית.",
-   "אותה תמונה מתחת ל-100 = קוצב נודד."
+   "אותה תמונה מתחת ל-100 = קוצב נודד (הסף של 100 [חיצוני])."
   ],
   "en": [
    "≥3 P morphologies, irregular, rate > 100.",
    "Typical patient: COPD / chronic lung disease, hypoxaemia.",
-   "Same picture < 100 = wandering atrial pacemaker."
+   "Same picture < 100 = wandering atrial pacemaker (the < 100 cut-off is [external])."
   ],
   "src": [
    "TA p.3",
@@ -22,12 +22,11 @@
   ]
  },
  "exam": {
-  "he": "MAT: אוטומטיות חריגה ב-3 מוקדים לפחות — מחלת ריאות, COPD; גלי P בצורות שונות, לא סדיר.\nערכי סף: P morphologies: ≥ 3; Rate: > 100 (< 100 = wandering pacemaker)",
-  "en": "Irregular rhythm > 100 with ≥3 different P shapes and varying PR.\nThresholds: P morphologies: ≥ 3; Rate: > 100 (< 100 = wandering pacemaker)",
+  "he": "קצב לא סדיר מעל 100 עם 3 צורות P שונות לפחות ו-PR משתנה.\nערכי סף: צורות P: ‏3 לפחות; דופק: מעל 100 (מתחת ל-100 = wandering pacemaker [חיצוני])",
+  "en": "Irregular rhythm > 100 with ≥3 different P shapes and varying PR.\nThresholds: P morphologies: ≥ 3; Rate: > 100 (< 100 = wandering pacemaker [external])",
   "src": [
    "TA p.3",
-   "HS p.84",
-   "HS p.47"
+   "HS p.84"
   ]
  },
  "deep": {
@@ -104,8 +103,8 @@
     "focus": "wap"
    },
    "cap": {
-    "he": "אותה תמונה מתחת ל-100: wandering pacemaker.",
-    "en": "The same picture below 100: wandering pacemaker."
+    "he": "אותה תמונה מתחת ל-100: wandering pacemaker (הסף [חיצוני]).",
+    "en": "The same picture below 100: wandering pacemaker (cut-off [external])."
    },
    "src": [
     "HS p.47"
@@ -114,8 +113,8 @@
  ],
  "predict": {
   "q": {
-   "he": "קצב לא סדיר 90 עם שלוש צורות P. איך קוראים לזה?",
-   "en": "Irregular rhythm at 90 with three P shapes. What is it called?"
+   "he": "קצב לא סדיר 90 עם שלוש צורות P. איך קוראים לזה? (הסף של 100 [חיצוני])",
+   "en": "Irregular rhythm at 90 with three P shapes. What is it called? (the < 100 cut-off is [external])"
   },
   "options": [
    {

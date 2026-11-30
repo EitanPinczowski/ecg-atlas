@@ -39,7 +39,7 @@
     },
     "onPaper": {
       "en": "Irregularly irregular, no P, every QRS wide with the SAME shape; rate usually < 200.",
-      "he": "לא סדיר, אין P, כל QRS רחב באותה צורה.",
+      "he": "לא סדיר לחלוטין, אין P, כל QRS רחב ובאותה צורה בדיוק; הקצב לרוב מתחת ל-200.",
       "src": [
         "TA p.4"
       ]
@@ -79,13 +79,14 @@
   },
   "checklist": {
     "rate": {
-      "finding": "Variable, usually 80–150.",
+      "finding": "Variable, usually 80–150 [external].",
       "leads": [
         "II rhythm strip"
       ],
       "status": "ABNORMAL",
-      "src": [
-        "TA p.4"
+      "src": [],
+      "external": [
+        "rate 80–150 [external]"
       ]
     },
     "rhythm": {

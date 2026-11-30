@@ -72,7 +72,7 @@
     }
   ],
   "digDeeper": {
-    "en": "The QRS in WPW is a fusion beat. Through the pathway, the impulse arrives early but enters ordinary myocardium, so it spreads slowly (delta). Meanwhile the impulse delayed in the AV node arrives via His–Purkinje and activates the rest quickly. The more the pathway contributes (left-sided pathway, slow AV node), the bigger the delta. Secondary ST-T changes and pseudo-infarct Q waves can occur [external]. A pathway with a short refractory period is what makes AF lethal.",
+    "en": "The QRS in WPW is a fusion beat. Through the pathway, the impulse arrives early but enters ordinary myocardium, so it spreads slowly (delta). Meanwhile the impulse delayed in the AV node arrives via His–Purkinje and activates the rest quickly. The more the pathway contributes (e.g. a pathway close to the sinus node, or slow AV-node conduction), the bigger the delta [external]. Secondary ST-T changes and pseudo-infarct Q waves can occur [external]. A pathway with a short refractory period is what makes AF lethal.",
     "src": [
       "TA p.7",
       "HS p.86",

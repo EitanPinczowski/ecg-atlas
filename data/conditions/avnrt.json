@@ -59,8 +59,8 @@
       ]
     },
     {
-      "en": "Young healthy patients, more common in women; abrupt onset and offset.",
-      "he": "צעירים בריאים, שכיח יותר בנשים; התחלה וסיום פתאומיים.",
+      "en": "Young healthy patients, more common in women; abrupt onset and offset [external].",
+      "he": "צעירים בריאים, שכיח יותר בנשים; התחלה וסיום פתאומיים [חיצוני].",
       "src": [
         "TA p.6"
       ]
@@ -98,13 +98,16 @@
       ]
     },
     "rhythm": {
-      "finding": "Perfectly regular, abrupt onset.",
+      "finding": "Perfectly regular; abrupt onset [external].",
       "leads": [
         "II rhythm strip"
       ],
       "status": "NORMAL",
       "src": [
         "TA p.6"
+      ],
+      "external": [
+        "abrupt onset [external]"
       ]
     },
     "pPr": {
