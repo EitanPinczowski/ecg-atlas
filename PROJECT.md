@@ -1,5 +1,15 @@
 # ECG Study Tool — project handoff
 
+## Fix round (2026-11-30, ~11:00) — LIVE as version 14 (build 1b9035e)
+- Fair answer options: correct = strictly longest in ~20% of steps (was 94%); a lint + test gate keeps it ≤35%. T2-BRADY-21 had two correct options; fixed (HS p.78–80).
+- Day counter: calendar days (changes at midnight), one Hebrew wording on every screen (עוד X ימים למבחן / המבחן מחר / המבחן היום), one exam-date source; a hand-set date is never overwritten by an old code.
+- Progress code: review cards, logs, notes and flags from both devices are merged (newer review per card wins).
+- Atlas: explanation panel (30 sec / exam answer / deep dive + analogy + common trap), text-first page switch, a11y, 44 px touch targets, no sideways scroll at 390 px; flashcards in Hebrew; 83 explanation cloze cards in the decks.
+- Tour v2 (9 steps) + a small "what's new" banner for returning users. Hebrew guide updated.
+- Engine: 14 preset × seed failures at realism 0 fixed (now real gates). smoke-live exits 2 (inconclusive) on the host bot check; WebKit iPhone passed on the live link.
+- Tests: full suite green on Windows (Chromium + WebKit). NOT done: Firefox (install blocked by a Playwright lock), CI on Linux not yet confirmed green, r0.5/r1 noise-level preset gaps still marked known.
+- Human: medical glance at T3-ISCH-POSTERIOR step 4 and the new distractors in T1-ISCH-EXTANT, T1-CHAMB-CORNELL, T2-ISCH-WELLENS; plus the earlier tick sheet, Anki import and pilot.
+
 ## Morning summary (release run, 2026-11-30 ~07:30)
 **The new build is ready and tested, but it is NOT live: the shared link still serves the 29 Nov version.** It was published (version 12), failed the live check, and was rolled back (version 13).
 - Live check this time: **WebKit iPhone passed** (the app loaded, a quiz question opened, version tag `2026-11-30-1586550` matched, no page errors). **Desktop Chromium failed** only on the host's "Just a moment..." bot check, so it never reached the app.
