@@ -1,5 +1,11 @@
 # ECG Study Tool — project handoff
 
+## Review-fix round (2026-11-30, ~20:20) — LIVE as version 17 (build 556e20a)
+Full code review + 4 lecture-notes checkers → review/findings-2026-11-30.md (C1–C22, B1–B13, T1–T21, I1–I13, G1–G17). All fixed on fix/f1–f4, merged; CI green on Linux (Chromium, WebKit, Firefox, 200-seed presets).
+- Code: Safari offline file starts (charset); undo removes only its own entry; two tabs can't overwrite each other; cards come back before the exam (cap on the eve); progress code ECG2 (compressed, ~10× shorter) + Save as file; exam-sim score over all items; XSS in mock history; pericarditis QTc normal (TP baseline; median 518 → 403); bifasc/trifasc axis −77…−54; antlat V2–V6; VF shows —; flutter 4:1 in the link; smoke-live inconclusive on tool failure.
+- Content: 7 wrong facts fixed (sinus-brady boxes, TdP 460, WPW pathway, antlat V2–V6, hyperacute T, STD 0.5 mm bubble, LAE > 120), Hebrew 'חוץ-רחמי' → אקטופי, 'גל סינוס' → גל סינוסואידלי, exam tab he = en for all 54, all thresholds in Hebrew (data/src/thresholds-he.js), ~50 citation / [external] tags. Lint now blocks those wordings and ≥ vs > drift.
+- Human: medical read of the changed Hebrew lines — see git diff 9e4916c..556e20a -- data/src (and data/src/thresholds-he.js). Open: e8 sandboxed-iframe test can time out under full load (passes alone); 2/50 LAE seeds QRS-onset ~25 ms early.
+
 ## Fix round (2026-11-30, ~11:00) — LIVE as version 14 (build 1b9035e)
 - Fair answer options: correct = strictly longest in ~20% of steps (was 94%); a lint + test gate keeps it ≤35%. T2-BRADY-21 had two correct options; fixed (HS p.78–80).
 - Day counter: calendar days (changes at midnight), one Hebrew wording on every screen (עוד X ימים למבחן / המבחן מחר / המבחן היום), one exam-date source; a hand-set date is never overwritten by an old code.
