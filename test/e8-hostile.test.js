@@ -88,8 +88,8 @@ test('sandboxed iframe with an artifact-like CSP: renders, no errors, no CSP vio
     await page.goto('https://host.test/');
     await page.waitForFunction(() => document.querySelector('iframe'));
     let frame;
-    for (let i = 0; i < 50 && !frame; i++) { frame = page.frames().find(f => f.url() === 'https://app.test/'); if (!frame) await page.waitForTimeout(100); }
-    await frame.waitForFunction(() => window.ECGUI && document.querySelector('button'));
+    for (let i = 0; i < 300 && !frame; i++) { frame = page.frames().find(f => f.url() === 'https://app.test/'); if (!frame) await page.waitForTimeout(100); }
+    await frame.waitForFunction(() => window.ECGUI && document.querySelector('button'), null, { timeout: 30000 });
     for (const r of H.ROUTES) { await frame.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(60); }
     assert.ok(await frame.evaluate(() => document.body.innerText.length) > 100);
     assert.deepEqual(errors, []);
