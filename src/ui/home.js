@@ -254,7 +254,7 @@
   }
 
   // ---------------- main navigation labels, the ⋯ menu and the Extras page ----------------
-  const SLOTS = [['today', 'home', '⌂', 'Today', 'היום'], ['learn', 'atlas', '♥', 'Learn', 'ללמוד'], ['cards', 'review', '▤', 'Cards', 'כרטיסים'], ['practice', 'quiz', '✎', 'Practice', 'תרגול'], ['exam', 'mock', '⏱', 'Exam', 'מבחן']];
+  const SLOTS = [['today', 'home', '⌂', 'Today', 'היום'], ['learn', 'learn', '♥', 'Learn', 'ללמוד'], ['cards', 'decks', '▤', 'Cards', 'כרטיסים'], ['practice', 'quiz', '✎', 'Practice', 'תרגול'], ['exam', 'mock', '⏱', 'Exam', 'מבחן']];
   function navRefresh() {
     const top = $('#mainTabs'), bot = $('#bnav'); if (!top || !bot) return;
     top.innerHTML = SLOTS.map(s => `<button class="btn" data-hgo="${s[1]}" data-slot="${s[0]}">${P2(s[3], s[4])}</button>`).join('');

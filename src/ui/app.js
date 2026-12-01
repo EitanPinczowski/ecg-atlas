@@ -31,7 +31,7 @@
   }
   function setHash() { const sub = S.variant || (S.stage && S.stage !== (COND[S.id].preset.defaultStage) ? S.stage : ''); const h = '#atlas-' + S.id + (sub ? '-' + sub : ''); if (location.hash !== h) history.replaceState(null, '', h); }
   // which of the five main slots (Today / Learn / Cards / Practice / Exam) a route belongs to, and which section tabs each slot shows
-  const SLOT_OF = { home: 'today', help: 'today', extras: 'today', review: 'cards', decks: 'cards', drill: 'cards', stats: 'cards', browse: 'cards', anki: 'cards', mock: 'exam' };
+  const SLOT_OF = { home: 'today', help: 'today', extras: 'today', learn: 'learn', review: 'cards', decks: 'cards', drill: 'cards', stats: 'cards', browse: 'cards', anki: 'cards', mock: 'exam' };
   const STRIP = { learn: ['atlas', 'traps', 'story', 'lab'], cards: ['review', 'decks'] };
   const slotOf = r => (r.mode === 'quiz' ? 'practice' : r.mode === 'page' ? (SLOT_OF[r.view] || 'learn') : 'learn');
   function route() {
@@ -332,7 +332,7 @@
       <div class="chips"><span class="chip yield">Exam yield: ${esc(c.examYield.level)}</span>${c.names.aka.slice(0, 3).map(a => `<span class="chip">${esc(a)}</span>`).join('')}<button class="chip" id="lectBtn" aria-expanded="${S.lecturer}">❝ Lecturer's words</button></div>
       ${S.lecturer ? `<div class="quote he" lang="he" dir="rtl">${esc(c.lecturerWords.he)} <span class="chips" style="display:inline-flex">${srcChips(c.lecturerWords.src)}</span></div>` : ''}
       ${c.risk ? `<div class="risk ${c.risk.level}"><strong>${riskIcon[c.risk.level]}</strong><span>${T(c.risk)}</span></div>` : ''}
-      ${window.ECGStory && ECGStory.has(c.id) ? `<a class="btn" href="#story-${c.id}">▶ Watch it happen</a>` : ''}
+      ${window.ECGHub ? ECGHub.panelHtml(c.id) : (window.ECGStory && ECGStory.has(c.id) ? `<a class="btn" href="#story-${c.id}">▶ Watch it happen</a>` : '')}
       ${stageSel}${varSel}${morph}${ivHtml(c)}
       ${c.category === 'ischemia' ? `<div><h2 class="sec">Territory heart</h2>${heartHtml(S.terr || (TERR.find(t => t.id === c.id) || {}).k)}</div>` : ''}
       <div class="causal">${[['What breaks', c.causalChain.whatBreaks], ['Vector effect', c.causalChain.vectorEffect], ['On paper', c.causalChain.onPaper]].map(([h, x], i) => `${i ? '<span class="arr" aria-hidden="true">→</span>' : ''}<div class="box"><b>${h}</b>${T(x)}</div>`).join('')}</div>

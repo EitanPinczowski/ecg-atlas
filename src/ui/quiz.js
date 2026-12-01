@@ -66,24 +66,40 @@
   }
 
   // ---------------- render: home ----------------
+  const P2 = (en, hb) => (HE() ? hb : en);
+  const catLabel = k => { const c = (A.CATS || []).find(x => x[0] === k); return c ? (HE() ? c[2] : c[1]) : k; };
+  // accuracy by subject (all tiers together) from the tracker data: { cat: {acc, n} }; weak = the lowest with at least 3 answers
+  function bySubject() {
+    const heat = QC.stats(DB.attempts, QS).heat || {}, out = {}; let weak = null;
+    for (const [k, tiers] of Object.entries(heat)) { let a = 0, n = 0; for (const v of Object.values(tiers)) { a += v[0]; n += v[1]; } out[k] = { acc: n ? a / n : null, n }; if (n >= 3 && (!weak || out[k].acc < out[weak].acc)) weak = k; }
+    return { by: out, weak };
+  }
   function home(el) {
     stopTimer(); clearAuto(); fresh();
     if (SS && !openSession()) SS = null; // sprint / flash do not wait
     const due = QC.dueNow(QS, DB, { yieldOf }), d = dLeft(), os = openSession();
     const byTier = t => QS.filter(q => q.tier === t).length;
-    el.innerHTML = `<div class="qhome"><h1 data-noi18n>${HE() ? 'בוחן' : 'Quiz'}</h1>${os ? `<div class="qresume" role="group" aria-label="${HE() ? 'סשן פתוח' : 'Open session'}"><button class="hero" data-qresume="${os.route}"><span class="hico" aria-hidden="true">▶</span><span><b>Continue question ${os.i}/${os.n}</b><small>${esc(MODES[os.mode] || os.mode)}</small></span></button><button class="btn" data-qfinish>Finish now</button></div>` : ''}<button class="hero ${os ? 'alt' : ''}" data-home="today"><span class="hico" aria-hidden="true">▶</span><span><b>Today's session (up to ${TODAY_N} questions)</b><small>Reviews due + weakest topic + new High-yield cases</small></span></button><p class="legend">${QS.length} questions · Tier 1 ${byTier(1)} · Tier 2 ${byTier(2)} · Tier 3 ${byTier(3)} (multi-step, scored per step). Every attempt draws a fresh ECG. Keys: 1–4 answer · S/T/G confidence · Enter submit/next · H hint.</p>
-      <div class="qcards">
-        <div class="qcard"><h2>Practice</h2><p>Pick a category and tier. Hints, step-by-step feedback.</p>
+    const sj = bySubject(), mist = mistakesCount();
+    const subj = CATS.map(([k]) => { const x = sj.by[k]; return `<button class="btn qsub${sj.weak === k ? ' weak' : ''}" data-qpractice="${k}"><b>${esc(catLabel(k))}</b><small dir="ltr">${x && x.n ? Math.round(100 * x.acc) + '%' : '–'}</small></button>`; }).join('');
+    const track = sj.weak ? P2(`Weakest: ${catLabel(sj.weak)}, ${Math.round(100 * sj.by[sj.weak].acc)}%`, `החלש ביותר: ${catLabel(sj.weak)}, ${Math.round(100 * sj.by[sj.weak].acc)}%`) : P2('Not enough answers yet to tell which subject is weakest.', 'עוד אין מספיק תשובות כדי לדעת מה הנושא החלש.');
+    el.innerHTML = `<div class="qhome"><h1 data-noi18n>${HE() ? 'תרגול' : 'Practice'}</h1>${os ? `<div class="qresume" role="group" aria-label="${HE() ? 'סשן פתוח' : 'Open session'}"><button class="hero" data-qresume="${os.route}"><span class="hico" aria-hidden="true">▶</span><span><b>Continue question ${os.i}/${os.n}</b><small>${esc(MODES[os.mode] || os.mode)}</small></span></button><button class="btn" data-qfinish>Finish now</button></div>` : ''}
+      <section class="qprac"><h2>${P2('Practice by subject', 'תרגול לפי נושא')}</h2><p class="legend">${P2('Tap a subject: 10 questions start at once. The weakest one is marked.', 'לוחצים על נושא ומתחילים: 10 שאלות. הנושא החלש מסומן.')}</p>
+        <div class="qsubj">${subj}</div>
+        <details class="qopts"><summary>${P2('Options: tier, length, all subjects', 'אפשרויות: דרגה, אורך, כל הנושאים')}</summary><div class="qopts-body">
           <div class="seg"><select id="qCat" aria-label="Category"><option value="">All categories</option>${CATS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><select id="qTier" aria-label="Tier"><option value="">All tiers</option><option value="1">Tier 1 · spot it</option><option value="2">Tier 2 · vignette</option><option value="3">Tier 3 · multi-step case</option></select></div>
           <label class="chk"><input type="checkbox" id="qRead"> Write-your-reading for every question (always on in Tier 3)</label>
           <div class="seg"><select id="qLen" aria-label="Length"><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="0">All of them</option></select></div>
-          <button class="btn on" data-qstart="practice">Start practice</button></div>
-        <div class="qcard"><h2>Drill my weakest</h2><p>Spaced repetition, High-yield weighted, intervals capped by the exam date. <b>${due}</b> due now.</p><button class="btn on" data-qstart="drill">Start drill</button></div>
+          <button class="btn on" data-qstart="practice">Start practice</button></div></details></section>
+      <section class="qmist" id="qMist"><h2>${P2('My mistakes', 'הטעויות שלי')} <span class="chip" data-mistakes="${mist}">${mist}</span></h2>
+        <p class="legend">${mist ? P2(mist + ' questions whose last answer was not fully right.', mist + ' שאלות שהתשובה האחרונה עליהן לא הייתה נכונה לגמרי.') : P2('No open mistakes right now.', 'אין טעויות פתוחות כרגע.')} ${P2('<b>' + due + '</b> due now for a repeat.', '<b>' + due + '</b> ממתינות עכשיו לחזרה.')}</p>
+        <div class="seg"><button class="btn on" data-qstart="drill">${P2('Repeat my weakest', 'לחזור על החלשים')}</button><a class="btn" href="#review-mistakes">${P2('Mistake cards', 'כרטיסי הטעויות')}</a></div></section>
+      <button class="hero alt" data-home="today"><span class="hico" aria-hidden="true">▶</span><span><b>Today's session (up to ${TODAY_N} questions)</b><small>Reviews due + weakest topic + new High-yield cases</small></span></button>
+      <details class="qmore" id="qMore"><summary>${P2('More modes', 'עוד מצבים')}</summary><div class="qcards">
         <div class="qcard"><h2>Timed round</h2><p>12 mixed questions with multi-step cases, 18 minutes, no hints, feedback at the end.</p><p class="legend">Want the exam format itself (10 ECGs, 15 minutes)? That is the Mock exam.</p><div class="seg"><button class="btn on" data-qstart="exam">Start round</button><a class="btn" href="#mock">Mock exam</a></div></div>
         <div class="qcard"><h2>Spot-the-Trap Sprint</h2><p>60 seconds. One ECG, two look-alike answers. How many can you get?</p><button class="btn on" data-qstart="sprint">Start sprint</button></div>
-        <div class="qcard"><h2>Flash</h2><p>The ECG shows for 4 seconds, then disappears. Train the gestalt.</p><button class="btn on" data-qstart="flash">Start flash</button></div>
-        <div class="qcard"><h2>Tracker</h2><p>${DB.attempts.length} attempts. Heatmap, calibration, confusion matrix, error types.</p><button class="btn" data-qgo="tracker">Open tracker</button></div>
-      </div>
+        <div class="qcard"><h2>Flash</h2><p>The ECG shows for 4 seconds, then disappears. Train the gestalt.</p><button class="btn on" data-qstart="flash">Start flash</button></div></div></details>
+      <p class="qtrack" id="qTrack"><span class="qtrack-s">${esc(track)}</span> <button class="btn" data-qgo="tracker">${P2('Details', 'פרטים')}</button></p>
+      <p class="legend">${QS.length} questions · Tier 1 ${byTier(1)} · Tier 2 ${byTier(2)} · Tier 3 ${byTier(3)} (multi-step, scored per step). Every attempt draws a fresh ECG. Keys: 1–4 answer · S/T/G confidence · Enter submit/next · H hint.</p>
       <div class="qfoot"><label>Exam date <input type="date" id="qExam" value="${esc(examDate())}"></label> <span class="chip">${esc(QC.countdownText(d, A.S.lang === 'he'))}</span>
         <button class="btn" id="qExport">Export progress (JSON)</button><label class="btn" for="qImport">Import…</label><input type="file" id="qImport" accept="application/json,.json" hidden></div></div>`;
   }
@@ -94,12 +110,13 @@
     const cat = o.cat != null ? o.cat : ($('#qCat') || {}).value || '', tier = o.cat != null ? '' : ($('#qTier') || {}).value || '', readAll = !!($('#qRead') || {}).checked;
     const lenSel = o.len != null ? +o.len : +(($('#qLen') || {}).value || PRACTICE_N), len = Number.isFinite(lenSel) ? lenSel : PRACTICE_N;
     let ids;
-    if (mode === 'practice') { ids = QC.shuffle(QS.filter(q => (!cat || q.category === cat) && (!tier || q.tier === +tier)).map(q => q.id), Math.random); if (len > 0) ids = ids.slice(0, len); }
+    if (mode === 'practice') { ids = QC.shuffle(QS.filter(q => (!cat || q.category === cat) && (!tier || q.tier === +tier) && (!o.cond || (q.conditions || []).includes(o.cond))).map(q => q.id), Math.random); if (len > 0) ids = ids.slice(0, len); }
     else if (mode === 'drill') { ids = QC.queue(QS, DB, { yieldOf, n: PRACTICE_N, r: Math.random }); if (!ids.length) ids = QC.shuffle(QS.map(q => q.id), Math.random).slice(0, PRACTICE_N); }
     else if (mode === 'today') ids = QC.todayQueue(QS, DB, { yieldOf, n: (o && o.n) || TODAY_N, r: Math.random, daysLeft: dLeft() });
     else if (mode === 'exam') { const pick = (t, n) => QC.shuffle(QS.filter(q => q.tier === t), Math.random).slice(0, n).map(q => q.id); ids = QC.shuffle([...pick(1, 5), ...pick(2, 4), ...pick(3, 3)], Math.random); }
     else ids = QC.shuffle(QS.filter(q => q.tier === 1).map(q => q.id), Math.random);
-    SS = { mode, ids, i: 0, results: [], readAll, t0: Date.now(), score: 0, n: 0 };
+    SS = { mode, ids, i: 0, results: [], readAll, t0: Date.now(), score: 0, n: 0, cond: o.cond || null };
+    if (!ids.length) { ECGUI.notice(HE() ? 'אין עדיין שאלות על המצב הזה.' : 'No questions on this condition yet.', { kind: 'info' }); SS = null; return; }
     if (mode === 'exam') SS.deadline = Date.now() + 18 * 60e3;
     if (mode === 'sprint') SS.deadline = Date.now() + 60e3;
     if (location.hash === '#quiz-' + mode) render($('#quizView')); else location.hash = 'quiz-' + mode;
@@ -277,6 +294,7 @@
       ${rs.length ? `<p>Fully correct: <b dir="ltr">${rs.filter(a => a.frac === 1).length}/${rs.length}</b></p>${early ? `<p class="legend">Answered ${rs.length} of ${planned} questions</p>` : ''}` : '<p>No questions answered yet.</p>'}
       ${rs.length ? (weak ? `<p class="qweak">Weakest topic: <b>${catName(weak[0])}</b> <span class="legend" dir="ltr">${Math.round(100 * weak[1][0] / weak[1][1])}%</span> <button class="btn" data-qweak="${weak[0]}">Practise this topic</button></p>` : '<p>No weak topic this time: every answer was right.</p>') : ''}
       ${miss.length ? `<h2 class="sec">Mistakes</h2><table class="meas"><tbody>${miss.map(row).join('')}</tbody></table>` : ''}
+      ${SS.cond && window.ECGHub ? ECGHub.afterHtml(SS.cond, 'quiz') : ''}
       <div class="seg"><button class="btn on" data-qgo="home">Quiz home</button><button class="btn" data-qgo="tracker">Tracker</button></div></div>`;
     SS = null; chip();
   }
@@ -320,12 +338,15 @@
   window.addEventListener('hashchange', () => setTimeout(chip, 0));
   // an attempt changed after it was saved (tags, sprint confidence): change the stored copy too
   function editAttempt(a, fn) { fn(a); fresh(); const x = DB.attempts.find(y => y.t === a.t && y.qid === a.qid); if (x && x !== a) fn(x); save(DB); }
-  window.ECGQuiz = { render: renderRoute, _db: () => fresh(), _setDb: x => { DB = x; save(DB); }, _session: () => SS, start, openSession, setExamDate: d => { fresh(); DB.examDate = d; save(DB); } };
+  // Questions whose latest answer was not fully right. HOOK for the mistakes loop (agent E): replace the body, keep the name; 0 when there is no data.
+  function mistakesCount() { try { fresh(); const last = {}; for (const a of DB.attempts || []) last[a.qid] = a; return Object.values(last).filter(a => a && a.frac < 1).length; } catch (e) { return 0; } }
+  window.ECGQuiz = { mistakesCount, render: renderRoute, _db: () => fresh(), _setDb: x => { DB = x; save(DB); }, _session: () => SS, start, openSession, setExamDate: d => { fresh(); DB.examDate = d; save(DB); } };
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button,[data-qgo]'); if (!t || $('#quizView').hidden) return;
     const ds = t.dataset, el = $('#quizView');
     if (ds.qstart) start(ds.qstart);
+    else if (ds.qpractice !== undefined) start('practice', { cat: ds.qpractice, len: PRACTICE_N });
     else if (ds.qgo) { stopTimer(); if (ds.qgo === 'home') location.hash = 'quiz'; else location.hash = 'quiz-' + ds.qgo; } // the session stays open: the home offers "Continue"
     else if (ds.qresume) location.hash = ds.qresume;
     else if (ds.qfinish !== undefined) { if (SS) finish(el); else home(el); }

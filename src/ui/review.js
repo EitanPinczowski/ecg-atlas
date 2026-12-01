@@ -34,6 +34,8 @@
   }
   R.allCards = () => allCards(load());
   R.byId = id => byId[id];
+  // a card of one condition for the hub: the real cards (no Hebrew-term deck, no quiz-case cards, no cards of her own)
+  R.inCond = (c, id) => !!c && !!id && c.cond === id && c.deck !== 'terms' && c.type !== 'quiz' && c.type !== 'mine';
 
   // a card with a picture on its front (ECG, zoom, compare, ladder, heart, axis, action potential, hidden leads)
   const isPic = c => !!c && (!!c.image || c.type === 'ecg' || c.type === 'occl');
@@ -73,7 +75,7 @@
       const c = window.SRS.cramQueue(cs.filter(x => x.hy).map(x => x.id), st.cards, now, id => byId[id] && byId[id].hy); // PLAN suggestion 4: High-yield only
       return { q: { learning: [], review: c, new: [], next: c[0] || null, counts: { new: 0, learning: 0, review: c.length } }, o, inDeck: new Set(c) };
     }
-    const lock = lockFn(st, cs, now), all = window.SRS.deckIds(cs, deck, st.cards, now, o);
+    const lock = lockFn(st, cs, now), all = /^cond-/.test(deck) ? cs.filter(c => R.inCond(c, deck.slice(5))).map(c => c.id) : window.SRS.deckIds(cs, deck, st.cards, now, o); // cond-<id>: this condition's cards (the hub's step 3)
     const ids = all.filter(id => !(st.cards[id] && st.cards[id].suspended) && !lock(id));
     const rx = relaxed(now);
     return { q: interleave(window.SRS.queue(mixPictures(ids, st.cards, rx), st.cards, st.log, now, o), st, now, rx), o, inDeck: new Set(all) };
@@ -245,7 +247,8 @@
     const counts = '<div class="rv-cwrap"><div class="rv-counts"><span class="n-new" title="New">' + q.counts.new + '</span> <span class="n-lrn" title="Learning">' + q.counts.learning + '</span> <span class="n-due" title="Due">' + q.counts.review + '</span></div>' +
       '<div class="rv-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div></div>';
     const undoTxt = he ? '↶ בטלי דירוג' : '↶ Undo', undoTitle = he ? 'בטלי דירוג (Z)' : 'Undo (Z)';
-    let head = '<header class="rv-head"><button class="btn" data-rv="decks">← Decks</button>' + counts + '<button class="btn" data-rv="undo"' + (st.undo.length ? '' : ' disabled') + ' title="' + undoTitle + '" data-noi18n>' + undoTxt + '</button></header>';
+    const cdk = /^cond-/.test(deck) && A.COND && A.COND[deck.slice(5)] ? deck.slice(5) : null; // a session on one condition (hub step 3): the way back is its Atlas page
+    let head = '<header class="rv-head">' + (cdk ? '<a class="btn" href="#atlas-' + cdk + '" data-noi18n>← ' + esc(cname(cdk)) + '</a>' : '<button class="btn" data-rv="decks">← Decks</button>') + counts +'<button class="btn" data-rv="undo"' + (st.undo.length ? '' : ' disabled') + ' title="' + undoTitle + '" data-noi18n>' + undoTxt + '</button></header>';
     if (deck === 'cram') head += '<p class="dk-note">Cram mode: everything you have seen, weakest first. Answers still update the schedule.</p>';
     if (leechNote && byId[leechNote]) {
       const lc = byId[leechNote];
@@ -254,7 +257,8 @@
     }
     if (!cur) {
       const later = q.learning.length ? '<p>Learning cards are waiting; come back in a few minutes.</p>' : '';
-      el.innerHTML = '<section class="rv" data-rvroute="review">' + head + '<div class="rv-card rv-done"><h2>Congratulations! You have finished this deck for now.</h2>' + later + '</div></section>'; return;
+      const onward = cdk && window.ECGHub ? '<p class="rv-onward">' + (lang() === 'he' ? 'סיימת את הכרטיסים של המצב הזה להיום. הצעד הבא:' : 'You finished this condition\'s cards for today. Next:') + '</p>' + window.ECGHub.afterHtml(cdk, 'cards') : '';
+      el.innerHTML = '<section class="rv" data-rvroute="review">' + head + '<div class="rv-card rv-done"><h2>Congratulations! You have finished this deck for now.</h2>' + later + onward + '</div></section>'; return;
     }
     const card = byId[cur], rec = st.cards[cur] || window.SRS.newCard();
     const tracing = card.type === 'occl' ? '<canvas id="rvCv" class="rv-cv" aria-label="ECG tracing"></canvas>' : '';
@@ -351,18 +355,31 @@
   R.deckList = () => deckList();
   const cnt = c => '<span class="rv-counts"><span class="n-new">' + c.new + '</span> <span class="n-lrn">' + c.learning + '</span> <span class="n-due">' + c.review + '</span></span>';
   const label = d => (lang() === 'he' ? '<span class="he" lang="he">' + esc(d[2]) + '</span>' : esc(d[1]));
+  // the Cards tab (#decks): the queue first (one start button), the deck picker second, Drill / Browse / Stats / card types under "Details"
   function renderDecks(target) {
     el = target || el; if (!el) return;
     if (!window.SRS) { el.innerHTML = '<section class="rv"><p>Study engine not loaded.</p></section>'; return; }
-    const now = Date.now(), L = deckList();
+    const now = Date.now(), L = deckList(), he = lang() === 'he', st = load();
     const row = d => { const c = R.counts(d[0], now); return '<a class="dk-row" href="#review-' + d[0] + '"><span class="dk-name">' + label(d) + '</span>' + cnt(c) + '</a>'; };
-    const noNew = !window.SRS.isNewAllowed(now, settings(load()));
-    el.innerHTML = '<section class="rv dk"><header class="rv-head"><h2>Decks</h2><span><a class="btn" href="#stats">Statistics</a> <a class="btn" href="#browse">Browse</a></span></header><div class="dk-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div>' +
+    const noNew = !window.SRS.isNewAllowed(now, settings(st));
+    const q = R.counts('all', now), n = q.new + q.learning + q.review;
+    const queue = '<section class="dk-queue" aria-label="' + (he ? 'התור להיום' : 'Today\'s queue') + '"><p class="dk-qline" data-noi18n>' + (n ?
+      (he ? '<span class="he" lang="he">חזרה: <b>' + n + '</b> כרטיסים לפניך</span>' : 'Review: <b>' + n + '</b> cards ahead of you') :
+      (he ? '<span class="he" lang="he">סיימת את הכרטיסים להיום.</span>' : 'You are done with the cards for today.')) + '</p>' + cnt(q) +
+      (n ? '<a class="btn primary dk-start" href="#review-all">' + (he ? '▶ התחילי' : '▶ Start') + '</a>' : '<a class="btn dk-start" href="#review-all">' + (he ? 'בכל זאת לפתוח את התור' : 'Open the queue anyway') + '</a>') + '</section>';
+    // Drill needs a condition: the one with the most forgotten cards (leeches first)
+    const lap = {}; for (const c of allCards(st)) { const r = st.cards[c.id]; if (c.cond && r && (r.leech || r.lapses > 0)) lap[c.cond] = (lap[c.cond] || 0) + (r.leech ? 10 : 0) + (r.lapses || 0); }
+    const dc = Object.keys(lap).sort((a, b) => lap[b] - lap[a])[0];
+    const details = '<details class="dk-more" id="dkMore"><summary>' + (he ? 'פרטים' : 'Details') + '</summary><div class="dk-morebody"><div class="seg"><a class="btn" href="#browse">' + (he ? 'עיון בכרטיסים' : 'Browse') + '</a><a class="btn" href="#stats">' + (he ? 'סטטיסטיקה' : 'Statistics') + '</a>' +
+      (dc ? '<a class="btn" href="#drill-' + dc + '">' + (he ? 'תרגיל הבחנה: ' + esc(cname(dc)) : 'Contrast drill: ' + esc(cname(dc))) + '</a>' : '') + '</div>' +
+      '<h3>By card type</h3><div class="dk-list">' + L.types.map(row).join('') + '</div></div></details>';
+    el.innerHTML = '<section class="rv dk"><header class="rv-head"><h2>' + (he ? 'כרטיסים' : 'Cards') + '</h2></header>' + queue +
       (noNew ? '<p class="dk-note">Last days before the exam: reviews only, no new cards.</p>' : '') +
-      '<div class="dk-list">' + (window.SRS.isCram(now, settings(load())) ? [['cram', 'Cram (last 3 days)', 'שינון אחרון (3 ימים)']] : []).concat(L.filtered).map(row).join('') + '</div>' + planLine(now) +
+      '<h3>' + (he ? 'חפיסות' : 'Decks') + '</h3><div class="dk-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div>' +
+      '<div class="dk-list">' + (window.SRS.isCram(now, settings(st)) ? [['cram', 'Cram (last 3 days)', 'שינון אחרון (3 ימים)']] : []).concat(L.filtered.filter(d => d[0] !== 'all')).map(row).join('') + '</div>' + planLine(now) +
       '<h3>By level</h3><div class="dk-list">' + L.levels.map(row).join('') + '</div><p class="dk-legend">Level 2 opens for a condition once you have seen its level 1 cards; level 3 once its level 2 cards were answered Good.</p>' +
-      '<h3>By category</h3><div class="dk-list">' + L.cats.map(row).join('') + '</div><h3>By card type</h3><div class="dk-list">' + L.types.map(row).join('') + '</div>' +
-      '<h3>Settings</h3><div class="dk-list">' + L.terms.map(row).join('') + '<button class="btn" data-rv="terms" aria-pressed="' + !!(load().settings || {}).terms + '">' + (lang() === 'he' ? ((load().settings || {}).terms ? 'להסתיר את חפיסת המונחים' : 'להציג את חפיסת המונחים (עברית ↔ אנגלית)') : ((load().settings || {}).terms ? 'Hide the Terms deck' : 'Show the Terms deck (Hebrew ↔ English words)')) + '</button></div></section>';
+      '<h3>By category</h3><div class="dk-list">' + L.cats.map(row).join('') + '</div>' +
+      '<h3>Settings</h3><div class="dk-list">' + L.terms.map(row).join('') + '<button class="btn" data-rv="terms" aria-pressed="' + !!(st.settings || {}).terms + '">' + (he ? ((st.settings || {}).terms ? 'להסתיר את חפיסת המונחים' : 'להציג את חפיסת המונחים (עברית ↔ אנגלית)') : ((st.settings || {}).terms ? 'Hide the Terms deck' : 'Show the Terms deck (Hebrew ↔ English words)')) + '</button></div>' + details + '</section>';
   }
   // "all High-yield level 1-2 cards are introduced by <date>" at the current new-cards-per-day limit
   function planLine(now) {

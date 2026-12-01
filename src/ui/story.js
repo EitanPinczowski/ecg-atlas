@@ -388,9 +388,15 @@
       body = '<div class="st-q"><p class="st-cap" aria-live="polite"><b>Predict the next frame:</b> ' + esc(tx(p.ask)) + '</p>' + p.options.map((o, i) => '<button class="btn st-opt' + (done ? (o.correct ? ' ok' : i === cur.pick ? ' bad' : '') : '') + '" data-st="pick" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + esc(tx(o)) + '</button>').join('') +
         (done ? (p.why ? '<p class="st-why">' + esc(tx(p.why)) + '</p>' : '') + '<div>' + chips(p.src) + '</div>' : '') + '</div>';
     } else body = '<p class="st-cap" aria-live="polite">' + esc(tx(f.caption)) + '</p><div>' + chips(f.src || cur.s.src) + '</div>';
+    // the last frame (or the question after it) is the end of the story: remember it (hub step 2) and point onward (hub step 3: its cards)
+    let onward = '';
+    if (cur.i >= n - 1) {
+      try { const sd = A.store.get('storyDone', {}) || {}; if (!sd[cur.id]) { sd[cur.id] = Date.now(); A.store.set('storyDone', sd); } } catch (e) { /* storage */ }
+      onward = window.ECGHub ? '<div class="st-onward" id="stOnward"><p class="st-cap">' + (A.S.lang === 'he' ? 'סיימת את הסיפור. הצעד הבא:' : 'Story finished. Next:') + '</p>' + window.ECGHub.afterHtml(cur.id, 'story') + '</div>' : '';
+    }
     el.innerHTML = '<section class="rv st-story"><header class="rv-head"><button class="btn" data-st="back">← Atlas</button><div class="st-dots">' + dots + '</div><span data-noi18n>' + Math.min(cur.i + 1, n) + '/' + n + '</span></header>' +
       '<div class="st-stage" id="stStage"><canvas id="stCv" aria-label="' + rowsLabel(rowsFor(f, cur.ecg && tracingOf(cur, Math.min(cur.i, n - 1)).ecg.leads)) + '"></canvas></div>' + body +
-      '<footer class="rv-foot st-ctl"><button class="btn" data-st="prev"' + (cur.i ? '' : ' disabled') + '>‹ Back</button><button class="btn" data-st="replay">↻ Replay</button><button class="btn primary" data-st="next"' + (inQ ? ' disabled' : '') + '>Next ›</button></footer></section>';
+      '<footer class="rv-foot st-ctl"><button class="btn" data-st="prev"' + (cur.i ? '' : ' disabled') + '>‹ Back</button><button class="btn" data-st="replay">↻ Replay</button><button class="btn primary" data-st="next"' + (inQ ? ' disabled' : '') + '>Next ›</button></footer>' + onward + '</section>';
     if (inQ) draw(1); else animate();
     bindTouch(el.querySelector('#stStage'));
     ST.attachExplain(el.querySelector('#stCv'), () => cur && cur.ecg && { cells: cur.rows || [{ lead: 'II', x: MARGIN, top: 0, w: DUR * SPEED, h: ROW, t0: 0 }], k: cur.k || 2,

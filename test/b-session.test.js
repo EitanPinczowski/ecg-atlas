@@ -75,6 +75,7 @@ test('U2: time that ran out while she was away goes straight to the results; "di
 // ---- U3: quiz session survives navigation ----
 async function startPractice(page, tier = '1', cat = '') {
   await H.go(page, 'quiz');
+  await page.evaluate(() => { const d = document.querySelector('.qopts'); if (d) d.open = true; }); // the options sit under a disclosure now
   if (cat) await page.selectOption('#qCat', cat);
   await page.selectOption('#qTier', tier);
   await page.locator('[data-qstart="practice"]').click();
@@ -98,7 +99,7 @@ test('U3: the quiz session survives #atlas-… → #quiz, the home offers "Conti
     assert.match(await chip.innerText(), /Back to question 2\/10/);
     await H.go(page, 'quiz');
     assert.match(await page.locator('.qresume').innerText(), /Continue question 2\/10/);
-    assert.equal(await page.locator('#quizView h1').innerText(), 'Quiz');
+    assert.equal(await page.locator('#quizView h1').innerText(), 'Practice');
     await page.locator('[data-qresume]').click();
     await page.locator('.qopt').first().waitFor();
     assert.match(await page.locator('.qbar').innerText(), /Question 2\/10/);
@@ -151,7 +152,7 @@ test('U16: 10 practice questions take ≤ 40 taps (before: 81 in the UX journey)
   const { page, context, errors } = await open(seeded(7));
   try {
     await H.go(page, 'quiz');
-    await page.selectOption('#qTier', '1'); // tier 1 + tier 2 are single-step; the four-step tier-3 cases are measured below
+    await page.evaluate(() => { const d = document.querySelector('.qopts'); if (d) d.open = true; }); await page.selectOption('#qTier', '1'); // tier 1 + tier 2 are single-step; the four-step tier-3 cases are measured below
     await page.locator('[data-qstart="practice"]').click(); await page.locator('.qopt').first().waitFor();
     assert.equal(await page.evaluate(() => ECGQuiz._session().ids.length), 10, 'practice defaults to 10 questions');
     const taps = await play(page);
@@ -170,7 +171,7 @@ test('U16: ischaemia incl. its six four-step cases, 10 questions: taps measured 
     try {
       await page.evaluate(() => 0);
       await H.go(page, 'quiz');
-      await page.selectOption('#qCat', 'ischemia');
+      await page.evaluate(() => { const d = document.querySelector('.qopts'); if (d) d.open = true; }); await page.selectOption('#qCat', 'ischemia');
       await page.locator('[data-qstart="practice"]').click(); await page.locator('.qopt, #qReading').first().waitFor();
       res.push(await play(page));
     } finally { await context.close(); }
@@ -241,19 +242,19 @@ test('U16: "Finish now" shows score, mistakes with links and the weakest topic',
 });
 
 // ---- U14: names, Hebrew ----
-test('U14 (he): quiz h1 is "בוחן", the timed round is not called a mock exam, today has an honest length, resume reads naturally', async t => {
+test('U14 (he): quiz h1 is "תרגול", the timed round is not called a mock exam, today has an honest length, resume reads naturally', async t => {
   if (!need(t)) return;
   const { page, context, errors } = await open({ init: () => { try { localStorage.setItem('ecg.lang', '"he"'); localStorage.setItem('ecg.tourDone', 'true'); } catch (e) { /* blocked */ } } });
   try {
     await H.go(page, 'quiz');
-    assert.equal(await page.locator('#quizView h1').innerText(), 'בוחן');
+    assert.equal(await page.locator('#quizView h1').innerText(), 'תרגול');
     const home = await page.locator('#quizView').innerText();
     assert.match(home, /הסשן של היום \(עד 8 שאלות\)/);
-    assert.match(home, /סבב מתוזמן/);
+    assert.match(await page.locator('#quizView .qmore').textContent(), /סבב מתוזמן/); // under "עוד מצבים"
     assert.doesNotMatch(home, /סימולציית מבחן/);
     assert.equal(await page.locator('#quizView a[href="#mock"]').count(), 1, 'one way to the mock exam');
     assert.doesNotMatch(await page.locator('#quizView').innerText(), /[A-Za-z]{4,}\s+[A-Za-z]{4,}\s+[A-Za-z]{4,}/, 'no English sentences on the Hebrew home');
-    await page.selectOption('#qTier', '1'); await page.locator('[data-qstart="practice"]').click(); await page.locator('.qopt').first().waitFor();
+    await page.evaluate(() => { const d = document.querySelector('.qopts'); if (d) d.open = true; }); await page.selectOption('#qTier', '1'); await page.locator('[data-qstart="practice"]').click(); await page.locator('.qopt').first().waitFor();
     await H.go(page, 'atlas-af');
     assert.match(await page.locator('#qResumeChip').innerText(), /חזרה לשאלה 1\/10/);
     await H.go(page, 'quiz');

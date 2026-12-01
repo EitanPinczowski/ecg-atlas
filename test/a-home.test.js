@@ -52,7 +52,7 @@ for (const engine of ['chromium', 'webkit']) test(`bottom nav has 5 visible slot
   const r = await page.evaluate(() => [...document.querySelectorAll('#bnav [data-slot]')].map(x => { const q = x.getBoundingClientRect(); return { slot: x.dataset.slot, w: q.width, h: q.height, inView: q.left >= 0 && q.right <= innerWidth && q.bottom <= innerHeight, text: x.textContent.trim() }; }));
   assert.deepEqual(r.map(x => x.slot), ['today', 'learn', 'cards', 'practice', 'exam']);
   for (const x of r) { assert.ok(x.w >= 44 && x.h >= 44 && x.inView, JSON.stringify(x)); assert.ok(/[א-ת]/.test(x.text), 'Hebrew label ' + x.text); }
-  const dest = { learn: /^#atlas-/, cards: /^#review/, practice: /^#quiz/, exam: /^#mock/ };
+  const dest = { learn: /^#learn/, cards: /^#decks/, practice: /^#quiz/, exam: /^#mock/ };
   for (const [slot, re] of Object.entries(dest)) { await page.click(`#bnav [data-slot=${slot}]`); await page.waitForFunction(r => new RegExp(r).test(location.hash), re.source); await page.waitForSelector(`#bnav [data-slot=${slot}][aria-current=page]`); }
   assert.deepEqual(errors, []);
   await context.close();

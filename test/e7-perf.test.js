@@ -83,6 +83,7 @@ test('heap growth < 30 MB over all 54 Atlas pages and 50 quiz questions', async 
     assert.equal(IDS.length, 54);
     for (const id of IDS) await H.go(x.page, 'atlas-' + id);
     await H.go(x.page, 'quiz');
+    await x.page.evaluate(() => { const d = document.querySelector('.qopts'); if (d) d.open = true; });
     await x.page.selectOption('#qLen', '0'); await x.page.locator('[data-qstart="practice"]').click();
     await x.page.locator('#quizView .qrun .qbar').waitFor();
     const done = await x.page.evaluate(async () => {

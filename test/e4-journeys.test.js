@@ -199,6 +199,7 @@ test('14-day simulation: leeches open the contrast drill', async t => {
 
 async function startExam(page) {
   await H.go(page, 'quiz');
+  await page.evaluate(() => { const d = document.querySelector('.qmore'); if (d) d.open = true; }); // the timed round is under "עוד מצבים"
   await page.locator('[data-qstart="exam"]').click();
   await page.locator('#quizView .qrun').waitFor();
 }
