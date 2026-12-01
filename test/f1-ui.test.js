@@ -77,7 +77,7 @@ function answerCurrent(b, right) {
   for (let i = 0; i < q.steps.length; i++) {
     if (!SS.cur.readingDone) b.click({}, 'qReadOk');
     const st = q.steps[SS.cur.step], o = st.options.find(x => (right === false ? !x.correct : x.correct));
-    b.click({ qopt: o.id }); b.click({ qconf: 'sure' }); b.click({}, 'qSubmit');
+    b.click({ qopt: o.id }); b.click({}, 'qSubmit');
     if (SS.mode !== 'exam') b.click({}, 'qNext');
   }
 }
@@ -88,7 +88,7 @@ test('C8: exam simulation scores against all 12 questions (unanswered = 0)', () 
   assert.equal(b.Q._session().ids.length, 12);
   answerCurrent(b, true); // 1 of 12 right, then time runs out
   b.clock.t += 19 * 60e3; b.timers[b.timers.length - 1]();
-  assert.match(b.el.innerHTML, /Exam simulation: results/);
+  assert.match(b.el.innerHTML, /Timed round: results/);
   assert.match(b.el.innerHTML, /class="qbig">8%/, 'one right answer out of 12 is 8%, not 100%');
   assert.match(b.el.innerHTML, /11 not answered/);
 });

@@ -23,15 +23,16 @@ test('day 1 offers only High-yield level 1-2 cards, spread over many conditions;
     assert.ok(r.every(c => c.type !== 'term'), 'no Terms cards by default');
     // the first card on screen is one of them, with its level chip, in Hebrew
     await H.go(page, 'review-all');
-    await page.locator('.rv-card .rv-meta .chip.lv1').waitFor();
+    await page.locator('.rv-card .rv-meta .chip.lv1, .rv-card .rv-meta .chip.lv2').first().waitFor();
     assert.match(await page.locator('.rv-card .rv-front').innerText(), /[֐-׿]/);
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
 
-test('difficulty ladder: level 2 opens after a condition\'s level-1 cards were seen, level 3 after level-2 got Good', async t => {
+const FAR = new Date('2026-11-10T10:00:00'); // 33 days to the exam: the strict ladder
+test('difficulty ladder (more than 14 days left): level 2 opens after a condition\'s level-1 cards were seen, level 3 after level-2 got Good', async t => {
   if (!need(t)) return;
-  const { page, context, errors } = await open();
+  const { page, context, errors } = await open({ clock: FAR });
   try {
     const info = await page.evaluate(() => { const cs = ECGReview.allCards().filter(c => c.cond === 'mobitz1' && c.level && c.type !== 'quiz'); return { l1: cs.filter(c => c.level === 1).map(c => c.id), l2: cs.filter(c => c.level === 2).map(c => c.id), l3: cs.filter(c => c.level === 3).map(c => c.id) }; });
     assert.ok(info.l1.length && info.l2.length && info.l3.length);
@@ -47,6 +48,128 @@ test('difficulty ladder: level 2 opens after a condition\'s level-1 cards were s
     // the new queue follows
     const q = await page.evaluate(() => ECGReview.newQueue('all'));
     assert.equal(q.length, 34, '40 a day minus the 6 cards counted as new today'); assert.ok(q.every(id => !id.startsWith('term:')));
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+const seenIn = (page, ids, g) => page.evaluate(({ ids, g }) => { const now = Date.now(), s = ECGReview.load(); ids.forEach(id => { s.cards[id] = { state: 'review', step: 0, S: 2, D: 5, due: now + 864e5, last: now, reps: 1, lapses: 0, ivl: 2 }; if (g) s.log.push({ t: now, id, g, from: 'new', to: 'review' }); }); ECGReview.save(s); }, { ids, g });
+const levelsOf = (page, cond) => page.evaluate(c => { const cs = ECGReview.allCards().filter(x => x.cond === c && x.level && x.type !== 'quiz'); return [1, 2, 3].map(l => cs.filter(x => x.level === l).map(x => x.id)); }, cond);
+const lockedIn = (page, ids) => page.evaluate(ids => ids.map(id => ECGReview.locked(id)), ids);
+
+test('relaxed ladder (fewer than 14 days left): level 3 opens after one Good or three seen level-2 cards, not before', async t => {
+  if (!need(t)) return;
+  for (const [clock, relaxed] of [[START, true], [FAR, false]]) {
+    const { page, context, errors } = await open({ clock });
+    try {
+      const L = await page.evaluate(() => { const by = {}; ECGReview.allCards().forEach(c => { if (c.cond && c.level && c.type !== 'quiz' && c.deck !== 'terms') ((by[c.cond] = by[c.cond] || {})[c.level] = by[c.cond][c.level] || []).push(c.id); }); const k = Object.keys(by).find(c => (by[c][1] || []).length && (by[c][2] || []).length >= 4 && (by[c][3] || []).length); return k && [1, 2, 3].map(l => by[k][l]); });
+      assert.ok(L, 'a condition with 4+ level-2 cards');
+      await seenIn(page, L[0], 0);                                     // all its level-1 cards seen (fewer than 5 of them exist)
+      assert.ok((await lockedIn(page, L[1])).every(x => !x), 'L2 open');
+      assert.ok((await lockedIn(page, L[2])).every(Boolean), 'L3 closed while level 2 is unseen');
+      await seenIn(page, L[1].slice(0, 3), 0);                         // three level-2 cards seen, none Good
+      assert.equal((await lockedIn(page, L[2])).every(Boolean), !relaxed, relaxed ? 'L3 open after 3 level-2 cards seen' : 'L3 still closed (strict ladder)');
+      if (relaxed) {                                                   // one Good opens level 3 as well
+        const p2 = await open({ clock });
+        try { await seenIn(p2.page, L[0], 0); await seenIn(p2.page, L[1].slice(0, 1), 3); assert.ok((await lockedIn(p2.page, L[2])).every(x => !x), 'L3 open after one Good'); } finally { await p2.context.close(); }
+      }
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  }
+});
+
+test('12 days to the exam, fresh state: a picture card is among the first 3 new cards', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({ clock: START }); // 1 Dec, exam 13 Dec
+  try {
+    const r = await page.evaluate(() => { const R = ECGReview, by = Object.fromEntries(R.allCards().map(c => [c.id, c])), pic = c => !!c.image || c.type === 'ecg' || c.type === 'occl';
+      return { days: ECGApp.daysToExam(), pics: R.newQueue('all').map(id => pic(by[id])), hy: R.newQueue('all').every(id => by[id].hy) }; });
+    assert.equal(r.days, 12);
+    assert.ok(r.pics.slice(0, 3).some(Boolean), 'a picture among the first 3');
+    assert.ok(r.pics.slice(0, 15).filter(Boolean).length >= 5, 'every picture that is open (the 5 heart cards) comes early, one in 3');
+    assert.ok(r.hy, 'High-yield still comes first');
+    await H.go(page, 'review-all');
+    await page.locator('.rv-card').waitFor();
+    assert.ok(await page.locator('#rvImg canvas').count() || await page.locator('#rvCv').count(), 'the first card on screen has a picture');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('12 days left, fresh state: an ECG tracing is among the first 3 new cards (High-yield ECG cards open from day 1)', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({ clock: START });
+  try {
+    const r = await page.evaluate(() => { const R = ECGReview, by = Object.fromEntries(R.allCards().map(c => [c.id, c])); return R.newQueue('all').slice(0, 3).map(id => by[id].type); });
+    assert.ok(r.includes('ecg'), 'first 3 new: ' + r.join(','));
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('mid-way session (due and learning cards waiting), 12 days left: at least 5 of the first 20 cards shown are pictures, new cards are woven in', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({ viewport: { width: 412, height: 915 } , clock: START });
+  try {
+    // 50 text cards already started: 30 due, 20 in learning (the order of study is the only thing under test)
+    await page.evaluate(() => { const R = ECGReview, s = R.load(), now = Date.now(), ids = R.newQueue('all').filter(id => !R.byId(id).image && R.byId(id).type !== 'ecg').slice(0, 50);
+      ids.forEach((id, i) => { s.cards[id] = i < 30 ? { state: 'review', step: 0, S: 3, D: 5, due: now - 36e5 * (i + 1), last: now - 864e5 * 3, reps: 2, lapses: 0, ivl: 3 } : { state: 'learning', step: 0, S: 1, D: 5, due: now - 6e4, last: now - 6e5, reps: 1, lapses: 0, ivl: 0 }; }); R.save(s); });
+    await H.go(page, 'review-all');
+    let pics = 0, news = 0;
+    for (let i = 0; i < 20; i++) {
+      await page.locator('.rv-show').waitFor();
+      if (await page.locator('#rvImg canvas, #rvCv').count()) pics++;
+      const isNew = await page.evaluate(() => 0); void isNew;
+      await page.locator('.rv-show').click(); await page.locator('.rv-g.g3').click();
+    }
+    assert.ok(pics >= 5, 'pictures among the first 20: ' + pics);
+    const log = await page.evaluate(() => ECGReview.load().log.filter(e => e.from === 'new').length);
+    assert.ok(log >= 5, 'new cards woven in: ' + log);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('phone: tap a picture to open it full-screen, pinch/zoom works, ✕ / Escape / Back close it, the card is not revealed', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({ viewport: { width: 412, height: 915 } });
+  try {
+    await H.go(page, 'review-ty-terr');
+    await page.locator('#rvImg canvas').waitFor();
+    await page.locator('#rvImg canvas').click();
+    await page.locator('.rvz .rvz-cv').waitFor();
+    assert.equal(await page.locator('.rv-grades').count(), 0, 'opening the picture does not show the answer');
+    const t0 = await page.locator('.rvz-cv').evaluate(e => e.style.transform);
+    await page.mouse.move(200, 400); await page.mouse.wheel(0, -400);
+    assert.notEqual(await page.locator('.rvz-cv').evaluate(e => e.style.transform), t0, 'zoomed');
+    await page.locator('.rvz-x').click(); assert.equal(await page.locator('.rvz').count(), 0, '✕ closes');
+    await page.locator('#rvImg .rv-zoombtn').click(); await page.locator('.rvz').waitFor();
+    await page.keyboard.press('Escape'); assert.equal(await page.locator('.rvz').count(), 0, 'Escape closes');
+    await page.locator('#rvImg canvas').click(); await page.locator('.rvz').waitFor();
+    const hash = await page.evaluate(() => location.hash); await page.goBack(); await page.waitForTimeout(150);
+    assert.equal(await page.locator('.rvz').count(), 0, 'Back closes'); assert.equal(await page.evaluate(() => location.hash), hash, 'and stays on the review');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('review screen: Hebrew interval labels, "בטלי דירוג", the counts legend, deck switch drops the old card, a failing save tells her', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({ viewport: { width: 412, height: 915 } });
+  try {
+    await H.go(page, 'review-ty-cloze');
+    await page.locator('.rv-show').click();
+    const labels = await page.locator('.rv-g small').allInnerTexts();
+    assert.ok(labels.every(x => /[֐-׿]/.test(x)) && labels.some(x => /דק׳/.test(x)), 'Hebrew units: ' + labels.join(' / '));
+    assert.ok(!labels.some(x => /\d(m|d|h)$/.test(x)), 'no English units');
+    assert.match(await page.locator('[data-rv=undo]').innerText(), /בטלי דירוג/);
+    assert.match(await page.locator('.rv-legend').innerText(), /חדשים\s*·\s*בלמידה\s*·\s*לחזרה/);
+    // deck switch: the shown card (answer open) is not in the type deck "order": it must not be carried over
+    await H.go(page, 'review-ty-order');
+    await page.locator('.rv-card').waitFor();
+    assert.equal(await page.locator('.rv-grades').count(), 0, 'no answer carried over');
+    assert.doesNotMatch(await page.locator('.rv-card').innerText(), /ערך סף/, 'not the cloze card');
+    // a failing save → the storage notice
+    await H.go(page, 'review-ty-cloze'); await page.locator('.rv-show').click();
+    await page.evaluate(() => { const orig = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); }; window.__orig = orig; });
+    await page.locator('.rv-g.g3').click();
+    await page.locator('.notice').first().waitFor();
+    assert.ok(/אחסון|לשמור/.test(await page.locator('.notice').first().innerText()));
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
