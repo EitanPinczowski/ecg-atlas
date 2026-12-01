@@ -39,14 +39,33 @@
   const isPic = c => !!c && (!!c.image || c.type === 'ecg' || c.type === 'occl');
   // picture quota (U5): among the NEW cards a picture comes first and then at least one in every three, while pictures last.
   // Each group keeps its own order (High-yield first, lower level first); only the interleaving changes.
-  function mixPictures(ids, cards) {
+  // picture-first interleave: perPic pictures then (3 - perPic) others, repeated; groups keep their own order
+  function weave(pic, txt, perPic) {
+    const out = []; let i = 0, j = 0;
+    while (i < pic.length || j < txt.length) {
+      for (let k = 0; k < perPic && i < pic.length; k++) out.push(pic[i++]);
+      for (let k = 0; k < 3 - perPic && j < txt.length; k++) out.push(txt[j++]);
+      if (i >= pic.length) while (j < txt.length) out.push(txt[j++]);
+      if (j >= txt.length) while (i < pic.length) out.push(pic[i++]);
+    }
+    return out;
+  }
+  // within 14 days of the exam: ECG tracings first among the pictures, and two pictures in every three new cards
+  function mixPictures(ids, cards, rx) {
     const fresh = [], rest = [];
     for (const id of ids) { const r = cards[id]; (!r || r.state === 'new' ? fresh : rest).push(id); }
-    const pic = fresh.filter(id => isPic(byId[id])), txt = fresh.filter(id => !isPic(byId[id]));
+    let pic = fresh.filter(id => isPic(byId[id])); const txt = fresh.filter(id => !isPic(byId[id]));
     if (!pic.length || !txt.length) return ids;
-    const out = []; let i = 0, j = 0;
-    while (i < pic.length || j < txt.length) { if (i < pic.length) out.push(pic[i++]); for (let k = 0; k < 2 && j < txt.length; k++) out.push(txt[j++]); }
-    return rest.concat(out);
+    if (rx) pic = pic.filter(id => byId[id].type === 'ecg').concat(pic.filter(id => byId[id].type !== 'ecg'));
+    return rest.concat(weave(pic, txt, rx ? 2 : 1));
+  }
+  // session rhythm: after every 2 due/learning cards one new card (picture-first), as long as today's new limit lasts
+  let sinceNew = 0;
+  function interleave(q, st, now, rx) {
+    if (rx && q.review.length > 2) { const p = q.review.filter(id => isPic(byId[id])), t = q.review.filter(id => !isPic(byId[id])); if (p.length && t.length) q.review = weave(p, t, 1); }
+    const dueLearn = q.learning.filter(id => st.cards[id] && st.cards[id].due <= now);
+    q.next = sinceNew >= 2 && q.new.length ? q.new[0] : dueLearn[0] || q.review[0] || q.new[0] || null;
+    return q;
   }
   function pick(st, now) {
     const o = settings(st), cs = allCards(st);
@@ -56,7 +75,8 @@
     }
     const lock = lockFn(st, cs, now), all = window.SRS.deckIds(cs, deck, st.cards, now, o);
     const ids = all.filter(id => !(st.cards[id] && st.cards[id].suspended) && !lock(id));
-    return { q: window.SRS.queue(mixPictures(ids, st.cards), st.cards, st.log, now, o), o, inDeck: new Set(all) };
+    const rx = relaxed(now);
+    return { q: interleave(window.SRS.queue(mixPictures(ids, st.cards, rx), st.cards, st.log, now, o), st, now, rx), o, inDeck: new Set(all) };
   }
   // ---------- difficulty ladder: per condition, level 2 opens once its level-1 cards were all seen, level 3 once its level-2 cards were all answered Good ----------
   // Only NEW cards are held back; cards already started are never hidden. Quiz cases and my own cards are not part of the ladder.
@@ -82,7 +102,9 @@
       lockSets = open; lockKey = key;
     }
     return id => { const c = byId[id]; if (!c || !c.level || c.level < 2 || !c.cond || c.deck === 'terms' || c.type === 'quiz' || c.type === 'mine') return false;
-      const r = st.cards[id]; if (r && r.state !== 'new') return false; const o = lockSets[c.cond]; return !!o && !o[c.level]; };
+      const r = st.cards[id]; if (r && r.state !== 'new') return false; const o = lockSets[c.cond];
+      if (rx && c.level === 2 && c.hy && isPic(c)) return false; // last 14 days: High-yield ECG pictures open from day 1
+      return !!o && !o[c.level]; };
   }
   R.locked = id => { const st = load(), cs = allCards(st); return lockFn(st, cs, Date.now())(id); };
   let leechNote = null;
@@ -261,6 +283,7 @@
   function grade(g) {
     if (!cur || !shown) return;
     const st = load(), now = Date.now(), o = settings(st), card = byId[cur];
+    sinceNew = !st.cards[cur] || st.cards[cur].state === 'new' ? 0 : sinceNew + 1;
     const load_ = window.SRS.loadMap(st.cards, o);
     const r = window.SRS.answer(st.cards[cur], g, now, Object.assign({ id: cur, high: card && card.hy, load: load_ }, o));
     st.undo = window.SRS.pushUndo(st.undo, cur, r.prev, r.log); // undo removes exactly this entry (C2)

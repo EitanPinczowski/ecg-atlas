@@ -23,7 +23,7 @@ test('day 1 offers only High-yield level 1-2 cards, spread over many conditions;
     assert.ok(r.every(c => c.type !== 'term'), 'no Terms cards by default');
     // the first card on screen is one of them, with its level chip, in Hebrew
     await H.go(page, 'review-all');
-    await page.locator('.rv-card .rv-meta .chip.lv1').waitFor();
+    await page.locator('.rv-card .rv-meta .chip.lv1, .rv-card .rv-meta .chip.lv2').first().waitFor();
     assert.match(await page.locator('.rv-card .rv-front').innerText(), /[֐-׿]/);
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
@@ -90,6 +90,38 @@ test('12 days to the exam, fresh state: a picture card is among the first 3 new 
     await H.go(page, 'review-all');
     await page.locator('.rv-card').waitFor();
     assert.ok(await page.locator('#rvImg canvas').count() || await page.locator('#rvCv').count(), 'the first card on screen has a picture');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('12 days left, fresh state: an ECG tracing is among the first 3 new cards (High-yield ECG cards open from day 1)', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({ clock: START });
+  try {
+    const r = await page.evaluate(() => { const R = ECGReview, by = Object.fromEntries(R.allCards().map(c => [c.id, c])); return R.newQueue('all').slice(0, 3).map(id => by[id].type); });
+    assert.ok(r.includes('ecg'), 'first 3 new: ' + r.join(','));
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('mid-way session (due and learning cards waiting), 12 days left: at least 5 of the first 20 cards shown are pictures, new cards are woven in', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({ viewport: { width: 412, height: 915 } , clock: START });
+  try {
+    // 50 text cards already started: 30 due, 20 in learning (the order of study is the only thing under test)
+    await page.evaluate(() => { const R = ECGReview, s = R.load(), now = Date.now(), ids = R.newQueue('all').filter(id => !R.byId(id).image && R.byId(id).type !== 'ecg').slice(0, 50);
+      ids.forEach((id, i) => { s.cards[id] = i < 30 ? { state: 'review', step: 0, S: 3, D: 5, due: now - 36e5 * (i + 1), last: now - 864e5 * 3, reps: 2, lapses: 0, ivl: 3 } : { state: 'learning', step: 0, S: 1, D: 5, due: now - 6e4, last: now - 6e5, reps: 1, lapses: 0, ivl: 0 }; }); R.save(s); });
+    await H.go(page, 'review-all');
+    let pics = 0, news = 0;
+    for (let i = 0; i < 20; i++) {
+      await page.locator('.rv-show').waitFor();
+      if (await page.locator('#rvImg canvas, #rvCv').count()) pics++;
+      const isNew = await page.evaluate(() => 0); void isNew;
+      await page.locator('.rv-show').click(); await page.locator('.rv-g.g3').click();
+    }
+    assert.ok(pics >= 5, 'pictures among the first 20: ' + pics);
+    const log = await page.evaluate(() => ECGReview.load().log.filter(e => e.from === 'new').length);
+    assert.ok(log >= 5, 'new cards woven in: ' + log);
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
