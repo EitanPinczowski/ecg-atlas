@@ -149,7 +149,7 @@
     if (mode === 'practice') { ids = QC.shuffle(QS.filter(q => (!cat || q.category === cat) && (!catList || catList.includes(q.category)) && (!tier || q.tier === +tier) && (!o.cond || (q.conditions || []).includes(o.cond))).map(q => q.id), Math.random); if (len > 0) ids = ids.slice(0, len); }
     else if (mode === 'drill') { ids = QC.queue(QS, DB, { yieldOf, n: PRACTICE_N, r: Math.random }); if (!ids.length) ids = QC.shuffle(QS.map(q => q.id), Math.random).slice(0, PRACTICE_N); }
     else if (mode === 'mistakes') ids = mistakesList().sort((a, b) => (b.isDue - a.isDue) || a.due - b.due).slice(0, PRACTICE_N).map(m => m.qid); // due first, then the soonest due
-    else if (mode === 'today') ids =QC.todayQueue(QS, DB, { yieldOf, n: (o && o.n) || TODAY_N, r: Math.random, daysLeft: dLeft() });
+    else if (mode === 'today') ids = QC.todayQueue(QS, DB, { yieldOf, n: (o && o.n) || TODAY_N, r: Math.random, daysLeft: dLeft() });
     else if (mode === 'exam') { const pick = (t, n) => QC.shuffle(QS.filter(q => q.tier === t), Math.random).slice(0, n).map(q => q.id); ids = QC.shuffle([...pick(1, 5), ...pick(2, 4), ...pick(3, 3)], Math.random); }
     else ids = QC.shuffle(QS.filter(q => q.tier === 1).map(q => q.id), Math.random);
     SS = { mode, ids, i: 0, results: [], readAll, t0: Date.now(), score: 0, n: 0, cond: o.cond || null };
