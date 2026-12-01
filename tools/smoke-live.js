@@ -46,7 +46,7 @@ async function check(pw, engine, device) {
     await f.evaluate(() => { location.hash = 'home'; });
     await f.locator('.hero:visible').first().waitFor();
     await f.locator('.hero:visible').first().click();
-    await f.locator('#quizView .qopt, #quizView #qReading').first().waitFor();
+    await f.locator('#rvCard, #quizView .qopt, #quizView #qReading').first().waitFor();
     const live = await f.evaluate(() => { const m = document.querySelector('meta[name="ecg-version"]'); return m ? m.content : undefined; });
     if (want && live !== want) throw new Error(`version tag: live ${live}, dist ${want}`);
     if (!want) console.log('note: dist/ has no ecg-version tag; version not checked');
