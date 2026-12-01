@@ -19,7 +19,7 @@ test('option shuffle is uniform (chi-square, every step of every question)', () 
 
 // DOM scan: no stray English in Hebrew mode (medical terms are allowed)
 const ALLOW = new Set(('PR QRS QT QTc ST STEMI NSTEMI AF AFL AV AVB AVNRT AVRT SVT VT VF WPW LBBB RBBB LAHB LPHB LVH RVH LAE RAE PVC PAC PEA MI ACS PE ' +
-  'III aVR aVL aVF mm mVms bpm Hz Sgarbossa Cornell Sokolow Lyon Brugada Wellens Winter Wenckebach Mobitz Torsades Osborn Epsilon delta ECG EKG ' +
+  'III aVR aVL aVF mm mVms bpm Hz Sgarbossa Anki rSR Cornell Sokolow Lyon Brugada Wellens Winter Wenckebach Mobitz Torsades Osborn Epsilon delta ECG EKG ' +
   'adenosine atropine amiodarone verapamil digoxin Adenosine Atropine BR TA AB HS English Aa Enter Space Esc FSRS APD ERP Ashman IVCD HOCM ARVC CPVT SSS TdP').split(' '));
 describe('Hebrew mode DOM scan', () => {
   let browser;
@@ -41,8 +41,7 @@ describe('Hebrew mode DOM scan', () => {
       });
       await context.close();
       const stray = [...new Set(words.filter(x => !ALLOW.has(x)))];
-      if (stray.length) t.todo('stray English (see L3.requests.md)');
-      assert.deepEqual(stray, []);
+      assert.deepEqual(stray, [], `stray English on #${route} in Hebrew mode: ${stray.join(', ')}`);
     });
   }
 });
