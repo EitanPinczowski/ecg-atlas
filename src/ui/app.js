@@ -377,8 +377,8 @@
   function toggleBlind() { S.blind = !S.blind; if (S.blind) { S.overlay = false; newExample(); } else { S.blindGuess = null; setHash(); renderAll(); } }
   function step(d) { const i = (ORDER.indexOf(S.id) + d + ORDER.length) % ORDER.length; selectCond(ORDER[i]); renderAll(); }
   function bind() {
-    document.addEventListener('click', e => {
-      const t = e.target.closest('button'); if (!t) return;
+    const onAct = e => {
+      const t = e.target.closest('button, [data-terr]'); if (!t) return;
       const ds = t.dataset;
       if (S.view !== 'atlas' && !ds.cond && !ds.view && !ds.mode && !['bLang', 'bTheme', 'bTs', 'bAdv', 'bHelp'].includes(t.id) && !ds.lang && !ds.hgo) { const v = API.views[S.view]; if (S.view !== 'quiz' && v && v.click) v.click(t, ds); return; }
       if (ds.cond) { if (S.view !== 'atlas') { location.hash = 'atlas-' + ds.cond; return; } S.q = ''; $('#search').value = ''; selectCond(ds.cond); renderAll(); }
@@ -419,7 +419,10 @@
       else if (t.id === 'bLock') { S.lock = !S.lock; renderTabs(); drawOverlay(); }
       
       else if (t.id === 'bTheme') { const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = nx; store.set('theme', nx); drawAll(); if (S.view !== 'atlas') route(); }
-    });
+    };
+    document.addEventListener('click', onAct);
+    // keyboard: Enter/Space on a focused heart wall acts like a click (before the global shortcuts see the key)
+    document.addEventListener('keydown', e => { const w = e.target.closest && e.target.closest('[data-terr]'); if (!w || e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopImmediatePropagation(); onAct({ target: w }); });
     document.addEventListener('input', e => {
       if (e.target.id === 'morph') { S.morph = +e.target.value; gen(); drawAll(); }
       if (e.target.id === 'noise') { S.noise = +e.target.value; gen(); drawAll(); }
