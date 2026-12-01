@@ -21,9 +21,9 @@ jobs:
       - run: node tools/lint-content.js
       - run: node tools/lint-coverage.js
       # unit, engine, content and Chromium tests (CI=true makes a missing browser a failure)
-      - run: node --test --test-force-exit --test-timeout=180000 $(ls test/*.test.js | grep -v 'test/e2-presets-')
+      - run: node --test --test-force-exit --test-timeout=180000 $(ls test/*.test.js | grep -v -e 'test/e2-presets-' -e 'test/f2-measure')
       # the preset sweeps are CPU-bound (50 seeds x 54 presets x measure); r0.5/r1 exceed 180 s on a 4-vCPU runner
-      - run: node --test --test-force-exit --test-timeout=1500000 test/e2-presets-r0.test.js test/e2-presets-r05.test.js test/e2-presets-r1.test.js
+      - run: node --test --test-force-exit --test-timeout=1500000 test/e2-presets-r0.test.js test/e2-presets-r05.test.js test/e2-presets-r1.test.js test/f2-measure.test.js
 
   matrix:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -55,6 +55,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: node --test test/e2-presets-r0.test.js test/e2-presets-r05.test.js test/e2-presets-r1.test.js
+      - run: node --test test/e2-presets-r0.test.js test/e2-presets-r05.test.js test/e2-presets-r1.test.js test/f2-measure.test.js
         env:
           FULL: '1'
