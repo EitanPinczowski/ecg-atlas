@@ -1,33 +1,60 @@
 const test = require('node:test'), assert = require('node:assert');
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
-const K = require('../src/ui/anki-export.js');
-const { apply } = require('../data/src/questions-he.js');
-const dir = path.join(__dirname, '..', 'data', 'conditions');
-const data = {
-  conditions: fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))),
-  questions: require('../data/questions.json').questions.map(q => apply(structuredClone(q)))
-};
+const K = require('../src/ui/anki-export.js'), C = require('../src/cards.js');
+const { data } = require('./helpers/anki-data.js');
+const nCards = terms => C.buildCards(data, { terms }).length;
 
-test('text export: Anki headers, 3 tab fields per line, every note is a cloze with tags, Hebrew present', () => {
+test('text export: Basic headers, 3 tab fields per line, no term cards by default, no pictures, Hebrew present', () => {
   const notes = K.buildNotes(data), lines = K.toText(notes).trimEnd().split('\n');
-  assert.deepStrictEqual(lines.slice(0, 5), ['#separator:tab', '#html:true', '#notetype:Cloze', '#deck:ECG Atlas', '#tags column:3']);
+  assert.deepStrictEqual(lines.slice(0, 5), ['#separator:tab', '#html:true', '#notetype:Basic', '#deck:ECG Atlas', '#tags column:3']);
   assert.strictEqual(lines.length - 5, notes.length);
-  assert.ok(notes.length > 200, 'notes ' + notes.length);
+  assert.strictEqual(notes.length, nCards(false), 'one note per buildCards card');
+  assert.ok(notes.every(n => n.type !== 'term') && !notes.some(n => n.deckKey === 'terms'), 'no term cards by default');
+  assert.ok(notes.length > 600, 'notes ' + notes.length);
   for (const l of lines.slice(5)) {
     const f = l.split('\t');
     assert.strictEqual(f.length, 3, l.slice(0, 80));
-    assert.strictEqual((f[0].match(/\{\{c1::[^]*?\}\}/g) || []).length, 1, f[0].slice(0, 120));
-    assert.match(f[2], /^ECG /);
+    assert.ok(f[0].length && f[1].length, 'front and back are filled');
+    assert.match(f[2], /^ECG .*level::[123]/);
   }
+  assert.ok(!/<img/i.test(lines.join('\n')), 'the text export has no pictures');
   assert.match(lines.join(''), /[֐-׿]/);
   assert.strictEqual(new Set(notes.map(n => n.id)).size, notes.length);
+  assert.ok(notes.every(n => !n.imgFront && !n.imgBack), 'no picture files without images:true');
 });
 
-test('category filter and cloze number', () => {
+test('terms option adds the term cards in their own deck; category filter; cloze helper', () => {
+  const all = K.buildNotes(data, { terms: true });
+  assert.strictEqual(all.length, nCards(true));
+  const t = all.filter(n => n.deckKey === 'terms');
+  assert.ok(t.length > 300 && t.every(n => n.type === 'term'), 'terms ' + t.length);
   const only = K.buildNotes(data, { cat: 'brady' });
   assert.ok(only.length && only.every(n => n.cat === 'brady'));
   assert.strictEqual(K.clozeNumber('≥120 ms'), '≥{{c1::120}} ms');
   assert.strictEqual(K.clozeNumber('none'), null);
+});
+
+test('notes follow buildCards order: level, then High-yield first; tags and cloze syntax', () => {
+  const notes = K.buildNotes(data, { terms: true });
+  const gen = notes.filter(n => n.type !== 'quiz' && n.deckKey !== 'terms');
+  let prev = [0, 0];
+  for (const n of gen) { const k = [n.level, n.yield === 'High' ? 0 : 1]; assert.ok(k[0] > prev[0] || (k[0] === prev[0] && k[1] >= prev[1]), n.id + ' out of order'); prev = k; }
+  assert.deepStrictEqual(notes.map(n => n.order), notes.map((_, i) => i + 1));
+  for (const n of notes) {
+    assert.ok(n.tags.includes('ECG') && n.tags.includes('level::' + n.level) && n.tags.includes('type::' + n.type) && n.tags.includes(n.cat), n.id);
+    assert.strictEqual(n.tags.includes('HighYield'), n.yield === 'High', n.id);
+  }
+  const cl = notes.filter(n => n.kind === 'cloze');
+  assert.ok(cl.length > 30);
+  for (const n of cl) assert.strictEqual((n.text.match(/\{\{c1::[^]*?\}\}/g) || []).length, 1, n.text.slice(0, 120));
+});
+
+test('picture specs: every ECG-type card gets a front picture, backs share files, widths are capped', () => {
+  const notes = K.buildNotes(data, { images: true }), specs = K.mediaSpecs(notes);
+  for (const n of notes) if (n.type === 'ecg' || n.type === 'quiz' || n.type === 'compare' || n.type === 'ladder') assert.ok(n.imgFront, n.id + ' has a front picture');
+  for (const [name, s] of Object.entries(specs)) { assert.match(name, /^ecg_[0-9a-f]{14}\.jpg$/); assert.ok(s.maxW <= 1100 && (s.thumb ? s.maxW <= 520 : true), name); }
+  assert.ok(Object.keys(specs).length > 300 && Object.keys(specs).length < 1400, 'unique pictures ' + Object.keys(specs).length);
+  assert.strictEqual(K.mediaName(specs[Object.keys(specs)[0]]), Object.keys(specs)[0]);
 });
 
 test('sha1 and crc32 match Node', () => {
@@ -35,47 +62,21 @@ test('sha1 and crc32 match Node', () => {
   if (zlib.crc32) assert.strictEqual(K.crc32(Buffer.from('hello')), zlib.crc32(Buffer.from('hello')));
 });
 
-// reader for stored (uncompressed) zips
-function unzip(buf) {
-  const b = Buffer.from(buf), out = {}; let p = 0;
-  while (b.readUInt32LE(p) === 0x04034b50) {
-    const size = b.readUInt32LE(p + 18), n = b.readUInt16LE(p + 26), x = b.readUInt16LE(p + 28), name = b.toString('utf8', p + 30, p + 30 + n);
-    const body = b.subarray(p + 30 + n + x, p + 30 + n + x + size);
-    assert.strictEqual(K.crc32(body), b.readUInt32LE(p + 14), name + ' crc');
-    out[name] = body; p += 30 + n + x + size;
-  }
-  assert.strictEqual(b.readUInt32LE(p), 0x02014b50, 'central directory follows');
-  assert.strictEqual(b.readUInt32LE(b.length - 22), 0x06054b50, 'end record');
-  return out;
-}
-
+const { inspectApkg } = require('./helpers/apkg.js');
 const vendored = path.join(__dirname, '..', 'vendor', 'sql-wasm.js');
-test('.apkg reopens: notes, cards, media, UTF-8 Hebrew, collection schema', { skip: !fs.existsSync(vendored) && 'sql.js not vendored' }, async () => {
+
+
+test('.apkg reopens: Basic + Cloze models, notes = cards, media for every img, UTF-8 Hebrew, due order, size', { skip: !fs.existsSync(vendored) && 'sql.js not vendored' }, async () => {
   const SQL = await require(vendored)({ wasmBinary: fs.readFileSync(path.join(__dirname, '..', 'vendor', 'sql-wasm.wasm')) });
-  const notes = K.buildNotes(data, { images: true }), media = {};
-  const imgs = notes.filter(n => n.image);
-  imgs.slice(1).forEach(n => (media[n.image] = new Uint8Array([0x89, 0x50, 0x4e, 0x47, n.image.length])));
-  const files = unzip(K.buildApkg(SQL, notes, media, 1765000000000));
-  const map = JSON.parse(files.media.toString('utf8'));
-  assert.strictEqual(Object.keys(map).length, imgs.length - 1);
-  for (const k of Object.keys(map)) assert.ok(files[k] && media[map[k]], 'media ' + k);
-  const db = new SQL.Database(new Uint8Array(files['collection.anki2']));
-  const one = q => db.exec(q)[0].values[0][0];
-  assert.strictEqual(one('SELECT count(*) FROM notes'), notes.length - 1, 'the note whose image is missing is skipped');
-  assert.strictEqual(one('SELECT count(*) FROM cards'), notes.length - 1);
-  assert.strictEqual(one('SELECT count(*) FROM cards c JOIN notes n ON n.id = c.nid'), notes.length - 1);
-  assert.strictEqual(one('SELECT count(DISTINCT guid) FROM notes'), notes.length - 1);
-  assert.strictEqual(one('SELECT ver FROM col'), 11);
-  assert.deepStrictEqual(db.exec("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")[0].values.map(v => v[0]), ['cards', 'col', 'graves', 'notes', 'revlog']);
-  const [models, decks] = db.exec('SELECT models, decks FROM col')[0].values[0].map(s => JSON.parse(s));
-  const model = Object.values(models)[0];
-  assert.strictEqual(model.type, 1, 'cloze model');
-  assert.deepStrictEqual(model.flds.map(f => f.name), ['Text', 'English', 'Hebrew', 'Source']);
-  const names = Object.values(decks).map(d => d.name);
-  for (const c of new Set(notes.map(n => n.cat))) assert.ok(names.includes('ECG Atlas::' + K.DECKS[c]), 'deck ' + c);
-  const ids = new Set(Object.keys(decks).map(Number));
-  for (const [did] of db.exec('SELECT DISTINCT did FROM cards')[0].values) assert.ok(ids.has(did), 'card deck exists ' + did);
-  for (const [flds, tags] of db.exec('SELECT flds, tags FROM notes')[0].values) { assert.strictEqual(flds.split('\x1f').length, 4); assert.match(tags, /^ ECG .* $/); }
-  assert.match(one("SELECT flds FROM notes WHERE flds LIKE '%מה רואים%' LIMIT 1"), /מה רואים ב-ECG\?/);
-  db.close();
+  for (const terms of [false, true]) {
+    const notes = K.buildNotes(data, { images: true, terms }), media = {};
+    assert.strictEqual(notes.length, nCards(terms));
+    for (const f of Object.keys(K.mediaSpecs(notes))) media[f] = new Uint8Array([0xff, 0xd8, 0xff, f.length]);
+    const r = inspectApkg(SQL, K.buildApkg(SQL, notes, media, 1765000000000), notes, 100);
+    assert.ok(r.size < 30 * 1048576, 'size ' + r.size);
+  }
+  // a picture whose file is missing is left out; the note stays
+  const notes = K.buildNotes(data, { images: true, cat: 'brady' });
+  const r = inspectApkg(SQL, K.buildApkg(SQL, notes, {}, 1765000000000), notes, 0);
+  assert.strictEqual(r.n, notes.length); assert.strictEqual(r.media, 0);
 });

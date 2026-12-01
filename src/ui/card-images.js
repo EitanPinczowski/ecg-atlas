@@ -4,7 +4,7 @@
    The returned canvas is sized at once; `canvas.ready` is a Promise that resolves (with the canvas) when it is fully painted
    (only the heart is asynchronous: SVG -> Image -> canvas), so exporters do `await renderCardImage(spec).ready`.
    spec = {kind, ...}:
-     ecg      {cond, seed, maxW?, annotate?, label?, measure?: 'pr'|'qrs'|'qtc'|'axis'|'hr', thumb?}   12-lead tracing; annotate = spotlight on the
+     ecg      {cond, seed, cs?, maxW?, annotate?, label?, measure?: 'pr'|'qrs'|'qtc'|'axis'|'hr', thumb?}   12-lead tracing; annotate = spotlight on the
                                                                                    affected / abnormal leads + a caption with the giveaway text
      zoom     {cond, seed, leads:[..], annotate?}                                    1-4 leads, enlarged
      ladder   {cond, seed, reveal?}                                                  rhythm strip + Lewis ladder
@@ -20,7 +20,7 @@
   const LEAD = /(^|[^A-Za-z0-9])(aVR|aVL|aVF|I{1,3}|V[1-6])(?![A-Za-z0-9])/g;
   const leadsIn = list => { const out = []; (list || []).forEach(s => { let m; LEAD.lastIndex = 0; while ((m = LEAD.exec(' ' + s + ' '))) if (!out.includes(m[2])) out.push(m[2]); }); return out; };
   const condName = id => { const c = (window.ECGApp.COND || {})[id]; return c ? (lang() === 'he' ? c.names.he : c.names.en) : id; };
-  const gen = (cond, seed) => window.ECGEngine.generate({ seed: seed || 1, conditions: [{ id: cond }] });
+  const gen = (cond, seed, cs) => window.ECGEngine.generate({ seed: seed || 1, conditions: cs && cs.length ? cs : [{ id: cond }] });
 
   function blank(cssW, cssH) {
     const cv = document.createElement('canvas'), d = dprOf();
@@ -49,7 +49,7 @@
     return { aff, rec };
   }
   function ecgImage(spec) {
-    const A = window.ECGApp, th = A.theme(), src = gen(spec.cond, spec.seed), maxW = spec.maxW || 900, cv = document.createElement('canvas');
+    const A = window.ECGApp, th = A.theme(), src = gen(spec.cond, spec.seed, spec.cs), maxW = spec.maxW || 900, cv = document.createElement('canvas');
     const mk = spec.annotate ? marks(spec.cond) : null;
     const r = A.sheet(cv, src, { maxW, mark: mk ? mk.aff : null, ladder: false });
     if (mk && r && r.lay) { const ctx = cv.getContext('2d'); ctx.strokeStyle = th.recip || '#2a7'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);

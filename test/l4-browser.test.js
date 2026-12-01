@@ -35,24 +35,48 @@ test('mock exam + exam eve in the built app', { skip: !pw && 'playwright not ins
   assert.deepEqual(errs, []);
 });
 
-test('anki page: text copy, and a real .apkg built in the browser from the offline file', { skip: !pw && 'playwright not installed' }, async () => {
-  const fs = require('fs'), V = f => path.join(__dirname, '..', 'vendor', f);
+test('anki page: text copy (no terms, no pictures), and a real .apkg built in the browser from the offline file', { skip: !pw && 'playwright not installed' }, async () => {
+  const fs = require('fs'), V = f => path.join(__dirname, '..', 'vendor', f), K = require('../src/ui/anki-export.js'), { inspectApkg } = require('./helpers/apkg.js'), { data } = require('./helpers/anki-data.js');
   const b = await pw.chromium.launch(), errs = [];
   try {
     const pg = await b.newPage({ viewport: { width: 390, height: 844 } }); pg.on('pageerror', e => errs.push(e.message));
     await pg.addInitScript(() => { try { localStorage.setItem('ecg.tourDone', 'true'); localStorage.setItem('ecg.lang', '"he"'); } catch (e) {} });
     await pg.goto('file://' + path.join(__dirname, '..', 'dist', 'ecg-study.html') + '#anki'); await pg.waitForTimeout(250);
+    assert.equal(await pg.isChecked('#akTerms'), false, 'terms are off by default');
+    assert.match(await pg.textContent('#akPicNote'), /apkg/);
     await pg.click('[data-ak="copy"]');
-    assert.ok((await pg.inputValue('#akText')).startsWith('#separator:tab'));
+    const txt = await pg.inputValue('#akText');
+    assert.ok(txt.startsWith('#separator:tab') && txt.includes('#notetype:Basic'));
+    assert.ok(!/<img/i.test(txt), 'text export has no pictures');
+    const plain = txt.split('\n').filter(l => l && l[0] !== '#').length;
+    assert.equal(plain, K.buildNotes(data).length, 'text export = cards without terms');
+    await pg.check('#akTerms'); await pg.click('[data-ak="copy"]');
+    assert.ok((await pg.inputValue('#akText')).split('\n').filter(l => l && l[0] !== '#').length > plain + 300, 'terms checkbox adds the term cards');
+    await pg.uncheck('#akTerms');
     assert.ok(await pg.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 1);
-    // same inert elements as the build.js hook in night/state/L4.requests.md (added here if the build does not have them yet)
+    // same inert elements as the build.js hook (added here if the build does not have them yet)
     await pg.evaluate(([js, wasm]) => {
       for (const [id, body] of [['vSqlJs', js], ['vSqlWasm', wasm]]) if (!document.getElementById(id)) { const s = document.createElement('script'); s.type = 'text/plain'; s.id = id; s.textContent = body; document.body.appendChild(s); }
     }, [fs.readFileSync(V('sql-wasm.js'), 'utf8'), fs.readFileSync(V('sql-wasm.wasm')).toString('base64')]);
-    const r = await pg.evaluate(async () => { const x = await ECGAnki.makeApkg(); return { n: x.n, size: x.bytes.length, magic: x.bytes[0] + x.bytes[1] * 256, imgs: Object.keys(window.ECG_DATA.conditions).length }; });
-    assert.equal(r.magic, 0x4b50);
-    assert.ok(r.n > 250, 'cards ' + r.n);
-    console.log(`apkg: ${r.n} cards, ${(r.size / 1048576).toFixed(1)} MB`);
+    const r = await pg.evaluate(async () => {
+      const x = await ECGAnki.makeApkg({ terms: false }); let s = ''; const CH = 0x8000;
+      for (let i = 0; i < x.bytes.length; i += CH) s += String.fromCharCode.apply(null, x.bytes.subarray(i, i + CH));
+      return { n: x.n, media: x.media, failed: x.failed, size: x.bytes.length, b64: btoa(s) };
+    });
+    const bytes = Buffer.from(r.b64, 'base64');
+    assert.equal(r.failed, 0, 'every picture drew');
+    assert.ok(r.size < 30 * 1048576, 'size ' + r.size);
+    const SQL = await require(V('sql-wasm.js'))({ wasmBinary: fs.readFileSync(V('sql-wasm.wasm')) });
+    const notes = K.buildNotes(data, { images: true });
+    assert.equal(r.n, notes.length);
+    const info = inspectApkg(SQL, bytes, notes, 300);
+    assert.equal(info.media, Object.keys(K.mediaSpecs(notes)).length, 'one media file per unique picture');
+    // JPEG files, not placeholders
+    const files = require('./helpers/apkg.js').unzip(bytes), first = files['0'];
+    assert.ok(first[0] === 0xff && first[1] === 0xd8, 'media are JPEG');
+    console.log(`apkg: ${info.n} notes/cards, ${info.media} pictures, ${(info.size / 1048576).toFixed(1)} MB`);
+    const t = await pg.evaluate(async () => { const x = await ECGAnki.makeApkg({ terms: true, cat: 'electrolytes' }); return { n: x.n, size: x.bytes.length }; });
+    assert.equal(t.n, K.buildNotes(data, { terms: true, cat: 'electrolytes' }).length);
   } finally { await b.close(); }
   assert.deepEqual(errs, []);
 });

@@ -27,7 +27,7 @@
   function normalize(x) {
     if (!x || x.frames || !x.story || !x.story.length) return x && x.frames ? x : null;
     const n = x.story.length, p = x.predict, src = (x.exam && x.exam.src) || [];
-    return { id: x.id, src, frames: x.story.map((f, i) => ({ caption: f.cap, src: f.src, upto: { t: DUR * (i + 1) / n } })),
+    return { id: x.id, src, frames: x.story.map((f, i) => ({ caption: f.cap, src: f.src, upto: { t: DUR * (i + 1) / n }, anim: f.anim, params: f.params || null })),
       predict: p ? { ask: p.q, options: p.options.map((o, i) => Object.assign({}, o, { correct: i === p.answer })), why: p.why, src: p.src || src } : null };
   }
   ST.normalize = normalize;
@@ -66,9 +66,31 @@
       else idx = [beatIdx(m.beat, beats)];
       for (const i of idx) { const s = span(beats[i], m.what); if (s && s[0] < t1) marks.push({ t0: s[0], t1: Math.min(s[1], t1), color: m.color || 'inspect', label: m.label || null, beat: i }); }
     }
+    // focus highlight (params.focus): ST for the ST-focused frames, P / PR / QRS for the wave-focused ones, on every beat shown so far
+    const hl = FOCUS_HL[(frame.params || {}).focus];
+    if (hl && !(frame.marks && frame.marks.length)) beats.forEach((b, i) => {
+      const s = hl.what === 'st' ? (b.q != null && b.conducted !== false ? [b.q + 0.1, b.q + 0.24] : null) : span(b, hl.what);
+      if (s && s[0] < t1) marks.push({ t0: s[0], t1: Math.min(s[1], t1), color: hl.color, label: null, beat: i });
+    });
     return { t1, marks };
   }
+  const ST_FOCUS = ['mirror', 'ste', 'reciprocal', 'std', 'concave-ste', 'avr-ste', 'coved', 'saddle', 'strain', 'diffuse-std', 'st-t', 'discordant-t', 'j-notch'];
+  const FOCUS_HL = { p: { what: 'p', color: 'inspect' }, 'tall-p': { what: 'p', color: 'inspect' }, pr: { what: 'pr', color: 'inspect' }, qrs: { what: 'qrs', color: 'inspect' } };
+  ST_FOCUS.forEach(k => { FOCUS_HL[k] = { what: 'st', color: 'danger' }; });
   ST.resolve = resolve;
+
+  // ---------- which leads does a frame draw? params.leads → params.territory → lead II ----------
+  const TERR_LEADS = { posterior: ['V1', 'V2', 'V3'], inferior: ['II', 'III', 'aVF'], anteroseptal: ['V1', 'V2', 'V3', 'V4'],
+    anterolateral: ['V2', 'V3', 'V4', 'V5', 'V6', 'I', 'aVL'], 'extensive-anterior': ['V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'I', 'aVL'], lateral: ['I', 'aVL', 'V5', 'V6'], septal: ['V1', 'V2'], rv: ['V4R'] };
+  // returns [{lead, flip}]; only leads that exist in the generated tracing (avail = ecg.leads) are kept
+  function rowsFor(frame, avail) {
+    const p = (frame && frame.params) || {}, ok = l => typeof l === 'string' && (!avail || avail[l]);
+    let list = Array.isArray(p.leads) ? p.leads.filter(ok) : [];
+    if (!list.length && p.territory && TERR_LEADS[p.territory]) list = TERR_LEADS[p.territory].filter(ok);
+    if (!list.length) list = ['II'];
+    return list.map(l => ({ lead: l, flip: p.focus === 'flip' }));
+  }
+  ST.rowsFor = rowsFor; ST.TERR_LEADS = TERR_LEADS;
 
   // ---------- F4 tap-to-explain: which wave/segment is at time t in a lead, with this tracing's measured value ----------
   // meas = ECGMeasure.measure(ecg). Normal values: normal.json key (BR p.2, HS p.37); ST thresholds per night/COMMON.md.
@@ -197,17 +219,29 @@
 
   function draw(prog) {
     const cv = el && el.querySelector('#stCv'); if (!cv || !cur || !cur.ecg || !window.ECGPaper) return;
-    const P = window.ECGPaper, th = A.theme(), wmm = MARGIN + DUR * SPEED + 2, k = Math.max(1.4, Math.min(4, ((el.clientWidth || 380) - 4) / wmm)), d = window.devicePixelRatio || 1;
-    cur.k = k; cv.style.width = wmm * k + 'px'; cv.style.height = ROW * k + 'px'; cv.width = Math.round(wmm * k * d); cv.height = Math.round(ROW * k * d);
-    const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); P.drawGrid(ctx, wmm, ROW, k, th);
-    const at = Math.min(cur.i, cur.frames.length - 1), f = cur.frames[at], prev = at > 0 ? cur.frames[at - 1].t1 : 0, t1 = prev + (f.t1 - prev) * (prog == null ? 1 : prog);
+    const P = window.ECGPaper, th = A.theme(), wmm = MARGIN + DUR * SPEED + 2, at = Math.min(cur.i, cur.frames.length - 1), f = cur.frames[at], rows = rowsFor(f, cur.ecg.leads),
+      rowH = rows.length <= 1 ? ROW : rows.length <= 3 ? 26 : rows.length <= 4 ? 20 : 16, H = rowH * rows.length, k = Math.max(1.4, Math.min(4, ((el.clientWidth || 380) - 4) / wmm)), d = window.devicePixelRatio || 1;
+    cur.k = k; cv.style.width = wmm * k + 'px'; cv.style.height = H * k + 'px'; cv.width = Math.round(wmm * k * d); cv.height = Math.round(H * k * d);
+    cur.rows = rows.map((r, i) => Object.assign({ x: MARGIN, top: i * rowH, w: DUR * SPEED, h: rowH, t0: 0 }, r)); cv.setAttribute('aria-label', rowsLabel(rows));
+    const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0); P.drawGrid(ctx, wmm, H, k, th);
+    const prev = at > 0 ? cur.frames[at - 1].t1 : 0, t1 = prev + (f.t1 - prev) * (prog == null ? 1 : prog);
     const X = t => (MARGIN + t * SPEED) * k;
-    for (const m of f.marks) if (m.t0 < t1) {
-      ctx.fillStyle = th[m.color] || th.inspect || 'rgba(47,125,225,.25)'; ctx.globalAlpha = 0.28; ctx.fillRect(X(m.t0), 2 * k, X(Math.min(m.t1, t1)) - X(m.t0), ROW * k - 4 * k); ctx.globalAlpha = 1;
-      if (m.label) { ctx.fillStyle = th[m.color] || th.ink; ctx.font = '600 ' + Math.max(11, 3 * k) + 'px system-ui, sans-serif'; ctx.fillText(tx(m.label), X(m.t0), 5 * k); }
-    }
-    P.drawTrace(ctx, cur.ecg.leads.II, cur.ecg.fs, { x: MARGIN, y: ROW * 0.55, t0: 0, t1: Math.max(0.01, t1) }, k, { color: th.trace });
+    rows.forEach((r, i) => {
+      const top = i * rowH, base = top + rowH * 0.55;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, top * k, wmm * k, rowH * k); ctx.clip();
+      for (const m of f.marks) if (m.t0 < t1) {
+        ctx.fillStyle = th[m.color] || th.inspect || 'rgba(47,125,225,.25)'; ctx.globalAlpha = 0.28; ctx.fillRect(X(m.t0), (top + 2) * k, X(Math.min(m.t1, t1)) - X(m.t0), (rowH - 4) * k); ctx.globalAlpha = 1;
+        if (m.label && i === 0) { ctx.fillStyle = th[m.color] || th.ink; ctx.font = '600 ' + Math.max(11, 3 * k) + 'px system-ui, sans-serif'; ctx.fillText(tx(m.label), X(m.t0), (top + 5) * k); }
+      }
+      let sig = cur.ecg.leads[r.lead];
+      if (r.flip) { const key = r.lead; cur.flipped = cur.flipped || {}; sig = cur.flipped[key] || (cur.flipped[key] = Float32Array.from(sig, v => -v)); }
+      P.drawTrace(ctx, sig, cur.ecg.fs, { x: MARGIN, y: base, t0: 0, t1: Math.max(0.01, t1) }, k, { color: th.trace });
+      ctx.restore();
+      ctx.fillStyle = th.ink || '#222'; ctx.font = '700 ' + Math.max(11, 3 * k) + 'px system-ui, sans-serif'; ctx.textBaseline = 'top';
+      ctx.fillText(r.lead + (r.flip ? ' ⇅ flipped · הפוך' : ''), 1 * k, (top + 1) * k); ctx.textBaseline = 'alphabetic';
+    });
   }
+  const rowsLabel = rows => (rows.length === 1 && rows[0].lead === 'II' && !rows[0].flip ? 'Lead II rhythm strip' : (rows.length > 1 ? 'Leads ' : 'Lead ') + rows.map(r => r.lead).join(', ') + (rows.some(r => r.flip) ? ' (flipped upside down)' : ''));
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
   function animate() {
     stop(); if (reduced() || document.hidden) { draw(1); return; }
@@ -226,11 +260,11 @@
         (done ? (p.why ? '<p class="st-why">' + esc(tx(p.why)) + '</p>' : '') + '<div>' + chips(p.src) + '</div>' : '') + '</div>';
     } else body = '<p class="st-cap" aria-live="polite">' + esc(tx(f.caption)) + '</p><div>' + chips(f.src || cur.s.src) + '</div>';
     el.innerHTML = '<section class="rv st-story"><header class="rv-head"><button class="btn" data-st="back">← Atlas</button><div class="st-dots">' + dots + '</div><span data-noi18n>' + Math.min(cur.i + 1, n) + '/' + n + '</span></header>' +
-      '<div class="st-stage" id="stStage"><canvas id="stCv" aria-label="Lead II rhythm strip"></canvas></div>' + body +
+      '<div class="st-stage" id="stStage"><canvas id="stCv" aria-label="' + rowsLabel(rowsFor(f, cur.ecg && cur.ecg.leads)) + '"></canvas></div>' + body +
       '<footer class="rv-foot st-ctl"><button class="btn" data-st="prev"' + (cur.i ? '' : ' disabled') + '>‹ Back</button><button class="btn" data-st="replay">↻ Replay</button><button class="btn primary" data-st="next"' + (inQ ? ' disabled' : '') + '>Next ›</button></footer></section>';
     if (inQ) draw(1); else animate();
     bindTouch(el.querySelector('#stStage'));
-    ST.attachExplain(el.querySelector('#stCv'), () => cur && cur.ecg && { cells: [{ lead: 'II', x: MARGIN, top: 0, w: DUR * SPEED, h: ROW, t0: 0 }], k: cur.k || 2,
+    ST.attachExplain(el.querySelector('#stCv'), () => cur && cur.ecg && { cells: cur.rows || [{ lead: 'II', x: MARGIN, top: 0, w: DUR * SPEED, h: ROW, t0: 0 }], k: cur.k || 2,
       meas: cur.meas || (cur.meas = window.ECGMeasure ? window.ECGMeasure.measure(cur.ecg) : null), sex: A.S.sex });
   }
   function go(d) { if (!cur) return; const max = cur.frames.length - (cur.s.predict ? 0 : 1); const i = Math.max(0, Math.min(max, cur.i + d)); if (i !== cur.i) { cur.i = i; view(); } }
