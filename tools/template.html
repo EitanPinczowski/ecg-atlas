@@ -7,16 +7,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
   <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h4l2-5 3 10 3-13 2 8h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>ECG Atlas</div>
-  <nav class="modes" aria-label="Mode"><button class="btn" data-mode="home">⌂ Home</button><button class="btn" data-mode="atlas">Atlas</button><button class="btn" data-mode="quiz">Quiz</button></nav>
+  <nav class="modes" id="mainTabs" aria-label="Main"><button class="btn" data-hgo="home" data-slot="today">Today</button><button class="btn" data-hgo="atlas" data-slot="learn">Learn</button><button class="btn" data-hgo="review" data-slot="cards">Cards</button><button class="btn" data-hgo="quiz" data-slot="practice">Practice</button><button class="btn" data-hgo="mock" data-slot="exam">Exam</button></nav>
   <nav class="views" id="views" aria-label="Atlas sections">
-    <button class="vtab" data-view="atlas">Conditions</button><button class="vtab" data-view="traps">Look-alike traps</button><button class="vtab" data-view="trees">Decision trees</button><button class="vtab advonly" data-view="sandbox">Break the Heart</button><button class="vtab advonly" data-view="lab">Lab</button><button class="vtab" data-view="ref">Reference</button><button class="vtab" data-view="terms">Hebrew terms</button>
+    <button class="vtab" data-view="atlas">Conditions</button><button class="vtab" data-view="traps">Look-alike traps</button><button class="vtab" data-view="trees" hidden>Decision trees</button><button class="vtab" data-view="sandbox" hidden>Break the Heart</button><button class="vtab" data-view="lab">Serial ECGs</button><button class="vtab" data-view="ref" hidden>Reference</button><button class="vtab" data-view="terms" hidden>Hebrew terms</button>
   </nav>
   <div class="tools"><span id="countdown" class="chip"></span>
-    <span class="seg langsw" role="group" aria-label="Language"><button class="btn" data-lang="he" lang="he">עברית</button><button class="btn" data-lang="en">English</button></span>
-    <button class="btn" id="bTs" aria-label="Text size">Aa</button>
-    <button class="btn" id="bAdv" aria-pressed="false">⚙ Advanced tools</button>
-    <button class="btn" id="bTheme" aria-label="Light / dark">◐</button>
-    <button class="btn" id="bHelp" aria-label="Help">?</button></div>
+    <button class="btn" id="bMore" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreMenu" aria-label="Menu">⋯</button></div>
 </header>
 <div id="main" tabindex="-1"></div>
 <div class="wrap browser" id="browser">
@@ -53,6 +49,6 @@
 </main>
 <main class="wrap page" id="pageView" hidden></main>
 <main class="wrap quizwrap" id="quizView" hidden></main>
-<nav class="bnav" id="bnav" aria-label="Main"><button data-hgo="home"><span aria-hidden="true">⌂</span>Home</button><button data-hgo="atlas"><span aria-hidden="true">♥</span>Atlas</button><button data-hgo="quiz"><span aria-hidden="true">✎</span>Quiz</button><button data-hgo="quiz-tracker"><span aria-hidden="true">▦</span>Progress</button><button data-hgo="help"><span aria-hidden="true">?</span>Help</button></nav>
+<nav class="bnav" id="bnav" aria-label="Main"><button data-hgo="home" data-slot="today"><span aria-hidden="true">⌂</span>Today</button><button data-hgo="atlas" data-slot="learn"><span aria-hidden="true">♥</span>Learn</button><button data-hgo="review" data-slot="cards"><span aria-hidden="true">▤</span>Cards</button><button data-hgo="quiz" data-slot="practice"><span aria-hidden="true">✎</span>Practice</button><button data-hgo="mock" data-slot="exam"><span aria-hidden="true">⏱</span>Exam</button></nav>
 <script>/*DATA*/</script>
 <script>/*JS*/</script>

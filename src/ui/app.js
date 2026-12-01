@@ -9,7 +9,7 @@
   const LEADNAMES = E.ALL.slice().sort((a, b) => b.length - a.length);
   const $ = (s, el) => (el || document).querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const store = { get(k, d) { try { const v = localStorage.getItem('ecg.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('ecg.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } } };
+  const store = { get(k, d) { try { const v = localStorage.getItem('ecg.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('ecg.' + k, JSON.stringify(v)); } catch (e) { store.failed = true; try { if (window.ECGUI && window.ECGUI.storageFull) window.ECGUI.storageFull(); } catch (e2) { /* the notice failed too */ } } }, failed: false };
 
   const S = { id: ORDER[0], seed: 1, stage: null, variant: null, morph: 1, noise: 0, spotlight: true, overlay: false, blind: false,
     tool: null, lock: false, cal: null, ruler: null, lang: (window.ECGI18n ? ECGI18n.detect(store.get('lang', null)) : store.get('lang', 'en')), pz: 1, lg: '0', sex: 'M', revealed: {}, pred: {}, cur: -1,
@@ -25,20 +25,28 @@
     let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { /* malformed %-escape: use the raw text (C18) */ }
     if (/^quiz/.test(h)) return { mode: 'quiz', sub: h.slice(5) };
     if (!h || /^home/.test(h)) return { mode: 'page', view: 'home', sub: '' };
-    if (/^(traps|trees|sandbox|ref|terms|lab|help)/.test(h) || (API.views[h.split('-')[0]] && API.views[h.split('-')[0]].custom)) { const [v, ...rest] = h.split('-'); return { mode: 'page', view: v, sub: rest.join('-') }; }
+    if (/^(traps|trees|sandbox|ref|terms|lab|help|extras)/.test(h) || (API.views[h.split('-')[0]] && API.views[h.split('-')[0]].custom)) { const [v, ...rest] = h.split('-'); return { mode: 'page', view: v, sub: rest.join('-') }; }
     const m = h.match(/^atlas[-/]([a-z0-9_]+)(?:[-?](?:view=)?([a-z0-9_:]+))?/i);
     return m && COND[m[1]] ? { mode: 'atlas', id: m[1], sub: m[2] } : { mode: 'atlas' };
   }
   function setHash() { const sub = S.variant || (S.stage && S.stage !== (COND[S.id].preset.defaultStage) ? S.stage : ''); const h = '#atlas-' + S.id + (sub ? '-' + sub : ''); if (location.hash !== h) history.replaceState(null, '', h); }
+  // which of the five main slots (Today / Learn / Cards / Practice / Exam) a route belongs to, and which section tabs each slot shows
+  const SLOT_OF = { home: 'today', help: 'today', extras: 'today', review: 'cards', decks: 'cards', drill: 'cards', stats: 'cards', browse: 'cards', anki: 'cards', mock: 'exam' };
+  const STRIP = { learn: ['atlas', 'traps', 'story', 'lab'], cards: ['review', 'decks'] };
+  const slotOf = r => (r.mode === 'quiz' ? 'practice' : r.mode === 'page' ? (SLOT_OF[r.view] || 'learn') : 'learn');
   function route() {
     const r = parseHash();
     S.view = r.mode === 'page' ? r.view : r.mode;
     $('#atlasView').hidden = r.mode !== 'atlas'; $('#quizView').hidden = r.mode !== 'quiz'; $('#pageView').hidden = r.mode !== 'page';
-    $('#browser').hidden = r.mode !== 'atlas'; $('#views').hidden = r.mode === 'quiz' || S.view === 'home';
+    $('#browser').hidden = r.mode !== 'atlas';
     const md = r.mode === 'quiz' ? (r.sub === 'tracker' ? 'quiz-tracker' : 'quiz') : S.view === 'home' ? 'home' : 'atlas'; document.body.dataset.view = md;
-    document.querySelectorAll('nav.modes .btn').forEach(b => { const on = b.dataset.mode === md.replace('-tracker', ''); b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
-    document.querySelectorAll('#bnav [data-hgo]').forEach(b => { const on = b.dataset.hgo === md; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
-    document.querySelectorAll('#views .vtab').forEach(b => b.classList.toggle('on', b.dataset.view === S.view));
+    const slot = slotOf(r); document.body.dataset.slot = slot;
+    // the five main slots are the only navigation; the section strip shows just the sections of the current slot (the rest is under the menu, Extras)
+    const grp = STRIP[slot] || []; let shown = 0;
+    document.querySelectorAll('#views .vtab').forEach(x => { const on = grp.includes(x.dataset.view); x.hidden = !on; if (on) shown++; });
+    $('#views').hidden = r.mode === 'quiz' || shown < 2;
+    document.querySelectorAll('#mainTabs [data-slot], #bnav [data-slot]').forEach(x => { const on = x.dataset.slot === slot; x.classList.toggle('on', on); x.setAttribute('aria-current', on ? 'page' : 'false'); });
+    document.querySelectorAll('#views .vtab').forEach(x => x.classList.toggle('on', x.dataset.view === S.view));
     if (r.mode === 'quiz') { if (window.ECGQuiz) ECGQuiz.render($('#quizView'), r.sub || ''); return; }
     if (r.mode === 'page') { const v = API.views[r.view]; if (v) v.render($('#pageView'), r.sub || ''); return; }
     if (r.id && r.id !== S.id) selectCond(r.id, true);
@@ -49,6 +57,7 @@
   function selectCond(id, noHash) {
     S.id = id; S.zoom = null; S.auto = null; S.adeno = false; S.kSlider = null; S.miT = null; S.miAn = false; if (!S.q) S.cat = COND[id].category; S.stage = COND[id].preset.defaultStage || null; S.variant = null; S.morph = 1; S.revealed = {}; S.pred = {}; S.cur = -1; S.axisPred = null; S.blindGuess = null; S.lecturer = false;
     if (!noHash) setHash();
+    try { const sn = store.get('seen', {}); sn[id] = Date.now(); store.set('seen', sn); } catch (e) { /* storage */ } // Today's plan: the new condition is ticked once it was opened
   }
 
   // ---------- generation ----------
@@ -464,7 +473,7 @@
         if (opt.mark && opt.mark.has(cell.lead) && !cell.rhythm) { ctx.strokeStyle = th.danger; ctx.lineWidth = 2; ctx.strokeRect(cell.x * k + 1, cell.top * k + 1, cell.w * k - 2, cell.h * k - 2); } }
       if (!opt.extra && opt.ladder !== false && src.ladder) P.drawLadder(ctx, src.ladder, lay.ladderTop, P.MARGIN, k, th); return { k, lay }; },
     go(id) { location.hash = 'atlas-' + id; }, route: () => route(), drawAll: () => drawAll(),
-    setLang(l) { S.lang = l === 'he' ? 'he' : 'en'; store.set('lang', S.lang); if (window.ECGI18n) ECGI18n.set(S.lang); route(); countdown(); } };
+    setLang(l) { S.lang = l === 'he' ? 'he' : 'en'; store.set('lang', S.lang); if (window.ECGI18n) ECGI18n.set(S.lang); route(); countdown(); if (window.ECGUI && window.ECGUI.navRefresh) window.ECGUI.navRefresh(); } };
   const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
   // the ONE exam date every screen reads (store 'examDate'; the quiz db keeps a mirror). Old 12-Dec default → 13 Dec unless set by hand.
   function examDate() {
@@ -495,7 +504,7 @@
     homeCards: [],
     // new hash route #name[-sub] rendered into #pageView, plus a tab in the Atlas sections bar
     registerRoute(name, renderFn, o) { o = o || {}; API.views[name] = { custom: true, render: renderFn, click: o.click || (() => false), key: o.key };
-      const nav = $('#views'); if (nav && !nav.querySelector('[data-view="' + name + '"]')) { const b = document.createElement('button'); b.className = 'vtab' + (o.advanced ? ' advonly' : ''); b.dataset.view = name; b.textContent = o.label || name; nav.appendChild(b); }
+      const nav = $('#views'); if (nav && !nav.querySelector('[data-view="' + name + '"]')) { const b = document.createElement('button'); b.className = 'vtab'; b.hidden = true; b.dataset.view = name; b.textContent = o.label || name; nav.appendChild(b); }
       if (parseHash().view === name) route(); },
     // extra card on the home screen: renderFn() returns HTML; lower order first
     registerHomeCard(id, renderFn, order) { const L = window.ECGUI.homeCards.filter(c => c.id !== id); L.push({ id, render: renderFn, order: order || 0 }); L.sort((a, b) => a.order - b.order); window.ECGUI.homeCards = L; if (S.view === 'home') route(); },

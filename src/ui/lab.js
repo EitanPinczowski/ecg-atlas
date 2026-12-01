@@ -7,7 +7,7 @@
   const $ = (s, el) => (el || document).querySelector(s);
   const rnd = () => 1 + Math.floor(Math.random() * 99999);
   const TOOLS = [['heart', 'Slow heart'], ['vector', 'Vectors & VCG'], ['ap', 'Action potential'], ['artifact', 'Artifact Lab'], ['draw', 'Draw-it'], ['serial', 'Serial ECGs'], ['teach', 'Teach-back'], ['ready', 'Readiness'], ['anki', 'Anki export']];
-  const st = { tool: 'heart', id: 'mobitz1', seed: 5, speed: 0.25, t: 0, run: false, art: 'reversal', artAns: null, draw: { id: 'hyperk', pts: [], shown: false }, ap: 'hypok', teach: {} };
+  const st = { tool: 'serial', id: 'mobitz1', seed: 5, speed: 0.25, t: 0, run: false, art: 'reversal', artAns: null, draw: { id: 'hyperk', pts: [], shown: false }, ap: 'hypok', teach: {} };
   let raf = null, page = null;
   const condSel = (id, k) => `<select data-lsel="${k}" aria-label="Condition">${ORDER.map(x => `<option value="${x}" ${x === id ? 'selected' : ''}>${esc(name(x))}</option>`).join('')}</select>`;
   const cv = (id, w, h) => { const c = $('#' + id), d = window.devicePixelRatio || 1; c.style.width = w + 'px'; c.style.height = h + 'px'; c.width = w * d; c.height = h * d; const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return x; };
@@ -16,7 +16,7 @@
     if (sub && TOOLS.some(t => t[0] === sub)) st.tool = sub;
     if (A.S && A.S.id && !st.idSet) { st.id = A.S.id; st.idSet = true; }
     stop();
-    el.innerHTML = `<div class="pagegrid"><aside class="plist"><h1>Lab</h1>${TOOLS.map(([k, l]) => `<button class="pitem ${k === st.tool ? 'on' : ''}" data-ltool="${k}">${l}</button>`).join('')}<p class="legend">Deeper tools. Each uses the same engine and measurement code as the Atlas.</p></aside><section class="pmain" id="labMain"></section></div>`;
+    el.innerHTML = `<div class="pagegrid"><aside class="plist"><h1>Lab</h1>${TOOLS.filter(([k]) => k === 'serial' || k === st.tool).map(([k, l]) => `<button class="pitem ${k === st.tool ? 'on' : ''}" data-ltool="${k}">${l}</button>`).join('')}${st.tool !== 'serial' ? '<a class="pitem" href="#extras">Extras</a>' : ''}<p class="legend">Serial ECGs here; the other tools (slow heart, VCG, action potential, artifacts, draw-it, teach-back) are under the menu, Extras.</p></aside><section class="pmain" id="labMain"></section></div>`;
     TOOL[st.tool]($('#labMain'));
   }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
