@@ -454,7 +454,7 @@
     bindPointer();
   }
   // ---------- shared API for views.js / quiz.js / lab.js ----------
-  const API = window.ECGApp = { S, COND, ORDER, CATS, STEPS, esc, name, store, theme, srcChips, heartHtml, searchIds, views: {}, textFirst: true, onClick: null, onKey: null,
+  const API = window.ECGApp = { S, KS, COND, ORDER, CATS, STEPS, esc, name, store, theme, srcChips, heartHtml, searchIds, views: {}, textFirst: true, onClick: null, onKey: null,
     get mmPx() { return mmPx; }, get dpr() { return dpr; },
     // draw a 12-lead sheet (or a subset) of any generated ECG onto a canvas, sized to fit `maxW` css px
     sheet(cv, src, opt) { opt = opt || {}; const lay = opt.extra ? P.layoutExtra(opt.extra) : P.layout(), d = window.devicePixelRatio || 1, k = Math.max(1.6, Math.min(opt.maxK || 4, ((opt.maxW || cv.parentNode.clientWidth || 800) - 2) / lay.width));
