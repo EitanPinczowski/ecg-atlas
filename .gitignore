@@ -3,3 +3,4 @@ node_modules/
 .claude/settings.local.json
 .env*
 test/helpers/baselines/diff/
+exports/
