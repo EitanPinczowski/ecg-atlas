@@ -236,15 +236,19 @@
   function deckIds(list, deck, state, now, o) {
     o = opts(o); state = state || {};
     const vis = c => c.deck !== 'terms' || o.terms; // the Terms deck (Hebrew <-> English words) is off by default
-    if (deck === 'all') return list.filter(vis).map(c => c.id);
+    // off the default queue (still reachable by type: Decks > details): quiz-case cards (duplicate the Quiz), axis and action-potential
+    // pictures, and "measure" cards whose answer is a lecture range. Ids and history are untouched.
+    const dflt = c => vis(c) && !hiddenByDefault(c);
+    if (deck === 'all') return list.filter(dflt).map(c => c.id);
     if (deck === 'terms') return list.filter(c => c.deck === 'terms').map(c => c.id);
-    if (/^lv[123]$/.test(deck)) return list.filter(c => vis(c) && c.level === +deck[2]).map(c => c.id);
+    if (/^lv[123]$/.test(deck)) return list.filter(c => dflt(c) && c.level === +deck[2]).map(c => c.id);
     if (deck.startsWith('ty-')) return list.filter(c => vis(c) && (c.type === deck.slice(3) || (deck === 'ty-ecg' && c.type === 'occl'))).map(c => c.id);
-    if (deck === 'hy') return list.filter(c => c.hy && vis(c)).map(c => c.id);
+    if (deck === 'hy') return list.filter(c => c.hy && dflt(c)).map(c => c.id);
     if (deck === 'mistakes') return list.filter(c => state[c.id] && state[c.id].lapses > 0).map(c => c.id);
     if (deck === 'exam') return list.filter(c => state[c.id] && state[c.id].state !== 'new' && state[c.id].due < o.examAt).map(c => c.id);
-    return list.filter(c => c.cat === deck && vis(c)).map(c => c.id);
+    return list.filter(c => c.cat === deck && dflt(c)).map(c => c.id);
   }
+  const hiddenByDefault = c => c.type === 'quiz' || c.type === 'ap' || c.type === 'axis' || (c.type === 'measure' && c.range === true);
 
   // --- leeches & contrast drill ---
   const leeches = (state, o) => { o = opts(o); return Object.keys(state || {}).filter(id => state[id] && (state[id].leech || state[id].lapses >= o.leechLapses)); };
@@ -296,7 +300,7 @@
   function search(list, q, notes) { const n = norm(q).trim(); if (!n) return list.slice(); const parts = n.split(/\s+/);
     return list.filter(c => { const h = norm([c.id, c.front && c.front.en, c.front && c.front.he, c.back && c.back.en, c.back && c.back.he, notes && notes[c.id]].join(' ')); return parts.every(p => h.includes(p)); }); }
 
-  const api = { cards, clozeOf, deckIds, leeches, contrastDrill, isCram, cramQueue, heatmap, streak, trueRetention, search, W, DEFAULTS, EXAM_AT, MIN, DAY, opts, retrievability, ivlFor, initS, initD, nextD, newCard, answer, preview, fmt,
+  const api = { cards, clozeOf, deckIds, hiddenByDefault, leeches, contrastDrill, isCram, cramQueue, heatmap, streak, trueRetention, search, W, DEFAULTS, EXAM_AT, MIN, DAY, opts, retrievability, ivlFor, initS, initD, nextD, newCard, answer, preview, fmt,
     pushUndo, undo, queue, daysLeft, lastDays, isNewAllowed, doneToday, loadMap, forecast, balance, dayKey, dayStart, fromLeitner, migrate, gradeFromQuiz, rng, hash };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SRS = Object.assign(root.SRS || {}, api);
 })(typeof window !== 'undefined' ? window : globalThis);

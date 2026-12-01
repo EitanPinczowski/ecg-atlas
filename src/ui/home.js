@@ -46,7 +46,7 @@
   applyTs(store.get('ts', 0)); applyAdv(store.get('adv', false));
 
   // ---------------- progress code ----------------
-  const PREF = /^ecg\.(quiz|uiLang|lang|theme|ts|adv|tourDone|tourV|lastSync)$/;
+  const PREF = /^ecg\.(quiz|quizRun|mockRun|uiLang|lang|theme|ts|adv|tourDone|tourV|lastSync)$/;
   function collect() {
     const extra = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^ecg\./.test(k) && !PREF.test(k)) extra[k] = JSON.parse(localStorage.getItem(k)); } } catch (e) { /* storage blocked */ }
     return { quiz: Q()._db(), extra, at: Date.now() };
@@ -161,7 +161,8 @@
   }
   function quizPlan(now, db, reviewOnly) {
     const t0 = dayStartOf(now), n = (db.attempts || []).filter(a => a.t >= t0).length, w = weakest(db);
-    return { key: 'quiz', n, done: n >= PLAN_Q, weak: w, reviewOnly, mins: PLAN_Q };
+    let mist = 0; try { mist = Q().mistakesDue ? Q().mistakesDue() : 0; } catch (e) { mist = 0; }
+    return { key: 'quiz', n, done: n >= PLAN_Q, weak: w, reviewOnly, mins: PLAN_Q, mist };
   }
   function weakest(db) {
     try {
@@ -215,7 +216,7 @@
         } else if (it.key === 'quiz') {
           attr = 'data-home="today"';
           title = it.reviewOnly ? P2('Review questions', 'שאלות לחזרה') : P2('Questions on your weakest topic', 'שאלות בנושא החלש');
-          detail = P2(`${PLAN_Q} questions · about ${it.mins} min`, `${PLAN_Q} שאלות · כ-${it.mins} דק׳`);
+          detail = P2(`${PLAN_Q} questions · about ${it.mins} min`, `${PLAN_Q} שאלות · כ-${it.mins} דק׳`) + (it.mist ? P2(` · ${it.mist} from your mistakes are due`, ` · ${it.mist} מהטעויות שלך ממתינות לחזרה`) : '');
         } else {
           attr = `data-home="newcond" data-id="${esc(it.id)}"`; title = P2('One new condition', 'מצב חדש אחד');
           detail = `${esc(condName(it.id))} · ${P2('about ' + it.mins + ' min', 'כ-' + it.mins + ' דק׳')}`;

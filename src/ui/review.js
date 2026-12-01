@@ -475,7 +475,7 @@
     el.innerHTML = '<section class="rv br"><header class="rv-head"><button class="btn" data-rv="decks">' + UI.arrowHtml('back') + ' Decks</button><a class="btn" href="#stats">Statistics</a></header><h2>Browse cards</h2>' +
       '<input id="brQ" type="search" placeholder="Search (Hebrew or English)" value="' + esc(bq) + '" autocomplete="off">' +
       '<p class="dk-legend"><span data-noi18n>' + hits.length + '</span> cards' + (hits.length > 80 ? ' (first 80 shown)' : '') + '</p><div class="br-list">' + rows + '</div>' +
-      '<h3>Add my own card</h3><div class="br-add"><textarea id="brF" rows="2" placeholder="Front"></textarea><textarea id="brB" rows="2" placeholder="Back"></textarea><button class="btn primary" data-rv="badd">Add card</button></div></section>';
+      '<h3>Add my own card</h3><div class="br-add"><textarea id="brF" rows="2" placeholder="Front"></textarea><textarea id="brB" rows="2" placeholder="Back side"></textarea><button class="btn primary" data-rv="badd">Add card</button></div></section>';
     const q = el.querySelector && el.querySelector('#brQ');
     if (q && q.addEventListener) q.addEventListener('input', () => { bq = q.value; const pos = q.selectionStart; renderBrowse(); const q2 = el.querySelector('#brQ'); if (q2) { q2.focus(); try { q2.setSelectionRange(pos, pos); } catch (e) { /* ok */ } } });
   }

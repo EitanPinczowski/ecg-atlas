@@ -140,7 +140,7 @@ test('the Terms deck holds every term card and is off by default', () => {
   for (const d of ['all', 'hy', 'brady', 'tachy', 'ischemia', 'lv1', 'lv2', 'lv3', 'ty-ecg'])
     assert.equal(SRS.deckIds(all, d, st, now).filter(id => id.startsWith('term:')).length, 0, d + ' contains term cards');
   assert.equal(SRS.deckIds(all, 'terms', st, now).length, 654);
-  assert.equal(SRS.deckIds(all, 'all', st, now, { terms: true }).length, all.length);
+  assert.equal(SRS.deckIds(all, 'all', st, now, { terms: true }).length, all.filter(c => !SRS.hiddenByDefault(c)).length); // with the Terms switched on: everything except the types kept out of the default queue
   assert.equal(SRS.DEFAULTS.terms, false); assert.equal(SRS.DEFAULTS.newPerDay, 40);
 });
 

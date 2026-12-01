@@ -145,7 +145,7 @@
       note(L2.pool, 'meas' + i, () => mk(c, 'meas:' + id + ':' + i, 'measure', 2,
         { en: ['Measure on this tracing: ', S(t.name, `thresholds.${i}.name`), ' — what is the value?'], he: ['מדדי בתרשים: ', S(t.name, `thresholds.${i}.name`), ' — מה הערך?'] },
         { en: ['Value: ', S(t.name, `thresholds.${i}.name`), ': ', S(t.value, `thresholds.${i}.value`)], he: ['הערך: ', S(t.name, `thresholds.${i}.name`), ': ', S(t.value, `thresholds.${i}.value`)] },
-        { from: [t], heReal: false, image: ecgImg('m' + i), imageBack: ecgImg('m' + i, { measure: m[1] }) }));
+        { from: [t], heReal: false, extra: { range: /\d\s*[–\-−]\s*\d|[<>≥≤]/.test(t.value) }, image: ecgImg('m' + i), imageBack: ecgImg('m' + i, { measure: m[1] }) }));
     });
     ['stT', 'pPr', 'qrs', 'rate', 'rhythm'].forEach(k => {
       const ck = c.checklist && c.checklist[k]; if (!ck || ck.status !== 'ABNORMAL' || !ck.finding) return;
@@ -157,19 +157,21 @@
     });
 
     // ---------- LEVEL 3 : reason / discriminate ----------
+    // the back of a compare / dilemma card describes the ASKED condition (its own first lecture bullet), never the foil
+    const own = () => biP((c.defaultBullets || [])[0] || { en: c.names.en, he: c.names.he }, (c.defaultBullets || [])[0] ? 'defaultBullets.0' : 'names');
     const look = (c.lookAlikes || []).filter(l => l.tell && ctx.byId[l.id]);
     const cmpI = look.length > 1 ? 1 : 0, other = i => ctx.byId[look[i].id];
     look.forEach((l, i) => { if (i === cmpI && look.length > 1) return; const o = other(i), on = nameP(o, o.id), sw = i % 2 === 1;
-      const tellP = S(l.tell, `lookAlikes.${(c.lookAlikes || []).indexOf(l)}.tell`);
+      const tellP = S(l.tell, `lookAlikes.${(c.lookAlikes || []).indexOf(l)}.tell`), ownP = own();
       note(i === 0 ? L3.fixed : L3.pool, 'dil' + i, () => mk(c, 'dil:' + id + ':' + o.id, 'dilemma', 3,
         { en: sw ? [on.en, ' or ', who.en, '? What separates them?'] : [who.en, ' or ', on.en, '? What separates them?'], he: sw ? [on.he, ' או ', who.he, '? מה מבדיל ביניהם?'] : [who.he, ' או ', on.he, '? מה מבדיל ביניהם?'] },
-        { en: ['The tell: ', tellP], he: ['ההבדל: ', tellP] }, { src: pairSrc(c, o), external: false, from: [], heReal: false, imageBack: img('compare', { a: { cond: id, seed: seedOf(id, 'd' + i) }, b: { cond: o.id, seed: seedOf(id, 'd' + i) }, reveal: true, maxW: 700 }) })); });
+        { en: [who.en, ': ', ownP.en, '\n', on.en, ': ', tellP], he: [who.he, ': ', ownP.he, '\n', on.he, ': ', tellP] }, { src: pairSrc(c, o), external: false, from: [], heReal: false, imageBack: img('compare', { a: { cond: id, seed: seedOf(id, 'd' + i) }, b: { cond: o.id, seed: seedOf(id, 'd' + i) }, reveal: true, maxW: 700 }) })); });
     if (look.length) {
       const l = look[cmpI], o = other(cmpI), on = nameP(o, o.id), aIsX = hash(id + o.id) % 2 === 0, A = aIsX ? { cond: id } : { cond: o.id }, B = aIsX ? { cond: o.id } : { cond: id };
-      const sd = seedOf(id, 'cmp'), tellP = S(l.tell, `lookAlikes.${(c.lookAlikes || []).indexOf(l)}.tell`);
+      const sd = seedOf(id, 'cmp'), ownP = own();
       const spec = rev => img('compare', { a: Object.assign({ seed: sd }, A), b: Object.assign({ seed: sd }, B), reveal: !!rev, answer: aIsX ? 'A' : 'B' });
       note(L3.fixed, 'cmp', () => mk(c, 'cmp:' + id + ':' + o.id, 'compare', 3, { en: ['Which tracing is ', who.en, ' — A or B?'], he: ['איזה תרשים הוא ', who.he, ' — A או B?'] },
-        { en: ['Answer: ', aIsX ? 'A' : 'B', '. ', tellP], he: ['תשובה: ', aIsX ? 'A' : 'B', '. ', tellP] }, { src: pairSrc(c, o), external: false, heReal: false, image: spec(false), imageBack: spec(true), extra: { answer: aIsX ? 'A' : 'B' } }));
+        { en: ['Answer: ', aIsX ? 'A' : 'B', '. ', ownP.en], he: ['תשובה: ', aIsX ? 'A' : 'B', '. ', ownP.he] }, { src: pairSrc(c, o), external: false, heReal: ownP.real, image: spec(false), imageBack: spec(true), extra: { answer: aIsX ? 'A' : 'B' } }));
     }
     const cc = c.causalChain;
     if (cc && cc.whatBreaks && cc.vectorEffect && cc.onPaper) {
