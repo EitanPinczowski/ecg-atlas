@@ -8,7 +8,13 @@
 
   const S0 = () => ({ cards: {}, log: [], undo: [], notes: {}, mine: [], flags: {}, settings: {} });
   function load() { const s = Object.assign(S0(), A.store.get('srs', null) || {}); return s; }
-  function save(s) { A.store.set('srs', s); }
+  // store.set swallows errors, so write straight to localStorage when there is one (same key) and tell her when it fails (U11)
+  function save(s) {
+    let ok = true;
+    try { if (typeof localStorage !== 'undefined' && localStorage) localStorage.setItem('ecg.srs', JSON.stringify(s)); else A.store.set('srs', s); } catch (e) { ok = false; }
+    if (!ok) try { if (window.ECGUI && typeof ECGUI.storageFull === 'function') ECGUI.storageFull(); } catch (e2) { /* never block reviewing */ }
+    return ok;
+  }
   R.load = () => (A ? load() : S0()); R.save = s => A && save(s);
   const lang = () => (A && A.S.lang) || 'en';
   const txt = o => (o ? (lang() === 'he' ? o.he || o.en : o.en || o.he) || '' : '');
@@ -29,32 +35,56 @@
   R.allCards = () => allCards(load());
   R.byId = id => byId[id];
 
+  // a card with a picture on its front (ECG, zoom, compare, ladder, heart, axis, action potential, hidden leads)
+  const isPic = c => !!c && (!!c.image || c.type === 'ecg' || c.type === 'occl');
+  // picture quota (U5): among the NEW cards a picture comes first and then at least one in every three, while pictures last.
+  // Each group keeps its own order (High-yield first, lower level first); only the interleaving changes.
+  function mixPictures(ids, cards) {
+    const fresh = [], rest = [];
+    for (const id of ids) { const r = cards[id]; (!r || r.state === 'new' ? fresh : rest).push(id); }
+    const pic = fresh.filter(id => isPic(byId[id])), txt = fresh.filter(id => !isPic(byId[id]));
+    if (!pic.length || !txt.length) return ids;
+    const out = []; let i = 0, j = 0;
+    while (i < pic.length || j < txt.length) { if (i < pic.length) out.push(pic[i++]); for (let k = 0; k < 2 && j < txt.length; k++) out.push(txt[j++]); }
+    return rest.concat(out);
+  }
   function pick(st, now) {
     const o = settings(st), cs = allCards(st);
     if (deck === 'cram') {
       const c = window.SRS.cramQueue(cs.filter(x => x.hy).map(x => x.id), st.cards, now, id => byId[id] && byId[id].hy); // PLAN suggestion 4: High-yield only
-      return { q: { learning: [], review: c, new: [], next: c[0] || null, counts: { new: 0, learning: 0, review: c.length } }, o };
+      return { q: { learning: [], review: c, new: [], next: c[0] || null, counts: { new: 0, learning: 0, review: c.length } }, o, inDeck: new Set(c) };
     }
-    const lock = lockFn(st, cs);
-    const ids = window.SRS.deckIds(cs, deck, st.cards, now, o).filter(id => !(st.cards[id] && st.cards[id].suspended) && !lock(id));
-    return { q: window.SRS.queue(ids, st.cards, st.log, now, o), o };
+    const lock = lockFn(st, cs, now), all = window.SRS.deckIds(cs, deck, st.cards, now, o);
+    const ids = all.filter(id => !(st.cards[id] && st.cards[id].suspended) && !lock(id));
+    return { q: window.SRS.queue(mixPictures(ids, st.cards), st.cards, st.log, now, o), o, inDeck: new Set(all) };
   }
   // ---------- difficulty ladder: per condition, level 2 opens once its level-1 cards were all seen, level 3 once its level-2 cards were all answered Good ----------
   // Only NEW cards are held back; cards already started are never hidden. Quiz cases and my own cards are not part of the ladder.
+  // Last 14 days before the exam (U5): level 2 opens after 5 of its level-1 cards were seen (or all of them when it has fewer),
+  // level 3 after one level-2 card was answered Good or 3 of them were seen.
   let lockKey = null, lockSets = null;
-  function lockFn(st, cs) {
-    const key = st.log.length + ':' + Object.keys(st.cards).length + ':' + cs.length;
+  const RELAX_DAYS = 14;
+  const relaxed = now => { try { const d = A && A.daysToExam ? A.daysToExam(now) : null; return d != null && isFinite(d) && d < RELAX_DAYS; } catch (e) { return false; } };
+  function lockFn(st, cs, now) {
+    const rx = relaxed(now == null ? Date.now() : now);
+    const key = st.log.length + ':' + Object.keys(st.cards).length + ':' + cs.length + ':' + (rx ? 'r' : 'n');
     if (key !== lockKey) {
       const good = new Set(); for (const e of st.log) if (e.g >= 3) good.add(e.id);
       const seen = id => { const c = st.cards[id]; return !!c && c.state !== 'new'; };
       const by = {}; for (const c of cs) if (c.cond && c.level && c.deck !== 'terms' && c.type !== 'quiz' && c.type !== 'mine') ((by[c.cond] = by[c.cond] || {})[c.level] = by[c.cond][c.level] || []).push(c.id);
-      const open = {}; for (const cond of Object.keys(by)) { const L = by[cond]; open[cond] = { 2: !(L[1] || []).length || L[1].every(seen), 3: !(L[2] || []).length || L[2].every(id => good.has(id)) }; }
+      const open = {};
+      for (const cond of Object.keys(by)) {
+        const L = by[cond], l1 = L[1] || [], l2 = L[2] || [];
+        open[cond] = rx
+          ? { 2: !l1.length || l1.filter(seen).length >= Math.min(5, l1.length), 3: !l2.length || l2.some(id => good.has(id)) || l2.filter(seen).length >= Math.min(3, l2.length) }
+          : { 2: !l1.length || l1.every(seen), 3: !l2.length || l2.every(id => good.has(id)) };
+      }
       lockSets = open; lockKey = key;
     }
     return id => { const c = byId[id]; if (!c || !c.level || c.level < 2 || !c.cond || c.deck === 'terms' || c.type === 'quiz' || c.type === 'mine') return false;
       const r = st.cards[id]; if (r && r.state !== 'new') return false; const o = lockSets[c.cond]; return !!o && !o[c.level]; };
   }
-  R.locked = id => { const st = load(), cs = allCards(st); return lockFn(st, cs)(id); };
+  R.locked = id => { const st = load(), cs = allCards(st); return lockFn(st, cs, Date.now())(id); };
   let leechNote = null;
   R.newQueue = (dk, now) => { const st = load(), keep = deck; deck = dk || 'all'; const r = pick(st, now || Date.now()).q.new.slice(); deck = keep; return r; }; // ids of today's new cards, in order
   R.counts = (dk, now) => { const st = load(), keep = deck; deck = dk || 'all'; const r = pick(st, now || Date.now()).q.counts; deck = keep; return r; };
@@ -87,9 +117,81 @@
   }
   function mountImage(spec) {
     const box = el.querySelector && el.querySelector('#rvImg'); if (!box || !spec || typeof document === 'undefined' || !document.createElement || !window.renderCardImage) return;
-    try { const cv = window.renderCardImage(spec); cv.className = 'rv-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'ECG'); box.appendChild(cv); }
+    try {
+      const cv = window.renderCardImage(spec); cv.className = 'rv-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'ECG'); box.appendChild(cv); shownSpec = spec;
+      const he = lang() === 'he', b = document.createElement('button');
+      b.type = 'button'; b.className = 'rv-zoombtn'; b.dataset.rv = 'zoom'; b.setAttribute('data-noi18n', ''); b.textContent = '⤢'; b.setAttribute('aria-label', he ? 'הגדלה למסך מלא' : 'Open full screen'); b.title = b.getAttribute('aria-label'); box.appendChild(b);
+    }
     catch (e) { box.textContent = 'Tracing unavailable'; }
   }
+  let shownSpec = null; // the picture on screen: what a tap opens full-screen
+  // next-interval label in Hebrew ("1 דק׳", "10 דק׳", "6 ימים"); SRS.fmt stays English for the Anki export and the English UI (U8)
+  function heIvl(ms) {
+    const MIN = 60000, HOUR = 60 * MIN, DAY = 24 * HOUR, n1 = x => String(Math.round(x * 10) / 10).replace(/\.0$/, '');
+    if (!(ms >= 0)) return '';
+    if (ms < MIN) return 'פחות מדקה';
+    if (ms < HOUR) return Math.round(ms / MIN) + ' דק׳';
+    if (ms < DAY) return Math.round(ms / HOUR) + ' שע׳';
+    const d = ms / DAY;
+    if (d < 29.5) { const n = Math.round(d); return n === 1 ? 'יום' : n === 2 ? 'יומיים' : n + ' ימים'; }
+    if (d < 365) { const m = d / 30; return m < 1.25 ? 'חודש' : n1(m) + ' חודשים'; }
+    const y = d / 365; return y < 1.25 ? 'שנה' : n1(y) + ' שנים';
+  }
+  R.heIvl = heIvl;
+
+  // ---------- full-screen picture (U9): tap a card picture → pinch, drag, double-tap; ✕ / Escape / Back close it ----------
+  // The two-finger distance rule is the one in home.js (zoom 1–4 × the ratio of finger distances); here with pointer events and a pan.
+  let zoomEl = null, zoomSpec = null, zoomFocus = null, zoomPushed = false, zoomSize = null;
+  function closeZoom(quiet) {
+    if (!zoomEl) return;
+    const z = zoomEl; zoomEl = null; z.remove(); document.removeEventListener('keydown', zoomKey, true); window.removeEventListener('popstate', zoomPop); window.removeEventListener('hashchange', zoomHash); if (zoomSize) window.removeEventListener('resize', zoomSize); zoomSize = null;
+    if (zoomPushed) { zoomPushed = false; if (!quiet) try { history.back(); } catch (e) { /* ok */ } }
+    if (zoomFocus && zoomFocus.focus) try { zoomFocus.focus(); } catch (e) { /* ok */ } zoomFocus = null;
+  }
+  function zoomKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeZoom(); } }
+  function zoomPop() { if (zoomEl) { zoomPushed = false; closeZoom(true); } }
+  function zoomHash() { closeZoom(true); }
+  function openZoom(spec) {
+    if (zoomEl || !spec || typeof document === 'undefined' || !window.renderCardImage) return;
+    const he = lang() === 'he', ov = document.createElement('div');
+    ov.className = 'rvz'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', he ? 'תמונה מוגדלת' : 'Enlarged picture');
+    ov.innerHTML = '<button class="rvz-x" type="button" aria-label="' + (he ? 'סגירה' : 'Close') + '">✕</button><div class="rvz-stage"></div><p class="rvz-hint" data-noi18n>' +
+      (he ? 'צביטה להגדלה, גרירה להזזה, הקשה כפולה לאיפוס. סובבי את הטלפון לרוחב לתצוגה נוחה יותר.' : 'Pinch to zoom, drag to move, double-tap to reset. Turn the phone sideways for a wider view.') + '</p>';
+    const stage = ov.querySelector('.rvz-stage');
+    let cv; try { cv = window.renderCardImage(Object.assign({}, spec, { maxW: Math.max(spec.maxW || 0, Math.min(1600, Math.max(900, (innerWidth || 800) * 2))) })); } catch (e) { return; }
+    cv.className = 'rvz-cv'; cv.style.maxWidth = 'none'; stage.appendChild(cv);
+    zoomFocus = document.activeElement; zoomSpec = spec; document.body.appendChild(ov); zoomEl = ov;
+    // geometry: the canvas keeps its natural css size; `base` fits it to the stage, z is the extra pinch zoom (1–6)
+    const dpr = window.devicePixelRatio || 1;
+    const cw = () => parseFloat(cv.style.width) || cv.width / dpr, chh = () => (parseFloat(cv.style.width) ? parseFloat(cv.style.width) * cv.height / cv.width : cv.height / dpr);
+    let base = 1, z = 1, x = 0, y = 0;
+    const SW = () => stage.clientWidth || innerWidth, SH = () => stage.clientHeight || innerHeight;
+    cv.style.width = cw() + 'px'; cv.style.height = chh() + 'px'; cv.style.transformOrigin = '0 0';
+    const clamp = () => { const w = cw() * base * z, h = chh() * base * z, sw = SW(), sh = SH();
+      x = w <= sw ? (sw - w) / 2 : Math.min(0, Math.max(sw - w, x)); y = h <= sh ? (sh - h) / 2 : Math.min(0, Math.max(sh - h, y)); };
+    const paint = () => { clamp(); cv.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (base * z) + ')'; };
+    const fit = () => { base = Math.min(SW() / cw(), SH() / chh()); z = 1; x = 0; y = 0; paint(); };
+    const at = (px, py, nz) => { nz = Math.max(1, Math.min(6, nz)); const k = nz / z, r = stage.getBoundingClientRect(), ox = px - r.left, oy = py - r.top; x = ox - (ox - x) * k; y = oy - (oy - y) * k; z = nz; paint(); };
+    fit(); zoomSize = () => { if (zoomEl) fit(); }; window.addEventListener('resize', zoomSize); window.addEventListener('hashchange', zoomHash);
+    const P = new Map(); let d0 = 0, z0 = 1, last = 0, moved = false;
+    const dist = () => { const a = [...P.values()]; return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); };
+    stage.addEventListener('pointerdown', e => { try { stage.setPointerCapture(e.pointerId); } catch (er) { /* ok */ } P.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false; if (P.size === 2) { d0 = dist(); z0 = z; } });
+    stage.addEventListener('pointermove', e => {
+      const p = P.get(e.pointerId); if (!p) return;
+      if (P.size === 2) { P.set(e.pointerId, { x: e.clientX, y: e.clientY }); const a = [...P.values()]; at((a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2, z0 * dist() / (d0 || 1)); moved = true; return; }
+      const dx = e.clientX - p.x, dy = e.clientY - p.y; if (Math.abs(dx) + Math.abs(dy) > 2) moved = true; x += dx; y += dy; P.set(e.pointerId, { x: e.clientX, y: e.clientY }); paint();
+    });
+    const up = e => { if (!P.has(e.pointerId)) return; P.delete(e.pointerId);
+      if (!moved && P.size === 0 && e.type === 'pointerup') { const t = Date.now(); if (t - last < 320) { z > 1.05 ? fit() : at(e.clientX, e.clientY, 2.5); last = 0; } else last = t; } };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    stage.addEventListener('wheel', e => { e.preventDefault(); at(e.clientX, e.clientY, z * (e.deltaY < 0 ? 1.2 : 1 / 1.2)); }, { passive: false });
+    ov.querySelector('.rvz-x').addEventListener('click', () => closeZoom());
+    ov.addEventListener('click', e => { if (e.target === ov) closeZoom(); });
+    document.addEventListener('keydown', zoomKey, true);
+    try { history.pushState({ rvz: 1 }, '', location.href); zoomPushed = true; window.addEventListener('popstate', zoomPop); } catch (e) { /* ok */ }
+    ov.querySelector('.rvz-x').focus();
+  }
+  R.openZoom = openZoom; R.closeZoom = closeZoom;
   let tfPick = null;
   const TY = {
     giveaway: ['Giveaway sign', 'סימן מובהק'], cloze: ['Threshold', 'ערך סף'], terr: ['Territory', 'אזור'], lecturer: ["Lecturer's words", 'דברי המרצה'], ecg: ['ECG tracing', 'אק"ג'],
@@ -112,11 +214,16 @@
     el = target || el; if (!el) return;
     if (sub !== undefined) deck = sub || 'all';
     if (!window.SRS) { el.innerHTML = '<section class="rv"><p>Study engine not loaded.</p></section>'; return; }
-    const st = load(), now = Date.now(), { q, o } = pick(st, now);
-    const id = shown && cur && byId[cur] ? cur : q.next;
+    const st = load(), now = Date.now(), { q, o, inDeck } = pick(st, now);
+    closeZoom(true);
+    // the card on screen stays only while it belongs to this deck (U12): switching decks starts from the new deck's own card
+    const id = shown && cur && byId[cur] && (!inDeck || inDeck.has(cur)) ? cur : q.next;
     if (id !== cur) { cur = id; shown = false; seed = (Math.random() * 1e9) | 0; }
-    const counts = '<div class="rv-counts"><span class="n-new" title="New">' + q.counts.new + '</span> <span class="n-lrn" title="Learning">' + q.counts.learning + '</span> <span class="n-due" title="Due">' + q.counts.review + '</span></div>';
-    let head = '<header class="rv-head"><button class="btn" data-rv="decks">← Decks</button>' + counts + '<button class="btn" data-rv="undo"' + (st.undo.length ? '' : ' disabled') + ' title="Undo (Z)">↶ Undo</button></header>';
+    const he = lang() === 'he';
+    const counts = '<div class="rv-cwrap"><div class="rv-counts"><span class="n-new" title="New">' + q.counts.new + '</span> <span class="n-lrn" title="Learning">' + q.counts.learning + '</span> <span class="n-due" title="Due">' + q.counts.review + '</span></div>' +
+      '<div class="rv-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div></div>';
+    const undoTxt = he ? '↶ בטלי דירוג' : '↶ Undo', undoTitle = he ? 'בטלי דירוג (Z)' : 'Undo (Z)';
+    let head = '<header class="rv-head"><button class="btn" data-rv="decks">← Decks</button>' + counts + '<button class="btn" data-rv="undo"' + (st.undo.length ? '' : ' disabled') + ' title="' + undoTitle + '" data-noi18n>' + undoTxt + '</button></header>';
     if (deck === 'cram') head += '<p class="dk-note">Cram mode: everything you have seen, weakest first. Answers still update the schedule.</p>';
     if (leechNote && byId[leechNote]) {
       const lc = byId[leechNote];
@@ -125,7 +232,7 @@
     }
     if (!cur) {
       const later = q.learning.length ? '<p>Learning cards are waiting; come back in a few minutes.</p>' : '';
-      el.innerHTML = '<section class="rv">' + head + '<div class="rv-card rv-done"><h2>Congratulations! You have finished this deck for now.</h2>' + later + '</div></section>'; return;
+      el.innerHTML = '<section class="rv" data-rvroute="review">' + head + '<div class="rv-card rv-done"><h2>Congratulations! You have finished this deck for now.</h2>' + later + '</div></section>'; return;
     }
     const card = byId[cur], rec = st.cards[cur] || window.SRS.newCard();
     const tracing = card.type === 'occl' ? '<canvas id="rvCv" class="rv-cv" aria-label="ECG tracing"></canvas>' : '';
@@ -142,10 +249,10 @@
       body += '<hr><div class="rv-back">' + back + note + srcHtml(card) + atlas + '</div>';
       const pv = window.SRS.preview(rec, now, Object.assign({ id: cur, high: card.hy }, o));
       const names = ['Again', 'Hard', 'Good', 'Easy'];
-      foot = '<div class="rv-grades">' + pv.map(p => '<button class="btn rv-g g' + p.g + '" data-rv="grade" data-g="' + p.g + '"><small data-noi18n>' + esc(p.label) + '</small><span>' + names[p.g - 1] + '</span></button>').join('') + '</div>';
+      foot = '<div class="rv-grades">' + pv.map(p => '<button class="btn rv-g g' + p.g + '" data-rv="grade" data-g="' + p.g + '"><small data-noi18n>' + esc(he ? heIvl(p.delay) : p.label) + '</small><span>' + names[p.g - 1] + '</span></button>').join('') + '</div>';
     }
     const tag = (rec.leech ? '<span class="chip leech">leech</span> ' : '') + (st.flags && st.flags[cur] ? '<span class="chip">⚑</span>' : '');
-    el.innerHTML = '<section class="rv">' + head + '<article class="rv-card" id="rvCard" tabindex="0">' + tag + body + '</article><footer class="rv-foot">' + foot + '</footer></section>';
+    el.innerHTML = '<section class="rv" data-rvroute="review">' + head + '<article class="rv-card" id="rvCard" tabindex="0">' + tag + body + '</article><footer class="rv-foot">' + foot + '</footer></section>';
     if (tracing) drawEcg(card, shown);
     if (fS || bS) mountImage(shown ? bS : fS);
     bindSwipe(el.querySelector('#rvCard'));
@@ -176,14 +283,19 @@
     node.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; x0 = e.clientX; y0 = e.clientY; });
     node.addEventListener('pointerup', e => {
       if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 60) { if (!shown) show(); return; }
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 60) { if (!shown && !(e.target.closest && e.target.closest('#rvImg'))) show(); return; } // a tap on the picture opens it instead (click handler)
       if (!shown) { show(); return; }
       if (Math.abs(dx) > Math.abs(dy)) grade(dx < 0 ? 1 : 3); else if (dy < 0) grade(4);
     });
-    node.addEventListener('click', e => { if (!shown && !e.target.closest('button')) show(); });
+    node.addEventListener('click', e => {
+      if (e.target.closest('button')) return;
+      if (e.target.closest('#rvImg')) { openZoom(shownSpec); return; }
+      if (!shown) show();
+    });
   }
   function click(t, ds) {
     if (!ds.rv) return false;
+    if (ds.rv === 'zoom') { openZoom(shownSpec); return true; }
     if (ds.rv === 'tf') { if (cur && !shown) { tfPick = { id: cur, v: ds.v === '1' }; show(); } }
     else if (ds.rv === 'show') show(); else if (ds.rv === 'grade') grade(+ds.g); else if (ds.rv === 'undo') undo();
     else if (ds.rv === 'decks') location.hash = 'decks';
