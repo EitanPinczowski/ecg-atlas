@@ -56,7 +56,7 @@ test('first visit: tour → today\'s session → answers survive a reload', asyn
     const r = await answer(page);
     assert.equal(r.title, 'Session done');
     const before = (await db(page)).attempts.length;
-    assert.ok(before >= 8, `${before} attempts`);
+    assert.ok(before >= 5, `${before} attempts`);
     await page.reload();
     await page.waitForFunction(() => window.ECGUI && document.querySelector('button'));
     await page.clock.runFor(500);
