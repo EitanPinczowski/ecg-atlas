@@ -13,7 +13,7 @@ const data = 'window.ECG_DATA=' + JSON.stringify({ conditions: conds, index, que
 const explain = {}; // L2 story / explanation data, read by src/ui/story.js
 if (fs.existsSync(R('data/explain'))) for (const f of fs.readdirSync(R('data/explain')).filter(f => f.endsWith('.json')).sort()) { const x = JSON.parse(read('data/explain/' + f)); explain[x.id] = x; }
 const explainJs = 'window.ECG_EXPLAIN=' + JSON.stringify(explain).replace(/</g, '\\u003c') + ';';
-const BASE = ['src/engine.js', 'src/measure.js', 'src/paper.js', 'src/quizcore.js', 'src/srs.js', 'src/labmath.js', 'src/ui/savefile.js', 'src/ui/i18n-he.js', 'src/ui/i18n.js', 'src/ui/app.js', 'src/ui/views.js', 'src/ui/quiz.js', 'src/ui/lab.js', 'src/ui/home.js'];
+const BASE = ['src/engine.js', 'src/measure.js', 'src/paper.js', 'src/quizcore.js', 'src/cards.js', 'src/srs.js', 'src/labmath.js', 'src/ui/savefile.js', 'src/ui/i18n-he.js', 'src/ui/i18n.js', 'src/ui/app.js', 'src/ui/views.js', 'src/ui/quiz.js', 'src/ui/lab.js', 'src/ui/home.js'];
 // extension points, in fixed sorted order after the base files: src/ui/i18n/*.js (call ECGUI.registerI18n),
 // other src/ui/*.js (call ECGUI.registerRoute / registerHomeCard), src/ui/css/*.css (appended after style.css)
 const ls = (d, ext) => (fs.existsSync(R(d)) ? fs.readdirSync(R(d)).filter(f => f.endsWith(ext)).sort().map(f => d + '/' + f) : []);

@@ -54,12 +54,12 @@ test('daily limits, learning first, last 2 days review only', () => {
   for (let i = 0; i < 250; i++) cards['c' + i] = Object.assign(S.newCard(), { state: 'review', ivl: 1, S: 1, D: 5, due: NOW - DAY, last: NOW - 2 * DAY });
   cards.c0 = Object.assign(S.newCard(), { state: 'learning', due: NOW - MIN, last: NOW - 2 * MIN, S: 1, D: 5 });
   const q = S.queue(ids, cards, [], NOW, {});
-  assert.equal(q.review.length, 200); assert.equal(q.new.length, 20); assert.equal(q.next, 'c0');
+  assert.equal(q.review.length, 200); assert.equal(q.new.length, 40); assert.equal(q.next, 'c0');
   const late = S.EXAM_AT - DAY;
   assert.equal(S.queue(ids, cards, [], late, {}).new.length, 0);
   assert.equal(S.isNewAllowed(late, {}), false);
   const log = Array.from({ length: 15 }, () => ({ t: NOW, from: 'new' }));
-  assert.equal(S.queue(ids, cards, log, NOW, {}).new.length, 5);
+  assert.equal(S.queue(ids, cards, log, NOW, {}).new.length, 25);
 });
 
 test('suspended cards never appear; forecast spans to the exam', () => {

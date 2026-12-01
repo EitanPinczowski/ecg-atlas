@@ -17,7 +17,7 @@ test('cards: every type present, ids unique and stable', () => {
   assert.strictEqual(new Set(a.map(c => c.id)).size, a.length);
   for (const t of ['term', 'cloze', 'ecg', 'occl', 'terr', 'quiz']) assert.ok(a.some(c => c.type === t), 'missing ' + t);
   assert.strictEqual(a.filter(c => c.type === 'quiz').length, questions.length);
-  assert.strictEqual(a.filter(c => c.type === 'ecg').length, conditions.length);
+  assert.strictEqual(a.filter(c => /^ecg:[^:]+$/.test(c.id)).length, conditions.length); // one legacy ecg card per condition (+ seeded variants ecg:<id>:2/3)
 });
 
 test('cards: bilingual fronts/backs, citation or external flag', () => {
@@ -68,5 +68,7 @@ test('decks: category, high-yield, mistakes, due before exam', () => {
   assert.ok(SRS.deckIds(list, 'hy', st, now).length > 0);
   const ish = SRS.deckIds(list, 'ischemia', st, now);
   assert.ok(ish.length && ish.every(id => list.find(c => c.id === id).cat === 'ischemia'));
-  assert.strictEqual(SRS.deckIds(list, 'all', st, now).length, list.length);
+  assert.strictEqual(SRS.deckIds(list, 'all', st, now).length, list.filter(c => c.deck !== 'terms').length); // the Terms deck is off by default
+  assert.strictEqual(SRS.deckIds(list, 'all', st, now, { terms: true }).length, list.length);
+  assert.ok(SRS.deckIds(list, 'terms', st, now).every(id => list.find(c => c.id === id).type === 'term'));
 });

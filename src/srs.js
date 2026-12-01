@@ -11,7 +11,7 @@
   const DECAY = -0.5, FACTOR = 19 / 81;
   const EXAM_AT = new Date('2026-12-13T08:00:00').getTime();
   const DEFAULTS = {
-    retention: 0.9, learnSteps: [1 * MIN, 10 * MIN], relearnSteps: [10 * MIN], newPerDay: 20, reviewsPerDay: 200,
+    retention: 0.9, learnSteps: [1 * MIN, 10 * MIN], relearnSteps: [10 * MIN], newPerDay: 40, terms: false, reviewsPerDay: 200,
     maxIvl: 36500, examAt: EXAM_AT, noNewDays: 2, easyDays: [], easyDayLoad: 0.5, leechLapses: 6, rollover: 4
   };
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -227,80 +227,23 @@
   //   occl   : tracing with a lead group hidden (hide: [...leads]); ask what changes are there
   //   terr   : territory → leads (dir 'name2leads') and leads → artery (dir 'leads2artery'), ischemia only
   //   quiz   : a quiz question as a card (qid)
-  const CMP = /(?:[<>≥≤]=?|over|above|below)\s*(\d+(?:\.\d+)?)/;
-  function clozeOf(value) {
-    const s = String(value || ''); let m = CMP.exec(s), i, n;
-    if (m) { n = m[1]; i = m.index + m[0].lastIndexOf(n); }
-    else { m = /\d+(?:\.\d+)?/.exec(s); if (!m) return null; n = m[0]; i = m.index; }
-    return { text: s.slice(0, i) + '{{' + n + '}}' + s.slice(i + n.length), answer: n };
-  }
-  const blank = t => t.replace(/\{\{[^}]*\}\}/g, '[…]'), fill = t => t.replace(/\{\{([^}]*)\}\}/g, '$1');
-  const isArtery = a => a && !/^n\/a|^if /i.test(a);
-  function cards(data) {
-    data = data || {}; const out = [], seen = new Set();
-    const add = c => { if (seen.has(c.id)) return; seen.add(c.id); out.push(c); };
-    for (const c of data.conditions || []) {
-      const base = { cond: c.id, cat: c.category || c.cat || 'other', hy: ((c.examYield && c.examYield.level) || c.yield) === 'High' };
-      const nm = c.names || { en: c.en || c.id, he: c.he || c.en || c.id };
-      (c.flashcards || []).forEach((f, i) => {
-        if (!f.he || !f.en) return;
-        add(Object.assign({ id: 'term:' + c.id + ':' + i + ':he2en', type: 'term', dir: 'he2en', front: { en: f.he, he: f.he }, back: { en: f.en, he: f.en }, src: f.src || [] }, base));
-        add(Object.assign({ id: 'term:' + c.id + ':' + i + ':en2he', type: 'term', dir: 'en2he', front: { en: f.en, he: f.en }, back: { en: f.he, he: f.he }, src: f.src || [] }, base));
-      });
-      (c.thresholds || []).forEach((t, i) => {
-        const z = clozeOf(t.value); if (!z) return;
-        const text = (t.name ? t.name + ': ' : '') + z.text;
-        add(Object.assign({ id: 'cloze:' + c.id + ':' + i, type: 'cloze', text, answer: z.answer,
-          front: { en: blank(text), he: 'השלם: ' + blank(text) }, back: { en: fill(text), he: fill(text) },
-          src: t.src || [], external: !!t.external || !(t.src || []).length }, base));
-      });
-      // hand-written cloze items from the explanation files (data/explain/<id>.json → window.ECG_EXPLAIN)
-      ((data.explain && data.explain[c.id] && data.explain[c.id].cloze) || []).forEach((z, i) => {
-        const m = /\{\{c\d+::([^}]*)\}\}/.exec(z.en || ''); if (!m) return;
-        const bl = s => String(s || '').replace(/\{\{c\d+::[^}]*\}\}/g, '[…]'), fl = s => String(s || '').replace(/\{\{c\d+::([^}]*)\}\}/g, '$1');
-        add(Object.assign({ id: 'xcloze:' + c.id + ':' + i, type: 'cloze', text: fl(z.en), answer: m[1],
-          front: { en: bl(z.en), he: bl(z.he || z.en) }, back: { en: fl(z.en), he: fl(z.he || z.en) }, src: z.src || [], external: !(z.src || []).length }, base));
-      });
-      {
-        add(Object.assign({ id: 'ecg:' + c.id, type: 'ecg', gen: { conditions: [c.id] },
-          front: { en: 'What does this ECG show?', he: 'מה רואים באק"ג?' }, back: { en: nm.en, he: nm.he },
-          src: [].concat((c.leads && c.leads.artery_src) || []) }, base));
-      }
-      const L = c.leads || {};
-      if ((L.affected || []).length) {
-        add(Object.assign({ id: 'occl:' + c.id, type: 'occl', gen: { conditions: [c.id] }, hide: L.affected.slice(),
-          front: { en: nm.en + ': what is in the hidden leads (' + L.affected.join(', ') + ')?', he: nm.he + ': מה יש בחיבורים המוסתרים (' + L.affected.join(', ') + ')?' },
-          back: { en: 'Affected: ' + L.affected.join(', ') + ((L.reciprocal || []).length ? ' · reciprocal: ' + L.reciprocal.join(', ') : ''),
-            he: 'מעורבים: ' + L.affected.join(', ') + ((L.reciprocal || []).length ? ' · שיקוף: ' + L.reciprocal.join(', ') : '') },
-          src: L.artery_src || [] }, base));
-      }
-      if (base.cat === 'ischemia' && (L.affected || []).length && isArtery(L.artery)) {
-        const leads = L.affected.join(', ');
-        add(Object.assign({ id: 'terr:' + c.id + ':name2leads', type: 'terr', dir: 'name2leads',
-          front: { en: nm.en + ': which leads?', he: nm.he + ': באילו חיבורים?' }, back: { en: leads, he: leads }, src: L.artery_src || [] }, base));
-        add(Object.assign({ id: 'terr:' + c.id + ':leads2artery', type: 'terr', dir: 'leads2artery',
-          front: { en: 'ST elevation in ' + leads + ': territory and artery?', he: 'עליות ST ב-' + leads + ': איזה אזור ואיזה עורק?' },
-          back: { en: nm.en + ' · ' + L.artery, he: nm.he + ' · ' + L.artery }, src: L.artery_src || [] }, base));
-      }
-    }
-    const COND = {}; (data.conditions || []).forEach(c => (COND[c.id] = c));
-    for (const q of data.questions || []) {
-      if (!q || !q.id) continue;
-      const c0 = COND[(q.conditions || [])[0]], st = q.stem || {};
-      add({ id: 'q:' + q.id, type: 'quiz', qid: q.id, cond: (q.conditions || [])[0] || null, cat: q.category || (c0 && c0.category) || 'other',
-        hy: !!(c0 && c0.examYield && c0.examYield.level === 'High'), front: { en: st.en || st.he || q.id, he: st.he || st.en || q.id },
-        back: { en: '', he: '' }, src: q.lecture || [] });
-    }
-    return out;
-  }
+  // The card builder lives in src/cards.js (pure; built from the source-checked data). Kept here: the cloze helper and the same signature.
+  //   data = {conditions, questions, explain}; ids of the old types (term cloze xcloze ecg occl terr q) are unchanged.
+  const clozeOf = value => { const B = cardLib(); return B ? B.clozeOf(value) : null; };
+  function cardLib() { return typeof module !== 'undefined' && module.exports ? require('./cards.js') : root.ECGCards; }
+  function cards(data, o) { const B = cardLib(); return B ? B.buildCards(data || {}, o) : []; }
   // decks: per category + filtered (High-yield / My mistakes = lapses>0 / Due before exam)
   function deckIds(list, deck, state, now, o) {
     o = opts(o); state = state || {};
-    if (deck === 'all') return list.map(c => c.id);
-    if (deck === 'hy') return list.filter(c => c.hy).map(c => c.id);
+    const vis = c => c.deck !== 'terms' || o.terms; // the Terms deck (Hebrew <-> English words) is off by default
+    if (deck === 'all') return list.filter(vis).map(c => c.id);
+    if (deck === 'terms') return list.filter(c => c.deck === 'terms').map(c => c.id);
+    if (/^lv[123]$/.test(deck)) return list.filter(c => vis(c) && c.level === +deck[2]).map(c => c.id);
+    if (deck.startsWith('ty-')) return list.filter(c => vis(c) && (c.type === deck.slice(3) || (deck === 'ty-ecg' && c.type === 'occl'))).map(c => c.id);
+    if (deck === 'hy') return list.filter(c => c.hy && vis(c)).map(c => c.id);
     if (deck === 'mistakes') return list.filter(c => state[c.id] && state[c.id].lapses > 0).map(c => c.id);
     if (deck === 'exam') return list.filter(c => state[c.id] && state[c.id].state !== 'new' && state[c.id].due < o.examAt).map(c => c.id);
-    return list.filter(c => c.cat === deck).map(c => c.id);
+    return list.filter(c => c.cat === deck && vis(c)).map(c => c.id);
   }
 
   // --- leeches & contrast drill ---

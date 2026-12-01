@@ -48,7 +48,7 @@ test('decks page and home card show New/Learning/Due counts', () => {
   assert.ok(routes.decks && routes['home:l1-today']);
   routes.decks.render(el, '');
   for (const d of ['all', 'hy', 'mistakes', 'exam', 'brady', 'ischemia']) assert.match(el.innerHTML, new RegExp('#review-' + d + '"'));
-  assert.match(el.innerHTML, /class="n-new">20</);
+  assert.match(el.innerHTML, /class="n-new">40</);
   const h = routes['home:l1-today']();
   assert.match(h, /Today's study/); assert.match(h, /#review-all/);
 });
@@ -76,7 +76,7 @@ test('stats and browser: flag, suspend, note, add my own card', () => {
   st = JSON.parse(mem.srs); assert.strictEqual(st.notes[id], 'my note'); assert.strictEqual(st.mine.length, 1);
   assert.ok(R.allCards().some(c => c.type === 'mine' && c.front.en === 'Q?'));
   // suspended card is not offered for review
-  assert.strictEqual(R.counts('all').new, 20);
+  assert.strictEqual(R.counts('all').new, 40);
 });
 
 test('quiz → SRS: wrong → Again, right → least confident step decides', () => {
