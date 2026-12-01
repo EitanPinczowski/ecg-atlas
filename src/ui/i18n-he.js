@@ -30,7 +30,7 @@ window.ECG_HE = {
   'Name what you see. Underlying condition: hidden until you answer.': 'מה את רואה? המצב מוסתר עד שתעני.', 'Lock my reading and show the question': 'לנעול את הפענוח ולהציג את השאלה', 'New patient': 'מטופל חדש',
   'Tell:': 'ההבדל:', 'Tell (from this page):': 'ההבדל (מהדף הזה):', 'trap page': 'דף המלכודת', 'Open in Atlas →': 'לפתוח באטלס ←', 'details invented [external]': 'הפרטים בדויים [external]', 'Wide QRS: JT / JTc': 'QRS רחב: JT / JTc', 'Modified QTc (QT − ½QRS)': 'QTc מתוקן (QT − ½QRS)',
   // pretest
-  'Skip': 'דילוג', 'Next': 'הבא', 'Done': 'סיום', 'Back': 'הקודם', 'Yes': 'כן', 'Clear': 'ניקוי', 'Play': 'הפעלה', 'View': 'תצוגה', 'Explain': 'הסבר', 'Merge': 'מיזוג', 'Close': 'סגירה', 'Cancel': 'ביטול', 'Delete': 'מחיקה',
+  'Skip': 'דילוג', 'Next': 'הבא', 'Done': 'סיום', 'Back': 'חזרה', 'Yes': 'כן', 'Clear': 'ניקוי', 'Play': 'הפעלה', 'View': 'תצוגה', 'Explain': 'הסבר', 'Merge': 'מיזוג', 'Close': 'סגירה', 'Cancel': 'ביטול', 'Delete': 'מחיקה',
   // quiz
   'Practice': 'תרגול', 'Drill my weakest': 'חזרה על החלשים', 'Exam simulation': 'סימולציית מבחן', 'Spot-the-Trap Sprint': 'ספרינט מלכודות', 'Flash': 'הבזק', 'Tracker': 'מעקב', "Today's session": 'הסשן של היום', "Today's session (# min)": 'הסשן של היום (# דק׳)',
   'Reviews due + weakest topic + new High-yield cases': 'חזרות שהגיע זמנן + הנושא החלש + מקרים חדשים בתשואה גבוהה',

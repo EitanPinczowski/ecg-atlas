@@ -104,7 +104,8 @@
     out.undo = []; out.settings = Object.assign({}, inc.settings || {}, cur.settings || {});
     return out;
   }
-  function mergeStored(key, cur, inc) { if (cur == null) return inc; if (inc == null) return cur; return /(^|\.)srs$/.test(key) ? mergeSrs(cur, inc) : /(^|\.)terms$/.test(key) ? mergeTerms(cur, inc) : deepMerge(cur, inc); }
+  // the quiz db: attempts are unioned and the open mistakes are DERIVED from them (mistakes()), so a mistake made on either device survives
+  function mergeStored(key, cur, inc) { if (cur == null) return inc; if (inc == null) return cur; return /(^|\.)srs$/.test(key) ? mergeSrs(cur, inc) : /(^|\.)terms$/.test(key) ? mergeTerms(cur, inc) : /(^|\.)quiz$/.test(key) && validDb(cur) && validDb(inc) ? merge(cur, inc) : deepMerge(cur, inc); }
   // spaced-repetition update. rec: {box, due, n, ok, last}
   // o.examAt (ms) + o.high: High-yield items get ≥ 3 reviews before the exam (interval ≤ time left ÷ (reviews still needed + 1))
   function srUpdate(rec, f, now, dLeft, o) {
@@ -117,15 +118,33 @@
     rec.due = now + iv;
     return rec;
   }
-  // weakest-first queue: due items by (1 − accuracy) × yield weight × overdue; then new items (High first)
+  // ---------- the mistakes loop ----------
+  // A mistake is a question whose answer was wrong or partly wrong (frac < 1), from the quiz, the sprint or the mock. It stays open until it was
+  // answered fully right MISTAKE_OUT times in a row, and it is due again within MISTAKE_DAYS of its last answer (the spaced queue never lets it wait longer).
+  // The list is DERIVED from the attempts (nothing extra is stored), so merging two devices' attempts keeps the mistakes of both and old progress needs no migration.
+  // Returns the open mistakes, the most recent first: { qid, since, last, streak, due, isDue }.
+  const MISTAKE_DAYS = 2, MISTAKE_OUT = 2;
+  const fracOf = a => (typeof a.frac === 'number' ? a.frac : frac(a.steps || []));
+  function mistakes(db, now) {
+    now = now == null ? Date.now() : now; const by = {}, sr = (db && db.sr) || {};
+    for (const a of ((db && db.attempts) || []).slice().sort((x, y) => (x.t || 0) - (y.t || 0))) {
+      if (!a || !a.qid) continue; const m = by[a.qid];
+      if (fracOf(a) < 0.999) by[a.qid] = { qid: a.qid, since: m && m.open ? m.since : a.t, last: a.t, streak: 0, open: true };
+      else if (m && m.open) { m.streak++; m.last = a.t; if (m.streak >= MISTAKE_OUT) m.open = false; }
+    }
+    return Object.values(by).filter(m => m.open).map(m => { const r = sr[m.qid], due = Math.min(r && r.due != null ? r.due : Infinity, m.last + MISTAKE_DAYS * DAY); return { qid: m.qid, since: m.since, last: m.last, streak: m.streak, due, isDue: due <= now }; })
+      .sort((a, b) => b.last - a.last || (a.qid < b.qid ? -1 : 1));
+  }
+  // weakest-first queue: due items by (1 − accuracy) × yield weight × overdue; then new items (High first). Open mistakes come first.
   function queue(questions, db, o) {
     o = o || {}; const now = o.now || Date.now(), sr = (db && db.sr) || {}, yieldOf = o.yieldOf || (() => 'Med');
+    const mk = new Map(mistakes(db, now).map(m => [m.qid, m]));
     const pool = questions.filter(q => (!o.cat || q.category === o.cat) && (!o.tier || q.tier === +o.tier));
     const scored = pool.map(q => {
-      const r = sr[q.id], w = YW[yieldOf(q)] || 1;
-      if (!r) return { q, s: 0.9 * w + (o.r ? o.r() * 0.2 : 0), due: true, isNew: true };
+      const r = sr[q.id], w = YW[yieldOf(q)] || 1, m = mk.get(q.id);
+      if (!r) return { q, s: 0.9 * w + (m ? 5 : 0) + (o.r ? o.r() * 0.2 : 0), due: true, isNew: true };
       const acc = r.n ? r.ok / r.n : 0, over = Math.max(0, (now - r.due) / (60 * MIN));
-      return { q, s: (1.2 - acc) * w * (1 + Math.min(over, 24) / 24) + (o.r ? o.r() * 0.1 : 0), due: r.due <= now, isNew: false };
+      return { q, s: (1.2 - acc) * w * (1 + Math.min(over, 24) / 24) + (m ? 5 : 0) + (o.r ? o.r() * 0.1 : 0), due: r.due <= now || !!(m && m.isDue), isNew: false };
     });
     const due = scored.filter(x => x.due).sort((a, b) => b.s - a.s);
     return due.slice(0, o.n || 20).map(x => x.q.id);
@@ -165,6 +184,8 @@
   function todayQueue(questions, db, o) {
     o = o || {}; const reviewOnly = isReviewOnly(o.daysLeft); /* last 2 days: review only, no new conditions */ const n = o.n || 8, now = o.now || Date.now(), sr = (db && db.sr) || {}, yieldOf = o.yieldOf || (() => 'Med'), r = o.r || Math.random;
     const out = [], add = id => { if (id && !out.includes(id) && out.length < n) out.push(id); };
+    const qids = new Set(questions.map(q => q.id));
+    mistakes(db, now).filter(m => m.isDue && qids.has(m.qid)).sort((a, b) => a.due - b.due).slice(0, Math.ceil(n / 2)).forEach(m => add(m.qid)); // open mistakes that are due come first
     const reviews = queue(questions, db, Object.assign({}, o, { n: 999 })).filter(id => sr[id]);
     reviews.slice(0, reviewOnly ? n : Math.ceil(n / 2)).forEach(add);
     if (reviewOnly) { const seen = new Set(Object.keys(sr)); const seenConds = new Set(questions.filter(q => seen.has(q.id)).flatMap(q => q.conditions)); shuffle(questions.filter(q => seen.has(q.id) || q.conditions.every(c => seenConds.has(c))), r).forEach(q => add(q.id)); return out; }
@@ -273,6 +294,6 @@
     return { R, acc, cal, score: R * acc * cal, n: att.length };
   }
 
-  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, countdownText, pickExamDate, mergeStored, srUpdate, queue, stats, CAL_TARGET, validDb, merge, EXAM_DEFAULT, examAt, todayQueue, reviewOnly: isReviewOnly, NO_NEW_DAYS, encodeProgress, decodeProgress, encodeProgressAsync, decodeProgressAsync, dueNow, scoreReading, rhythmOf, readiness };
+  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, countdownText, pickExamDate, mergeStored, srUpdate, queue, mistakes, MISTAKE_DAYS, MISTAKE_OUT, stats, CAL_TARGET, validDb, merge, EXAM_DEFAULT, examAt, todayQueue, reviewOnly: isReviewOnly, NO_NEW_DAYS, encodeProgress, decodeProgress, encodeProgressAsync, decodeProgressAsync, dueNow, scoreReading, rhythmOf, readiness };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -68,7 +68,7 @@ test('decks: category, high-yield, mistakes, due before exam', () => {
   assert.ok(SRS.deckIds(list, 'hy', st, now).length > 0);
   const ish = SRS.deckIds(list, 'ischemia', st, now);
   assert.ok(ish.length && ish.every(id => list.find(c => c.id === id).cat === 'ischemia'));
-  assert.strictEqual(SRS.deckIds(list, 'all', st, now).length, list.filter(c => c.deck !== 'terms').length); // the Terms deck is off by default
-  assert.strictEqual(SRS.deckIds(list, 'all', st, now, { terms: true }).length, list.length);
+  assert.strictEqual(SRS.deckIds(list, 'all', st, now).length, list.filter(c => c.deck !== 'terms' && !SRS.hiddenByDefault(c)).length); // the Terms deck and the hidden-by-default types (quiz, ap, axis, range measure) are off by default
+  assert.strictEqual(SRS.deckIds(list, 'all', st, now, { terms: true }).length, list.filter(c => !SRS.hiddenByDefault(c)).length);
   assert.ok(SRS.deckIds(list, 'terms', st, now).every(id => list.find(c => c.id === id).type === 'term'));
 });

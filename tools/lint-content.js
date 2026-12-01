@@ -195,6 +195,24 @@ function fairness(qs) {
   return { errors, stats };
 }
 
+// the same extreme-length gate on the SHORT names the exam views show (mock, timed round): the correct short name must not be
+// strictly the longest or the shortest in more than 35% of the steps, bank-wide and per tier, in en and he
+function fairnessShort(qs) {
+  const errors = [], stats = {};
+  for (const q of qs) q.steps.forEach(s => {
+    for (const lang of ['en', 'he']) {
+      const ci = s.options.findIndex(o => o.correct), L = s.options.map(o => ((o.short && o.short[lang]) || '').length), c = L[ci], others = L.filter((_, j) => j !== ci);
+      for (const k of [lang + ' all', lang + ' T' + q.tier]) { const b = stats[k] || (stats[k] = { steps: 0, longest: 0, shortest: 0 }); b.steps++; if (others.every(v => c > v)) b.longest++; if (others.every(v => c < v)) b.shortest++; }
+    }
+  });
+  for (const [k, b] of Object.entries(stats)) {
+    b.longestPct = 100 * b.longest / b.steps; b.shortestPct = 100 * b.shortest / b.steps;
+    if (b.longest / b.steps > FAIR.extremeMax) errors.push(`fair short names ${k}: the correct name is strictly the longest in ${b.longestPct.toFixed(0)}% of steps (max ${FAIR.extremeMax * 100}%)`);
+    if (b.shortest / b.steps > FAIR.extremeMax) errors.push(`fair short names ${k}: the correct name is strictly the shortest in ${b.shortestPct.toFixed(0)}% of steps (max ${FAIR.extremeMax * 100}%)`);
+  }
+  return { errors, stats };
+}
+
 function lint(o = {}) {
   const errors = [], warnings = [], conds = conditions(), qs = bank(), P = pages();
   checkSchema(conds, qs, errors);
@@ -205,7 +223,7 @@ function lint(o = {}) {
   errors.push(...checkWording(wordingItems(conds, qs)));
   checkDrift(conds, warnings);
   const numeric = checkNumeric(conds, qs, o.seeds || 20, errors, 0);
-  const fair = fairness(qs); errors.push(...fair.errors);
+  const fair = fairness(qs); errors.push(...fair.errors); errors.push(...fairnessShort(qs).errors);
   // known product gaps (filed in night/state/L3.requests.md): reported, not blocking
   // wording ectopic-he: the "חוץ-רחמי" text is in the PAC entry that fix/f3 rewrites; drop this pattern once fix/f3 is merged
   const KNOWN = [/^question .*: step \d+ ask en\/he$/, /^T1-CHAMB-SOKOLOW: answer key/];
@@ -213,7 +231,7 @@ function lint(o = {}) {
   return { errors: errors.filter(e => !pending.includes(e)), pending, warnings, numeric, fair: fair.stats, conditions: conds.length, questions: qs.length };
 }
 
-module.exports = { lint, chiSquare, fairness, FAIR, bank, conditions, pages, checkWording, wordingItems, WORDING };
+module.exports = { lint, chiSquare, fairness, fairnessShort, FAIR, bank, conditions, pages, checkWording, wordingItems, WORDING };
 if (require.main === module) {
   const r = lint();
   console.log(`content lint: ${r.conditions} conditions, ${r.questions} questions, ${r.numeric} numeric checks, ${r.errors.length} errors, ${r.warnings.length} warnings`);

@@ -10,7 +10,7 @@
   const CATS = [['brady', 'Brady / AV block'], ['tachy', 'Tachy'], ['conduction', 'Conduction'], ['ischemia', 'Ischaemia'], ['electrolytes', 'Electrolytes'], ['chambers', 'Chambers']];
   const CONF = [['sure', 'Sure', 'S'], ['think', 'Think so', 'T'], ['guess', 'Guess', 'G']];
   const SPC = [['guess', 'Guess'], ['think', 'Shaky'], ['sure', 'Solid']];
-  const MODES = { practice: 'Practice', drill: 'Drill my weakest', exam: 'Timed round', today: "Today's session", sprint: 'Spot-the-Trap Sprint', flash: 'Flash' };
+  const MODES = { practice: 'Practice', drill: 'Drill my weakest', exam: 'Timed round', today: "Today's session", mistakes: 'My mistakes', sprint: 'Spot-the-Trap Sprint', flash: 'Flash' };
   const TAGS = [['gap', 'Knowledge gap'], ['misread', 'Misread the tracing'], ['trap', 'Fell for a look-alike'], ['measure', 'Measurement error'], ['rushed', 'Rushed']];
   const yieldOf = q => { const ys = q.conditions.map(id => COND[id] && COND[id].examYield.level); return ys.includes('High') ? 'High' : ys.includes('Med') ? 'Med' : 'Low'; };
   const rnd = () => 1 + Math.floor(Math.random() * 999999);
@@ -37,6 +37,37 @@
   function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
   function clearAuto() { if (autoT) { clearTimeout(autoT); autoT = null; } if (SS && SS.cur) SS.cur.auto = false; }
   const AUTO_MS = 1500, PRACTICE_N = 10, TODAY_N = 8;
+  // the exam views (the timed round; the mock uses the same short names) show the short name only, so she has to read the tracing; the full criterion is in the feedback
+  const shortName = o => (HE() ? (o.short && o.short.he) || (o.short && o.short.en) : o.short && o.short.en) || OT(o);
+  const optLabel = o => (SS && SS.mode === 'exam' ? shortName(o) : OT(o));
+  // ---- the open session survives a reload or a discarded tab: localStorage 'ecg.quizRun'; cleared when the session ends. Sprint and Flash do not wait.
+  const RUN_KEY = 'quizRun';
+  function clearSession() { try { localStorage.removeItem('ecg.' + RUN_KEY); } catch (e) { /* storage unavailable */ } }
+  function persistSession() {
+    try {
+      if (!SS || SS.mode === 'sprint' || SS.mode === 'flash' || SS.i >= SS.ids.length) { clearSession(); return; }
+      const c = SS.cur && SS.cur.q ? SS.cur : null;
+      store.set(RUN_KEY, { v: 1, mode: SS.mode, ids: SS.ids, i: SS.i, readAll: !!SS.readAll, t0: SS.t0 || Date.now(), cond: SS.cond || null, deadline: SS.deadline || null, results: (SS.results || []).map(a => ({ qid: a.qid, t: a.t })),
+        cur: c ? { qid: c.q.id, seed: c.seed, step: c.step, pick: c.pick, conf: c.conf, submitted: !!c.submitted, hints: c.hints, reading: c.reading, readingDone: !!c.readingDone, steps: c.steps, attempt: c.attempt ? { qid: c.attempt.qid, t: c.attempt.t } : null } : null });
+    } catch (e) { /* never block the quiz */ }
+  }
+  // a stored session, validated (an old or pasted value must never break the screen), rebuilt; or null
+  function savedSession() {
+    const r = store.get(RUN_KEY, null);
+    if (!r || typeof r !== 'object' || !Array.isArray(r.ids) || !r.ids.length || r.ids.length > 500 || !['practice', 'drill', 'exam', 'today', 'mistakes'].includes(r.mode) || !r.ids.every(id => QI[id])) return null;
+    const i = Math.floor(+r.i); if (!Number.isFinite(i) || i < 0 || i >= r.ids.length) return null;
+    const find = x => (x && DB.attempts.find(a => a.t === x.t && a.qid === x.qid)) || null;
+    const ss = { mode: r.mode, ids: r.ids.slice(), i, results: (Array.isArray(r.results) ? r.results : []).filter(x => x && QI[x.qid]).map(x => find(x) || { qid: x.qid, t: x.t, frac: 0, steps: [], hints: 0, tags: [] }), readAll: !!r.readAll, t0: +r.t0 || Date.now(), score: 0, n: 0, cond: r.cond || null, restored: true };
+    if (Number.isFinite(+r.deadline) && r.deadline) ss.deadline = +r.deadline;
+    const k = r.cur && QI[r.cur.qid] && r.ids[i] === r.cur.qid ? r.cur : null;
+    if (k) {
+      const q = QI[k.qid], seed = Math.floor(+k.seed) || rnd(), step = Math.max(0, Math.min(q.steps.length - 1, Math.floor(+k.step) || 0));
+      const order = QC.shuffleOptions(q, seed), st = q.steps[step], ok = id => st.options.some(o => o.id === id);
+      ss.cur = { q, seed, order, step, picks: [], conf: k.conf || null, pick: ok(k.pick) ? k.pick : null, submitted: !!k.submitted && ok(k.pick), hints: Math.max(0, Math.min(q.hints.length, k.hints | 0)), reading: String(k.reading || ''), readingDone: !!k.readingDone || (q.tier < 3 && !ss.readAll), steps: Array.isArray(k.steps) ? k.steps.slice(0, q.steps.length) : [], tags: [], ecg: null, meas: null, attempt: find(k.attempt) };
+      if (!ss.cur.attempt && ss.cur.submitted && step === q.steps.length - 1) { ss.cur.submitted = false; ss.cur.steps = ss.cur.steps.slice(0, step); } // the attempt was never saved: ask the last step again
+    }
+    return ss;
+  }
   // the session that is still open (kept while she looks something up in the Atlas or opens the quiz home), or null.
   // i is the 1-based number of the question she is on; route is the hash to return to (without the '#').
   // Sprint and Flash are 60-second sprints, not resumable.
@@ -77,10 +108,12 @@
   }
   function home(el) {
     stopTimer(); clearAuto(); fresh();
-    if (SS && !openSession()) SS = null; // sprint / flash do not wait
+    if (SS && !openSession()) { SS = null; clearSession(); } // sprint / flash do not wait
     const due = QC.dueNow(QS, DB, { yieldOf }), d = dLeft(), os = openSession();
     const byTier = t => QS.filter(q => q.tier === t).length;
-    const sj = bySubject(), mist = mistakesCount();
+    const sj = bySubject(), mlist = mistakesList(), mist = mlist.length;
+    const dayFmt = t => { try { return new Date(t).toLocaleDateString(HE() ? 'he-IL' : 'en-GB', { day: 'numeric', month: 'numeric' }); } catch (e) { return ''; } };
+    const mrow = m => { const q = QI[m.qid], c = q.conditions[0]; return `<li data-mq="${esc(m.qid)}"><a class="linkbtn" href="#atlas-${esc(c)}">${esc(name(c))}</a> <span class="legend" dir="ltr">${esc(dayFmt(m.last))}${m.streak ? ' · ' + m.streak + '/' + QC.MISTAKE_OUT : ''}</span> <button class="linkbtn" data-qreview="${esc(m.qid)}">${P2('Try again', 'לנסות שוב')}</button></li>`; };
     const subj = CATS.map(([k]) => { const x = sj.by[k]; return `<button class="btn qsub${sj.weak === k ? ' weak' : ''}" data-qpractice="${k}"><b>${esc(catLabel(k))}</b><small dir="ltr">${x && x.n ? Math.round(100 * x.acc) + '%' : '–'}</small></button>`; }).join('');
     const track = sj.weak ? P2(`Weakest: ${catLabel(sj.weak)}, ${Math.round(100 * sj.by[sj.weak].acc)}%`, `החלש ביותר: ${catLabel(sj.weak)}, ${Math.round(100 * sj.by[sj.weak].acc)}%`) : P2('Not enough answers yet to tell which subject is weakest.', 'עוד אין מספיק תשובות כדי לדעת מה הנושא החלש.');
     el.innerHTML = `<div class="qhome"><h1 data-noi18n>${HE() ? 'תרגול' : 'Practice'}</h1>${os ? `<div class="qresume" role="group" aria-label="${HE() ? 'סשן פתוח' : 'Open session'}"><button class="hero" data-qresume="${os.route}"><span class="hico" aria-hidden="true">▶</span><span><b>Continue question ${os.i}/${os.n}</b><small>${esc(MODES[os.mode] || os.mode)}</small></span></button><button class="btn" data-qfinish>Finish now</button></div>` : ''}
@@ -92,8 +125,9 @@
           <div class="seg"><select id="qLen" aria-label="Length"><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="0">All of them</option></select></div>
           <button class="btn on" data-qstart="practice">Start practice</button></div></details></section>
       <section class="qmist" id="qMist"><h2>${P2('My mistakes', 'הטעויות שלי')} <span class="chip" data-mistakes="${mist}">${mist}</span></h2>
-        <p class="legend">${mist ? P2(mist + ' questions whose last answer was not fully right.', mist + ' שאלות שהתשובה האחרונה עליהן לא הייתה נכונה לגמרי.') : P2('No open mistakes right now.', 'אין טעויות פתוחות כרגע.')} ${P2('<b>' + due + '</b> due now for a repeat.', '<b>' + due + '</b> ממתינות עכשיו לחזרה.')}</p>
-        <div class="seg"><button class="btn on" data-qstart="drill">${P2('Repeat my weakest', 'לחזור על החלשים')}</button><a class="btn" href="#review-mistakes">${P2('Mistake cards', 'כרטיסי הטעויות')}</a></div></section>
+        <p class="legend">${mist ? P2(mist + ' questions you got wrong or only partly right. Each one comes back within 2 days and leaves the list after 2 right answers in a row.', mist + ' שאלות שטעית בהן או שענית נכון רק בחלק. כל אחת חוזרת תוך יומיים ויוצאת מהרשימה אחרי 2 תשובות נכונות ברצף.') : P2('No open mistakes right now. A wrong answer will show up here.', 'אין טעויות פתוחות כרגע. תשובה שגויה תופיע כאן.')} ${P2('<b>' + due + '</b> due now for a repeat.', '<b>' + due + '</b> ממתינות עכשיו לחזרה.')}</p>
+        ${mist ? `<ul class="mlist">${mlist.slice(0, 5).map(mrow).join('')}</ul>${mlist.length > 5 ? `<details class="mini"><summary>${P2('Show all ' + mlist.length, 'הצגת כל ' + mlist.length)}</summary><ul class="mlist">${mlist.slice(5).map(mrow).join('')}</ul></details>` : ''}` : ''}
+        <div class="seg">${mist ? `<button class="btn on" data-qstart="mistakes">${P2('Practise my mistakes', 'לתרגל את הטעויות')} (<span dir="ltr">${Math.min(mist, PRACTICE_N)}</span>)</button>` : ''}<a class="btn" href="#review-mistakes">${P2('Mistake cards', 'כרטיסי הטעויות')}</a></div></section>
       <button class="hero alt" data-home="today"><span class="hico" aria-hidden="true">▶</span><span><b>Today's session (up to ${TODAY_N} questions)</b><small>Reviews due + weakest topic + new High-yield cases</small></span></button>
       <details class="qmore" id="qMore"><summary>${P2('More modes', 'עוד מצבים')}</summary><div class="qcards">
         <div class="qcard"><h2>Timed round</h2><p>12 mixed questions with multi-step cases, 18 minutes, no hints, feedback at the end.</p><p class="legend">Want the exam format itself (10 ECGs, 15 minutes)? That is the Mock exam.</p><div class="seg"><button class="btn on" data-qstart="exam">Start round</button><a class="btn" href="#mock">Mock exam</a></div></div>
@@ -108,18 +142,21 @@
   // o.cat: practise one category (from a summary); o.len: how many questions (default 10; 0 = all)
   function start(mode, o) {
     o = o || {}; clearAuto();
-    const cat = o.cat != null ? o.cat : ($('#qCat') || {}).value || '', tier = o.cat != null ? '' : ($('#qTier') || {}).value || '', readAll = !!($('#qRead') || {}).checked;
+    const catList = Array.isArray(o.cats) && o.cats.length ? o.cats : null; // several subjects at once (the mock's "practise your weakest topics")
+    const cat = catList ? '' : o.cat != null ? o.cat : ($('#qCat') || {}).value || '', tier = catList || o.cat != null ? '' : ($('#qTier') || {}).value || '', readAll = !!($('#qRead') || {}).checked;
     const lenSel = o.len != null ? +o.len : +(($('#qLen') || {}).value || PRACTICE_N), len = Number.isFinite(lenSel) ? lenSel : PRACTICE_N;
     let ids;
-    if (mode === 'practice') { ids = QC.shuffle(QS.filter(q => (!cat || q.category === cat) && (!tier || q.tier === +tier) && (!o.cond || (q.conditions || []).includes(o.cond))).map(q => q.id), Math.random); if (len > 0) ids = ids.slice(0, len); }
+    if (mode === 'practice') { ids = QC.shuffle(QS.filter(q => (!cat || q.category === cat) && (!catList || catList.includes(q.category)) && (!tier || q.tier === +tier) && (!o.cond || (q.conditions || []).includes(o.cond))).map(q => q.id), Math.random); if (len > 0) ids = ids.slice(0, len); }
     else if (mode === 'drill') { ids = QC.queue(QS, DB, { yieldOf, n: PRACTICE_N, r: Math.random }); if (!ids.length) ids = QC.shuffle(QS.map(q => q.id), Math.random).slice(0, PRACTICE_N); }
+    else if (mode === 'mistakes') ids = mistakesList().sort((a, b) => (b.isDue - a.isDue) || a.due - b.due).slice(0, PRACTICE_N).map(m => m.qid); // due first, then the soonest due
     else if (mode === 'today') ids = QC.todayQueue(QS, DB, { yieldOf, n: (o && o.n) || TODAY_N, r: Math.random, daysLeft: dLeft() });
     else if (mode === 'exam') { const pick = (t, n) => QC.shuffle(QS.filter(q => q.tier === t), Math.random).slice(0, n).map(q => q.id); ids = QC.shuffle([...pick(1, 5), ...pick(2, 4), ...pick(3, 3)], Math.random); }
     else ids = QC.shuffle(QS.filter(q => q.tier === 1).map(q => q.id), Math.random);
     SS = { mode, ids, i: 0, results: [], readAll, t0: Date.now(), score: 0, n: 0, cond: o.cond || null };
-    if (!ids.length) { ECGUI.notice(HE() ? 'אין עדיין שאלות על המצב הזה.' : 'No questions on this condition yet.', { kind: 'info' }); SS = null; return; }
+    if (!ids.length) { ECGUI.notice(mode === 'mistakes' ? (HE() ? 'אין טעויות פתוחות כרגע.' : 'No open mistakes right now.') : HE() ? 'אין עדיין שאלות על המצב הזה.' : 'No questions on this condition yet.', { kind: 'info' }); SS = null; clearSession(); return; }
     if (mode === 'exam') SS.deadline = Date.now() + 18 * 60e3;
     if (mode === 'sprint') SS.deadline = Date.now() + 60e3;
+    persistSession();
     if (location.hash === '#quiz-' + mode) render($('#quizView')); else location.hash = 'quiz-' + mode;
   }
 
@@ -142,7 +179,7 @@
       ${SS.mode !== 'exam' && q.hints.length ? `<div class="qhints"><button class="btn" id="qHint" ${cur.hints >= q.hints.length || cur.submitted ? 'disabled' : ''}>Hint ${cur.hints + 1 > q.hints.length ? '' : cur.hints + 1}/${q.hints.length} <kbd>H</kbd></button>${hintTxt ? `<ol>${hintTxt}</ol>` : ''}</div>` : ''}
       ${needRead ? `<div class="qread"><label for="qReading"><b>Write your reading first</b> ${q.tier === 3 ? '(mandatory in Tier 3)' : ''}: rate, rhythm, intervals, axis, QRS, ST/T, diagnosis.</label><textarea id="qReading" rows="3" placeholder="e.g. sinus 80, PR 160, QRS 150 LBBB, concordant STE V5–V6 …">${esc(cur.reading)}</textarea><button class="btn on" id="qReadOk" ${cur.reading.trim().length < 15 ? 'disabled' : ''}>Lock my reading and show the question</button></div>` : `
       <div class="qstep"><h2 class="sec">${q.steps.length > 1 ? `Step ${cur.step + 1} of ${q.steps.length}` : 'Question'}</h2><p class="qask">${esc(he && st.ask.he ? st.ask.he : st.ask.en)}</p>
-        <div class="qopts">${opts.map((o, k) => { const cls = showFb ? (o.correct ? 'right' : cur.pick === o.id ? 'wrong' : '') : (cur.pick === o.id ? 'on' : ''); return `<button class="qopt ${cls}" data-qopt="${o.id}" ${cur.submitted ? 'disabled' : ''}><kbd>${k + 1}</kbd><span ${UI.dirAttr()}>${UI.bidi(OT(o))}</span></button>`; }).join('')}</div>
+        <div class="qopts">${opts.map((o, k) => { const cls = showFb ? (o.correct ? 'right' : cur.pick === o.id ? 'wrong' : '') : (cur.pick === o.id ? 'on' : ''); return `<button class="qopt ${cls}" data-qopt="${o.id}" ${cur.submitted ? 'disabled' : ''}><kbd>${k + 1}</kbd><span ${UI.dirAttr()}>${UI.bidi(optLabel(o))}</span></button>`; }).join('')}</div>
         ${!cur.submitted ? `<div class="seg qconf"><button class="btn on" id="qSubmit" ${cur.pick ? '' : 'disabled'}>Submit <kbd>↵</kbd></button><span class="legend">Or send with how sure you are (optional):</span>${CONF.map(([k, l, key]) => `<button class="btn" data-qconf="${k}" ${cur.pick ? '' : 'disabled'}>${l} <kbd>${key}</kbd></button>`).join('')}</div>` : ''}
         ${showFb ? stepFeedback(cur, st) : ''}
         ${cur.submitted && cur.auto ? `<div class="qauto" role="status"><span>${last ? 'Next question in a moment…' : 'Next step in a moment…'}</span><button class="btn" data-qstop>Stop</button><i class="qbarfill" aria-hidden="true"></i></div>` : ''}
@@ -152,6 +189,7 @@
     // a finished question shows its full feedback again whenever the screen is rebuilt (browser Back from the Atlas, resume from the quiz home)
     if (cur.submitted && last && cur.attempt && !cur.auto && SS.mode !== 'exam') full(cur, { scroll: !cur.full });
     if (SS.deadline) startTimer();
+    persistSession();
     chip();
   }
   const HE = () => A.S.lang === 'he';
@@ -224,7 +262,7 @@
   function record(cur) {
     const f = QC.frac(cur.steps);
     const a = { qid: cur.q.id, t: Date.now(), mode: SS.mode, steps: cur.steps, frac: f, hints: cur.hints, reading: cur.reading || undefined, tags: [], seed: cur.seed };
-    fresh(); DB.attempts.push(a); DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], f, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); save(DB);
+    fresh(); DB.attempts.push(a); DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], f, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); capMistakeDue(cur.q.id); save(DB);
     if (window.ECGReview && ECGReview.fromQuiz) ECGReview.fromQuiz(cur.q.id, cur.steps);
     SS.results.push(a); cur.attempt = a;
   }
@@ -276,7 +314,7 @@
     const cur = SS.cur; if (cur.pick) return; cur.pick = id; const st = cur.q.steps[0], o = st.options.find(x => x.id === id), cor = st.options.find(x => x.correct);
     SS.n++; if (o.correct) SS.score++;
     const a = { qid: cur.q.id, t: Date.now(), mode: SS.mode, steps: [{ ok: o.correct, chosen: id, chosenCond: o.cond, trueCond: cor.cond, kind: 'dx' }], frac: o.correct ? 1 : 0, hints: 0, tags: [] };
-    fresh(); DB.attempts.push(a); if (!o.correct) DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], 0, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); save(DB);
+    fresh(); DB.attempts.push(a); if (!o.correct) DB.sr[cur.q.id] = QC.srUpdate(DB.sr[cur.q.id], 0, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(cur.q) === 'High' }); capMistakeDue(cur.q.id); save(DB);
     if (!o.correct && window.ECGReview && ECGReview.fromQuiz) ECGReview.fromQuiz(cur.q.id, [{ ok: false }]);
     cur.attempt = a; renderSpeed($('#quizView'));
   }
@@ -284,7 +322,7 @@
   function finish(el) {
     stopTimer(); clearAuto();
     const rs = SS.results, mode = SS.mode;
-    if (mode === 'sprint' || mode === 'flash') { el.innerHTML = `<div class="qrun"><h1>${mode === 'sprint' ? 'Sprint over' : 'Flash done'}</h1><p class="qbig">${SS.score} / ${SS.n}</p><div class="seg"><button class="btn on" data-qstart="${mode}">Again</button><button class="btn" data-qgo="home">Quiz home</button><button class="btn" data-qgo="tracker">Tracker</button></div></div>`; SS = null; return; }
+    if (mode === 'sprint' || mode === 'flash') { el.innerHTML = `<div class="qrun"><h1>${mode === 'sprint' ? 'Sprint over' : 'Flash done'}</h1><p class="qbig">${SS.score} / ${SS.n}</p><div class="seg"><button class="btn on" data-qstart="${mode}">Again</button><button class="btn" data-qgo="home">Quiz home</button><button class="btn" data-qgo="tracker">Tracker</button></div></div>`; SS = null; clearSession(); return; }
     const tot = rs.reduce((s, a) => s + a.frac, 0), planned = SS.ids.length, all = mode === 'exam' ? planned : rs.length, skipped = all - rs.length, early = mode !== 'exam' && rs.length < planned;
     const miss = rs.filter(a => a.frac < 1), catOf = a => QI[a.qid].category, catName = k => (CATS.find(c => c[0] === k) || [k, k])[1];
     const by = {}; rs.forEach(a => { const v = (by[catOf(a)] = by[catOf(a)] || [0, 0]); v[0] += a.frac; v[1]++; });
@@ -297,7 +335,7 @@
       ${miss.length ? `<h2 class="sec">Mistakes</h2><table class="meas"><tbody>${miss.map(row).join('')}</tbody></table>` : ''}
       ${SS.cond && window.ECGHub ? ECGHub.afterHtml(SS.cond, 'quiz') : ''}
       <div class="seg"><button class="btn on" data-qgo="home">Quiz home</button><button class="btn" data-qgo="tracker">Tracker</button></div></div>`;
-    SS = null; chip();
+    SS = null; clearSession(); chip();
   }
 
   // ---------------- tracker ----------------
@@ -333,15 +371,24 @@
   function renderRoute(el, sub) {
     if (sub === 'tracker') { tracker(el); chip(); return; }
     // the quiz home keeps an open session ("Continue question 4/10"); a mode route without a session falls back to the home
-    if (!sub || !SS || !['practice', 'drill', 'exam', 'sprint', 'flash', 'today'].includes(sub)) { home(el); chip(); return; }
+    // a session found in storage after a reload waits on the home until she taps "Continue question X/Y"
+    if (!sub || !SS || SS.restored || !['practice', 'drill', 'exam', 'sprint', 'flash', 'today', 'mistakes'].includes(sub)) { home(el); chip(); return; }
     render(el);
   }
   window.addEventListener('hashchange', () => setTimeout(chip, 0));
+  restoreSession();
   // an attempt changed after it was saved (tags, sprint confidence): change the stored copy too
   function editAttempt(a, fn) { fn(a); fresh(); const x = DB.attempts.find(y => y.t === a.t && y.qid === a.qid); if (x && x !== a) fn(x); save(DB); }
-  // Questions whose latest answer was not fully right. HOOK for the mistakes loop (agent E): replace the body, keep the name; 0 when there is no data.
-  function mistakesCount() { try { fresh(); const last = {}; for (const a of DB.attempts || []) last[a.qid] = a; return Object.values(last).filter(a => a && a.frac < 1).length; } catch (e) { return 0; } }
-  window.ECGQuiz = { mistakesCount, render: renderRoute, _db: () => fresh(), _setDb: x => { DB = x; save(DB); }, _session: () => SS, start, openSession, setExamDate: d => { fresh(); DB.examDate = d; save(DB); } };
+  // The mistakes loop (QC.mistakes): questions answered wrong or partly wrong stay in "My mistakes" until two right answers in a row; due again within 2 days.
+  function mistakesList() { try { fresh(); return QC.mistakes(DB, Date.now()).filter(m => QI[m.qid]); } catch (e) { return []; } }
+  // used by the Practice home, the Today plan and tests: the number of open mistakes (0 when there is no data)
+  function mistakesCount() { return mistakesList().length; }
+  function mistakesDue() { return mistakesList().filter(m => m.isDue).length; }
+  // an open mistake is never scheduled later than 2 days after its last answer (the spaced queue also enforces it)
+  function capMistakeDue(qid) { try { const m = QC.mistakes(DB, Date.now()).find(x => x.qid === qid), r = DB.sr[qid]; if (m && r && r.due > m.due) r.due = m.due; } catch (e) { /* never block */ } }
+  // a session saved by a previous page load, offered as "Continue question X/Y" on the quiz home (never opened by itself)
+  function restoreSession() { if (SS) return; const s = savedSession(); if (s) SS = s; else if (store.get(RUN_KEY, null)) clearSession(); }
+  window.ECGQuiz = { mistakesCount, mistakesList, mistakesDue, render: renderRoute, _db: () => fresh(), _setDb: x => { DB = x; save(DB); }, _session: () => SS, start, openSession, setExamDate: d => { fresh(); DB.examDate = d; save(DB); } };
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button,[data-qgo]'); if (!t || $('#quizView').hidden) return;
@@ -349,7 +396,7 @@
     if (ds.qstart) start(ds.qstart);
     else if (ds.qpractice !== undefined) start('practice', { cat: ds.qpractice, len: PRACTICE_N });
     else if (ds.qgo) { stopTimer(); if (ds.qgo === 'home') location.hash = 'quiz'; else location.hash = 'quiz-' + ds.qgo; } // the session stays open: the home offers "Continue"
-    else if (ds.qresume) location.hash = ds.qresume;
+    else if (ds.qresume) { if (SS) SS.restored = false; if (location.hash === '#' + ds.qresume) render(el); else location.hash = ds.qresume; }
     else if (ds.qfinish !== undefined) { if (SS) finish(el); else home(el); }
     else if (ds.qstop !== undefined && SS && SS.cur) { clearAuto(); render(el); } // stop the auto-advance: the full feedback stays
     else if (ds.qweak) start('practice', { cat: ds.qweak, len: PRACTICE_N });
