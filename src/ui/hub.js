@@ -5,6 +5,7 @@
    ECGQuiz attempts (questions). Nothing here is stored on its own. */
 (function () {
   'use strict';
+  const UI = { arrowHtml: (k, c) => (window.ECGUI && window.ECGUI.arrowHtml ? window.ECGUI.arrowHtml(k, c) : ''), arrow: (k, c) => (window.ECGUI && window.ECGUI.arrow ? window.ECGUI.arrow(k, c) : ''), bidi: (s, f) => (window.ECGUI && window.ECGUI.bidi ? window.ECGUI.bidi(s, f) : String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m])), dirAttr: () => (window.ECGUI && window.ECGUI.dirAttr ? window.ECGUI.dirAttr() : '') }; // tolerate pages where app.js did not run
   const A = window.ECGApp; if (!A) return;
   const { COND, ORDER, esc, store } = A;
   const H = window.ECGHub = {};
@@ -90,7 +91,7 @@
         <p class="hp-tell" lang="en" dir="ltr">${esc(firstSentence(l.tell))}</p>
         <a class="linkbtn" href="#traps-${id}_vs_${l.id}">${P2('Compare the two tracings', 'להשוות את שני האק״גים')}</a></div>`).join('')}</div></details>` : '';
     return `<nav class="hub" aria-label="${P2('Learning path for this condition', 'מסלול הלמידה של המצב')}">
-      <div class="hub-top"><a class="linkbtn" href="#learn">${P2('← All conditions', '← כל המצבים')}</a></div>
+      <div class="hub-top"><a class="linkbtn" href="#learn">${UI.arrowHtml('back')} ${P2('All conditions', 'כל המצבים')}</a></div>
       <ol class="hub-steps">${steps}</ol>${nextBtn}${alike}</nav>`;
   };
 

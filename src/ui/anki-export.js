@@ -234,14 +234,39 @@
     return { bytes: buildApkg(SQL, notes, media), n: notes.length, media: Object.keys(media).length, failed };
   }
   root.makeApkg = makeApkg;
+  // phone: a narrow or touch-first screen. There the file is opened with AnkiDroid, not imported on a computer.
+  const phone = () => { try { return matchMedia('(max-width: 700px)').matches || matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } };
+  const fileName = () => 'ecg-atlas' + (cat ? '-' + cat : '') + '.apkg';
+  let lastFile = null; // the built file, kept so a second tap on "Share" is instant (the browser wants the share to follow a tap)
+  const mkFile = r => (typeof File === 'function' ? new File([r.bytes], fileName(), { type: 'application/octet-stream' }) : null);
+  const canShare = () => { try { const f = new File([new Uint8Array(1)], 'x.apkg', { type: 'application/octet-stream' }); return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [f] })); } catch (e) { return false; } };
+  async function build() {
+    say(T('Preparing…', 'מכין…'));
+    const r = await makeApkg(), mb = (r.bytes.length / 1048576).toFixed(1);
+    return Object.assign(r, { mb, key: fileName() });
+  }
+  const doneLine = r => (phone()
+    ? T(`Done: ${r.n} cards, ${r.media} pictures, ${r.mb} MB. Tap the file that was downloaded and choose AnkiDroid.`, `מוכן: ${r.n} כרטיסים, ${r.media} תמונות, ${r.mb} MB. הקישי על הקובץ שירד ובחרי AnkiDroid.`)
+    : T(`Done: ${r.n} cards, ${r.media} pictures, ${r.mb} MB. Open the file with Anki on the computer.`, `מוכן: ${r.n} כרטיסים, ${r.media} תמונות, ${r.mb} MB. לפתוח את הקובץ עם Anki במחשב.`)) + (r.failed ? T(` (${r.failed} pictures could not be drawn.)`, ` (${r.failed} תמונות לא נוצרו.)`) : '');
   async function download() {
     if (busy) return; busy = true;
     try {
-      say(T('Preparing…', 'מכין…'));
-      const r = await makeApkg(), a = document.createElement('a'), mb = (r.bytes.length / 1048576).toFixed(1);
-      a.href = URL.createObjectURL(new Blob([r.bytes], { type: 'application/octet-stream' })); a.download = 'ecg-atlas' + (cat ? '-' + cat : '') + '.apkg';
+      const r = await build(), a = document.createElement('a');
+      lastFile = r;
+      a.href = URL.createObjectURL(new Blob([r.bytes], { type: 'application/octet-stream' })); a.download = fileName();
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-      say(T(`Done: ${r.n} cards, ${r.media} pictures, ${mb} MB. Open the file with Anki on the computer.`, `מוכן: ${r.n} כרטיסים, ${r.media} תמונות, ${mb} MB. לפתוח את הקובץ עם Anki במחשב.`) + (r.failed ? T(` (${r.failed} pictures could not be drawn.)`, ` (${r.failed} תמונות לא נוצרו.)`) : ''));
+      say(doneLine(r));
+    } catch (e) { say(T('Could not build the file: ', 'לא הצלחתי לבנות את הקובץ: ') + e.message); }
+    busy = false;
+  }
+  // share sheet (Android: choose AnkiDroid there). The file is built on the first tap; if the browser wants a fresh tap for the sheet, the second tap opens it at once.
+  async function share() {
+    if (busy) return; busy = true;
+    try {
+      if (!lastFile || lastFile.key !== fileName()) lastFile = await build();
+      const f = mkFile(lastFile);
+      try { await navigator.share({ files: [f], title: 'ECG Atlas' }); say(T('Shared. Choose AnkiDroid in the list.', 'השיתוף נפתח. בחרי AnkiDroid ברשימה.')); }
+      catch (e) { if (e && e.name === 'AbortError') say(T('Sharing was cancelled.', 'השיתוף בוטל.')); else say(T('The file is ready: tap Share once more and choose AnkiDroid.', 'הקובץ מוכן: הקישי שוב על "לשתף" ובחרי AnkiDroid.')); }
     } catch (e) { say(T('Could not build the file: ', 'לא הצלחתי לבנות את הקובץ: ') + e.message); }
     busy = false;
   }
@@ -255,27 +280,42 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, manual); else manual();
   }
 
+  const DECK_HE = { brady: 'ברדיקרדיה וחסמי AV', tachy: 'טכיקרדיה', conduction: 'הולכה', ischemia: 'איסכמיה', electrolytes: 'אלקטרוליטים', chambers: 'חללי הלב', ref: 'יסודות', other: 'אחר' };
   function render(el) {
-    const rtl = A.S.lang === 'he';
-    const apkg = offline() && hasSql()
-      ? `<button class="btn on" data-ak="apkg">${T('Download .apkg (with pictures)', 'להוריד קובץ ‎.apkg (עם תמונות)')}</button>`
-      : `<p class="legend">${offline() ? T('The .apkg builder is not included in this build.', 'בניית ‎.apkg לא כלולה בגרסה הזו.') : T('The .apkg file (with pictures) is made only from the offline file: open ecg-study.html on the computer, come to this page and download.', 'קובץ ‎.apkg (עם תמונות) נוצר רק מהקובץ הלא-מקוון: לפתוח את ecg-study.html במחשב, להיכנס לדף הזה ולהוריד.')}</p>`;
+    const rtl = A.S.lang === 'he', ph = phone();
+    // Latin words stay in order inside the Hebrew lines (U10)
+    const B = s => (rtl ? ECGUI.bidi(s, true) : A.esc(s));
+    const sql = hasSql(), wait = !sql && document.readyState === 'loading'; // the sql.js text sits after the app script: ask again when the page has loaded (U20)
+    const apkg = offline() && sql
+      ? `<button class="btn on ak-btn" data-ak="apkg">${B(T('Download .apkg (with pictures)', 'להוריד קובץ .apkg (עם תמונות)'))}</button>${canShare() ? `<button class="btn ak-btn" data-ak="share">${B(T('Share to AnkiDroid…', 'לשתף ל-AnkiDroid…'))}</button>` : ''}`
+      : `<p class="legend">${offline() ? (wait ? T('Loading…', 'טוען…') : T('The .apkg builder is not included in this build.', 'בניית .apkg לא כלולה בגרסה הזו.')) : B(T('The .apkg file (with pictures) is made only from the offline file: open ecg-study.html on the computer, come to this page and download.', 'קובץ .apkg (עם תמונות) נוצר רק מהקובץ הלא-מקוון: לפתוח את ecg-study.html במחשב, להיכנס לדף הזה ולהוריד.'))}</p>`;
+    const recipe = ph ? `<div class="ak-recipe" id="akRecipe"><h2 class="sec">${T('On the phone: 3 steps with AnkiDroid', 'בטלפון: 3 צעדים עם AnkiDroid')}</h2><ol>
+        <li>${B(T('Tap "Download .apkg" below and allow the download.', 'להקיש למטה על "להוריד קובץ .apkg" ולאשר את ההורדה.'))}</li>
+        <li>${B(T('Tap the downloaded file (in the notification, or in the Downloads folder).', 'להקיש על הקובץ שירד (בהתראה או בתיקיית ההורדות).'))}</li>
+        <li>${B(T('Choose AnkiDroid from the list of apps, then tap Import.', 'לבחור ב-AnkiDroid ברשימת האפליקציות ולהקיש Import.'))}</li></ol></div>` : '';
+    const intro = ph
+      ? T('The deck: ECG pictures, dilemmas (X or Y?), how to recognise, cases and management, in 3 levels, High-yield first. On a phone, open the file with AnkiDroid.', 'החפיסה: תמונות ECG, דילמות (X או Y?), איך מזהים, מקרים וטיפול, בשלוש רמות, High-yield קודם. בטלפון פותחים את הקובץ עם AnkiDroid.')
+      : T('The deck: ECG pictures, dilemmas (X or Y?), how to recognise, cases and management, in 3 levels (1 remember, 2 recognise, 3 reason), High-yield first. Import it in Anki on the computer (File → Import); AnkiWeb syncs it to the phone.', 'החפיסה: תמונות ECG, דילמות (X או Y?), איך מזהים, מקרים וטיפול, בשלוש רמות (1 לזכור, 2 לזהות, 3 לנמק), High-yield קודם. מייבאים ב-Anki במחשב (File → Import); AnkiWeb מסנכרן לטלפון.');
+    const how = ph
+      ? T('Paste into a notes app, save it as a .txt file and import it from AnkiDroid (menu → Import). Basic cards, front and back as text.', 'להדביק באפליקציית הערות, לשמור כקובץ .txt ולייבא מתוך AnkiDroid (תפריט ← Import). כרטיסי Basic, חזית וגב בטקסט.')
+      : T('Paste into a text file, save it as .txt, and choose File → Import in Anki. Basic cards, front and back as text.', 'להדביק בקובץ טקסט, לשמור כ-.txt, ולבחור ב-Anki: File → Import. כרטיסי Basic, חזית וגב בטקסט.');
     el.innerHTML = `<section class="ak" data-noi18n dir="${rtl ? 'rtl' : 'ltr'}" lang="${rtl ? 'he' : 'en'}" style="max-width:720px;margin:0 auto;padding:0 8px">
-      <h1>${T('Take the cards into Anki', 'להעביר את הכרטיסים ל-Anki')}</h1>
-      <p>${T('The deck: ECG pictures, dilemmas (X or Y?), how to recognise, cases and management, in 3 levels (1 remember, 2 recognise, 3 reason), High-yield first. Import it in Anki on the computer (File → Import); AnkiWeb syncs it to the phone.', 'החפיסה: תמונות ECG, דילמות (X או Y?), איך מזהים, מקרים וטיפול, בשלוש רמות (1 לזכור, 2 לזהות, 3 לנמק), High-yield קודם. מייבאים ב-Anki במחשב (File → Import); AnkiWeb מסנכרן לטלפון.')}</p>
-      <p><label>${T('Which cards', 'אילו כרטיסים')} <select id="akCat"><option value="">${T('All', 'הכול')}</option>${Object.entries(DECKS).filter(([k]) => k !== 'other').map(([k, l]) => `<option value="${k}" ${k === cat ? 'selected' : ''}>${l}</option>`).join('')}</select></label></p>
-      <p><label><input type="checkbox" id="akTerms" ${terms ? 'checked' : ''}> ${T('Include translation (term) cards', 'כולל כרטיסי תרגום (מונחים)')}</label></p>
+      <h1>${B(T('Take the cards into Anki', 'להעביר את הכרטיסים ל-Anki'))}</h1>
+      <p>${B(intro)}</p>${recipe}
+      <p><label>${T('Which cards', 'אילו כרטיסים')} <select id="akCat"><option value="">${T('All', 'הכול')}</option>${Object.entries(DECKS).filter(([k]) => k !== 'other').map(([k, l]) => `<option value="${k}" ${k === cat ? 'selected' : ''}>${rtl ? DECK_HE[k] : l}</option>`).join('')}</select></label></p>
+      <p><label class="ak-chk"><input type="checkbox" id="akTerms" ${terms ? 'checked' : ''}> <span>${T('Include translation (term) cards', 'כולל כרטיסי תרגום (מונחים)')}</span></label></p>
       <h2 class="sec">${T('Copy as text (works everywhere, no pictures)', 'העתקה כטקסט (עובד בכל מקום, בלי תמונות)')}</h2>
-      <p>${T('Paste into a text file, save it as .txt, and choose File → Import in Anki. Basic cards, front and back as text.', 'להדביק בקובץ טקסט, לשמור כ-‎.txt, ולבחור ב-Anki:‏ File → Import. כרטיסי Basic, חזית וגב בטקסט.')}</p>
-      <p class="legend" id="akPicNote">${T('The pictures come only in the .apkg file, which is made from the offline file on the laptop.', 'התמונות מגיעות רק בקובץ ה-‎.apkg, שנוצר מהקובץ הלא-מקוון במחשב הנייד.')}</p>
-      <button class="btn on" data-ak="copy">${T('Copy as Anki text', 'להעתיק כטקסט ל-Anki')}</button>
+      <p>${B(how)}</p>
+      <p class="legend" id="akPicNote">${B(T('The pictures come only in the .apkg file, which is made from the offline file on the laptop.', 'התמונות מגיעות רק בקובץ ה-.apkg, שנוצר מהקובץ הלא-מקוון במחשב הנייד.'))}</p>
+      <button class="btn on ak-btn" data-ak="copy">${B(T('Copy as Anki text', 'להעתיק כטקסט ל-Anki'))}</button>
       <textarea id="akText" rows="6" readonly hidden dir="ltr" style="width:100%;margin-top:8px"></textarea>
       <h2 class="sec">.apkg</h2>${apkg}
       <p id="akStatus" role="status">${A.esc(status)}</p></section>`;
     const s = el.querySelector('#akCat'); s.addEventListener('change', () => { cat = s.value; status = ''; });
     const tc = el.querySelector('#akTerms'); tc.addEventListener('change', () => { terms = tc.checked; status = ''; });
+    if (wait) document.addEventListener('DOMContentLoaded', () => { if (A.S.view === 'anki') A.route(); }, { once: true });
   }
-  function click(t, ds) { if (!ds.ak) return false; if (ds.ak === 'copy') copy(); else download(); return true; }
+  function click(t, ds) { if (!ds.ak) return false; if (ds.ak === 'copy') copy(); else if (ds.ak === 'share') share(); else download(); return true; }
   root.init = function () {
     A = window.ECGApp; const U = window.ECGUI; if (!A || !U || !U.registerRoute) return false;
     U.registerRoute('anki', render, { click, label: 'Anki' });

@@ -3,6 +3,7 @@
    Pure helpers are exported for Node tests; the screen registers itself through ECGUI. */
 (function () {
   'use strict';
+  const UI = { arrowHtml: (k, c) => (window.ECGUI && window.ECGUI.arrowHtml ? window.ECGUI.arrowHtml(k, c) : ''), arrow: (k, c) => (window.ECGUI && window.ECGUI.arrow ? window.ECGUI.arrow(k, c) : ''), bidi: (s, f) => (window.ECGUI && window.ECGUI.bidi ? window.ECGUI.bidi(s, f) : String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m])), dirAttr: () => (window.ECGUI && window.ECGUI.dirAttr ? window.ECGUI.dirAttr() : '') }; // tolerate pages where app.js did not run
   const DAY = 864e5, N_VIG = 4, N_PLAIN = 6, MINUTES = 15;
 
   // ---------------- pure ----------------
@@ -178,7 +179,7 @@
       ${paper('mkCv')}
       <details class="mini"><summary>${T('Extra leads V4R · V7–V9', 'לידים נוספים V4R · V7–V9')}</summary>${paper('mkCvX')}</details>
       <p class="qask"><b>${esc(v.prompt)}</b></p>
-      <div class="qopts">${v.options.map((o, k) => `<button class="qopt ${SS.picks[SS.i] === o.id ? 'on' : ''}" data-mk="pick" data-val="${esc(o.id)}" aria-pressed="${SS.picks[SS.i] === o.id}"><kbd>${k + 1}</kbd><span dir="auto">${esc(o.text)}</span></button>`).join('')}</div>
+      <div class="qopts">${v.options.map((o, k) => `<button class="qopt ${SS.picks[SS.i] === o.id ? 'on' : ''}" data-mk="pick" data-val="${esc(o.id)}" aria-pressed="${SS.picks[SS.i] === o.id}"><kbd>${k + 1}</kbd><span ${UI.dirAttr()}>${UI.bidi(o.text)}</span></button>`).join('')}</div>
       <div class="seg"><button class="btn" data-mk="prev" ${SS.i ? '' : 'disabled'}>${T('Back', 'הקודם')}</button><button class="btn on" data-mk="next" ${SS.i < n - 1 ? '' : 'disabled'}>${T('Next', 'הבא')}</button><button class="btn ${answered === n ? 'on' : ''}" data-mk="finish">${T('Finish', 'לסיים')} (${answered}/${n})</button></div>`);
     draw('mkCv', v, it.seed, 'mkCvX'); timer();
   }

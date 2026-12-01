@@ -1,0 +1,52 @@
+/* agent D: header search overlay, mixed-direction text, Anki recipe, touch targets, reference table, heart hit areas, hidden headings */
+/* hidden but readable heading for screen readers (Review, Cards, Story) */
+.srh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.rv-head .rv-h1 { font-size: 1.5em; margin: 0; }
+.arr { display: inline-block; }
+/* header search button */
+#bSearch { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding-inline: 10px; }
+#bSearch svg { display: block; }
+/* search overlay */
+.srch-ov { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .45); display: flex; align-items: flex-start; justify-content: center; padding: max(12px, env(safe-area-inset-top, 0px)) 12px 12px; }
+.srch-box { width: min(640px, 100%); max-height: calc(100dvh - 24px); overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: grid; gap: 8px; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); }
+.srch-head { display: flex; gap: 8px; align-items: center; }
+.srch-head input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink); font: inherit; font-size: max(16px, 1em); }
+.srch-x { min-width: 44px; min-height: 44px; }
+.srch-hint { margin: 4px 2px; color: var(--muted); }
+.srch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.srch-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n y" "s y"; align-items: center; gap: 0 10px; width: 100%; min-height: 52px; padding: 6px 12px; text-align: start; background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font: inherit; }
+.srch-row:hover, .srch-row:focus-visible { border-color: var(--accent); }
+.srch-n { grid-area: n; font-weight: 600; }
+.srch-row small { grid-area: s; color: var(--muted); }
+.srch-y { grid-area: y; color: var(--muted); font-size: calc(12px * var(--fz)); }
+.srch-prev { display: grid; gap: 4px; }
+.srch-prev h2 { margin: 0; font: 600 calc(20px * var(--fz))/1.25 var(--f-display); }
+.srch-prev h2 small { font-weight: 400; color: var(--muted); font-size: .7em; }
+.srch-prev h3 { margin: 6px 0 0; font-size: calc(13px * var(--fz)); color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.srch-prev ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 3px; }
+.srch-back { min-height: 44px; display: inline-flex; align-items: center; justify-self: start; }
+.srch-open { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 6px; }
+/* Anki page: recipe and touch targets */
+.ak-recipe { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 10px; margin: 8px 0; }
+.ak-recipe ol { margin: 0; padding-inline-start: 22px; display: grid; gap: 6px; }
+.ak h1 { text-wrap: balance; }
+.ak .ak-btn { min-height: 48px; margin: 4px 0; }
+.ak select { min-height: 44px; }
+/* checkboxes: the whole label is the target */
+.chk, .ak-chk, label.morph:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.chk input[type="checkbox"], .ak-chk input[type="checkbox"], label.morph input[type="checkbox"] { width: 22px; height: 22px; flex: none; margin: 0; }
+/* links in tables (tracker matrix, mistakes list): 44 px tall rows on touch */
+table.meas td .linkbtn { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 4px; }
+/* reference tables: the first column keeps its words whole */
+.ref table.meas td:first-child { overflow-wrap: normal; word-break: keep-all; hyphens: none; min-width: 6.5em; }
+/* heart: thin walls get an invisible wide hit area */
+.terr-hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: stroke; }
+.terr-g { cursor: pointer; outline: none; }
+.terr-g:hover .terr, .terr-g:focus .terr { fill: var(--warn-bg); }
+.terr-g:focus-visible .terr { stroke-width: 2.4; }
+.terr-g.on .terr { fill: var(--danger); fill-opacity: .55; }
+.terr-g .terr.post { fill: none; }
+.terr-g.on .terr.post { stroke: var(--recip); fill: none; }
+/* mixed text: Latin runs keep their order inside Hebrew lines */
+bdi[dir="ltr"] { unicode-bidi: isolate; }
+.hub-top .linkbtn, .srch-back, .srch-open, .ak-btn { gap: .35em; }

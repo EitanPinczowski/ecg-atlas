@@ -2,7 +2,8 @@
    Hebrew term deck. Registered on ECGApp.views; rendered into #pageView by the router in app.js. */
 (function () {
   'use strict';
-  const A = window.ECGApp, E = ECGEngine, M = ECGMeasure, { COND, ORDER, esc, name, store, srcChips } = A;
+  const UI = { arrowHtml: (k, c) => (window.ECGUI && window.ECGUI.arrowHtml ? window.ECGUI.arrowHtml(k, c) : ''), arrow: (k, c) => (window.ECGUI && window.ECGUI.arrow ? window.ECGUI.arrow(k, c) : ''), bidi: (s, f) => (window.ECGUI && window.ECGUI.bidi ? window.ECGUI.bidi(s, f) : String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m])), dirAttr: () => (window.ECGUI && window.ECGUI.dirAttr ? window.ECGUI.dirAttr() : '') }; // tolerate pages where app.js did not run
+  const A = window.ECGApp, E = ECGEngine, M = ECGMeasure, { COND, ORDER, esc, store, srcChips } = A, name = id => (A.cname || A.name)(id); // condition names: Hebrew first in the Hebrew UI
   const $ = (s, el) => (el || document).querySelector(s);
   const rnd = () => 1 + Math.floor(Math.random() * 99999);
   const T = t => (A.S.lang === 'he' && t && t.he) ? `<span class="he" lang="he" dir="rtl">${esc(t.he)}</span>` : esc(t && (t.en || t));
@@ -33,7 +34,7 @@
       <input type="search" id="trapQ" placeholder="Filter pairs" value="${esc(st.filter)}" aria-label="Filter pairs">
       <div class="plistbody">${list.map(({ q, i }) => `<button class="pitem ${i === st.i ? 'on' : ''}" data-pair="${i}">${esc(name(q.a))} <span class="vs">vs</span> ${esc(name(q.b))}</button>`).join('')}</div></aside>
       <section class="pmain"><div class="seg"><button class="btn" id="trapNew">New example</button><button class="btn ${st.test ? 'on' : ''}" id="trapTest">${st.test ? 'Testing…' : 'Spot the trap (test me)'}</button></div>
-      ${st.test ? trapTestHtml(p) : `<div class="twocol">${[p.a, p.b].map((id, k) => `<div><h2 class="sec">${k ? 'B' : 'A'} · ${esc(name(id))}</h2><div class="paperwrap"><canvas id="trapCv${k}"></canvas></div><div class="tell"><b>${p.tells[id] ? 'Tell (from this page)' : 'Tell'}:</b> ${esc(p.tells[id] || p.tells[k ? p.a : p.b] || '')}</div><button class="linkbtn" data-cond="${id}">Open in Atlas →</button></div>`).join('')}</div>
+      ${st.test ? trapTestHtml(p) : `<div class="twocol">${[p.a, p.b].map((id, k) => `<div><h2 class="sec">${k ? 'B' : 'A'} · ${esc(name(id))}</h2><div class="paperwrap"><canvas id="trapCv${k}"></canvas></div><div class="tell"><b>${p.tells[id] ? 'Tell (from this page)' : 'Tell'}:</b> ${esc(p.tells[id] || p.tells[k ? p.a : p.b] || '')}</div><button class="linkbtn" data-cond="${id}">Open in Atlas ${UI.arrowHtml('next')}</button></div>`).join('')}</div>
       <label class="morph"><span>A</span><input type="range" id="trapMix" min="0" max="1" step="0.05" value="${st.mix}" aria-label="Look-alike morph A to B"><span>B</span></label>
       <div class="paperwrap"><canvas id="trapMixCv"></canvas></div><p class="legend">Look-alike morph: the bottom tracing is regenerated with every rhythm and shape parameter moved from A toward B (same synthetic patient; the rhythm type switches halfway). Watch which feature appears first: that feature is the tell.</p>`}</section></div>`;
     if (!st.test) traps.draw();

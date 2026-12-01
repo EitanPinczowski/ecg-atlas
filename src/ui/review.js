@@ -3,6 +3,7 @@
    State lives in store 'srs' = {cards:{id:rec}, log:[], undo:[], notes:{}, mine:[], settings:{}}. Needs window.SRS (src/srs.js). */
 (function () {
   'use strict';
+  const UI = { arrowHtml: (k, c) => (window.ECGUI && window.ECGUI.arrowHtml ? window.ECGUI.arrowHtml(k, c) : ''), arrow: (k, c) => (window.ECGUI && window.ECGUI.arrow ? window.ECGUI.arrow(k, c) : ''), bidi: (s, f) => (window.ECGUI && window.ECGUI.bidi ? window.ECGUI.bidi(s, f) : String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m])), dirAttr: () => (window.ECGUI && window.ECGUI.dirAttr ? window.ECGUI.dirAttr() : '') }; // tolerate pages where app.js did not run
   const R = window.ECGReview = window.ECGReview || {};
   let A, list = null, byId = {}, cur = null, shown = false, deck = 'all', seed = 1, el = null;
 
@@ -20,7 +21,9 @@
   const txt = o => (o ? (lang() === 'he' ? o.he || o.en : o.en || o.he) || '' : '');
   const esc = s => (A && A.esc ? A.esc(String(s)) : String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]));
   const isHe = s => /[֐-׿]/.test(s);
-  const span = s => '<span' + (isHe(s) ? ' class="he" lang="he" dir="rtl"' : ' data-noi18n') + '>' + esc(s) + '</span>';
+  // card text (U10): Hebrew text is RTL with its Latin runs isolated; in the Hebrew UI an English-only text is a right-aligned RTL line with one isolated run
+  const bidi = (s, force) => UI.bidi(s, force);
+  const span = s => (isHe(s) ? '<span class="he" lang="he" dir="rtl">' + bidi(s, true) + '</span>' : '<span' + (lang() === 'he' ? ' dir="rtl"' : '') + ' data-noi18n>' + bidi(s) + '</span>');
 
   function settings(st) {
     const ex = A.examDate ? A.examDate() : A.store.get('examDate', null), o = Object.assign({}, st.settings || {});
@@ -248,7 +251,7 @@
       '<div class="rv-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div></div>';
     const undoTxt = he ? '↶ בטלי דירוג' : '↶ Undo', undoTitle = he ? 'בטלי דירוג (Z)' : 'Undo (Z)';
     const cdk = /^cond-/.test(deck) && A.COND && A.COND[deck.slice(5)] ? deck.slice(5) : null; // a session on one condition (hub step 3): the way back is its Atlas page
-    let head = '<header class="rv-head">' + (cdk ? '<a class="btn" href="#atlas-' + cdk + '" data-noi18n>← ' + esc(cname(cdk)) + '</a>' : '<button class="btn" data-rv="decks">← Decks</button>') + counts +'<button class="btn" data-rv="undo"' + (st.undo.length ? '' : ' disabled') + ' title="' + undoTitle + '" data-noi18n>' + undoTxt + '</button></header>';
+    let head = '<header class="rv-head">' + (cdk ? '<a class="btn" href="#atlas-' + cdk + '" data-noi18n>' + UI.arrowHtml('back') + ' ' + esc(cname(cdk)) + '</a>' : '<button class="btn" data-rv="decks">' + UI.arrowHtml('back') + ' Decks</button>') + counts +'<button class="btn" data-rv="undo"' + (st.undo.length ? '' : ' disabled') + ' title="' + undoTitle + '" data-noi18n>' + undoTxt + '</button></header>';
     if (deck === 'cram') head += '<p class="dk-note">Cram mode: everything you have seen, weakest first. Answers still update the schedule.</p>';
     if (leechNote && byId[leechNote]) {
       const lc = byId[leechNote];
@@ -258,7 +261,7 @@
     if (!cur) {
       const later = q.learning.length ? '<p>Learning cards are waiting; come back in a few minutes.</p>' : '';
       const onward = cdk && window.ECGHub ? '<p class="rv-onward">' + (lang() === 'he' ? 'סיימת את הכרטיסים של המצב הזה להיום. הצעד הבא:' : 'You finished this condition\'s cards for today. Next:') + '</p>' + window.ECGHub.afterHtml(cdk, 'cards') : '';
-      el.innerHTML = '<section class="rv" data-rvroute="review">' + head + '<div class="rv-card rv-done"><h2>Congratulations! You have finished this deck for now.</h2>' + later + onward + '</div></section>'; return;
+      el.innerHTML = '<section class="rv" data-rvroute="review">' + '<h1 class="srh">' + (lang() === 'he' ? 'חזרה על כרטיסים' : 'Card review') + '</h1>' + head + '<div class="rv-card rv-done"><h2>Congratulations! You have finished this deck for now.</h2>' + later + onward + '</div></section>'; return;
     }
     const card = byId[cur], rec = st.cards[cur] || window.SRS.newCard();
     const tracing = card.type === 'occl' ? '<canvas id="rvCv" class="rv-cv" aria-label="ECG tracing"></canvas>' : '';
@@ -278,7 +281,7 @@
       foot = '<div class="rv-grades">' + pv.map(p => '<button class="btn rv-g g' + p.g + '" data-rv="grade" data-g="' + p.g + '"><small data-noi18n>' + esc(he ? heIvl(p.delay) : p.label) + '</small><span>' + names[p.g - 1] + '</span></button>').join('') + '</div>';
     }
     const tag = (rec.leech ? '<span class="chip leech">leech</span> ' : '') + (st.flags && st.flags[cur] ? '<span class="chip">⚑</span>' : '');
-    el.innerHTML = '<section class="rv" data-rvroute="review">' + head + '<article class="rv-card" id="rvCard" tabindex="0">' + tag + body + '</article><footer class="rv-foot">' + foot + '</footer></section>';
+    el.innerHTML = '<section class="rv" data-rvroute="review">' + '<h1 class="srh">' + (lang() === 'he' ? 'חזרה על כרטיסים' : 'Card review') + '</h1>' + head + '<article class="rv-card" id="rvCard" tabindex="0">' + tag + body + '</article><footer class="rv-foot">' + foot + '</footer></section>';
     if (tracing) drawEcg(card, shown);
     if (fS || bS) mountImage(shown ? bS : fS);
     bindSwipe(el.querySelector('#rvCard'));
@@ -373,7 +376,7 @@
     const details = '<details class="dk-more" id="dkMore"><summary>' + (he ? 'פרטים' : 'Details') + '</summary><div class="dk-morebody"><div class="seg"><a class="btn" href="#browse">' + (he ? 'עיון בכרטיסים' : 'Browse') + '</a><a class="btn" href="#stats">' + (he ? 'סטטיסטיקה' : 'Statistics') + '</a>' +
       (dc ? '<a class="btn" href="#drill-' + dc + '">' + (he ? 'תרגיל הבחנה: ' + esc(cname(dc)) : 'Contrast drill: ' + esc(cname(dc))) + '</a>' : '') + '</div>' +
       '<h3>By card type</h3><div class="dk-list">' + L.types.map(row).join('') + '</div></div></details>';
-    el.innerHTML = '<section class="rv dk"><header class="rv-head"><h2>' + (he ? 'כרטיסים' : 'Cards') + '</h2></header>' + queue +
+    el.innerHTML = '<section class="rv dk"><header class="rv-head"><h1 class="rv-h1">' + (he ? 'כרטיסים' : 'Cards') + '</h1></header>' + queue +
       (noNew ? '<p class="dk-note">Last days before the exam: reviews only, no new cards.</p>' : '') +
       '<h3>' + (he ? 'חפיסות' : 'Decks') + '</h3><div class="dk-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div>' +
       '<div class="dk-list">' + (window.SRS.isCram(now, settings(st)) ? [['cram', 'Cram (last 3 days)', 'שינון אחרון (3 ימים)']] : []).concat(L.filtered.filter(d => d[0] !== 'all')).map(row).join('') + '</div>' + planLine(now) +
@@ -413,7 +416,7 @@
       const tell = done && !ok && drill.tells[id] ? '<p class="dr-tell">' + span(drill.tells[id]) + '</p>' : '';
       return '<div class="dr-item' + cls + '"><button class="btn dr-pick" data-rv="dpick" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + L[i] + (done ? ' · ' + span(cname(id)) : '') + '</button><canvas class="rv-cv" data-dr="' + i + '"></canvas>' + tell + '</div>';
     }).join('');
-    el.innerHTML = '<section class="rv dr"><header class="rv-head"><button class="btn" data-rv="decks">← Decks</button></header><h2>Which one is <span>' + span(cname(drill.target)) + '</span>?</h2>' +
+    el.innerHTML = '<section class="rv dr"><header class="rv-head"><button class="btn" data-rv="decks">' + UI.arrowHtml('back') + ' Decks</button></header><h2>Which one is <span>' + span(cname(drill.target)) + '</span>?</h2>' +
       '<div class="dr-grid">' + items + '</div>' + (done ? '<button class="btn primary" data-rv="dagain">New tracings</button> <button class="btn" data-rv="datlas">Open Atlas page</button>' : '') + '</section>';
     el.querySelectorAll('canvas[data-dr]').forEach(cv => { const i = +cv.dataset.dr; try { A.sheet(cv, ECGEngine.generate({ seed: drill.seeds[i], conditions: [{ id: drill.options[i] }] }), { maxW: Math.min(el.clientWidth || 380, 1100), ladder: false }); } catch (e) { /* skip */ } });
   }
@@ -444,7 +447,7 @@
     }
     const fmax = Math.max(1, ...fc.map(x => x.n));
     const bars = fc.map(x => '<div class="fc"><span style="height:' + Math.round(100 * x.n / fmax) + '%"></span><small data-noi18n>' + (x.day % 100) + '</small><b data-noi18n>' + (x.n || '') + '</b></div>').join('');
-    el.innerHTML = '<section class="rv st"><header class="rv-head"><button class="btn" data-rv="decks">← Decks</button><a class="btn" href="#browse">Browse</a></header><h2>Statistics</h2>' +
+    el.innerHTML = '<section class="rv st"><header class="rv-head"><button class="btn" data-rv="decks">' + UI.arrowHtml('back') + ' Decks</button><a class="btn" href="#browse">Browse</a></header><h2>Statistics</h2>' +
       '<div class="st-tiles"><div><b>' + sk.days + '</b><span>day streak</span>' + (sk.freezes ? '<small>' + sk.freezes + ' ❄ freeze</small>' : '') + '</div>' +
       '<div><b>' + (ret.pct == null ? '—' : ret.pct + '%') + '</b><span>true retention</span><small>' + ret.n + ' reviews</small></div>' +
       '<div><b>' + (ret7.pct == null ? '—' : ret7.pct + '%') + '</b><span>last 7 days</span></div>' +
@@ -469,7 +472,7 @@
         '<button class="btn' + (su ? ' on' : '') + '" data-rv="bsusp" data-id="' + id + '" title="Suspend" aria-pressed="' + !!su + '">⏸</button>' +
         '<button class="btn" data-rv="bnote" data-id="' + id + '" title="Note">✎</button></div></div>';
     }).join('');
-    el.innerHTML = '<section class="rv br"><header class="rv-head"><button class="btn" data-rv="decks">← Decks</button><a class="btn" href="#stats">Statistics</a></header><h2>Browse cards</h2>' +
+    el.innerHTML = '<section class="rv br"><header class="rv-head"><button class="btn" data-rv="decks">' + UI.arrowHtml('back') + ' Decks</button><a class="btn" href="#stats">Statistics</a></header><h2>Browse cards</h2>' +
       '<input id="brQ" type="search" placeholder="Search (Hebrew or English)" value="' + esc(bq) + '" autocomplete="off">' +
       '<p class="dk-legend"><span data-noi18n>' + hits.length + '</span> cards' + (hits.length > 80 ? ' (first 80 shown)' : '') + '</p><div class="br-list">' + rows + '</div>' +
       '<h3>Add my own card</h3><div class="br-add"><textarea id="brF" rows="2" placeholder="Front"></textarea><textarea id="brB" rows="2" placeholder="Back"></textarea><button class="btn primary" data-rv="badd">Add card</button></div></section>';

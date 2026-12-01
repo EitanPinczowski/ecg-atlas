@@ -21,6 +21,12 @@
     if (!o.actions || !o.actions.length) setTimeout(close, o.ms || 7000);
     return close;
   }
+  // Escape dismisses the newest notice or confirm prompt (a prompt is a cancel); the menu and the tour have their own Escape
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || document.getElementById('moreMenu') || document.getElementById('srchOv') || (typeof tourI === 'number' && tourI >= 0)) return;
+    const ns = document.querySelectorAll('.notices .notice'); if (!ns.length) return;
+    ns[ns.length - 1].remove(); e.preventDefault();
+  });
   function ask(msg, okLabel, cb) { notice(msg, { kind: 'warn', actions: [{ label: okLabel, run: cb }, { label: P2('Cancel', 'ביטול') }] }); }
   // storage full or blocked (quiz.js save; app.js store.set should call it too): say it once per page load
   let fullSaid = false;

@@ -7,6 +7,7 @@
    Captions are always on screen; prefers-reduced-motion → static frames; animation pauses while the tab is hidden. */
 (function () {
   'use strict';
+  const UI = { arrowHtml: (k, c) => (window.ECGUI && window.ECGUI.arrowHtml ? window.ECGUI.arrowHtml(k, c) : ''), arrow: (k, c) => (window.ECGUI && window.ECGUI.arrow ? window.ECGUI.arrow(k, c) : ''), bidi: (s, f) => (window.ECGUI && window.ECGUI.bidi ? window.ECGUI.bidi(s, f) : String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m])), dirAttr: () => (window.ECGUI && window.ECGUI.dirAttr ? window.ECGUI.dirAttr() : '') }; // tolerate pages where app.js did not run
   const ST = window.ECGStory = window.ECGStory || {};
   const SPEED = 25, MARGIN = 9, ROW = 30, DUR = 10;
 
@@ -394,9 +395,9 @@
       try { const sd = A.store.get('storyDone', {}) || {}; if (!sd[cur.id]) { sd[cur.id] = Date.now(); A.store.set('storyDone', sd); } } catch (e) { /* storage */ }
       onward = window.ECGHub ? '<div class="st-onward" id="stOnward"><p class="st-cap">' + (A.S.lang === 'he' ? 'סיימת את הסיפור. הצעד הבא:' : 'Story finished. Next:') + '</p>' + window.ECGHub.afterHtml(cur.id, 'story') + '</div>' : '';
     }
-    el.innerHTML = '<section class="rv st-story"><header class="rv-head"><button class="btn" data-st="back">← Atlas</button><div class="st-dots">' + dots + '</div><span data-noi18n>' + Math.min(cur.i + 1, n) + '/' + n + '</span></header>' +
+    el.innerHTML = '<section class="rv st-story"><h1 class="srh">' + (lang() === 'he' ? 'סיפור: ' : 'Story: ') + esc(tx(((A.COND || {})[cur.id] || {}).names)) + '</h1><header class="rv-head"><button class="btn" data-st="back">' + UI.arrowHtml('back') + ' Atlas</button><div class="st-dots">' + dots + '</div><span data-noi18n>' + Math.min(cur.i + 1, n) + '/' + n + '</span></header>' +
       '<div class="st-stage" id="stStage"><canvas id="stCv" aria-label="' + rowsLabel(rowsFor(f, cur.ecg && tracingOf(cur, Math.min(cur.i, n - 1)).ecg.leads)) + '"></canvas></div>' + body +
-      '<footer class="rv-foot st-ctl"><button class="btn" data-st="prev"' + (cur.i ? '' : ' disabled') + '>‹ Back</button><button class="btn" data-st="replay">↻ Replay</button><button class="btn primary" data-st="next"' + (inQ ? ' disabled' : '') + '>Next ›</button></footer>' + onward + '</section>';
+      '<footer class="rv-foot st-ctl"><button class="btn" data-st="prev"' + (cur.i ? '' : ' disabled') + '>' + UI.arrowHtml('back') + ' Previous</button><button class="btn" data-st="replay">↻ Replay</button><button class="btn primary" data-st="next"' + (inQ ? ' disabled' : '') + '>Next ' + UI.arrowHtml('next') + '</button></footer>' + onward + '</section>';
     if (inQ) draw(1); else animate();
     bindTouch(el.querySelector('#stStage'));
     ST.attachExplain(el.querySelector('#stCv'), () => cur && cur.ecg && { cells: cur.rows || [{ lead: 'II', x: MARGIN, top: 0, w: DUR * SPEED, h: ROW, t0: 0 }], k: cur.k || 2,

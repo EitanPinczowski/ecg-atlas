@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const A = window.ECGApp, E = ECGEngine, M = ECGMeasure, P = ECGPaper, QC = window.ECGQuizCore, D = ECG_DATA;
-  const { COND, ORDER, esc, name, store, srcChips } = A;
+  const { COND, ORDER, esc, store, srcChips } = A, name = id => (A.cname || A.name)(id);
   const $ = (s, el) => (el || document).querySelector(s);
   const rnd = () => 1 + Math.floor(Math.random() * 99999);
   const TOOLS = [['heart', 'Slow heart'], ['vector', 'Vectors & VCG'], ['ap', 'Action potential'], ['artifact', 'Artifact Lab'], ['draw', 'Draw-it'], ['serial', 'Serial ECGs'], ['teach', 'Teach-back'], ['ready', 'Readiness'], ['anki', 'Anki export']];

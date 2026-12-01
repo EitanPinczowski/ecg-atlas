@@ -2,8 +2,9 @@
    Questions: ECG_DATA.questions (data/questions.json). Logic: ECGQuizCore. Storage: localStorage 'ecg.quiz' (try/catch) + Export/Import JSON. */
 (function () {
   'use strict';
+  const UI = { arrowHtml: (k, c) => (window.ECGUI && window.ECGUI.arrowHtml ? window.ECGUI.arrowHtml(k, c) : ''), arrow: (k, c) => (window.ECGUI && window.ECGUI.arrow ? window.ECGUI.arrow(k, c) : ''), bidi: (s, f) => (window.ECGUI && window.ECGUI.bidi ? window.ECGUI.bidi(s, f) : String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m])), dirAttr: () => (window.ECGUI && window.ECGUI.dirAttr ? window.ECGUI.dirAttr() : '') }; // tolerate pages where app.js did not run
   const A = window.ECGApp, E = ECGEngine, M = ECGMeasure, QC = ECGQuizCore, D = ECG_DATA;
-  const { COND, esc, name, store, srcChips } = A;
+  const { COND, esc, store, srcChips } = A, name = id => (A.cname || A.name)(id);
   const QS = D.questions || [], QI = Object.fromEntries(QS.map(q => [q.id, q]));
   const $ = (s, el) => (el || document).querySelector(s);
   const CATS = [['brady', 'Brady / AV block'], ['tachy', 'Tachy'], ['conduction', 'Conduction'], ['ischemia', 'Ischaemia'], ['electrolytes', 'Electrolytes'], ['chambers', 'Chambers']];
@@ -49,8 +50,8 @@
     if (!os || !on) { if (c && c.remove) c.remove(); return; }
     const cc = c || document.createElement('a');
     cc.id = 'qResumeChip'; cc.className = 'qresumechip'; cc.href = '#' + os.route;
-    const txt = `← Back to question ${os.i}/${os.n}`;
-    if (cc.dataset && cc.dataset.k !== txt) { cc.textContent = txt; cc.dataset.k = txt; } // the Hebrew translator rewrites the text node, so compare with what we last wrote
+    const txt = `Back to question ${os.i}/${os.n}`, key = txt + '|' + (window.ECGI18n ? ECGI18n.lang : '');
+    if (cc.dataset && cc.dataset.k !== key) { cc.innerHTML = UI.arrowHtml('back') + ' ' + txt; cc.dataset.k = key; } // the Hebrew translator rewrites the text node, so compare with what we last wrote
     if (!c && document.body) document.body.appendChild(cc);
   }
 
@@ -132,16 +133,16 @@
     if (!cur.auto) clearAuto();
     const showFb = cur.submitted && SS.mode !== 'exam', last = cur.step === q.steps.length - 1;
     const needRead = !cur.readingDone, opts = cur.order[cur.step].map(id => st.options.find(o => o.id === id));
-    const hintTxt = q.hints.slice(0, cur.hints).map(h => `<li dir="auto">${esc(HT(h))}</li>`).join('');
+    const hintTxt = q.hints.slice(0, cur.hints).map(h => `<li ${UI.dirAttr()}>${UI.bidi(HT(h))}</li>`).join('');
     el.innerHTML = `<div class="qrun">
-      <div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span class="chip">${esc(MODES[SS.mode] || SS.mode)}</span><span>Question ${SS.i + 1}/${SS.ids.length}</span><span class="chip">Tier ${q.tier}</span><span class="chip">${esc(q.category)}</span>${q.lecture ? `<span class="chip yield">Lecture case: ${esc(q.lecture)}</span>` : ''}<span id="qTimer" class="qtimer"></span><button class="btn qfin" data-qfinish>Finish now</button></div>
+      <div class="qbar"><button class="linkbtn" data-qgo="home">${UI.arrowHtml('back')} Quiz home</button><span class="chip">${esc(MODES[SS.mode] || SS.mode)}</span><span>Question ${SS.i + 1}/${SS.ids.length}</span><span class="chip">Tier ${q.tier}</span><span class="chip">${esc(q.category)}</span>${q.lecture ? `<span class="chip yield">Lecture case: ${esc(q.lecture)}</span>` : ''}<span id="qTimer" class="qtimer"></span><button class="btn qfin" data-qfinish>Finish now</button></div>
       <div class="qstem">${he && q.stem.he ? `<p class="he" lang="he" dir="rtl">${esc(q.stem.he)}</p>` : `<p>${esc(q.stem.en)}</p>${q.stem.he && !q.auto ? `<details class="mini"><summary>עברית</summary><p class="he" lang="he" dir="rtl">${esc(q.stem.he)}</p></details>` : ''}`}</div>
       <div class="paperwrap"><canvas id="qCv"></canvas></div>
       <details class="mini"><summary>Extra leads V4R · V7–V9</summary><div class="paperwrap"><canvas id="qCvX"></canvas></div></details>
       ${SS.mode !== 'exam' && q.hints.length ? `<div class="qhints"><button class="btn" id="qHint" ${cur.hints >= q.hints.length || cur.submitted ? 'disabled' : ''}>Hint ${cur.hints + 1 > q.hints.length ? '' : cur.hints + 1}/${q.hints.length} <kbd>H</kbd></button>${hintTxt ? `<ol>${hintTxt}</ol>` : ''}</div>` : ''}
       ${needRead ? `<div class="qread"><label for="qReading"><b>Write your reading first</b> ${q.tier === 3 ? '(mandatory in Tier 3)' : ''}: rate, rhythm, intervals, axis, QRS, ST/T, diagnosis.</label><textarea id="qReading" rows="3" placeholder="e.g. sinus 80, PR 160, QRS 150 LBBB, concordant STE V5–V6 …">${esc(cur.reading)}</textarea><button class="btn on" id="qReadOk" ${cur.reading.trim().length < 15 ? 'disabled' : ''}>Lock my reading and show the question</button></div>` : `
       <div class="qstep"><h2 class="sec">${q.steps.length > 1 ? `Step ${cur.step + 1} of ${q.steps.length}` : 'Question'}</h2><p class="qask">${esc(he && st.ask.he ? st.ask.he : st.ask.en)}</p>
-        <div class="qopts">${opts.map((o, k) => { const cls = showFb ? (o.correct ? 'right' : cur.pick === o.id ? 'wrong' : '') : (cur.pick === o.id ? 'on' : ''); return `<button class="qopt ${cls}" data-qopt="${o.id}" ${cur.submitted ? 'disabled' : ''}><kbd>${k + 1}</kbd><span dir="auto">${esc(OT(o))}</span></button>`; }).join('')}</div>
+        <div class="qopts">${opts.map((o, k) => { const cls = showFb ? (o.correct ? 'right' : cur.pick === o.id ? 'wrong' : '') : (cur.pick === o.id ? 'on' : ''); return `<button class="qopt ${cls}" data-qopt="${o.id}" ${cur.submitted ? 'disabled' : ''}><kbd>${k + 1}</kbd><span ${UI.dirAttr()}>${UI.bidi(OT(o))}</span></button>`; }).join('')}</div>
         ${!cur.submitted ? `<div class="seg qconf"><button class="btn on" id="qSubmit" ${cur.pick ? '' : 'disabled'}>Submit <kbd>↵</kbd></button><span class="legend">Or send with how sure you are (optional):</span>${CONF.map(([k, l, key]) => `<button class="btn" data-qconf="${k}" ${cur.pick ? '' : 'disabled'}>${l} <kbd>${key}</kbd></button>`).join('')}</div>` : ''}
         ${showFb ? stepFeedback(cur, st) : ''}
         ${cur.submitted && cur.auto ? `<div class="qauto" role="status"><span>${last ? 'Next question in a moment…' : 'Next step in a moment…'}</span><button class="btn" data-qstop>Stop</button><i class="qbarfill" aria-hidden="true"></i></div>` : ''}
@@ -171,10 +172,10 @@
   function stepFeedback(cur, st) {
     const pick = st.options.find(o => o.id === cur.pick), cor = st.options.find(o => o.correct), ok = pick === cor;
     return `<div class="qfb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct' : '✗ Not this one'}</b>
-      ${ok ? '' : `<p dir="auto"><b>Your answer:</b> ${esc(OW(pick))} ${srcChips(pick.src)}${pick.external ? '<span class="chip ext">external</span>' : ''}</p>`}
-      <p dir="auto"><b>${esc(OT(cor))}:</b> ${esc(OW(cor))} ${srcChips(cor.src)}${cor.external ? '<span class="chip ext">external</span>' : ''}</p>
+      ${ok ? '' : `<p ${UI.dirAttr()}><b>Your answer:</b> ${UI.bidi(OW(pick))} ${srcChips(pick.src)}${pick.external ? '<span class="chip ext">external</span>' : ''}</p>`}
+      <p ${UI.dirAttr()}><b>${UI.bidi(OT(cor))}:</b> ${UI.bidi(OW(cor))} ${srcChips(cor.src)}${cor.external ? '<span class="chip ext">external</span>' : ''}</p>
       ${!ok && pick.cond && cor.cond && pick.cond !== cor.cond ? `<button class="btn" data-qwhy="${esc(pick.cond)}|${esc(cor.cond)}">Why not?</button>` : ''}
-      <details class="mini"><summary>Why the other options are wrong</summary><ul class="bul">${st.options.filter(o => o !== cor && o !== pick).map(o => `<li dir="auto"><b>${esc(OT(o))}:</b> ${esc(OW(o))} ${srcChips(o.src)}</li>`).join('')}</ul></details></div>`;
+      <details class="mini"><summary>Why the other options are wrong</summary><ul class="bul">${st.options.filter(o => o !== cor && o !== pick).map(o => `<li ${UI.dirAttr()}><b>${UI.bidi(OT(o))}:</b> ${UI.bidi(OW(o))} ${srcChips(o.src)}</li>`).join('')}</ul></details></div>`;
   }
   function drawQ(cur) {
     const cv = $('#qCv'); if (!cv) return;
@@ -235,14 +236,14 @@
     const model = q.steps.map(s => s.options.find(o => o.correct).text).join(' → ');
     el.innerHTML = `<div class="qfull">
       <div class="qbanner ${f === 1 ? 'ok' : f >= 0.5 ? 'mid' : 'bad'}"><b>${f === 1 ? '✓ All steps correct' : f >= 0.5 ? '◐ Partly correct' : '✗ Missed'}</b> ${cur.steps.filter(s => s.ok).length}/${cur.steps.length} steps${cur.hints ? ` · ${cur.hints} hint(s) used` : ' · unaided'}</div>
-      <h2 class="sec">Visual diff</h2>${wrongDx ? `<div class="twocol"><div><b>This ECG (${esc(name(q.ecg.c.map(c => c.id || c).slice(-1)[0]))})</b><div class="paperwrap"><canvas id="qDiffA"></canvas></div></div><div><b>What your answer (${esc(name(wrongDx.s.chosenCond))}) would look like</b><div class="paperwrap"><canvas id="qDiffB"></canvas></div></div></div>` : '<p class="legend">Green dashed = the same patient without the pathology. Red frames = the leads that carry the answer.</p><div class="paperwrap"><canvas id="qDiffA"></canvas></div>'}
+      <h2 class="sec">Visual diff</h2>${wrongDx ? `<div class="twocol"><div><b>${HE() ? 'האק"ג הזה' : 'This ECG'} (${esc(name(q.ecg.c.map(c => c.id || c).slice(-1)[0]))})</b><div class="paperwrap"><canvas id="qDiffA"></canvas></div></div><div><b>${HE() ? 'איך ייראה האק"ג של התשובה שלך' : 'What your answer'} (${esc(name(wrongDx.s.chosenCond))})${HE() ? '' : ' would look like'}</b><div class="paperwrap"><canvas id="qDiffB"></canvas></div></div></div>` : '<p class="legend">Green dashed = the same patient without the pathology. Red frames = the leads that carry the answer.</p><div class="paperwrap"><canvas id="qDiffA"></canvas></div>'}
       <h2 class="sec">Proof from this tracing (measured)</h2><ul class="bul">${q.proof.map(p => `<li>${esc(QC.fill(p, m))}</li>`).join('')}</ul>
       ${q.management ? `<div class="twocol"><div><h2 class="sec">Do</h2><ul class="bul">${(HE() && q.management.doHe ? q.management.doHe : q.management.do).map(x => `<li${HE() && q.management.doHe ? ' class="he" lang="he"' : ''}>${esc(x)}</li>`).join('')}</ul></div><div><h2 class="sec">Never do</h2><ul class="bul nev">${(HE() && q.management.neverDoHe ? q.management.neverDoHe : q.management.neverDo).map(x => `<li${HE() && q.management.neverDoHe ? ' class="he" lang="he"' : ''}>${esc(x)}</li>`).join('')}</ul></div></div><div class="chips">${srcChips(q.management.src)}</div>` : ''}
       ${q.chain ? `<h2 class="sec">Causal chain</h2><div class="causal">${q.chain.map((c, i) => `${i ? '<span class="arr" aria-hidden="true">→</span>' : ''}<div class="box"><b>${['What breaks', 'Vector effect', 'On paper'][i]}</b>${HE() && c.he ? `<span class="he" lang="he">${esc(c.he)}</span>` : esc(c.en)}</div>`).join('')}</div>` : ''}
       ${cur.reading ? readingHtml(cur, model) : ''}
       ${f < 1 ? `<h2 class="sec">What went wrong? (tag it, the tracker counts them)</h2><div class="seg">${TAGS.map(([k, l]) => `<button class="btn ${a.tags.includes(k) ? 'on' : ''}" data-qtag="${k}">${l}</button>`).join('')}</div>` : ''}
       ${q.external.length ? `<p class="legend">${q.external.map(x => `<span class="chip ext">${esc(x)}</span>`).join(' ')}</p>` : ''}
-      <div class="seg"><button class="btn" data-qatlas="${esc(q.atlas)}">Open the Atlas page →</button><button class="btn on" id="qNextQ">Next question <kbd>↵</kbd></button></div></div>`;
+      <div class="seg"><button class="btn" data-qatlas="${esc(q.atlas)}">Open the Atlas page ${UI.arrowHtml('next')}</button><button class="btn on" id="qNextQ">Next question <kbd>↵</kbd></button></div></div>`;
     const base = E.generate({ seed: cur.seed, conditions: q.ecg.c, normalMorph: true });
     const aff = new Set(q.conditions.flatMap(id => (COND[id] && COND[id].leads.affected) || []));
     A.sheet($('#qDiffA'), cur.ecg, { ghost: wrongDx ? null : base, mark: aff, maxW: wrongDx ? $('#qFull').clientWidth / 2 - 10 : Math.min(1000, $('#qFull').clientWidth), ladder: false });
@@ -262,9 +263,9 @@
     }
     const cur = SS.cur, st = cur.q.steps[0];
     const hidden = SS.mode === 'flash' && !cur.pick && Date.now() - cur.shownAt > 4000;
-    el.innerHTML = `<div class="qrun"><div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span class="chip">${SS.mode === 'sprint' ? 'Spot-the-Trap Sprint' : 'Flash'}</span><span>Score ${SS.score}/${SS.n}</span><span id="qTimer" class="qtimer"></span><button class="btn qfin" data-qfinish>Finish now</button></div>
+    el.innerHTML = `<div class="qrun"><div class="qbar"><button class="linkbtn" data-qgo="home">${UI.arrowHtml('back')} Quiz home</button><span class="chip">${SS.mode === 'sprint' ? 'Spot-the-Trap Sprint' : 'Flash'}</span><span>Score ${SS.score}/${SS.n}</span><span id="qTimer" class="qtimer"></span><button class="btn qfin" data-qfinish>Finish now</button></div>
       <div class="paperwrap ${hidden ? 'flashhide' : ''}"><canvas id="qCv"></canvas></div>
-      <div class="qopts">${cur.opts.map((id, k) => { const o = st.options.find(x => x.id === id); const cls = cur.pick ? (o.correct ? 'right' : cur.pick === id ? 'wrong' : '') : ''; return `<button class="qopt ${cls}" data-qsp="${id}" ${cur.pick ? 'disabled' : ''}><kbd>${k + 1}</kbd><span dir="auto">${esc(OT(o))}</span></button>`; }).join('')}</div>
+      <div class="qopts">${cur.opts.map((id, k) => { const o = st.options.find(x => x.id === id); const cls = cur.pick ? (o.correct ? 'right' : cur.pick === id ? 'wrong' : '') : ''; return `<button class="qopt ${cls}" data-qsp="${id}" ${cur.pick ? 'disabled' : ''}><kbd>${k + 1}</kbd><span ${UI.dirAttr()}>${UI.bidi(OT(o))}</span></button>`; }).join('')}</div>
       ${cur.pick ? `<div class="qfb ${st.options.find(o => o.id === cur.pick).correct ? 'ok' : 'bad'}"><b>${st.options.find(o => o.id === cur.pick).correct ? '✓ Correct' : '✗ Not this one'}</b> ${esc(OW(st.options.find(o => o.correct)))}<div class="seg qspconf"><span class="legend">How sure were you? (tap = next)</span>${SPC.map(([k, l]) => `<button class="btn" data-qspc="${k}">${l}</button>`).join('')}<button class="btn on" id="qSpNext">Next <kbd>↵</kbd></button></div></div>` : ''}</div>`;
     const e = E.generate({ seed: cur.seed, conditions: cur.q.ecg.c });
     A.sheet($('#qCv'), e, { maxW: Math.min(1100, $('.qrun').clientWidth), ladder: false });
@@ -289,7 +290,7 @@
     const by = {}; rs.forEach(a => { const v = (by[catOf(a)] = by[catOf(a)] || [0, 0]); v[0] += a.frac; v[1]++; });
     // weakest topic of this session: lowest accuracy among the categories with a mistake (most mistakes breaks a tie)
     const weak = Object.entries(by).filter(([, v]) => v[0] < v[1]).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1] || (y[1][1] - y[1][0]) - (x[1][1] - x[1][0]))[0];
-    const row = a => { const q = QI[a.qid]; return `<tr><td>${a.frac >= 0.5 ? '◐' : '✗'}</td><td>${esc(q.id)}</td><td class="wrapcell" dir="auto">${esc(q.steps.map(s => OT(s.options.find(o => o.correct))).join(' → '))}</td><td><button class="linkbtn" data-qreview="${esc(a.qid)}">Try again</button> <button class="linkbtn" data-qatlas="${esc(q.atlas)}">Atlas page</button></td></tr>`; };
+    const row = a => { const q = QI[a.qid]; return `<tr><td>${a.frac >= 0.5 ? '◐' : '✗'}</td><td>${esc(q.id)}</td><td class="wrapcell" ${UI.dirAttr()}>${UI.bidi(q.steps.map(s => OT(s.options.find(o => o.correct))).join(' → '))}</td><td><button class="linkbtn" data-qreview="${esc(a.qid)}">Try again</button> <button class="linkbtn" data-qatlas="${esc(q.atlas)}">Atlas page</button></td></tr>`; };
     el.innerHTML = `<div class="qrun qsum"><h1>${mode === 'exam' ? 'Timed round: results' : early ? 'Session summary' : 'Session done'}</h1><p class="qbig">${(100 * tot / Math.max(1, all)).toFixed(0)}% <span class="legend">(${all} questions${skipped > 0 ? `, ${skipped} not answered (count as 0)` : ''}, multi-step scored per step)</span></p>
       ${rs.length ? `<p>Fully correct: <b dir="ltr">${rs.filter(a => a.frac === 1).length}/${rs.length}</b></p>${early ? `<p class="legend">Answered ${rs.length} of ${planned} questions</p>` : ''}` : '<p>No questions answered yet.</p>'}
       ${rs.length ? (weak ? `<p class="qweak">Weakest topic: <b>${catName(weak[0])}</b> <span class="legend" dir="ltr">${Math.round(100 * weak[1][0] / weak[1][1])}%</span> <button class="btn" data-qweak="${weak[0]}">Practise this topic</button></p>` : '<p>No weak topic this time: every answer was right.</p>') : ''}
@@ -307,11 +308,11 @@
     const confRows = Object.entries(st.confusion).flatMap(([t, r]) => Object.entries(r).map(([c, n]) => [t, c, n])).sort((a, b) => b[2] - a[2]);
     const tagRows = Object.entries(st.tags).sort((a, b) => b[1] - a[1]);
     const wk = QC.queue(QS, DB, { yieldOf, n: 8 });
-    el.innerHTML = `<div class="qrun tracker"><div class="qbar"><button class="linkbtn" data-qgo="home">← Quiz home</button><span>${st.n} attempts · ${esc(QC.countdownText(dLeft(), A.S.lang === 'he'))}</span></div>
+    el.innerHTML = `<div class="qrun tracker"><div class="qbar"><button class="linkbtn" data-qgo="home">${UI.arrowHtml('back')} Quiz home</button><span>${st.n} attempts · ${esc(QC.countdownText(dLeft(), A.S.lang === 'he'))}</span></div>
       <section><h2 class="sec">Heatmap: accuracy by category × tier</h2><table class="meas heat"><thead><tr><th></th><th>Tier 1</th><th>Tier 2</th><th>Tier 3</th></tr></thead><tbody>${CATS.map(([k, l]) => `<tr><td>${l}</td>${[1, 2, 3].map(t => heatCell(st.heat[k] && st.heat[k][t])).join('')}</tr>`).join('')}</tbody></table></section>
       <section class="twocol"><div><h2 class="sec">Hinted vs unaided</h2><table class="meas"><tbody><tr><td>Unaided</td><td>${pc(st.unaided.acc)}</td><td>${st.unaided.n}</td></tr><tr><td>With hints</td><td>${pc(st.hinted.acc)}</td><td>${st.hinted.n}</td></tr></tbody></table><p class="legend">Only unaided accuracy predicts the exam.</p></div>
         <div><h2 class="sec">Calibration (per step)</h2><table class="meas"><tbody>${CONF.map(([k, l]) => { const c = st.calibration[k]; const gap = c.acc == null ? '' : c.acc < QC.CAL_TARGET[k] - 0.15 ? '<span class="flag">over-confident</span>' : c.acc > QC.CAL_TARGET[k] + 0.25 ? 'under-confident' : 'calibrated'; return `<tr><td>${l}</td><td>${pc(c.acc)}</td><td>${c.n}</td><td>${gap}</td></tr>`; }).join('')}</tbody></table><p class="legend">Target: Sure ≥ 90%, Think so ≈ 70%, Guess ≈ 35%.</p></div></section>
-      <section class="twocol"><div><h2 class="sec">Confusion matrix (true → your answer)</h2>${confRows.length ? `<table class="meas"><tbody>${confRows.slice(0, 15).map(([t, c, n]) => `<tr><td><button class="linkbtn" data-cond="${esc(t)}">${esc(name(t))}</button></td><td>→ ${esc(name(c))}</td><td>${n}×</td><td><button class="linkbtn" data-qtrap="${esc(t)}|${esc(c)}">trap page</button></td></tr>`).join('')}</tbody></table>` : '<p class="legend">No confusions yet.</p>'}</div>
+      <section class="twocol"><div><h2 class="sec">Confusion matrix (true → your answer)</h2>${confRows.length ? `<table class="meas"><tbody>${confRows.slice(0, 15).map(([t, c, n]) => `<tr><td><button class="linkbtn" data-cond="${esc(t)}">${esc(name(t))}</button></td><td>${UI.arrow('next')} ${esc(name(c))}</td><td>${n}×</td><td><button class="linkbtn" data-qtrap="${esc(t)}|${esc(c)}">trap page</button></td></tr>`).join('')}</tbody></table>` : '<p class="legend">No confusions yet.</p>'}</div>
         <div><h2 class="sec">Error types</h2>${tagRows.length ? `<table class="meas"><tbody>${tagRows.map(([k, n]) => `<tr><td>${esc((TAGS.find(t => t[0] === k) || [k, k])[1])}</td><td>${n}</td></tr>`).join('')}</tbody></table>` : '<p class="legend">Tag your mistakes after a wrong answer.</p>'}
           <h2 class="sec">By step type</h2><table class="meas"><tbody>${Object.entries(st.kinds).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${pc(v.acc)}</td><td>${v.n}</td></tr>`).join('')}</tbody></table></div></section>
       <section><h2 class="sec">Weakest right now (drill queue)</h2><ol class="bul">${wk.map(id => `<li>${esc(id)} · ${esc(QI[id].conditions.map(name).join(', '))}</li>`).join('') || '<li>Nothing due.</li>'}</ol><button class="btn on" data-qstart="drill">Drill these</button></section>

@@ -19,6 +19,12 @@
   const T = t => (S.lang === 'he' && t && t.he) ? `<span class="he" lang="he" dir="rtl">${esc(t.he)}</span>` : esc(t && (t.en || t.text || t));
   const TSV = () => Math.min(1.5, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ts')) || 1);
   const name = id => (COND[id] && COND[id].names.en) || (D.index[id] && D.index[id].en) || id;
+  // display name: English in English; in Hebrew the Hebrew name, plus the abbreviation when the Hebrew name lacks it (bilingual, as in the Learn list)
+  const cname = id => {
+    if (S.lang !== 'he' || !COND[id] || !COND[id].names.he) return name(id);
+    const n = COND[id].names, acr = (n.aka || []).concat(n.en).find(a => /^[A-Z][A-Za-z0-9+]{1,9}$/.test(a));
+    return acr && !n.he.includes(acr) ? n.he + ' (' + acr + ')' : n.he;
+  };
 
   // ---------- routing: #atlas-<id>[-<variant|stage>] | #quiz ----------
   function parseHash() {
@@ -300,7 +306,11 @@
   ];
   function heartHtml(sel) {
     const t = TERR.find(x => x.k === sel);
-    return `<div class="heartbox"><svg viewBox="30 30 180 175" width="200" height="190" role="img" aria-label="Clickable heart territories">${TERR.map(x => x.stroke ? `<path d="${x.d}" class="terr post ${sel === x.k ? 'on' : ''}" data-terr="${x.k}" tabindex="0"><title>${x.en}</title></path><text x="186" y="116" font-size="8" class="tl">post.</text>` : `<path d="${x.d}" class="terr ${sel === x.k ? 'on' : ''}" data-terr="${x.k}" tabindex="0"><title>${x.en}</title></path>`).join('')}
+    return `<div class="heartbox"><svg viewBox="30 30 180 175" width="200" height="190" role="img" aria-label="Clickable heart territories">${TERR.map(x => { const on = sel === x.k ? 'on' : '';
+      // the thin walls (septal 24 px, posterior 15 px) sit in a group with an invisible wide stroke: a finger hits them (U18)
+      if (x.stroke) return `<g class="terr-g ${on}" data-terr="${x.k}" tabindex="0"><path d="${x.d}" class="terr-hit"/><path d="${x.d}" class="terr post ${on}"/><title>${x.en}</title></g><text x="186" y="116" font-size="8" class="tl">post.</text>`;
+      if (x.k === 'septal') return `<g class="terr-g ${on}" data-terr="${x.k}" tabindex="0"><path d="${x.d}" class="terr-hit"/><path d="${x.d}" class="terr ${on}"/><title>${x.en}</title></g>`;
+      return `<path d="${x.d}" class="terr ${on}" data-terr="${x.k}" tabindex="0"><title>${x.en}</title></path>`; }).join('')}
       <text x="54" y="108" font-size="9" class="tl">RV</text><text x="122" y="86" font-size="9" class="tl">ant.</text><text x="98" y="110" font-size="8" class="tl" transform="rotate(-88 103 110)">septum</text><text x="152" y="128" font-size="9" class="tl">lat.</text><text x="120" y="172" font-size="9" class="tl">inf.</text></svg>
       <div>${t ? `<b>${esc(t.en)}</b><br>Leads: ${esc(t.leads)}<br>Artery: ${esc(t.art)}<br><button class="btn" data-cond="${t.id}">Open ${esc(name(t.id))}</button><div class="chips"><span class="chip">AB p.13</span><span class="chip">HS p.59</span></div>` : '<span class="legend">Click a wall to see its leads and artery.</span>'}</div></div>`;
   }
@@ -357,7 +367,27 @@
   const CATS = [['ref', 'Normal', 'תקין'], ['brady', 'Brady / AV block', 'ברדי'], ['tachy', 'Tachy', 'טכי'], ['conduction', 'Conduction', 'הולכה'], ['ischemia', 'Ischaemia & mimics', 'איסכמיה'], ['electrolytes', 'Electrolytes', 'אלקטרוליטים'], ['chambers', 'Chambers', 'חללים']];
   const norm = x => String(x || '').toLowerCase().replace(/[\u0591-\u05C7]/g, '').replace(/[״"׳'’]/g, '');
   const HAY = {}; ORDER.forEach(id => { const c = COND[id]; HAY[id] = norm([c.names.en, c.names.he, ...(c.names.aka || []), ...(c.flashcards || []).flatMap(f => [f.he, f.en]), c.id].join(' | ')); });
-  function searchIds(q) { const t = norm(q).trim().split(/\s+/).filter(Boolean); if (!t.length) return null; return ORDER.filter(id => t.every(w => HAY[id].includes(w))); }
+  // search ranking: 0 exact id / name / alias / abbreviation, 1 name prefix (he or en), 2 the whole query or every word inside a name,
+  // 3 the same inside an alias, 4 only somewhere in the flashcard text (more hits first). Ties: High yield, shorter name, list order.
+  const SYN = { wpw: ['delta wave', 'גל דלתא', 'דלתא'] }; // words a student uses that no condition name carries
+  const FLD = {}; ORDER.forEach(id => { const c = COND[id]; FLD[id] = { names: [c.names.en, c.names.he].map(norm).filter(Boolean), aka: [...(c.names.aka || []), ...(SYN[id] || [])].map(norm).filter(Boolean), id: norm(id) }; });
+  const YLD = { High: 0, Med: 1, Low: 2 };
+  function rankOf(id, q, toks) {
+    const f = FLD[id], all = f.names.concat(f.aka), has = (arr, w) => arr.some(x => x.includes(w));
+    if (f.id === q || all.includes(q)) return [0, 0];
+    const pre = f.names.filter(x => x.startsWith(q)); if (pre.length) return [1, Math.min(...pre.map(x => x.length))];
+    const nm = f.names.filter(x => x.includes(q) || toks.every(w => x.includes(w)) || toks.every(w => has(f.names, w)));
+    if (nm.length) return [2, Math.min(...nm.map(x => x.length))];
+    if (f.aka.some(x => x.includes(q)) || toks.every(w => has(all, w))) return [3, 0];
+    const hay = HAY[id], n = toks.reduce((a, w) => a + hay.split(w).length - 1, 0) + (hay.includes(q) ? 5 : 0);
+    return [4, -n];
+  }
+  function searchIds(q) {
+    const nq = norm(q).trim(), t = nq.split(/\s+/).filter(Boolean); if (!t.length) return null;
+    const syn = id => (SYN[id] || []).some(w => norm(w).includes(nq) && nq.length > 2);
+    return ORDER.filter(id => syn(id) || t.every(w => HAY[id].includes(w))).map(id => ({ id, r: syn(id) ? [3, 0] : rankOf(id, nq, t) }))
+      .sort((a, b) => a.r[0] - b.r[0] || (a.r[0] === 4 ? a.r[1] - b.r[1] : 0) || YLD[COND[a.id].examYield.level] - YLD[COND[b.id].examYield.level] || a.r[1] - b.r[1] || ORDER.indexOf(a.id) - ORDER.indexOf(b.id)).map(x => x.id);
+  }
   function renderTabs() {
     const hide = S.blind && !S.blindGuess, hits = searchIds(S.q);
     $('#cats').innerHTML = CATS.map(([k, en, he]) => `<button class="cat ${!hits && S.cat === k ? 'on' : ''}" data-cat="${k}">${S.lang === 'he' ? he : en} <span class="n">${ORDER.filter(id => COND[id].category === k).length}</span></button>`).join('');
@@ -463,7 +493,7 @@
     bindPointer();
   }
   // ---------- shared API for views.js / quiz.js / lab.js ----------
-  const API = window.ECGApp = { S, KS, COND, ORDER, CATS, STEPS, esc, name, store, theme, srcChips, heartHtml, searchIds, views: {}, textFirst: true, onClick: null, onKey: null,
+  const API = window.ECGApp = { S, KS, COND, ORDER, CATS, STEPS, esc, name, cname, store, theme, srcChips, heartHtml, searchIds, views: {}, textFirst: true, onClick: null, onKey: null,
     get mmPx() { return mmPx; }, get dpr() { return dpr; },
     // draw a 12-lead sheet (or a subset) of any generated ECG onto a canvas, sized to fit `maxW` css px
     sheet(cv, src, opt) { opt = opt || {}; const lay = opt.extra ? P.layoutExtra(opt.extra) : P.layout(), d = window.devicePixelRatio || 1, k = Math.max(1.6, Math.min(opt.maxK || 4, ((opt.maxW || cv.parentNode.clientWidth || 800) - 2) / lay.width));
@@ -500,7 +530,25 @@
   let lastDay = null; const tick = () => { const k = new Date().toDateString(); if (k !== lastDay) { lastDay = k; countdown(); } };
   setInterval(tick, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   // ---------- extension API for later modules (src/ui/*.js, src/ui/i18n/*.js) ----------
+  // direction helpers (U6, U10). arrow: back points toward the start of the line, next toward the end: ← / → in English, → / ← in Hebrew
+  const arrow = (k, chev) => { const left = (k === 'back') !== (S.lang === 'he'); return chev ? (left ? '‹' : '›') : (left ? '←' : '→'); };
+  const arrowHtml = (k, chev) => `<span class="arr" aria-hidden="true">${arrow(k, chev)}</span>`;
+  // mixed Hebrew/English text: in Hebrew mode every Latin run (PR 40-20, atropine, QRS) is isolated in <bdi dir="ltr"> so it keeps its order inside an RTL line.
+  // Returns safe HTML. Pair it with dirAttr() on the element ('dir="rtl"' in Hebrew mode, nothing in English).
+  const LATRUN = /[A-Za-z0-9][A-Za-z0-9 .,:;%°+\-–−\/'’()=<>≥≤×±]*/g;
+  function bidi(text, force) {
+    const t = String(text == null ? '' : text); if (S.lang !== 'he' && !force) return esc(t);
+    if (!/[֐-׿]/.test(t)) return t ? '<bdi dir="ltr">' + esc(t) + '</bdi>' : ''; // no Hebrew at all: one isolated run
+    let out = '', last = 0, m; LATRUN.lastIndex = 0;
+    while ((m = LATRUN.exec(t))) {
+      const core = m[0].replace(/[^A-Za-z0-9%°)]+$/, '');
+      out += esc(t.slice(last, m.index)) + '<bdi dir="ltr">' + esc(core) + '</bdi>'; last = m.index + core.length; LATRUN.lastIndex = last;
+    }
+    return out + esc(t.slice(last));
+  }
+  const dirAttr = () => (S.lang === 'he' ? 'dir="rtl"' : '');
   window.ECGUI = Object.assign(window.ECGUI || {}, {
+    arrow, arrowHtml, bidi, dirAttr,
     homeCards: [],
     // new hash route #name[-sub] rendered into #pageView, plus a tab in the Atlas sections bar
     registerRoute(name, renderFn, o) { o = o || {}; API.views[name] = { custom: true, render: renderFn, click: o.click || (() => false), key: o.key };
