@@ -86,10 +86,11 @@ test('sandboxed iframe with an artifact-like CSP: renders, no errors, no CSP vio
     page.on('pageerror', e => errors.push(String(e)));
     page.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) errors.push(m.text()); });
     await page.goto('https://host.test/');
-    await page.waitForFunction(() => document.querySelector('iframe'));
-    let frame;
-    for (let i = 0; i < 300 && !frame; i++) { frame = page.frames().find(f => f.url() === 'https://app.test/'); if (!frame) await page.waitForTimeout(100); }
-    await frame.waitForFunction(() => window.ECGUI && document.querySelector('button'), null, { timeout: 30000 });
+    // the iframe handle gives the child frame directly; no polling of page.frames() (flaky under full-suite load)
+    const handle = await page.waitForSelector('iframe', { timeout: 60000 });
+    const frame = await handle.contentFrame();
+    await frame.waitForURL('https://app.test/', { timeout: 60000 });
+    await frame.waitForFunction(() => window.ECGUI && document.querySelector('button'), null, { timeout: 60000 });
     for (const r of H.ROUTES) { await frame.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(60); }
     assert.ok(await frame.evaluate(() => document.body.innerText.length) > 100);
     assert.deepEqual(errors, []);
