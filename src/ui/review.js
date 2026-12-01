@@ -35,10 +35,28 @@
       const c = window.SRS.cramQueue(cs.filter(x => x.hy).map(x => x.id), st.cards, now, id => byId[id] && byId[id].hy); // PLAN suggestion 4: High-yield only
       return { q: { learning: [], review: c, new: [], next: c[0] || null, counts: { new: 0, learning: 0, review: c.length } }, o };
     }
-    const ids = window.SRS.deckIds(cs, deck, st.cards, now, o).filter(id => !(st.cards[id] && st.cards[id].suspended));
+    const lock = lockFn(st, cs);
+    const ids = window.SRS.deckIds(cs, deck, st.cards, now, o).filter(id => !(st.cards[id] && st.cards[id].suspended) && !lock(id));
     return { q: window.SRS.queue(ids, st.cards, st.log, now, o), o };
   }
+  // ---------- difficulty ladder: per condition, level 2 opens once its level-1 cards were all seen, level 3 once its level-2 cards were all answered Good ----------
+  // Only NEW cards are held back; cards already started are never hidden. Quiz cases and my own cards are not part of the ladder.
+  let lockKey = null, lockSets = null;
+  function lockFn(st, cs) {
+    const key = st.log.length + ':' + Object.keys(st.cards).length + ':' + cs.length;
+    if (key !== lockKey) {
+      const good = new Set(); for (const e of st.log) if (e.g >= 3) good.add(e.id);
+      const seen = id => { const c = st.cards[id]; return !!c && c.state !== 'new'; };
+      const by = {}; for (const c of cs) if (c.cond && c.level && c.deck !== 'terms' && c.type !== 'quiz' && c.type !== 'mine') ((by[c.cond] = by[c.cond] || {})[c.level] = by[c.cond][c.level] || []).push(c.id);
+      const open = {}; for (const cond of Object.keys(by)) { const L = by[cond]; open[cond] = { 2: !(L[1] || []).length || L[1].every(seen), 3: !(L[2] || []).length || L[2].every(id => good.has(id)) }; }
+      lockSets = open; lockKey = key;
+    }
+    return id => { const c = byId[id]; if (!c || !c.level || c.level < 2 || !c.cond || c.deck === 'terms' || c.type === 'quiz' || c.type === 'mine') return false;
+      const r = st.cards[id]; if (r && r.state !== 'new') return false; const o = lockSets[c.cond]; return !!o && !o[c.level]; };
+  }
+  R.locked = id => { const st = load(), cs = allCards(st); return lockFn(st, cs)(id); };
   let leechNote = null;
+  R.newQueue = (dk, now) => { const st = load(), keep = deck; deck = dk || 'all'; const r = pick(st, now || Date.now()).q.new.slice(); deck = keep; return r; }; // ids of today's new cards, in order
   R.counts = (dk, now) => { const st = load(), keep = deck; deck = dk || 'all'; const r = pick(st, now || Date.now()).q.counts; deck = keep; return r; };
 
   // ---------- drawing the tracing (ECG / occlusion cards) ----------
@@ -56,6 +74,32 @@
     }
   }
 
+  // ---------- card pictures (src/ui/card-images.js renders them; the same specs go to the Anki export) ----------
+  const imgW = () => Math.min(el.clientWidth || 380, 1100);
+  const withW = (spec, extra) => { if (!spec) return null; const o = Object.assign({}, spec, extra || {}); o.maxW = Math.min(imgW(), spec.maxW || 1100); return o; };
+  function frontSpec(card) {
+    if (card.type === 'ecg' && !card.image) return withW({ kind: 'ecg', cond: card.cond, seed });
+    return card.image ? withW(card.image) : null;
+  }
+  function backSpec(card) {
+    if (card.type === 'ecg' && !card.image) return withW(Object.assign({ kind: 'ecg', cond: card.cond }, card.imageBack || {}), { seed });
+    return card.imageBack ? withW(card.imageBack) : frontSpec(card);
+  }
+  function mountImage(spec) {
+    const box = el.querySelector && el.querySelector('#rvImg'); if (!box || !spec || typeof document === 'undefined' || !document.createElement || !window.renderCardImage) return;
+    try { const cv = window.renderCardImage(spec); cv.className = 'rv-cv'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'ECG'); box.appendChild(cv); }
+    catch (e) { box.textContent = 'Tracing unavailable'; }
+  }
+  let tfPick = null;
+  const TY = {
+    giveaway: ['Giveaway sign', 'סימן מובהק'], cloze: ['Threshold', 'ערך סף'], terr: ['Territory', 'אזור'], lecturer: ["Lecturer's words", 'דברי המרצה'], ecg: ['ECG tracing', 'אק"ג'],
+    recognize: ['How to recognise', 'איך מזהים'], measure: ['Measure', 'מדידה'], vignette: ['Clinical case', 'מקרה קליני'], manage: ['Management', 'טיפול'], never: ['Never do', 'ממה להימנע'],
+    occl: ['Hidden leads', 'חיבורים מוסתרים'], zoom: ['Zoom on the clue', 'הגדלה'], axis: ['Axis wheel', 'ציר'], dilemma: ['Dilemma', 'דילמה'], compare: ['Compare tracings', 'השוואת תרשימים'],
+    why: ['Why', 'למה'], predict: ['Predict', 'ניבוי'], interv: ['Intervention', 'התערבות'], trap: ['Trap', 'מלכודת'], tf: ['True / false', 'נכון / לא נכון'], order: ['Put in order', 'סדר'],
+    explain: ['Explain like the exam', 'הסבר כמו במבחן'], ladder: ['Ladder diagram', 'דיאגרמת Lewis'], ap: ['Action potential', 'פוטנציאל פעולה'], quiz: ['Quiz case', 'מקרה מהחידון'], term: ['Term', 'מונח'], mine: ['My card', 'כרטיס שלי']
+  };
+  const typeLabel = c => { const t = TY[c.type]; return t ? (lang() === 'he' ? t[1] : t[0]) : c.type; };
+  const levelLabel = c => (c.level ? (lang() === 'he' ? 'רמה ' : 'Level ') + c.level : '');
   function quizBack(card) {
     const q = ((window.ECG_DATA || {}).questions || []).find(x => x.id === card.qid); if (!q) return '';
     return (q.steps || []).map(s => { const ok = (s.options || []).find(o => o.correct); if (!ok) return '';
@@ -84,12 +128,15 @@
       el.innerHTML = '<section class="rv">' + head + '<div class="rv-card rv-done"><h2>Congratulations! You have finished this deck for now.</h2>' + later + '</div></section>'; return;
     }
     const card = byId[cur], rec = st.cards[cur] || window.SRS.newCard();
-    const tracing = card.type === 'ecg' || card.type === 'occl' ? '<canvas id="rvCv" class="rv-cv" aria-label="ECG tracing"></canvas>' : '';
-    let body = '<div class="rv-front">' + (card.type === 'cloze' || card.type === 'term' || card.type === 'mine' ? '<div class="rv-big">' + span(txt(card.front)) + '</div>' : '<p>' + span(txt(card.front)) + '</p>') + '</div>' + tracing;
+    const tracing = card.type === 'occl' ? '<canvas id="rvCv" class="rv-cv" aria-label="ECG tracing"></canvas>' : '';
+    const fS = frontSpec(card), bS = shown ? backSpec(card) : null, imgBox = '<div class="rv-img" id="rvImg"></div>';
+    const meta = '<div class="rv-meta">' + (card.level ? '<span class="chip lv' + card.level + '" data-noi18n>' + esc(levelLabel(card)) + '</span> ' : '') + '<span class="chip" data-noi18n>' + esc(typeLabel(card)) + '</span></div>';
+    let body = meta + '<div class="rv-front">' + (card.type === 'cloze' || card.type === 'term' || card.type === 'mine' ? '<div class="rv-big">' + span(txt(card.front)) + '</div>' : '<p class="rv-txt">' + span(txt(card.front)) + '</p>') + '</div>' + tracing + (fS ? imgBox : '');
     let foot;
-    if (!shown) foot = '<button class="btn primary rv-show" data-rv="show">Show answer</button>';
+    if (!shown) foot = (card.type === 'tf' ? '<div class="rv-tfrow"><button class="btn" data-rv="tf" data-v="1">' + (lang() === 'he' ? 'נכון' : 'True') + '</button><button class="btn" data-rv="tf" data-v="0">' + (lang() === 'he' ? 'לא נכון' : 'False') + '</button></div>' : '') + '<button class="btn primary rv-show" data-rv="show">Show answer</button>';
     else {
-      const back = card.type === 'quiz' ? quizBack(card) : '<div class="rv-big">' + span(txt(card.back)) + '</div>';
+      const tfLine = card.type === 'tf' && tfPick && tfPick.id === cur ? '<p class="rv-tfres ' + ((tfPick.v === !!card.truth) ? 'ok' : 'bad') + '">' + ((tfPick.v === !!card.truth) ? '✓ ' : '✗ ') + (lang() === 'he' ? 'ענית: ' : 'You said: ') + (tfPick.v ? (lang() === 'he' ? 'נכון' : 'True') : (lang() === 'he' ? 'לא נכון' : 'False')) + '</p>' : '';
+      const back = card.type === 'quiz' ? quizBack(card) : tfLine + '<div class="' + (card.type === 'cloze' || card.type === 'term' || card.type === 'mine' ? 'rv-big' : 'rv-big rv-txt') + '">' + span(txt(card.back)) + '</div>' + (!fS && bS ? imgBox : '');
       const note = st.notes && st.notes[cur] ? '<div class="rv-note">✎ ' + span(st.notes[cur]) + '</div>' : '';
       const atlas = card.cond ? ' <button class="btn" data-rv="atlas">Open in Atlas</button>' : '';
       body += '<hr><div class="rv-back">' + back + note + srcHtml(card) + atlas + '</div>';
@@ -100,6 +147,7 @@
     const tag = (rec.leech ? '<span class="chip leech">leech</span> ' : '') + (st.flags && st.flags[cur] ? '<span class="chip">⚑</span>' : '');
     el.innerHTML = '<section class="rv">' + head + '<article class="rv-card" id="rvCard" tabindex="0">' + tag + body + '</article><footer class="rv-foot">' + foot + '</footer></section>';
     if (tracing) drawEcg(card, shown);
+    if (fS || bS) mountImage(shown ? bS : fS);
     bindSwipe(el.querySelector('#rvCard'));
   }
 
@@ -112,7 +160,7 @@
     st.cards[cur] = r.card; st.log = st.log.concat([r.log]).slice(-20000); save(st);
     if (r.card.leech && !r.prev.leech) leechNote = cur;
     if (R.onAnswer) try { R.onAnswer(cur, g, r); } catch (e) { /* hook errors never block reviewing */ }
-    cur = null; shown = false; render();
+    cur = null; shown = false; tfPick = null; render();
   }
   function undo() {
     const st = load(), u = window.SRS.undo(st.cards, st.log, st.undo); if (!u) return;
@@ -136,8 +184,10 @@
   }
   function click(t, ds) {
     if (!ds.rv) return false;
-    if (ds.rv === 'show') show(); else if (ds.rv === 'grade') grade(+ds.g); else if (ds.rv === 'undo') undo();
+    if (ds.rv === 'tf') { if (cur && !shown) { tfPick = { id: cur, v: ds.v === '1' }; show(); } }
+    else if (ds.rv === 'show') show(); else if (ds.rv === 'grade') grade(+ds.g); else if (ds.rv === 'undo') undo();
     else if (ds.rv === 'decks') location.hash = 'decks';
+    else if (ds.rv === 'terms') { const st = load(); st.settings = Object.assign({}, st.settings, { terms: !(st.settings && st.settings.terms) }); save(st); renderDecks(); }
     else if (ds.rv === 'atlas' && cur && byId[cur]) A.go(byId[cur].cond);
     else if (ds.rv === 'leechOk') { leechNote = null; render(); }
     else if (ds.rv === 'leechAtlas' && leechNote) { const c = byId[leechNote].cond; leechNote = null; A.go(c); }
@@ -154,10 +204,14 @@
 
   // ---------- decks: #decks (per category + High-yield / My mistakes / Due before exam) ----------
   const FILTERED = [['all', "Today's study", 'הלימוד של היום'], ['hy', 'High-yield', 'תשואה גבוהה'], ['mistakes', 'My mistakes', 'הטעויות שלי'], ['exam', 'Due before exam', 'לחזרה לפני המבחן']];
+  const LEVELS = [['lv1', 'Level 1 · Remember', 'רמה 1 · זכירה'], ['lv2', 'Level 2 · Recognise and apply', 'רמה 2 · זיהוי ויישום'], ['lv3', 'Level 3 · Reason and tell apart', 'רמה 3 · הסקה והבחנה']];
+  const TYPE_DECKS = ['giveaway', 'cloze', 'terr', 'lecturer', 'ecg', 'recognize', 'measure', 'vignette', 'manage', 'never', 'zoom', 'axis', 'dilemma', 'compare', 'why', 'predict', 'interv', 'trap', 'tf', 'order', 'explain', 'ladder', 'ap', 'quiz'];
   function deckList() {
     const cats = (A.CATS || []).map(c => [c[0], c[1], c[2]]);
     const st = load(); if ((st.mine || []).length) cats.push(['mine', 'My cards', 'הכרטיסים שלי']);
-    return { filtered: FILTERED, cats };
+    const types = TYPE_DECKS.map(t => ['ty-' + t, TY[t][0], TY[t][1]]);
+    const terms = st.settings && st.settings.terms ? [['terms', 'Terms (Hebrew ↔ English words)', 'מונחים (עברית ↔ אנגלית)']] : [];
+    return { filtered: FILTERED, levels: LEVELS, types, terms, cats };
   }
   R.deckList = () => deckList();
   const cnt = c => '<span class="rv-counts"><span class="n-new">' + c.new + '</span> <span class="n-lrn">' + c.learning + '</span> <span class="n-due">' + c.review + '</span></span>';
@@ -170,7 +224,17 @@
     const noNew = !window.SRS.isNewAllowed(now, settings(load()));
     el.innerHTML = '<section class="rv dk"><header class="rv-head"><h2>Decks</h2><span><a class="btn" href="#stats">Statistics</a> <a class="btn" href="#browse">Browse</a></span></header><div class="dk-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div>' +
       (noNew ? '<p class="dk-note">Last days before the exam: reviews only, no new cards.</p>' : '') +
-      '<div class="dk-list">' + (window.SRS.isCram(now, settings(load())) ? [['cram', 'Cram (last 3 days)', 'שינון אחרון (3 ימים)']] : []).concat(L.filtered).map(row).join('') + '</div><h3>By category</h3><div class="dk-list">' + L.cats.map(row).join('') + '</div></section>';
+      '<div class="dk-list">' + (window.SRS.isCram(now, settings(load())) ? [['cram', 'Cram (last 3 days)', 'שינון אחרון (3 ימים)']] : []).concat(L.filtered).map(row).join('') + '</div>' + planLine(now) +
+      '<h3>By level</h3><div class="dk-list">' + L.levels.map(row).join('') + '</div><p class="dk-legend">Level 2 opens for a condition once you have seen its level 1 cards; level 3 once its level 2 cards were answered Good.</p>' +
+      '<h3>By category</h3><div class="dk-list">' + L.cats.map(row).join('') + '</div><h3>By card type</h3><div class="dk-list">' + L.types.map(row).join('') + '</div>' +
+      '<h3>Settings</h3><div class="dk-list">' + L.terms.map(row).join('') + '<button class="btn" data-rv="terms" aria-pressed="' + !!(load().settings || {}).terms + '">' + (lang() === 'he' ? ((load().settings || {}).terms ? 'להסתיר את חפיסת המונחים' : 'להציג את חפיסת המונחים (עברית ↔ אנגלית)') : ((load().settings || {}).terms ? 'Hide the Terms deck' : 'Show the Terms deck (Hebrew ↔ English words)')) + '</button></div></section>';
+  }
+  // "all High-yield level 1-2 cards are introduced by <date>" at the current new-cards-per-day limit
+  function planLine(now) {
+    const st = load(), o = settings(st), cs = allCards(st), n = cs.filter(c => c.hy && c.deck !== 'terms' && c.level && c.level <= 2 && c.type !== 'quiz' && !(st.cards[c.id] && st.cards[c.id].state !== 'new')).length;
+    if (!n) return '';
+    const np = o.newPerDay || window.SRS.DEFAULTS.newPerDay, days = Math.ceil(n / Math.max(1, np)), d = new Date(now + (days - 1) * window.SRS.DAY), ds = d.getDate() + '/' + (d.getMonth() + 1);
+    return '<p class="dk-legend" data-noi18n>' + (lang() === 'he' ? '<span class="he" lang="he" dir="rtl">תכנית: ' + n + ' כרטיסי תשואה גבוהה חדשים ברמות 1–2; בקצב של ' + np + ' ביום תכירי את כולם עד ' + ds + '.</span>' : 'Plan: ' + n + ' new High-yield level 1–2 cards; at ' + np + ' new per day you will have met them all by ' + ds + '.') + '</p>';
   }
   function homeCard() {
     if (!window.SRS) return '';
@@ -243,7 +307,7 @@
   let bq = '', bnote = null;
   function renderBrowse(target) {
     el = target || el; if (!el || !window.SRS) return;
-    const st = load(), cs = allCards(st), hits = window.SRS.search(cs, bq, st.notes), TYPE = { term: 'Term', cloze: 'Cloze', ecg: 'ECG', occl: 'Occlusion', terr: 'Territory', quiz: 'Quiz', mine: 'Mine' };
+    const st = load(), cs = allCards(st), hits = window.SRS.search(cs, bq, st.notes), TYPE = new Proxy({}, { get: (t, k) => (TY[k] ? TY[k][0] : String(k)) });
     const rows = hits.slice(0, 80).map(c => {
       const r = st.cards[c.id], fl = st.flags && st.flags[c.id], su = r && r.suspended, id = esc(c.id);
       return '<div class="br-row' + (su ? ' susp' : '') + '"><div class="br-txt"><small>' + TYPE[c.type] + (r && r.leech ? ' · <span class="chip leech">leech</span>' : '') + '</small><div>' + span(txt(c.front)) + '</div><div class="br-back">' + span(txt(c.back)) + '</div>' +
@@ -292,7 +356,7 @@
   R.init = function () {
     A = window.ECGApp; const U = window.ECGUI; if (!A || !U || !U.registerRoute) return false;
     U.registerRoute('review', render, { click, key, label: 'Review', advanced: true });
-    U.registerRoute('decks', renderDecks, { label: 'Decks' });
+    U.registerRoute('decks', renderDecks, { label: 'Decks', click });
     U.registerRoute('drill', renderDrill, { click: drillClick, label: 'Drill', advanced: true });
     U.registerRoute('stats', renderStats, { click: (t, ds) => (ds.rv === 'decks' ? ((location.hash = 'decks'), true) : false), label: 'Statistics', advanced: true });
     U.registerRoute('browse', renderBrowse, { click: browseClick, label: 'Browse', advanced: true });

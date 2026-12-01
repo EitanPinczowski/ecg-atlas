@@ -1,0 +1,10 @@
+/* New card types: level/type chips, multi-line text, card pictures, true/false buttons */
+.rv-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.rv-meta .chip.lv1 { border-color: #2e9d4f; color: #2e9d4f; } .rv-meta .chip.lv2 { border-color: #2f7de1; color: #2f7de1; } .rv-meta .chip.lv3 { border-color: #d64541; color: #d64541; }
+.rv-txt { white-space: pre-line; text-align: start; }
+.rv-big.rv-txt { font-size: 1.1rem; text-align: start; }
+.rv-img { margin: 8px 0; overflow-x: auto; }
+.rv-img canvas { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.rv-tfrow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.rv-tfrow .btn { min-height: 48px; font-size: 1.05rem; }
+.rv-tfres { font-weight: 700; } .rv-tfres.ok { color: #2e9d4f; } .rv-tfres.bad { color: #d64541; }
