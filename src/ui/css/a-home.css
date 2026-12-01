@@ -1,0 +1,39 @@
+/* agent A: one Today screen, five-slot navigation, the ⋯ menu, Extras */
+.vtab[hidden], #views[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pi { display: flex; align-items: stretch; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; padding-inline: 8px 4px; }
+.pi .tick { flex: 0 0 32px; align-self: center; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line); font-weight: 700; color: var(--muted); }
+.pi.done .tick { background: var(--ok); border-color: var(--ok); color: #fff; }
+.pi.done .prow b { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--muted); }
+.prow { flex: 1; min-width: 0; display: grid; gap: 2px; text-align: start; border: 0; background: none; color: var(--ink); cursor: pointer; padding: 8px 6px; min-height: 48px; font-size: calc(16px * var(--fz)); }
+.prow small { font-size: calc(13px * var(--fz)); color: var(--muted); }
+.weak { margin: 0; color: var(--ink); }
+.catchup { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 12px; border-radius: 10px; background: var(--warn-bg); }
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper .btn { min-width: 44px; font-size: calc(18px * var(--fz)); }
+.hdone { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--ok); border-radius: 14px; padding: 20px; }
+.hdone h2 { margin: 0; font: 600 calc(24px * var(--fz))/1.25 var(--f-display); }
+.hdone p { margin: 0; }
+.hprogw { grid-template-columns: minmax(0, 1fr); }
+.hexam { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: none; border: 0; padding: 0; }
+.hexam[hidden] { display: none; }
+.hexam input { width: auto; }
+.sync.quiet { background: none; border-style: dashed; padding: 10px 12px; }
+.sync.quiet .sec { font-size: calc(14px * var(--fz)); margin: 0; }
+.sync.quiet .note { margin: 0; font-size: calc(13px * var(--fz)); }
+.remind.bad { background: var(--danger-bg); border: 1px solid var(--danger); }
+/* header: tabs on laptop, the menu button */
+#bMore { font-size: calc(22px * var(--fz)); line-height: 1; min-width: 44px; padding-inline: 10px; }
+nav.modes .btn { padding-inline: 14px; }
+nav.modes .btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.bnav button { min-width: 0; min-height: 48px; }
+.moremenu { position: fixed; z-index: 55; top: 52px; inset-inline-end: 8px; width: min(320px, calc(100vw - 16px)); max-height: calc(100vh - 70px); overflow: auto; display: grid; gap: 4px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 30px rgb(0 0 0 / .25); }
+.mitem { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-decoration: none; text-align: start; cursor: pointer; font: inherit; width: 100%; }
+.mitem:hover, .mitem:focus-visible { background: var(--bg); }
+.mrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 4px 8px; border-top: 1px solid var(--line); }
+/* tour: card at the top when the target is in the lower half; counter reads left to right */
+.tour.top { bottom: auto; }
+.tour .tstep span { unicode-bidi: isolate; }
+/* U24: the countdown chip is not monospaced in Hebrew */
+[dir="rtl"] .chip, #countdown, .chip.big { font-family: var(--f-body); letter-spacing: 0; }

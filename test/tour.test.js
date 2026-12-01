@@ -32,7 +32,7 @@ for (const engine of ['chromium', 'webkit']) for (const [label, viewport] of [['
       await page.click('#tour [data-tour=next]');
     }
     await page.waitForFunction(() => !document.querySelector('#tour'));
-    assert.deepEqual(await page.evaluate(() => [localStorage.getItem('ecg.tourDone'), localStorage.getItem('ecg.tourV')]), ['true', '2']);
+    assert.deepEqual(await page.evaluate(() => [localStorage.getItem('ecg.tourDone'), localStorage.getItem('ecg.tourV')]), ['true', '3']);
     assert.deepEqual(errors, []);
     await context.close();
   });
