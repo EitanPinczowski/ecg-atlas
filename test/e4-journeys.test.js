@@ -30,7 +30,8 @@ function answer(page, max = 99) {
       if ($('#qNextQ')) { $('#qNextQ').click(); done++; }
       else if ($('#qReading')) { const x = $('#qReading'); x.value = 'sinus rhythm, rate 70, narrow QRS'; x.dispatchEvent(new Event('input', { bubbles: true })); $('#qReadOk').click(); }
       else if ($('#qNext')) $('#qNext').click();
-      else if ($('.qopt:not([disabled])')) { $('.qopt:not([disabled])').click(); $('[data-qconf="sure"]').click(); $('#qSubmit').click(); }
+      else if ($('.qopt:not([disabled])')) { $('.qopt:not([disabled])').click(); $('#qSubmit').click(); }
+      else if ($('[data-qstop]')) $('[data-qstop]').click(); // right answer: the 1.5 s auto-advance would move on by itself
       else break;
       await settle();
     }
@@ -215,13 +216,13 @@ test('exam simulation: 12 questions, no hints or feedback until the end, then a 
       for (let i = 0; i < 300; i++) {
         if ($('.qfb, .qfull .qbanner')) shown++;
         if ($('#qReading')) { const x = $('#qReading'); x.value = 'sinus rhythm, rate 70, narrow QRS'; x.dispatchEvent(new Event('input', { bubbles: true })); $('#qReadOk').click(); }
-        else if ($('.qopt:not([disabled])')) { $('.qopt:not([disabled])').click(); $('[data-qconf="sure"]').click(); $('#qSubmit').click(); }
+        else if ($('.qopt:not([disabled])')) { $('.qopt:not([disabled])').click(); $('#qSubmit').click(); }
         else break;
       }
       return shown;
     });
     assert.equal(feedback, 0, 'feedback shown during the exam');
-    assert.equal(await page.locator('#quizView h1').innerText(), 'Exam simulation: results');
+    assert.equal(await page.locator('#quizView h1').innerText(), 'Timed round: results');
     assert.match(await page.locator('.qbig').innerText(), /^\d+%\s+\(12 questions/);
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
@@ -236,7 +237,7 @@ test('exam simulation: the 18-minute timer ends the exam', async t => {
     assert.match(await page.locator('#qTimer').innerText(), /1[78]:\d\d/);
     await page.clock.fastForward('18:00');
     await page.clock.runFor(1000);
-    assert.equal(await page.locator('#quizView h1').innerText(), 'Exam simulation: results');
+    assert.equal(await page.locator('#quizView h1').innerText(), 'Timed round: results');
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });

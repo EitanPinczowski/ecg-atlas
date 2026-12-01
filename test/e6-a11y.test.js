@@ -52,8 +52,7 @@ test('keyboard only: reach Today\'s session by Tab, answer a question, get feedb
     }
     await page.evaluate(() => document.activeElement && document.activeElement.blur());
     await page.keyboard.press('1');
-    await page.keyboard.press('s');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('s'); // a confidence key submits the answer
     await page.locator('#quizView .qfb').first().waitFor({ timeout: 3000 });
     assert.deepEqual(errors, []);
   } finally { await context.close(); }

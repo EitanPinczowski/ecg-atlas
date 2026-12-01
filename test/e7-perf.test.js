@@ -83,7 +83,7 @@ test('heap growth < 30 MB over all 54 Atlas pages and 50 quiz questions', async 
     assert.equal(IDS.length, 54);
     for (const id of IDS) await H.go(x.page, 'atlas-' + id);
     await H.go(x.page, 'quiz');
-    await x.page.locator('[data-qstart="practice"]').click();
+    await x.page.selectOption('#qLen', '0'); await x.page.locator('[data-qstart="practice"]').click();
     await x.page.locator('#quizView .qrun .qbar').waitFor();
     const done = await x.page.evaluate(async () => {
       const $ = s => document.querySelector('#quizView ' + s);
@@ -92,7 +92,8 @@ test('heap growth < 30 MB over all 54 Atlas pages and 50 quiz questions', async 
         if ($('#qNextQ')) { $('#qNextQ').click(); n++; await new Promise(r => setTimeout(r, 0)); }
         else if ($('#qReading')) { const e = $('#qReading'); e.value = 'sinus rhythm rate 70 narrow'; e.dispatchEvent(new Event('input', { bubbles: true })); $('#qReadOk').click(); }
         else if ($('#qNext')) $('#qNext').click();
-        else if ($('.qopt:not([disabled])')) { $('.qopt:not([disabled])').click(); $('[data-qconf="sure"]').click(); $('#qSubmit').click(); }
+        else if ($('.qopt:not([disabled])')) { $('.qopt:not([disabled])').click(); $('#qSubmit').click(); }
+        else if ($('[data-qstop]')) $('[data-qstop]').click();
         else break;
       }
       return n;

@@ -120,7 +120,28 @@
     };
     upd(); if (SS && !SS.done) tick = setInterval(upd, 500);
   }
-  function start() { SS = { items: buildExam(data(), Math.random), i: 0, picks: [], deadline: Date.now() + MINUTES * 60e3, done: false }; if (location.hash === '#mock-run') A.route(); else location.hash = 'mock-run'; }
+  // ---- the run survives a reload or a discarded tab: localStorage 'ecg.mockRun' = {v, items, picks, i, deadline}; cleared on finish or discard
+  const RUN_KEY = 'mockRun';
+  const mmss = ms => { const l = Math.max(0, ms); return `${Math.floor(l / 60000)}:${String(Math.floor(l / 1000) % 60).padStart(2, '0')}`; };
+  function persist() {
+    if (!SS || SS.done) return;
+    A.store.set(RUN_KEY, { v: 1, items: SS.items, picks: SS.items.map((_, i) => SS.picks[i] || null), i: SS.i, deadline: SS.deadline });
+  }
+  function clearRun() { try { localStorage.removeItem('ecg.' + RUN_KEY); } catch (e) { /* storage unavailable */ } }
+  // a stored run, validated (an old or pasted value must never break the screen), or null
+  function savedRun() {
+    const r = A.store.get(RUN_KEY, null);
+    if (!r || typeof r !== 'object' || !Array.isArray(r.items) || !r.items.length || r.items.length > 30 || !Number.isFinite(+r.deadline)) return null;
+    const ok = r.items.every(it => it && Array.isArray(it.order) && Number.isFinite(+it.seed) && (it.type === 'vig' ? !!qById(it.qid) : it.type === 'plain' && !!cond(it.cond)));
+    if (!ok) return null;
+    const picks = r.items.map((it, i) => (r.picks && it.order.includes(r.picks[i]) ? r.picks[i] : undefined));
+    return { items: r.items, picks, i: Math.min(num(r.i), r.items.length - 1), deadline: +r.deadline, done: false };
+  }
+  // the run that is open now (in memory) or waiting in storage
+  const openRun = () => (SS && !SS.done ? SS : savedRun());
+  function start() { SS = { items: buildExam(data(), Math.random), i: 0, picks: [], deadline: Date.now() + MINUTES * 60e3, done: false }; persist(); if (location.hash === '#mock-run') A.route(); else location.hash = 'mock-run'; }
+  function resume() { const r = openRun(); if (!r) return; SS = r; if (location.hash === '#mock-run') A.route(); else location.hash = 'mock-run'; }
+  function discard() { SS = null; stopTimer(); clearRun(); A.route(); }
 
   // tier-2 items are whole questions: feed them back into the quiz history and its spaced repetition
   function record() {
@@ -135,18 +156,19 @@
     });
     Q._setDb(db);
   }
-  function finish() {
+  function finish(quiet) {
     if (!SS || SS.done) return;
-    SS.done = true; stopTimer(); record();
+    SS.done = true; stopTimer(); clearRun(); record();
     const h0 = A.store.get('mock', []), h = Array.isArray(h0) ? h0 : []; h.push({ t: Date.now(), score: score(), n: SS.items.length }); A.store.set('mock', h.slice(-30));
-    if (A.S.view === 'mock') A.route();
+    if (!quiet && A.S.view === 'mock') A.route();
   }
 
   function intro(el) {
-    const h0 = A.store.get('mock', []), h = (Array.isArray(h0) ? h0 : []).filter(x => x && typeof x === 'object').slice(-5).reverse();
+    const h0 = A.store.get('mock', []), h = (Array.isArray(h0) ? h0 : []).filter(x => x && typeof x === 'object').slice(-5).reverse(), run = openRun();
     el.innerHTML = wrap(`<h1>${T('Mock exam', 'מבחן דמה')}</h1>
       <p>${T(`10 ECG items like the real exam: some with a short case, some just "what's on the ECG?". ${MINUTES} minutes (practice pace), no feedback until the end.`, `10 שאלות ECG כמו במבחן: חלקן עם סיפור קצר וחלקן רק "מה רואים ב-ECG?". ‏${MINUTES} דקות (קצב לתרגול), בלי משוב עד הסוף.`)} ${chips(['HS p.213'])}</p>
-      <div class="seg"><button class="btn on" data-mk="start">${T('Start a mock exam', 'להתחיל מבחן דמה')}</button>${SS && !SS.done ? `<a class="btn" href="#mock-run">${T('Continue', 'להמשיך')}</a>` : ''}<a class="btn" href="#mock-eve">${T('Exam-eve page', 'דף ערב המבחן')}</a></div>
+      ${run ? `<div class="mkresume" role="group" aria-label="${T('Unfinished mock exam', 'מבחן דמה פתוח')}"><p><b>${T('You have an unfinished mock exam.', 'יש לך מבחן דמה שלא הסתיים.')}</b></p><div class="seg"><button class="btn on" data-mk="resume">${T('Continue', 'המשך')} (<span dir="ltr">${mmss(run.deadline - Date.now())}</span> ${T('left', 'נותרו')})</button><button class="btn" data-mk="discard">${T('Discard it', 'בטלי')}</button></div></div>` : ''}
+      <div class="seg"><button class="btn ${run ? '' : 'on'}" data-mk="start">${T('Start a mock exam', 'להתחיל מבחן דמה')}</button><a class="btn" href="#mock-eve">${T('Exam-eve page', 'דף ערב המבחן')}</a></div>
       ${h.length ? `<h2 class="sec">${T('Last results', 'תוצאות אחרונות')}</h2><ul class="bul">${h.map(x => `<li><span dir="ltr">${esc(new Date(+x.t || 0).toLocaleDateString('en-GB'))} · ${num(x.score)}/${num(x.n)}</span></li>`).join('')}</ul>` : ''}`);
   }
   function runView(el) {
@@ -199,12 +221,16 @@
 
   function render(el, sub) {
     if (sub === 'eve') { eve(el); return; }
+    if (!SS || SS.done) { const r = savedRun(); if (r && Date.now() >= r.deadline) SS = r; } // reloaded after the time was up
+    if (SS && !SS.done && Date.now() >= SS.deadline) { finish(true); if (sub === 'run') results(el); else location.hash = 'mock-run'; return; } // time ran out while she was away: straight to the results
     if (sub === 'run' && SS) { if (SS.done) results(el); else runView(el); return; }
     intro(el);
   }
   function click(t, ds) {
     if (!ds.mk) return false;
     if (ds.mk === 'start') start();
+    else if (ds.mk === 'resume') resume();
+    else if (ds.mk === 'discard') discard();
     else if (SS && !SS.done) {
       if (ds.mk === 'pick') SS.picks[SS.i] = ds.val;
       else if (ds.mk === 'prev') SS.i = Math.max(0, SS.i - 1);
@@ -214,18 +240,19 @@
         if (left && window.ECGUI.ask) window.ECGUI.ask(T(`${left} items are unanswered. Finish anyway?`, `${left} שאלות בלי תשובה. לסיים בכל זאת?`), T('Finish', 'לסיים'), finish); else finish();
         return true;
       }
-      A.route();
+      persist(); A.route();
     }
     return true;
   }
   function key(e) {
     if (!SS || SS.done || location.hash !== '#mock-run' || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^[1-4]$/.test(e.key)) { SS.picks[SS.i] = SS.items[SS.i].order[+e.key - 1]; A.route(); }
-    else if (e.key === 'Enter' && SS.i < SS.items.length - 1) { e.preventDefault(); SS.i++; A.route(); }
+    if (/^[1-4]$/.test(e.key)) { SS.picks[SS.i] = SS.items[SS.i].order[+e.key - 1]; persist(); A.route(); }
+    else if (e.key === 'Enter' && SS.i < SS.items.length - 1) { e.preventDefault(); SS.i++; persist(); A.route(); }
   }
   function homeCard() {
-    const eveNow = isExamEve(examDate(), Date.now());
-    return `<h3>${eveNow ? T('Exam eve', 'ערב המבחן') : T('Mock exam', 'מבחן דמה')}</h3><p>${eveNow ? T('One page + only what you missed.', 'דף אחד + רק מה שטעית בו.') : T('10 ECGs, like the real thing.', '10 רישומי ECG, כמו במבחן.')}</p>` +
+    const eveNow = isExamEve(examDate(), Date.now()), run = openRun(), left = run ? run.deadline - Date.now() : 0;
+    const open = run ? `<p><b>${left > 0 ? T('A mock exam is open', 'מבחן דמה פתוח') : T('The mock exam time is up', 'הזמן במבחן הדמה נגמר')}</b></p><a class="btn on" href="#mock">${left > 0 ? `${T('Continue', 'המשך')} (<span dir="ltr">${mmss(left)}</span> ${T('left', 'נותרו')})` : T('See the results', 'לתוצאות')}</a> ` : '';
+    return `<h3>${eveNow ? T('Exam eve', 'ערב המבחן') : T('Mock exam', 'מבחן דמה')}</h3><p>${eveNow ? T('One page + only what you missed.', 'דף אחד + רק מה שטעית בו.') : T('10 ECGs, like the real thing.', '10 רישומי ECG, כמו במבחן.')}</p>` + open +
       (eveNow ? `<a class="btn primary" href="#mock-eve">${T('Open', 'לפתוח')}</a> ` : '') + `<a class="btn" href="#mock">${T('Mock exam', 'מבחן דמה')}</a>`;
   }
   root.init = function () {
