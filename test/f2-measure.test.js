@@ -29,9 +29,23 @@ test('C5 pericarditis: ST elevation is measured against TP (±0.3 mm of the true
   });
   assert.deepEqual(bad, []);
 });
-test('C5 biatrial / LAE / RAE / apical HCM: QT is not carried into the next P wave (QTc < 440 and within ±35 ms of the engine QTc)', () => {
+test('C5 biatrial / LAE / RAE / apical HCM: QT is not carried into the next P wave (QTc < 440 and within ±25 ms of the engine QTc)', () => {
   const bad = [];
-  for (const id of ['biatrial', 'lae', 'rae', 'apical_hcm']) bad.push(...sweep(s => { const e = gen(s, id), m = M.measure(e); return m.qtc < 440 && Math.abs(m.qtc - e.params.qtc) <= 35 ? null : `${id} QTc ${m.qtc | 0} vs ${e.params.qtc | 0}`; }));
+  for (const id of ['biatrial', 'lae', 'rae', 'apical_hcm']) bad.push(...sweep(s => { const e = gen(s, id), m = M.measure(e); return m.qtc < 440 && Math.abs(m.qtc - e.params.qtc) <= 25 ? null : `${id} QTc ${m.qtc | 0} vs ${e.params.qtc | 0}`; }));
+  assert.deepEqual(bad, []);
+});
+// LAE: the long P wave's tail still has slope at the 5% threshold, so the QRS onset used to land inside the P wave (≈ 25 ms early on
+// 2 of 50 seeds). The onset is refined past the measured P end; no preset with P waves may measure an onset before its P end.
+test('QRS onset is never before the measured P end on any preset with P waves × 30 seeds', () => {
+  const bad = [];
+  for (const c of loadConds()) {
+    for (let s = 1; s <= 30; s++) {
+      const e = gen(s, c.id);
+      if (!e.beats.some(b => b.p != null && b.q != null)) continue; // AF, flutter, VF, VT, complete AV block: no conducted P waves
+      const m = M.measure(e), b = m.beats.find(b => b.pEnd != null && b.on < b.pEnd - 1e-9);
+      if (b) bad.push(`${c.id} seed ${s}: onset ${(b.on * 1000) | 0} ms < P end ${(b.pEnd * 1000) | 0} ms`);
+    }
+  }
   assert.deepEqual(bad, []);
 });
 test('C5 paced rhythms: T end found (JT-based modified QTc ≤ 440, no runaway into the next beat)', () => {

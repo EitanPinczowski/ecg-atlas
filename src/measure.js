@@ -38,9 +38,13 @@
     });
     // ---- pass 2: P waves. Subtract a median QRST template (aligned on QRS onset, cut at its own T end) of the
     // previous beat, then search the residual in all 12 leads. This finds P waves buried in the preceding T.
-    const tl = I(0.75), tmpl = {}, src = out.filter(b => b.i0 + tl < n && !b.aberrant && !b.ectopic);
+    const tl = I(0.75);
+    let tmpl, src, tCut;
+    // (re)built after the onset refinement below moves a QRS onset, so the template stays aligned on the final onsets
+    const buildTemplate = () => {
+    tmpl = {}; src = out.filter(b => b.i0 + tl < n && !b.aberrant && !b.ectopic);
     for (const l of L12) { const x = L[l], t = new Float32Array(tl); for (let j = 0; j < tl; j++) t[j] = src.length ? med(src.map(b => x[b.i0 + j])) : 0; tmpl[l] = t; }
-    let tCut = tl;
+    tCut = tl;
     if (src.length) {
       const j1 = Math.round(med(src.map(b => b.i1 - b.i0))) + I(0.04);
       let best = null;
@@ -48,15 +52,17 @@
       const t = tmpl[best.l]; let te = best.ti; while (te < tl - 1 && Math.abs(t[te] - best.b0) > 0.03 * Math.abs(best.T) && Math.abs(t[te + 1] - best.b0) <= Math.abs(t[te] - best.b0) + 1e-4) te++;
       tCut = Math.min(tl, te + I(0.02));
     }
+    };
+    buildTemplate();
     function findP(bm, prev, ws, subtract) {
       const we = bm.i0 - I(0.015);
       if (we - ws < I(0.05)) return null;
-      const res = {};
+      const res = {}, bs0 = {};
       for (const l of L12) {
         const x = L[l], r = new Float32Array(we - ws + 1);
         for (let i = ws; i <= we; i++) { const j = subtract && prev ? i - prev.i0 : -1; r[i - ws] = x[i] - (j >= 0 && j < tCut ? tmpl[l][j] - tmpl[l][0] : 0); }
         const b0 = med(Array.from(r)); for (let i = 0; i < r.length; i++) r[i] -= b0;
-        res[l] = r;
+        res[l] = r; bs0[l] = b0;
       }
       const e = new Float32Array(we - ws + 1);
       for (let i = 0; i < e.length; i++) { let s = 0; for (const l of L12) s += res[l][i] * res[l][i]; e[i] = Math.sqrt(s); }
@@ -71,7 +77,13 @@
       let po = g0; while (po > 0 && e[po] > 0.1 * e[g0]) po--;
       if (po === 0) return null;
       let pa = 0; for (let i = po; i <= pkI; i++) pa = Math.max(pa, res.II[i]);
-      return { pOn: (ws + po) / fs, pr: (bm.i0 - ws - po) / fs * 1000, pAmp: pa };
+      // P end: where the residual envelope falls back under 10% of its peak after the last hump. The search runs up to 40 ms past
+      // the QRS onset found so far, because in a long P wave (left atrial enlargement) that onset can lie inside the P tail.
+      // No such dip (P fused with the QRS) → the end of the search window, so nothing is refined.
+      let pe = we;
+      { const wx = Math.min(n - 1, bm.i0 + I(0.04));
+        for (let i = ws + pkI; i <= wx; i++) { let s = 0; for (const l of L12) { const j = subtract && prev ? i - prev.i0 : -1, v = L[l][i] - (j >= 0 && j < tCut ? tmpl[l][j] - tmpl[l][0] : 0) - bs0[l]; s += v * v; } if (Math.sqrt(s) < 0.1 * top) { pe = Math.max(i, ws + pkI); break; } } }
+      return { pOn: (ws + po) / fs, pEnd: pe / fs, pr: (bm.i0 - ws - po) / fs * 1000, pAmp: pa };
     }
     // ---- pass 3: per-lead amplitudes (baseline = PR segment just before QRS onset); ST and T end against the TP
     // baseline (the isoelectric stretch after the T wave, before the next P): the PR segment is depressed in pericarditis
@@ -93,7 +105,7 @@
       }
       return cand.length ? (cand.filter(c => lastHumpI > c).pop() ?? cand[0]) : -1;
     };
-    for (let k = 0; k < out.length; k++) {
+    const pass3 = () => { for (let k = 0; k < out.length; k++) {
       const bm = out[k], on = bm.i0, off = bm.i1, nextQ = bm.nextQ, bl0 = Math.max(0, on - I(0.012));
       bm.lead = {};
       const tw0 = off + I(0.04), tp0 = tpBase(k, tw0);
@@ -129,16 +141,40 @@
       { const ds = ['II', 'V2', 'V3', 'V5'].map(l => bm.lead[l]), big = Math.max(...ds.map(d => Math.abs(d.T)));
         bm.tEnd = Math.max(...ds.filter(d => Math.abs(d.T) >= 0.5 * big).map(d => d.tEnd)); }
       bm.qt = (bm.tEnd - bm.on) * 1000;
-    }
+    } };
+    pass3();
     // ---- P search.
     // Stage 1: isolated P waves in the quiet window after the previous T.
     // Stage 2 (P buried in T): learn a 12-lead P template from the isolated ones and the P–P cadence, predict where
     // every P must fall, build a P-free QRST template, subtract it, and refine each predicted P by multi-lead cross-correlation.
-    const iso = [], isoPr = [];
-    for (let k = 0; k < out.length; k++) {
-      const bm = out[k], prev = out[k - 1];
-      const p = prev ? findP(bm, prev, I(prev.tEnd) + I(0.01), false) : findP(bm, null, Math.max(0, bm.i0 - I(0.5)), false);
-      if (p) { Object.assign(bm, p); iso.push(p.pOn); isoPr.push(p.pr); }
+    let iso, isoPr;
+    const isolatedP = () => {
+      iso = []; isoPr = [];
+      for (let k = 0; k < out.length; k++) {
+        const bm = out[k], prev = out[k - 1];
+        const p = prev ? findP(bm, prev, I(prev.tEnd) + I(0.01), false) : findP(bm, null, Math.max(0, bm.i0 - I(0.5)), false);
+        if (p) { Object.assign(bm, p); iso.push(p.pOn); isoPr.push(p.pr); }
+      }
+    };
+    isolatedP();
+    // Onset refinement. Pass 1 walks the 12-lead slope back from the QRS peak to 5% of its maximum; the tail of a long
+    // P wave (left atrial enlargement) still has that much slope, so the onset can land inside the P wave. For every beat whose
+    // onset lies before its P end, move it to the first sample after the P end where the slope crosses the same threshold
+    // (+5 samples for the max filter, as in pass 1). The onsets feed the QRST template, QT, ST, the P window and PR, so they
+    // are rebuilt and the P search is rerun on the corrected onsets.
+    {
+      let moved = false;
+      for (const bm of out) {
+        if (bm.pEnd == null || bm.ectopic) continue;
+        const pe = Math.round(bm.pEnd * fs), pi = Math.round(bm.pk * fs), thr = TH.slope * bm.pkS;
+        if (pe <= bm.i0 || pe >= pi) continue;
+        let j = pe; while (j < pi && sp[j] <= thr) j++;
+        if (j > pe) j += 5;
+        j = Math.min(pi, j);
+        if (j <= bm.i0 || j >= bm.i1) continue;
+        bm.i0 = j; bm.on = j / fs; bm.qrs = (bm.i1 - j) / fs * 1000; moved = true;
+      }
+      if (moved) { for (const bm of out) { delete bm.pOn; delete bm.pEnd; delete bm.pr; delete bm.pAmp; } buildTemplate(); pass3(); isolatedP(); }
     }
     const missing = out.filter((b, k) => b.pr == null && k > 0 && !b.ectopic);
     let scan = null;
