@@ -131,7 +131,7 @@
   }
   function ring(p) { const r = 34, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 80 80" role="img" aria-label="${Math.round(p * 100)}%"><circle cx="40" cy="40" r="${r}" class="rbg"/><circle cx="40" cy="40" r="${r}" class="rfg" stroke-dasharray="${(p * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle">${Math.round(p * 100)}%</text></svg>`; }
 
-  const PLAN_NEW = 15, PLAN_Q = 5, SEC_PER_CARD = 24, COMFORT = 30, DEF_PACE = 25;
+  const PLAN_Q = 5, COMFORT = 30, DEF_PACE = 25;
   const dayStartOf = now => { const d = new Date(now); d.setHours(0, 0, 0, 0); return d.getTime(); };
   const RV = () => window.ECGReview, SR = () => window.SRS;
   const fmtDM = ms => { const d = new Date(ms); return d.getDate() + '.' + (d.getMonth() + 1); };
@@ -139,20 +139,15 @@
   // cards: the true counts from ECGReview (the same queue the Review screen serves), capped to a comfortable number of new cards
   function cardsPlan(now, reviewOnly) {
     if (!RV() || !SR() || !RV().counts) return null;
-    const c = RV().counts('all', now), st = RV().load(), o = SR().opts(st.settings), dn = SR().doneToday(st.log || [], now, o);
-    const due = c.learning + c.review, newLeft = reviewOnly ? 0 : Math.max(0, Math.min(c.new, PLAN_NEW - dn.new)), total = due + newLeft;
-    return { key: 'cards', due, newLeft, total, mins: Math.max(1, Math.round(total * SEC_PER_CARD / 60)), done: total === 0, st, o };
+    const t = RV().todayCounts(now), st = RV().load(), o = SR().opts(st.settings); // ONE definition of "today": ECGReview.todayCounts (caps included)
+    const due = t.due, newLeft = reviewOnly ? 0 : t.new, total = due + newLeft;
+    return { key: 'cards', due, newLeft, total, mins: Math.max(1, t.minutes), done: total === 0, backlog: t.backlog, st, o };
   }
-  // every card that is due today or earlier, ignoring the daily cap (the real backlog)
-  function backlog(st, o, now) {
-    const end = SR().dayStart(now, o) + SR().DAY; let n = 0;
-    for (const c of Object.values(st.cards || {})) if (c && c.state !== 'new' && !c.suspended && c.due < end) n++;
-    return n;
-  }
-  // catch-up line: "116 cards due · at 25 a day you finish by 9.12"; the finish is always at least 2 days before the exam
+  // catch-up line: "116 cards waiting in all · at 25 a day you finish by 9.12"; the finish is always at least 2 days before the exam.
+  // The count is the backlog of the same deck as today's plan (every due card, ignoring the review cap).
   function catchUp(cp, d, now) {
     if (!cp || d < 3) return null;
-    const bl = backlog(cp.st, cp.o, now), capSet = cp.st.settings && cp.st.settings.reviewsPerDay && cp.st.settings.reviewsPerDay < 200 ? cp.st.settings.reviewsPerDay : 0;
+    const bl = cp.backlog, capSet = cp.st.settings && cp.st.settings.reviewsPerDay && cp.st.settings.reviewsPerDay < 200 ? cp.st.settings.reviewsPerDay : 0;
     if (bl <= COMFORT && !capSet) return null;
     let pace = capSet || DEF_PACE, days = Math.ceil(bl / pace); const room = Math.max(1, d - 2);
     if (days > room) { pace = Math.ceil(bl / room); days = room; }
@@ -166,20 +161,30 @@
   }
   function weakest(db) {
     try {
-      const h = QC.stats(db.attempts || [], window.ECG_DATA.questions || []).heat || {}, rows = [];
-      for (const [c, t] of Object.entries(h)) { let a = 0, n = 0; for (const v of Object.values(t)) { a += v[0]; n += v[1]; } if (n >= 3) rows.push({ c, n, acc: a / n }); }
-      rows.sort((x, y) => x.acc - y.acc); const w = rows[0]; if (!w) return null;
-      const cat = (A.CATS || []).find(x => x[0] === w.c); return { name: cat ? (he() ? cat[2] : cat[1]) : w.c, pct: Math.round(w.acc * 100), n: w.n };
+      const w = QC.weakCategory(db.attempts || [], window.ECG_DATA.questions || []); if (!w) return null;
+      const cat = (A.CATS || []).find(x => x[0] === w.cat); return { cat: w.cat, name: cat ? (he() ? cat[2] : cat[1]) : w.cat, pct: Math.round(w.acc * 100), n: w.n };
     } catch (e) { return null; }
   }
-  // one new High-yield condition per day: the same one all day (and carried over until it was opened)
-  function newPlan(now, db) {
-    const seen = store.get('seen', {}) || {}, day = new Date(now).toDateString(), t0 = dayStartOf(now);
+  // list order of the Learn tab: yield (High, Med, Low), then subject (the order of the subject strip), then data order
+  const YR = { High: 0, Med: 1, Low: 2 };
+  A.listOrder = () => { const ci = (A.CATS || []).map(c => c[0]); return ORDER.slice().sort((a, b) => YR[COND[a].examYield.level] - YR[COND[b].examYield.level] || ci.indexOf(COND[a].category) - ci.indexOf(COND[b].category) || ORDER.indexOf(a) - ORDER.indexOf(b)); };
+  A.weakCat = () => { try { const w = weakest(Q()._db()); return w ? w.cat : null; } catch (e) { return null; } };
+  // ONE picker for "the new condition": Today's "one new condition" and the Learn tab's "next condition" both call it.
+  // The highest-yield condition she has not opened (and has not answered questions on) in her weakest subject; no data: the first in list order.
+  // Today's choice is kept all day (and carried over until it was opened). peek: do not store it; and once today's was opened, give the one after it.
+  A.nextNewCondition = (now, peek) => {
+    now = now || Date.now(); const db = Q()._db(), seen = store.get('seen', {}) || {}, t0 = dayStartOf(now);
+    const p = store.get('plan', null), keep = p && p.id && COND[p.id] && (!seen[p.id] || seen[p.id] >= t0);
+    if (keep && !(peek && seen[p.id])) return p.id;
     const tried = new Set(); for (const q of window.ECG_DATA.questions || []) { if ((db.sr || {})[q.id]) for (const c of q.conditions || []) tried.add(c); }
-    let p = store.get('plan', null);
-    const ok = p && p.id && COND[p.id] && (!seen[p.id] || seen[p.id] >= t0);
-    if (!ok) { const id = HY.find(x => COND[x].category !== 'ref' && !seen[x] && !tried.has(x)); if (!id) return null; p = { day, id }; store.set('plan', p); }
-    return { key: 'new', id: p.id, done: !!seen[p.id] && seen[p.id] >= t0, mins: 10 };
+    const w = weakest(db), id = QC.pickNewCondition({ order: A.listOrder(), cat: x => COND[x].category, level: x => COND[x].examYield.level, skip: x => COND[x].category === 'ref' || seen[x] || tried.has(x), weakCat: w && w.cat });
+    if (id && !peek) store.set('plan', { day: new Date(now).toDateString(), id });
+    return id;
+  };
+  function newPlan(now, db) {
+    const seen = store.get('seen', {}) || {}, t0 = dayStartOf(now), id = A.nextNewCondition(now, false);
+    if (!id) return null;
+    return { key: 'new', id, done: !!seen[id] && seen[id] >= t0, mins: 10 };
   }
   const condName = id => { const c = COND[id], hb = window.ECG_DATA.index && window.ECG_DATA.index[id] && window.ECG_DATA.index[id].he; return he() ? (hb || c.names.en) : c.names.en; };
   const mockHist = () => { const h = store.get('mock', []); return Array.isArray(h) ? h.filter(x => x && typeof x === 'object') : []; };
@@ -221,7 +226,7 @@
           attr = `data-home="newcond" data-id="${esc(it.id)}"`; title = P2('One new condition', 'מצב חדש אחד');
           detail = `${esc(condName(it.id))} · ${P2('about ' + it.mins + ' min', 'כ-' + it.mins + ' דק׳')}`;
         }
-        return `<li class="pi ${it.done ? 'done' : ''}"><span class="tick" aria-hidden="true">${it.done ? '✓' : (i + 1)}</span><button class="prow" ${attr}><b>${title}</b><small>${it.key === 'new' ? detail : esc(detail)}</small></button>${it.done ? `<span class="vh">${P2('done today', 'הושלם היום')}</span>` : ''}</li>`;
+        return `<li class="pi ${it.done ? 'done' : ''}"><span class="tick" aria-hidden="true">${it.done ? '✓' : (i + 1)}</span><button class="prow" ${attr}><b>${title}</b><small${it.key === 'cards' ? ` data-today-due="${it.due}" data-today-total="${it.total}"` : ''}>${it.key === 'new' ? detail : esc(detail)}</small></button>${it.done ? `<span class="vh">${P2('done today', 'הושלם היום')}</span>` : ''}</li>`;
       };
       const first = plan.find(x => !x.done), left = plan.filter(x => !x.done).reduce((s, x) => s + x.mins, 0);
       const heroT = first ? (first.key === 'cards' ? P2('Start: cards', 'התחילי: כרטיסים') : first.key === 'quiz' ? P2('Start: questions', 'התחילי: שאלות') : P2('Start: a new condition', 'התחילי: מצב חדש')) : P2('Today\'s plan is done', 'התוכנית של היום הושלמה');
@@ -229,7 +234,7 @@
       const w = qp.weak;
       const weak = w ? (w.pct < 85 ? P2(`Weakest: ${w.name}, ${w.pct}% correct.`, `החלש ביותר: ${w.name}, ${w.pct}% נכון.`) : P2('No weak topic right now: every topic is above 85%.', 'אין כרגע נושא חלש: כל הנושאים מעל 85%.')) : P2('Your weakest topic shows up here after a few answers.', 'הנושא החלש שלך יופיע כאן אחרי כמה תשובות.');
       const cu = catchUp(cp, d, now);
-      const cuHtml = cu ? `<div class="catchup"><span>${P2(`${cu.bl} cards due · at ${cu.pace} a day you finish by ${fmtDM(cu.fin)}`, `${cu.bl} כרטיסים לחזרה · בקצב של ${cu.pace} ביום תסיימי עד ${fmtDM(cu.fin)}`)}</span><span class="stepper" role="group" aria-label="${P2('Daily cap', 'מכסה יומית')}"><button class="btn" data-home="cap-" aria-label="${P2('Fewer per day', 'פחות ביום')}">−</button><b dir="ltr">${cu.pace}</b><button class="btn" data-home="cap+" aria-label="${P2('More per day', 'יותר ביום')}">+</button></span></div>` : '';
+      const cuHtml = cu ? `<div class="catchup"><span data-today-backlog="${cu.bl}">${P2(`${cu.bl} cards waiting in all · at ${cu.pace} a day you finish by ${fmtDM(cu.fin)}`, `${cu.bl} כרטיסים לחזרה בסך הכול · בקצב של ${cu.pace} ביום תסיימי עד ${fmtDM(cu.fin)}`)}</span><span class="stepper" role="group" aria-label="${P2('Daily cap', 'מכסה יומית')}"><button class="btn" data-home="cap-" aria-label="${P2('Fewer per day', 'פחות ביום')}">−</button><b dir="ltr">${cu.pace}</b><button class="btn" data-home="cap+" aria-label="${P2('More per day', 'יותר ביום')}">+</button></span></div>` : '';
       main = `<button class="hero" data-home="plan"><span class="hico" aria-hidden="true">▶</span><span><b>${heroT}</b><small>${heroS}</small></span></button>
         <ol class="plan" aria-label="${P2("Today's plan", 'התוכנית של היום')}">${plan.map(row).join('')}</ol>
         <p class="weak">${weak}</p>${cuHtml}`;
@@ -242,7 +247,7 @@
     el.innerHTML = `<div class="home">
       <h1>${P2('Today', 'היום')} ${chip}</h1>
       ${banner}${main}
-      ${d > 0 ? `<section class="hside hprogw"><section class="hprog">${ring(m.p)}<div><b>${P2('High-yield mastered', 'נושאים בתשואה גבוהה שנשלטו')}</b><p class="note">${P2(`${m.done} of ${m.n} conditions ready.`, `${m.done} מתוך ${m.n} מצבים מוכנים.`)}</p></div></section></section>` : ''}
+      ${d > 0 ? `<section class="hside hprogw"><section class="hprog">${ring(m.p)}<div><b>${P2('High-yield conditions mastered', 'מצבים בתשואה גבוהה שנשלטו')}</b><p class="note" data-ring-conditions>${P2(`${m.done} of ${m.n} conditions (not cards) are ready.`, `${m.done} מתוך ${m.n} מצבים (לא כרטיסים) מוכנים.`)}</p></div></section></section>` : ''}
       ${whatsnew}
       ${extra ? `<div class="hcards hextra">${extra}</div>` : ''}
       ${d >= 0 ? `<section class="hexam"><label for="hExam"><b>${P2('Exam date', 'תאריך המבחן')}</b></label><input type="date" id="hExam" data-examdate value="${esc(A.examDate())}"></section>` : ''}

@@ -56,6 +56,7 @@
   };
   // the next condition to open: the first one in exam-weight order she has not opened; after all were opened, the first with no card or question yet
   H.nextCond = from => {
+    if (!from && A.nextNewCondition) { const id = A.nextNewCondition(Date.now(), true); if (id) return id; } // the same picker as Today's "one new condition" (weakest subject first)
     const ord = H.order(), d = H.dots(), i0 = from ? ord.indexOf(from) : -1, rot = ord.slice(i0 + 1).concat(ord.slice(0, Math.max(0, i0 + 1)));
     const pick = f => rot.find(id => id !== from && f(d[id]));
     return pick(x => !x.seen) || pick(x => !x.cards) || pick(x => !x.qs) || null;
@@ -128,9 +129,12 @@
     const d = H.dots(), hits = q.trim() ? new Set(A.searchIds(q) || []) : null, ord = H.order().filter(id => !hits || hits.has(id));
     if (!ord.length) return `<p class="legend">${P2('No match. Try English, Hebrew or an abbreviation (WPW, LBBB…).', 'אין התאמה. אפשר באנגלית, בעברית או בקיצור (WPW, LBBB…).')}</p>`;
     let out = '', cur = '';
-    for (const id of ord) {
-      const y = COND[id].examYield.level;
-      if (y !== cur) { if (cur) out += '</ul>'; cur = y; out += `<h2 class="sec lrn-h">${esc(ylabel(y))}</h2><ul class="lrn-list">`; }
+    // her weakest subject's group comes first and is marked (not while searching)
+    const wk = !hits && window.ECGQuizCore && A.weakCat ? A.weakCat() : null, first = wk ? ord.filter(id => COND[id].category === wk) : [];
+    const seq = first.length ? first.concat(ord.filter(id => COND[id].category !== wk)) : ord;
+    for (const id of seq) {
+      const y = first.length && COND[id].category === wk ? 'weak' : COND[id].examYield.level;
+      if (y !== cur) { if (cur) out += '</ul>'; cur = y; out += y === 'weak' ? `<h2 class="sec lrn-h lrn-weak" data-weak-group="${esc(wk)}">${P2('Your weakest subject: ' + catName(wk), 'הנושא החלש שלך: ' + catName(wk))}</h2><ul class="lrn-list">` : `<h2 class="sec lrn-h">${esc(ylabel(y))}</h2><ul class="lrn-list">`; }
       out += `<li><a class="lrn-row" href="#atlas-${id}" data-cond-row="${id}"><span class="lrn-name">${esc(cn(id))}<small lang="${he() ? 'en' : 'he'}">${esc(cnOther(id))}</small></span><span class="lrn-sub">${esc(catName(COND[id].category))}</span>${dotsHtml(d[id])}</a></li>`;
     }
     return out + '</ul>';

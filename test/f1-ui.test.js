@@ -96,11 +96,11 @@ test('C8: exam simulation scores against all 12 questions (unanswered = 0)', () 
 test('C11: quiz home "due now" does not count never-seen questions', () => {
   const b = boot();
   b.Q.render(b.el, '');
-  assert.match(b.el.innerHTML, /<b>0<\/b> due now/);
+  assert.match(b.el.innerHTML, /<b>0<\/b> questions \(not cards\) are due/);
   // one question seen and due
   const ls = storage({ init: [['ecg.quiz', JSON.stringify({ v: 1, attempts: [], sr: { [questions[0].id]: { box: 1, due: 1, n: 1, ok: 0, last: 1 } } })]] });
   const b2 = boot({ ls }); b2.Q.render(b2.el, '');
-  assert.match(b2.el.innerHTML, /<b>1<\/b> due now/);
+  assert.match(b2.el.innerHTML, /<b>1<\/b> questions \(not cards\) are due/);
   assert.equal(QC.dueNow(questions, { attempts: [], sr: {} }, {}), 0);
 });
 

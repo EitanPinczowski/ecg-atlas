@@ -105,9 +105,9 @@
   const catLabel = k => { const c = (A.CATS || []).find(x => x[0] === k); return c ? (HE() ? c[2] : c[1]) : k; };
   // accuracy by subject (all tiers together) from the tracker data: { cat: {acc, n} }; weak = the lowest with at least 3 answers
   function bySubject() {
-    const heat = QC.stats(DB.attempts, QS).heat || {}, out = {}; let weak = null;
-    for (const [k, tiers] of Object.entries(heat)) { let a = 0, n = 0; for (const v of Object.values(tiers)) { a += v[0]; n += v[1]; } out[k] = { acc: n ? a / n : null, n }; if (n >= 3 && (!weak || out[k].acc < out[weak].acc)) weak = k; }
-    return { by: out, weak };
+    const heat = QC.stats(DB.attempts, QS).heat || {}, out = {}, w = QC.weakCategory(DB.attempts, QS); // the same weakest subject as Today's plan and the Learn tab
+    for (const [k, tiers] of Object.entries(heat)) { let a = 0, n = 0; for (const v of Object.values(tiers)) { a += v[0]; n += v[1]; } out[k] = { acc: n ? a / n : null, n }; }
+    return { by: out, weak: w ? w.cat : null };
   }
   function home(el) {
     stopTimer(); clearAuto(); fresh();
@@ -128,10 +128,9 @@
           <div class="seg"><select id="qLen" aria-label="Length"><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="0">All of them</option></select></div>
           <button class="btn on" data-qstart="practice">Start practice</button></div></details></section>
       <section class="qmist" id="qMist"><h2>${P2('My mistakes', 'הטעויות שלי')} <span class="chip" data-mistakes="${mist}">${mist}</span></h2>
-        <p class="legend">${mist ? P2(mist + ' questions you got wrong or only partly right. Each one comes back within 2 days and leaves the list after 2 right answers in a row.', mist + ' שאלות שטעית בהן או שענית נכון רק בחלק. כל אחת חוזרת תוך יומיים ויוצאת מהרשימה אחרי 2 תשובות נכונות ברצף.') : P2('No open mistakes right now. A wrong answer will show up here.', 'אין טעויות פתוחות כרגע. תשובה שגויה תופיע כאן.')} ${P2('<b>' + due + '</b> due now for a repeat.', '<b>' + due + '</b> ממתינות עכשיו לחזרה.')}</p>
+        <p class="legend">${mist ? P2(mist + ' questions you got wrong or only partly right. Each one comes back within 2 days and leaves the list after 2 right answers in a row.', mist + ' שאלות שטעית בהן או שענית נכון רק בחלק. כל אחת חוזרת תוך יומיים ויוצאת מהרשימה אחרי 2 תשובות נכונות ברצף.') : P2('No open mistakes right now. A wrong answer will show up here.', 'אין טעויות פתוחות כרגע. תשובה שגויה תופיע כאן.')} <span data-q-due="${due}">${P2('<b>' + due + '</b> questions (not cards) are due for a repeat now.', '<b>' + due + '</b> שאלות (לא כרטיסים) ממתינות עכשיו לחזרה.')}</span></p>
         ${mist ? `<ul class="mlist">${mlist.slice(0, 5).map(mrow).join('')}</ul>${mlist.length > 5 ? `<details class="mini"><summary>${P2('Show all ' + mlist.length, 'הצגת כל ' + mlist.length)}</summary><ul class="mlist">${mlist.slice(5).map(mrow).join('')}</ul></details>` : ''}` : ''}
         <div class="seg">${mist ? `<button class="btn on" data-qstart="mistakes">${P2('Practise my mistakes', 'לתרגל את הטעויות')} (<span dir="ltr">${Math.min(mist, PRACTICE_N)}</span>)</button>` : ''}<a class="btn" href="#review-mistakes">${P2('Mistake cards', 'כרטיסי הטעויות')}</a></div></section>
-      <button class="hero alt" data-home="today"><span class="hico" aria-hidden="true">▶</span><span><b>Today's session (up to ${TODAY_N} questions)</b><small>Reviews due + weakest topic + new High-yield cases</small></span></button>
       <details class="qmore" id="qMore"><summary>${P2('More modes', 'עוד מצבים')}</summary><div class="qcards">
         <div class="qcard" data-xmode="read"><h2>${P2('Blind read', 'קריאה עיוורת')}</h2><p>${P2('A tracing with no name. Walk rate, rhythm, axis, intervals, ST/T and other, then name it. 5 tracings.', 'אק״ג בלי שם. עוברים על קצב, מקצב, ציר, מרווחים, ST/T ואחר, ורק בסוף מנחשים את האבחנה. 5 אק״גים.')}</p><a class="btn on" href="#quiz-read">${P2('Start blind read', 'להתחיל קריאה עיוורת')}</a></div>
         <div class="qcard" data-xmode="duel"><h2>${P2('Look-alike duel', 'דו-קרב דומים')}</h2><p>${P2('Two tracings from conditions you tend to mix up: which one is which? 8 duels, starting with your most confusing pairs.', 'שני אק״גים של מצבים שמתבלבלים ביניהם: מי מהם מי? 8 דו-קרבות, מתחילים מהזוגות שהכי מבלבלים אותך.')}</p><a class="btn on" href="#quiz-duel">${P2('Start duels', 'להתחיל דו-קרבות')}</a></div>
@@ -157,6 +156,7 @@
     else if (mode === 'today') ids = QC.todayQueue(QS, DB, { yieldOf, n: (o && o.n) || TODAY_N, r: Math.random, daysLeft: dLeft() });
     else if (mode === 'exam') { const pick = (t, n) => QC.shuffle(QS.filter(q => q.tier === t), Math.random).slice(0, n).map(q => q.id); ids = QC.shuffle([...pick(1, 5), ...pick(2, 4), ...pick(3, 3)], Math.random); }
     else ids = QC.shuffle(QS.filter(q => q.tier === 1).map(q => q.id), Math.random);
+    if (mode === 'practice' || mode === 'drill' || mode === 'today') ids = QC.noTier3First(ids, id => (QI[id] || {}).tier, 3); // positions 1-3 are never a Tier 3 item (it forces a typed reading first)
     SS = { mode, ids, i: 0, results: [], readAll, t0: Date.now(), score: 0, n: 0, cond: o.cond || null };
     if (!ids.length) { ECGUI.notice(mode === 'mistakes' ? (HE() ? 'אין טעויות פתוחות כרגע.' : 'No open mistakes right now.') : HE() ? 'אין עדיין שאלות על המצב הזה.' : 'No questions on this condition yet.', { kind: 'info' }); SS = null; clearSession(); return; }
     if (mode === 'exam') SS.deadline = Date.now() + 18 * 60e3;
@@ -386,6 +386,8 @@
     const xm = sub && MODES_X[sub.split('-')[0]];
     if (xm) { EXT = sub.split('-')[0]; xm(el, sub.slice(EXT.length + 1)); chip(); return; }
     EXT = null;
+    // #quiz-sprint and #quiz-flash start their own mode (60-second sprints are not resumable, so a fresh one begins unless one is running)
+    if ((sub === 'sprint' || sub === 'flash') && !(SS && SS.mode === sub && !SS.restored)) { start(sub); chip(); return; }
     // the quiz home keeps an open session ("Continue question 4/10"); a mode route without a session falls back to the home
     // a session found in storage after a reload waits on the home until she taps "Continue question X/Y"
     if (!sub || !SS || SS.restored || !['practice', 'drill', 'exam', 'sprint', 'flash', 'today', 'mistakes'].includes(sub)) { home(el); chip(); return; }

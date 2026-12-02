@@ -25,6 +25,13 @@
   const bidi = (s, force) => UI.bidi(s, force);
   const span = s => (isHe(s) ? '<span class="he" lang="he" dir="rtl">' + bidi(s, true) + '</span>' : '<span' + (lang() === 'he' ? ' dir="rtl"' : '') + ' data-noi18n>' + bidi(s) + '</span>');
 
+  // the conditions of the open mistakes: the quiz's own list (ECGQuiz.mistakesList), so the Cards tab and the quiz home agree
+  function mistakeConds() {
+    try {
+      const Q = window.ECGQuiz, QI = {}; for (const q of (window.ECG_DATA || {}).questions || []) QI[q.id] = q;
+      return Q && Q.mistakesList ? Q.mistakesList().map(m => QI[m.qid] && (QI[m.qid].conditions || [])[0]).filter(Boolean) : [];
+    } catch (e) { return []; }
+  }
   function settings(st) {
     const ex = A.examDate ? A.examDate() : A.store.get('examDate', null), o = Object.assign({}, st.settings || {});
     if (ex) o.examAt = new Date(ex + 'T08:00:00').getTime();
@@ -73,7 +80,10 @@
     return q;
   }
   function pick(st, now) {
-    const o = settings(st), cs = allCards(st);
+    // the queue of "all" is today's plan: new cards capped like the Today plan (SRS.todayCounts); the other decks keep newPerDay
+    let o = settings(st); const cs = allCards(st);
+    if (deck === 'all') o = window.SRS.planOpts(o);
+    if (deck === 'mistakes') o.mistakeConds = mistakeConds();
     if (deck === 'cram') {
       const c = window.SRS.cramQueue(cs.filter(x => x.hy).map(x => x.id), st.cards, now, id => byId[id] && byId[id].hy); // PLAN suggestion 4: High-yield only
       return { q: { learning: [], review: c, new: [], next: c[0] || null, counts: { new: 0, learning: 0, review: c.length } }, o, inDeck: new Set(c) };
@@ -114,6 +124,12 @@
   R.locked = id => { const st = load(), cs = allCards(st); return lockFn(st, cs, Date.now())(id); };
   let leechNote = null;
   R.newQueue = (dk, now) => { const st = load(), keep = deck; deck = dk || 'all'; const r = pick(st, now || Date.now()).q.new.slice(); deck = keep; return r; }; // ids of today's new cards, in order
+  // THE number of "cards today": {due, new, total, minutes, learning, review, backlog}. The Today plan, its catch-up line and the Cards tab all read it.
+  R.todayCounts = now => {
+    const st = load(); now = now || Date.now(); const cs = allCards(st), lock = lockFn(st, cs, now), o = settings(st);
+    const ids = window.SRS.deckIds(cs, 'all', st.cards, now, o).filter(id => !(st.cards[id] && st.cards[id].suspended) && !lock(id));
+    return window.SRS.todayCounts(ids, st.cards, st.log, now, o);
+  };
   R.counts = (dk, now) => { const st = load(), keep = deck; deck = dk || 'all'; const r = pick(st, now || Date.now()).q.counts; deck = keep; return r; };
 
   // ---------- drawing the tracing (ECG / occlusion cards) ----------
@@ -365,9 +381,9 @@
     const now = Date.now(), L = deckList(), he = lang() === 'he', st = load();
     const row = d => { const c = R.counts(d[0], now); return '<a class="dk-row" href="#review-' + d[0] + '"><span class="dk-name">' + label(d) + '</span>' + cnt(c) + '</a>'; };
     const noNew = !window.SRS.isNewAllowed(now, settings(st));
-    const q = R.counts('all', now), n = q.new + q.learning + q.review;
-    const queue = '<section class="dk-queue" aria-label="' + (he ? 'התור להיום' : 'Today\'s queue') + '"><p class="dk-qline" data-noi18n>' + (n ?
-      (he ? '<span class="he" lang="he">חזרה: <b>' + n + '</b> כרטיסים לפניך</span>' : 'Review: <b>' + n + '</b> cards ahead of you') :
+    const q = R.todayCounts(now), n = q.total; // the same number as the Today plan: cards to review + new cards of the day
+    const queue = '<section class="dk-queue" aria-label="' + (he ? 'התור להיום' : 'Today\'s queue') + '"><p class="dk-qline" data-noi18n data-today-total="' + n + '">' + (n ?
+      (he ? '<span class="he" lang="he">היום: <b>' + n + '</b> כרטיסים (' + q.due + ' לחזרה + ' + q.new + ' חדשים)</span>' : 'Today: <b>' + n + '</b> cards (' + q.due + ' to review + ' + q.new + ' new)') :
       (he ? '<span class="he" lang="he">סיימת את הכרטיסים להיום.</span>' : 'You are done with the cards for today.')) + '</p>' + cnt(q) +
       (n ? '<a class="btn primary dk-start" href="#review-all">' + (he ? '▶ התחילי' : '▶ Start') + '</a>' : '<a class="btn dk-start" href="#review-all">' + (he ? 'בכל זאת לפתוח את התור' : 'Open the queue anyway') + '</a>') + '</section>';
     // Drill needs a condition: the one with the most forgotten cards (leeches first)
@@ -379,10 +395,15 @@
     el.innerHTML = '<section class="rv dk"><header class="rv-head"><h1 class="rv-h1">' + (he ? 'כרטיסים' : 'Cards') + '</h1></header>' + queue +
       (noNew ? '<p class="dk-note">Last days before the exam: reviews only, no new cards.</p>' : '') +
       '<h3>' + (he ? 'חפיסות' : 'Decks') + '</h3><div class="dk-legend"><span class="n-new">New</span> · <span class="n-lrn">Learning</span> · <span class="n-due">Due</span></div>' +
-      '<div class="dk-list">' + (window.SRS.isCram(now, settings(st)) ? [['cram', 'Cram (last 3 days)', 'שינון אחרון (3 ימים)']] : []).concat(L.filtered.filter(d => d[0] !== 'all')).map(row).join('') + '</div>' + planLine(now) +
+      '<div class="dk-list">' + (window.SRS.isCram(now, settings(st)) ? [['cram', 'Cram (last 3 days)', 'שינון אחרון (3 ימים)']] : []).concat(L.filtered.filter(d => d[0] !== 'all')).map(row).join('') + '</div>' + mistakesLine() + planLine(now) +
       '<h3>By level</h3><div class="dk-list">' + L.levels.map(row).join('') + '</div><p class="dk-legend">Level 2 opens for a condition once you have seen its level 1 cards; level 3 once its level 2 cards were answered Good.</p>' +
       '<h3>By category</h3><div class="dk-list">' + L.cats.map(row).join('') + '</div>' +
       '<h3>Settings</h3><div class="dk-list">' + L.terms.map(row).join('') + '<button class="btn" data-rv="terms" aria-pressed="' + !!(st.settings || {}).terms + '">' + (he ? ((st.settings || {}).terms ? 'להסתיר את חפיסת המונחים' : 'להציג את חפיסת המונחים (עברית ↔ אנגלית)') : ((st.settings || {}).terms ? 'Hide the Terms deck' : 'Show the Terms deck (Hebrew ↔ English words)')) + '</button></div>' + details + '</section>';
+  }
+  // the "My mistakes" deck is built from the quiz's open mistakes (the same list as the Practice home): say so, with that number
+  function mistakesLine() {
+    const n = mistakeConds().length, Q = window.ECGQuiz, m = Q && Q.mistakesCount ? Q.mistakesCount() : 0; if (!m && !n) return '';
+    return '<p class="dk-legend" data-noi18n data-mistakes-open="' + m + '">' + (lang() === 'he' ? '<span class="he" lang="he" dir="rtl">"הטעויות שלי": כרטיסים של המצבים ב-' + m + ' שאלות הטעויות הפתוחות (כמו ברשימה בתרגול).</span>' : '"My mistakes": cards of the conditions in your ' + m + ' open quiz mistakes (the same list as Practice).') + '</p>';
   }
   // "all High-yield level 1-2 cards are introduced by <date>" at the current new-cards-per-day limit
   function planLine(now) {

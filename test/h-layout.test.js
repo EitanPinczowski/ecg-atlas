@@ -189,7 +189,7 @@ test('Cards tab: the queue and one start button first, the deck picker second, D
   await page.waitForSelector('.dk-queue');
   const order = await page.evaluate(() => { const s = document.querySelector('.dk'), kids = [...s.children].map(c => c.className || c.tagName); return { q: kids.findIndex(k => /dk-queue/.test(k)), list: kids.findIndex(k => /dk-list/.test(k)) }; });
   assert.ok(order.q >= 0 && order.list > order.q, 'queue before the deck picker: ' + JSON.stringify(order));
-  assert.match(await page.locator('.dk-qline').innerText(), /חזרה: \d+ כרטיסים לפניך/);
+  assert.match(await page.locator('.dk-qline').innerText(), /היום: \d+ כרטיסים/);
   assert.equal(await page.locator('a.dk-start[href="#review-all"]').count(), 1);
   const sum = page.locator('.dk-more summary'); assert.equal((await sum.innerText()).trim(), 'פרטים');
   assert.equal(await page.locator('.dk-more').evaluate(d => d.open), false, 'closed by default');
