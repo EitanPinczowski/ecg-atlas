@@ -40,7 +40,7 @@ t2('E-TACHY-AF-CARDIOVERT', 'tachy', ['af'], { c: ['af'] },
 
 // ================================================================ FLUTTER ================================================================
 t2('E-TACHY-FLUTTER-RATE', 'tachy', ['flutter'], { c: ['flutter'] },
-  { en: 'A regular narrow tachycardia at about 150 per minute. Lead II shows a sawtooth baseline, with a flutter wave about once per big box.', he: 'טכיקרדיה צרה וסדירה בקצב כ-150 לדקה. ב-II קו בסיס כשיני מסור, עם גל רפרוף בערך פעם בכל משבצת גדולה.' },
+  { en: 'A regular narrow tachycardia at about 150 per minute. In II, III and aVF there are regular atrial waves at about 300 per minute, about one per big box, with no isoelectric baseline between them.', he: 'טכיקרדיה צרה וסדירה בקצב כ-150 לדקה. ב-II, III ו-aVF גלים עלייתיים סדירים בקצב כ-300 לדקה, בערך אחד בכל משבצת גדולה, בלי קו בסיס איזואלקטרי ביניהם.' },
   'Why are the ventricles at 150 when the atria are at 300?', 'mech', [
     ['The AV node passes every second flutter wave: 2:1 block', 1, 'The flutter circuit runs at about 300/min, more than the AV node can conduct. A fixed 2:1 ratio gives a regular ventricular rate of about 150.', 'TA3,9 HS84,89', 'flutter'],
     ['The sinus node is firing at 150, so this is sinus tachycardia', 0, 'Sinus tachycardia has one upright P before every QRS and a flat TP baseline. Here the baseline is a continuous sawtooth.', 'HS82', 'sinus_tach'],
@@ -49,7 +49,7 @@ t2('E-TACHY-FLUTTER-RATE', 'tachy', ['flutter'], { c: ['flutter'] },
   { kw: ['flutter', '2:1', 'sawtooth', '300'], atlas: 'flutter' });
 
 t1('E-TACHY-FLUTTER-VAR', 'tachy', ['flutter'], { c: [{ id: 'flutter', stage: 'variable' }] },
-  ST('A 66-year-old, palpitations. A narrow QRS rhythm that is not regular. Lead II shows a continuous sawtooth between the QRS complexes.', 'בן 66, דפיקות לב. קצב עם QRS צר שאינו סדיר. ב-II יש שיני מסור רציפות בין ה-QRS.'),
+  ST('A 66-year-old, palpitations. A narrow QRS rhythm that is not regular. Lead II shows continuous regular atrial waves at about 300 per minute between the QRS complexes, with no isoelectric baseline.', 'בן 66, דפיקות לב. קצב עם QRS צר שאינו סדיר. ב-II גלים עלייתיים סדירים ורציפים בקצב כ-300 לדקה בין ה-QRS, בלי קו בסיס איזואלקטרי.'),
   ST('Which rhythm is this?', 'איזה קצב זה?'), 'dx', [
     ['Flutter with variable block: organised F waves, ratio varies', 1, 'The atrial activity is organised and uniform (about 300/min). The ratio to the ventricles changes (2:1, 3:1, 4:1), so the rhythm is irregular but built from regular steps.', 'TA3,9,10 HS84', 'flutter'],
     ['AF: chaotic f waves, R–R without any pattern', 0, 'The look-alike. In AF the baseline is small, irregular f waves with no uniform tooth, and the R–R has no ratio at all.', 'TA9,10', 'af'],
@@ -78,9 +78,9 @@ t2('E-TACHY-AVRT-ADENOSINE', 'tachy', ['avrt_ortho'], { c: ['avrt_ortho'] },
   { kw: ['AVRT', 'adenosine', 'terminates', 'AV node'], atlas: 'avrt_ortho' });
 
 t1('E-TACHY-AVRT-RP', 'tachy', ['avrt_ortho'], { c: ['avrt_ortho'] },
-  ST('A 28-year-old with palpitations. A regular narrow tachycardia. A retrograde P wave sits in the ST segment, closer to the QRS before it than to the next one.', 'בת 28 עם דפיקות לב. טכיקרדיה צרה וסדירה. גל P רטרוגרדי נמצא בקטע ה-ST, קרוב ל-QRS שלפניו יותר מאשר לבא אחריו.'),
+  ST('A 28-year-old with palpitations. A regular narrow tachycardia. A retrograde P wave is visible in the ST segment.', 'בת 28 עם דפיקות לב. טכיקרדיה צרה וסדירה. גל P רטרוגרדי נראה בקטע ה-ST.'),
   ST('Which tachycardia fits?', 'איזו טכיקרדיה מתאימה?'), 'dx', [
-    ['Orthodromic AVRT: P after the QRS, RP < PR, narrow QRS', 1, 'A separate retrograde P after the QRS with RP shorter than PR points to a circuit that includes an accessory pathway. The QRS is narrow because the ventricles are activated through the AV node.', 'TA3,6 HS87', 'avrt_ortho'],
+    ['Orthodromic AVRT: accessory pathway, short RP, narrow QRS', 1, 'A separate retrograde P after the QRS with RP shorter than PR points to a circuit that includes an accessory pathway. The QRS is narrow because the ventricles are activated through the AV node.', 'TA3,6 HS87', 'avrt_ortho'],
     ['AVNRT: P hidden inside the QRS, or pseudo-r′ in V1', 0, 'In AVNRT the atria and ventricles are activated almost together, so the P is buried or appears as a pseudo-r′ in V1 and a pseudo-S in II.', 'TA6 HS85', 'avnrt'],
     ['Atrial tachycardia: long RP, P closer to the next QRS', 0, 'A long RP means the P sits nearer the next QRS. Here RP < PR.', 'TA6 HS85', 'atrial_tach'],
     ['Sinus tachycardia: upright P before each QRS, gradual onset', 0, 'A sinus P precedes the QRS and the onset is gradual. A P after the QRS is retrograde.', 'HS82', 'sinus_tach']],
@@ -100,10 +100,10 @@ t2('E-BRADY-SB-ATHLETE', 'brady', ['sinus_brady'], { c: ['sinus_brady'] },
 t2('E-BRADY-SB-CAUSE', 'brady', ['sinus_brady'], { c: ['sinus_brady'] },
   { en: 'An 80-year-old, new dizziness, rate 42. A normal P before every QRS, PR constant. One week ago carvedilol was added.', he: 'בן 80, סחרחורת חדשה, דופק 42. P תקין לפני כל QRS, PR קבוע. לפני שבוע התווסף קרווידילול.' },
   'Which mechanism explains the rhythm?', 'mech', [
-    ['A drug that slows the sinus node (β-blocker)', 1, 'The rhythm is sinus bradycardia. Drugs that slow the SA node include β-blockers (carvedilol), verapamil/diltiazem, digoxin, ivabradine and amiodarone. Stop or reduce the drug.', 'BR5', 'sinus_brady'],
-    ['Hyperthyroidism, which speeds the sinus node', 0, 'Hyperthyroidism causes sinus tachycardia. A slow sinus rate with an under-active thyroid is the pairing to know.', 'HS82 BR5', 'sinus_tach'],
-    ['Fever, which raises the sinus rate', 0, 'Fever is a cause of sinus tachycardia, not bradycardia.', 'HS82', 'sinus_tach'],
-    ['Pulmonary embolism, which gives a sinus tachycardia', 0, 'PE is listed among the pathologic causes of sinus tachycardia.', 'HS82', 'sinus_tach']],
+    ['Slowing drug: a drug that slows the sinus node (β-blocker)', 1, 'The rhythm is sinus bradycardia. Drugs that slow the SA node include β-blockers (carvedilol), verapamil/diltiazem, digoxin, ivabradine and amiodarone. Stop or reduce the drug.', 'BR5', 'sinus_brady'],
+    ['Complete AV block: atria and ventricles beat independently', 0, 'In complete AV block the P waves march on independently of the QRS and the PR keeps changing. Here every QRS has a P before it with a constant PR, so conduction is intact.', 'BR3,4 HS79', 'cavb'],
+    ['2:1 AV block: every second P wave is blocked', 0, 'In 2:1 block there are two P waves for each QRS. Here there is one P before every QRS and the PR is constant.', 'BR3,4', 'avb21'],
+    ['Sinus arrest: the sinus node intermittently stops firing', 0, 'A sick node gives a long pause with no P at all. Here a P comes before every QRS at a steady slow rate.', 'BR5,6', 'sss']],
   { kw: ['sinus bradycardia', 'β-blocker', 'drug', 'carvedilol'], atlas: 'sinus_brady' });
 
 // ================================================================ 1ST-DEGREE AV BLOCK ================================================================
@@ -128,7 +128,7 @@ t2('E-BRADY-AVB1-MGMT', 'brady', ['avb1'], { c: ['avb1'] },
 
 // ================================================================ PAC / PVC ================================================================
 t2('E-TACHY-PVC-PAUSE', 'tachy', ['pvc'], { c: ['pvc'] },
-  { en: 'A 30-year-old with "missed beats". The strip shows an early wide beat with no P in front of it. After it, the next sinus beat arrives exactly on time.', he: 'בת 30 עם "פעימות שמדלגות". ברצועה פעימה רחבה מוקדמת בלי P לפניה. אחריה, פעימת הסינוס הבאה מגיעה בדיוק בזמן.' },
+  { en: 'A 30-year-old with "missed beats". The strip shows an early wide beat with no P in front of it. The interval from the sinus beat before it to the sinus beat after it equals two normal R–R intervals.', he: 'בת 30 עם "פעימות שמדלגות". ברצועה פעימה רחבה מוקדמת בלי P לפניה. המרווח מפעימת הסינוס שלפניה ועד פעימת הסינוס שאחריה שווה לשני מרווחי R–R תקינים.' },
   'Why is the pause after it complete?', 'mech', [
     ['The ventricular beat usually cannot reset the SA node', 1, 'A PVC usually cannot conduct backward through the AV node to the SA node, so the sinus rhythm carries on undisturbed. The gap around it is exactly 2 normal R–R.', 'TA5 HS83', 'pvc'],
     ['The beat entered the SA node and reset it', 0, 'That is the behaviour of a PAC. Resetting the SA node makes the pause shorter than 2 normal R–R.', 'TA4 HS82', 'pac'],
@@ -186,12 +186,12 @@ t2('E-TACHY-VT-WIDE', 'tachy', ['vt_mono'], { c: ['vt_mono'] },
   { kw: ['VT', 'wide', 'regular', 'until proven otherwise'], atlas: 'vt_mono' });
 
 t2('E-TACHY-ANTIDROMIC-OLD', 'tachy', ['avrt_anti'], { c: ['avrt_anti'] },
-  { en: 'A 21-year-old, regular wide-complex tachycardia, stable. You cannot tell VT from antidromic AVRT on this strip.', he: 'בן 21, טכיקרדיה סדירה עם QRS רחב, יציב. מהרצועה הזו אי אפשר להבדיל בין VT ל-AVRT אנטי-דרומי.' },
+  { en: 'A 21-year-old, regular wide-complex tachycardia, stable. You cannot tell VT from antidromic AVRT on this strip.', he: 'בן 21, טכיקרדיה סדירה עם QRS רחב, יציב. מהרצועה הזו אי אפשר להבדיל בין VT ל-AVRT אנטידרומי.' },
   'Which piece of information helps most?', 'finding', [
     ['An old sinus ECG: a delta wave points to AVRT', 1, 'Antidromic AVRT is very hard to tell from VT on the strip itself. If the sinus ECG shows pre-excitation (a delta wave and a short PR), a pathway exists and AVRT is likely. Without it, VT is likely.', 'HS87 TA8', 'avrt_anti'],
     ['QRS width: wider than 120 ms proves a ventricular origin', 0, 'Both rhythms are wide. A pathway activates the ventricle cell to cell, so the QRS is wide in antidromic AVRT as well.', 'TA3,8', 'vt_mono'],
     ['Blood pressure: hypotension proves VT', 0, 'Haemodynamics depend on the rate and the patient, not on the mechanism. It does not separate them.', 'BR2', 'vt_mono'],
-    ['The patient\'s age: under 40 excludes VT', 0, 'Age is not a criterion in the lecture. The old sinus-rhythm ECG is: a delta wave points to a pathway.', 'HS87', 'vt_mono']],
+    ['The regularity of the rhythm: a regular rhythm excludes VT', 0, 'Monomorphic VT and antidromic AVRT are both regular wide-complex tachycardias, so regularity does not separate them. The old sinus-rhythm ECG does: a delta wave points to a pathway.', 'HS87', 'vt_mono']],
   { kw: ['antidromic', 'delta wave', 'old ECG', 'VT'], atlas: 'avrt_anti' });
 
 t1('E-TACHY-WIDE-IRREG', 'tachy', ['af_bbb'], { c: [{ id: 'af_bbb', stage: 'lbbb' }] },

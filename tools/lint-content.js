@@ -213,6 +213,23 @@ function fairnessShort(qs) {
   return { errors, stats };
 }
 
+// short labels (the option names the exam views and now the tracing questions show): never a stub like "2" from a split ratio.
+// Fails on: fewer than 3 characters (a 2-letter abbreviation such as VT or AF is fine), only digits/punctuation, or a label that
+// ends in a digit while the full text goes on with ":" + digit (the "2:1 block" cut at the first colon)
+function shortLabels(qs) {
+  const errors = [];
+  for (const q of qs) (q.steps || []).forEach((s, si) => (s.options || []).forEach((o, oi) => {
+    for (const [lang, full] of [['en', o.text], ['he', o.text_he]]) {
+      const sh = o.short && o.short[lang], where = `question ${q.id} step ${si + 1} option ${oi + 1} short ${lang} "${sh}"`;
+      if (typeof sh !== 'string') continue;
+      if (sh.length < 3 && !/^\p{L}{2}$/u.test(sh)) errors.push(`${where}: under 3 characters`);
+      else if (!/\p{L}/u.test(sh)) errors.push(`${where}: only digits or punctuation`);
+      else if (/\d$/.test(sh) && typeof full === 'string' && full.startsWith(sh) && /^:\d/.test(full.slice(sh.length))) errors.push(`${where}: cut inside a ratio (the full text continues with ":${full.slice(sh.length + 1, sh.length + 3)}")`);
+    }
+  }));
+  return errors;
+}
+
 function lint(o = {}) {
   const errors = [], warnings = [], conds = conditions(), qs = bank(), P = pages();
   checkSchema(conds, qs, errors);
@@ -223,7 +240,7 @@ function lint(o = {}) {
   errors.push(...checkWording(wordingItems(conds, qs)));
   checkDrift(conds, warnings);
   const numeric = checkNumeric(conds, qs, o.seeds || 20, errors, 0);
-  const fair = fairness(qs); errors.push(...fair.errors); errors.push(...fairnessShort(qs).errors);
+  const fair = fairness(qs); errors.push(...fair.errors); errors.push(...fairnessShort(qs).errors); errors.push(...shortLabels(qs));
   // known product gaps (filed in night/state/L3.requests.md): reported, not blocking
   // wording ectopic-he: the "חוץ-רחמי" text is in the PAC entry that fix/f3 rewrites; drop this pattern once fix/f3 is merged
   const KNOWN = [/^question .*: step \d+ ask en\/he$/, /^T1-CHAMB-SOKOLOW: answer key/];
@@ -231,7 +248,7 @@ function lint(o = {}) {
   return { errors: errors.filter(e => !pending.includes(e)), pending, warnings, numeric, fair: fair.stats, conditions: conds.length, questions: qs.length };
 }
 
-module.exports = { lint, chiSquare, fairness, fairnessShort, FAIR, bank, conditions, pages, checkWording, wordingItems, WORDING };
+module.exports = { lint, chiSquare, fairness, fairnessShort, shortLabels, FAIR, bank, conditions, pages, checkWording, wordingItems, WORDING };
 if (require.main === module) {
   const r = lint();
   console.log(`content lint: ${r.conditions} conditions, ${r.questions} questions, ${r.numeric} numeric checks, ${r.errors.length} errors, ${r.warnings.length} warnings`);

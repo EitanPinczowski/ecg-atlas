@@ -311,3 +311,39 @@ test('quiz resume: in Hebrew the home says "המשך שאלה X/Y"; a corrupt st
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
+
+// ---------------- 7. short labels never cut a ratio; practice shows names, the criterion is in the feedback ----------------
+test('short labels: "2:1 AV block" is never cut to "2"; the lint rejects stubs and ratio cuts', () => {
+  const ids = ['T1-BRADY-21', 'T1-BRADY-MOBITZ1', 'T1-BRADY-MOBITZ2', 'T1-BRADY-CAVB', 'T1-BRADY-RATE', 'T1-CHAMB-LAE', 'T3-BRADY-CAVB78', 'E-BRADY-AVB1-LOOK'];
+  for (const id of ids) {
+    const o = questions.find(q => q.id === id).steps[0].options.find(o => /^2:1 /.test(o.text) || /^חסם 2:1/.test(o.text_he || '') || /^2:1 /.test(o.text_he || ''));
+    assert.ok(o, id); assert.equal(o.short.en, '2:1 AV block', id); assert.equal(o.short.he, 'חסם AV 2:1', id);
+  }
+  assert.deepEqual(L.shortLabels(questions), [], 'the shipped bank has no stub labels');
+  assert.ok(questions.some(q => q.steps.some(s => s.options.some(o => o.short.en === 'Atrial flutter 2:1'))), 'a ratio inside the name stays whole');
+  const mk = (en, text) => [{ id: 'X', steps: [{ options: [{ text, text_he: text, short: { en, he: 'חסם AV' } }] }] }];
+  assert.equal(L.shortLabels(mk('2', '2:1 AV block: every second P')).length, 1, 'under 3 characters');
+  assert.equal(L.shortLabels(mk('12', '12: x')).length, 1, 'digits only');
+  assert.equal(L.shortLabels(mk('--', '-- x')).length, 1, 'punctuation only');
+  assert.equal(L.shortLabels(mk('Atrial flutter 2', 'Atrial flutter 2:1: sawtooth')).length, 1, 'ends in a digit before ":1"');
+  assert.deepEqual(L.shortLabels(mk('Brugada type 1', 'Brugada type 1: coved STE')), [], 'a label that ends in a digit before ": text" is fine');
+  assert.deepEqual(L.shortLabels(mk('VT', 'VT: wide regular')), [], 'a 2-letter abbreviation is fine');
+});
+
+test('practice looks like the exam: tracing questions show the short name, the criterion appears in the feedback', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({});
+  try {
+    await H.go(page, 'quiz'); await page.evaluate(() => ECGQuiz.start('practice', { cat: 'brady', len: 10 })); await page.locator('.qopt, .qread').first().waitFor();
+    await page.evaluate(() => { const S = ECGQuiz._session(); S.ids = ['T1-BRADY-21']; S.cur = null; ECGQuiz.render(document.querySelector('#quizView'), 'practice'); });
+    await page.locator('.qopt').first().waitFor();
+    const r = await page.evaluate(() => { const S = ECGQuiz._session(), c = S.cur, st = c.q.steps[c.step]; return { shown: [...document.querySelectorAll('.qopt span')].map(s => s.innerText.trim()), want: c.order[c.step].map(id => st.options.find(o => o.id === id).short.en), full: c.order[c.step].map(id => st.options.find(o => o.id === id).text) }; });
+    assert.deepEqual(r.shown, r.want); assert.ok(r.shown.includes('2:1 AV block'));
+    assert.ok(r.shown.every((s, i) => s.length < r.full[i].length), 'the criterion is not in the option');
+    await answer(page, true);
+    const crit = await page.locator('.qcrit').innerText(), norm = s => s.replace(/[\s‎‏]+/g, ' ').trim();
+    for (const f of r.full) assert.ok(norm(crit).includes(norm(f)), 'criterion line: ' + f);
+    assert.equal(await page.locator('.qcrit li').count(), 4, 'one line per option');
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});

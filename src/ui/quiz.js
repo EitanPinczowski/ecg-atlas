@@ -39,7 +39,10 @@
   const AUTO_MS = 1500, PRACTICE_N = 10, TODAY_N = 8;
   // the exam views (the timed round; the mock uses the same short names) show the short name only, so she has to read the tracing; the full criterion is in the feedback
   const shortName = o => (HE() ? (o.short && o.short.he) || (o.short && o.short.en) : o.short && o.short.en) || OT(o);
-  const optLabel = o => (SS && SS.mode === 'exam' ? shortName(o) : OT(o));
+  // practice looks like the exam: on the questions decided by reading the tracing (these step kinds) every mode shows the short name; the criterion moves into the feedback (critHtml)
+  const TRACE_KINDS = ['dx', 'finding', 'rhythm', 'conduction', 'territory'];
+  const isTrace = st => TRACE_KINDS.includes(st.kind);
+  const optLabel = (o, st) => (SS && (SS.mode === 'exam' || (st && isTrace(st))) ? shortName(o) : OT(o));
   // ---- the open session survives a reload or a discarded tab: localStorage 'ecg.quizRun'; cleared when the session ends. Sprint and Flash do not wait.
   const RUN_KEY = 'quizRun';
   function clearSession() { try { localStorage.removeItem('ecg.' + RUN_KEY); } catch (e) { /* storage unavailable */ } }
@@ -181,7 +184,7 @@
       ${SS.mode !== 'exam' && q.hints.length ? `<div class="qhints"><button class="btn" id="qHint" ${cur.hints >= q.hints.length || cur.submitted ? 'disabled' : ''}>Hint ${cur.hints + 1 > q.hints.length ? '' : cur.hints + 1}/${q.hints.length} <kbd>H</kbd></button>${hintTxt ? `<ol>${hintTxt}</ol>` : ''}</div>` : ''}
       ${needRead ? `<div class="qread"><label for="qReading"><b>Write your reading first</b> ${q.tier === 3 ? '(mandatory in Tier 3)' : ''}: rate, rhythm, intervals, axis, QRS, ST/T, diagnosis.</label><textarea id="qReading" rows="3" placeholder="e.g. sinus 80, PR 160, QRS 150 LBBB, concordant STE V5–V6 …">${esc(cur.reading)}</textarea><button class="btn on" id="qReadOk" ${cur.reading.trim().length < 15 ? 'disabled' : ''}>Lock my reading and show the question</button></div>` : `
       <div class="qstep"><h2 class="sec">${q.steps.length > 1 ? `Step ${cur.step + 1} of ${q.steps.length}` : 'Question'}</h2><p class="qask">${esc(he && st.ask.he ? st.ask.he : st.ask.en)}</p>
-        <div class="qopts">${opts.map((o, k) => { const cls = showFb ? (o.correct ? 'right' : cur.pick === o.id ? 'wrong' : '') : (cur.pick === o.id ? 'on' : ''); return `<button class="qopt ${cls}" data-qopt="${o.id}" ${cur.submitted ? 'disabled' : ''}><kbd>${k + 1}</kbd><span ${UI.dirAttr()}>${UI.bidi(optLabel(o))}</span></button>`; }).join('')}</div>
+        <div class="qopts">${opts.map((o, k) => { const cls = showFb ? (o.correct ? 'right' : cur.pick === o.id ? 'wrong' : '') : (cur.pick === o.id ? 'on' : ''); return `<button class="qopt ${cls}" data-qopt="${o.id}" ${cur.submitted ? 'disabled' : ''}><kbd>${k + 1}</kbd><span ${UI.dirAttr()}>${UI.bidi(optLabel(o, st))}</span></button>`; }).join('')}</div>
         ${!cur.submitted ? `<div class="seg qconf"><button class="btn on" id="qSubmit" ${cur.pick ? '' : 'disabled'}>Submit <kbd>↵</kbd></button><span class="legend">Or send with how sure you are (optional):</span>${CONF.map(([k, l, key]) => `<button class="btn" data-qconf="${k}" ${cur.pick ? '' : 'disabled'}>${l} <kbd>${key}</kbd></button>`).join('')}</div>` : ''}
         ${showFb ? stepFeedback(cur, st) : ''}
         ${cur.submitted && cur.auto ? `<div class="qauto" role="status"><span>${last ? 'Next question in a moment…' : 'Next step in a moment…'}</span><button class="btn" data-qstop>Stop</button><i class="qbarfill" aria-hidden="true"></i></div>` : ''}
@@ -209,12 +212,18 @@
     return `<h2 class="sec">Your reading vs the model</h2><div class="twocol"><div><b>You wrote</b><p class="reading">${esc(cur.reading)}</p><p class="legend">Reading score: <b>${Math.round(r.score * 100)}%</b> (– = not written)</p></div>
       <div><table class="meas"><tbody>${rows.map(([k, v, t]) => `<tr><td>${mark(v)}</td><td>${k}</td><td class="wrapcell" data-noi18n>${esc(t)}</td></tr>`).join('')}</tbody></table><p class="note">Model: ${esc(model)}</p></div></div>`;
   }
+  // the options were shown by name only: list each with its full criterion, one line per option (the correct one is marked)
+  function critHtml(st) {
+    if (!isTrace(st) || !st.options.some(o => OT(o) !== shortName(o))) return '';
+    return `<div class="qcrit"><b>The criteria</b><ul class="bul">${st.options.map(o => `<li ${UI.dirAttr()}>${o.correct ? '✓ ' : ''}${UI.bidi(OT(o))}</li>`).join('')}</ul></div>`;
+  }
   function stepFeedback(cur, st) {
     const pick = st.options.find(o => o.id === cur.pick), cor = st.options.find(o => o.correct), ok = pick === cor;
     return `<div class="qfb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct' : '✗ Not this one'}</b>
-      ${ok ? '' : `<p ${UI.dirAttr()}><b>Your answer:</b> ${UI.bidi(OW(pick))} ${srcChips(pick.src)}${pick.external ? '<span class="chip ext">external</span>' : ''}</p>`}
+      ${ok ? '' : `<p ${UI.dirAttr()}><b>Your answer:</b> ${UI.bidi(OT(pick))}. ${UI.bidi(OW(pick))} ${srcChips(pick.src)}${pick.external ? '<span class="chip ext">external</span>' : ''}</p>`}
       <p ${UI.dirAttr()}><b>${UI.bidi(OT(cor))}:</b> ${UI.bidi(OW(cor))} ${srcChips(cor.src)}${cor.external ? '<span class="chip ext">external</span>' : ''}</p>
       ${!ok && pick.cond && cor.cond && pick.cond !== cor.cond ? `<button class="btn" data-qwhy="${esc(pick.cond)}|${esc(cor.cond)}">Why not?</button>` : ''}
+      ${critHtml(st)}
       <details class="mini"><summary>Why the other options are wrong</summary><ul class="bul">${st.options.filter(o => o !== cor && o !== pick).map(o => `<li ${UI.dirAttr()}><b>${UI.bidi(OT(o))}:</b> ${UI.bidi(OW(o))} ${srcChips(o.src)}</li>`).join('')}</ul></details></div>`;
   }
   function drawQ(cur) {

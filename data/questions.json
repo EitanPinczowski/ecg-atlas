@@ -491,8 +491,8 @@
        "text_he": "2:1 AV block: כל P שני לא מוליך, PR קבוע",
        "why_he": "ב-2:1 לכל P מוליך יש אותו PR ויש בדיוק 2 גלי P לכל QRS. כאן ה-PR משתנה והיחס לא קבוע.",
        "short": {
-        "en": "2",
-        "he": "2"
+        "en": "2:1 AV block",
+        "he": "חסם AV 2:1"
        }
       },
       {
@@ -1853,8 +1853,8 @@
        "text_he": "Atrial flutter 2:1: גלי F משוננים ~300, QRS ~150",
        "why_he": "קצב עליות ~300 עם הולכה 2:1 נותן קצב חדרים ~150. שיניים בקצב 300 עם הולכה 2:1 → 150.",
        "short": {
-        "en": "Atrial flutter 2",
-        "he": "Atrial flutter 2"
+        "en": "Atrial flutter 2:1",
+        "he": "Atrial flutter 2:1"
        }
       },
       {
@@ -9098,8 +9098,8 @@
        "text_he": "2:1 AV block: דופק ~40, כל P שני חסום",
        "why_he": "ה-look-alike. בחסם 2:1 יש P נוסף שלא מוליך בין ה-QRS (הרבה פעמים על גל T), כך שקצב העליות כפול. כאן יש בדיוק P אחד לכל QRS וכולם מוליכים.",
        "short": {
-        "en": "2",
-        "he": "2"
+        "en": "2:1 AV block",
+        "he": "חסם AV 2:1"
        }
       },
       {
@@ -9669,8 +9669,8 @@
        "text_he": "2:1 AV block: כל P שני חסום, PR קבוע",
        "why_he": "בחסם 2:1 כל P שני נחסם, כך שאף פעם לא רואים שתי פעימות מוליכות ברצף ואי אפשר להעריך התארכות PR. כאן יש קבוצות של כמה פעימות מוליכות.",
        "short": {
-        "en": "2",
-        "he": "2"
+        "en": "2:1 AV block",
+        "he": "חסם AV 2:1"
        }
       }
      ]
@@ -9866,8 +9866,8 @@
        "text_he": "2:1 AV block: כל P שני חסום → הרמה לא ברורה",
        "why_he": "בחסם 2:1 טהור לא רואים את התנהגות ה-PR. כאן יש פעימות מוליכות רצופות עם PR קבוע, ולכן אפשר לסווג כ-Mobitz II.",
        "short": {
-        "en": "2",
-        "he": "2"
+        "en": "2:1 AV block",
+        "he": "חסם AV 2:1"
        }
       }
      ]
@@ -10006,8 +10006,8 @@
        "text_he": "2:1 AV block: כל P שני לא מוליך",
        "why_he": "קצב העליות בערך כפול מהחדרים; כל P שני (הרבה פעמים על גל T) לא מוליך. סמן את גלי ה-P: אחד לפני כל QRS ועוד אחד, בזמן, בסוף גל T. ה-P–P סדיר וכל P שני נחסם. ב-2:1 את הסוג (I או II) קובעים לפי ה-PR, רוחב ה-QRS והתגובה האוטונומית.",
        "short": {
-        "en": "2",
-        "he": "2"
+        "en": "2:1 AV block",
+        "he": "חסם AV 2:1"
        }
       },
       {
@@ -10215,8 +10215,8 @@
        "text_he": "2:1 block: כל P שני חסום, PR מוליך קבוע",
        "why_he": "זה חסם 2:1 (ה-look-alike): עדיין יש קשר בין P ל-QRS, עם אותו PR לפני כל QRS.",
        "short": {
-        "en": "2",
-        "he": "2"
+        "en": "2:1 AV block",
+        "he": "חסם AV 2:1"
        }
       },
       {
@@ -10962,8 +10962,8 @@
        "text_he": "Atrial flutter 2:1: גלי F משוננים, חדרים ~150",
        "why_he": "Flutter עם 2:1 רץ בערך על 150 עם גלי F משוננים ב-II, III, aVF ו-V1. כאן הדופק נמוך יותר וגלי ה-P תקינים.",
        "short": {
-        "en": "Atrial flutter 2",
-        "he": "Atrial flutter 2"
+        "en": "Atrial flutter 2:1",
+        "he": "Atrial flutter 2:1"
        }
       },
       {
@@ -12236,8 +12236,8 @@
        "text_he": "Atrial flutter 2:1: גלי F משוננים, חדרים ~150",
        "why_he": "גלי F במרחק של כמשבצת גדולה (כ-300 לדקה), ולכן עם הולכה 2:1 החדרים בקצב ~150. Macro re-entry סביב המסתם הטריקוספידלי מניע את העליות בכ-300. ה-AV node מעביר כל גל שני, כך שהחדרים סדירים בכ-150. גל F אחד מסתתר ב-QRS או ב-T: בדופק 150 תמיד לחשוד ב-flutter 2:1.",
        "short": {
-        "en": "Atrial flutter 2",
-        "he": "Atrial flutter 2"
+        "en": "Atrial flutter 2:1",
+        "he": "Atrial flutter 2:1"
        }
       },
       {
@@ -19521,8 +19521,8 @@
        "text_he": "2:1 AV block: P שני חבוי בגל T",
        "why_he": "ה-look-alike. שתי הגבנוניות של P מחורץ הן חלק מגל P אחד (בתוך 120 ms ולפני כל QRS). P חסום הוא גל נפרד שמגיע בזמן, בדרך כלל אחרי T.",
        "short": {
-        "en": "2",
-        "he": "2"
+        "en": "2:1 AV block",
+        "he": "חסם AV 2:1"
        }
       }
      ]
@@ -21188,8 +21188,8 @@
    ],
    "multiStep": false,
    "stem": {
-    "en": "A regular narrow tachycardia at about 150 per minute. Lead II shows a sawtooth baseline, with a flutter wave about once per big box.",
-    "he": "טכיקרדיה צרה וסדירה בקצב כ-150 לדקה. ב-II קו בסיס כשיני מסור, עם גל רפרוף בערך פעם בכל משבצת גדולה."
+    "en": "A regular narrow tachycardia at about 150 per minute. In II, III and aVF there are regular atrial waves at about 300 per minute, about one per big box, with no isoelectric baseline between them.",
+    "he": "טכיקרדיה צרה וסדירה בקצב כ-150 לדקה. ב-II, III ו-aVF גלים עלייתיים סדירים בקצב כ-300 לדקה, בערך אחד בכל משבצת גדולה, בלי קו בסיס איזואלקטרי ביניהם."
    },
    "ecg": {
     "c": [
@@ -21325,8 +21325,8 @@
    ],
    "multiStep": false,
    "stem": {
-    "en": "A 66-year-old, palpitations. A narrow QRS rhythm that is not regular. Lead II shows a continuous sawtooth between the QRS complexes.",
-    "he": "בן 66, דפיקות לב. קצב עם QRS צר שאינו סדיר. ב-II יש שיני מסור רציפות בין ה-QRS."
+    "en": "A 66-year-old, palpitations. A narrow QRS rhythm that is not regular. Lead II shows continuous regular atrial waves at about 300 per minute between the QRS complexes, with no isoelectric baseline.",
+    "he": "בן 66, דפיקות לב. קצב עם QRS צר שאינו סדיר. ב-II גלים עלייתיים סדירים ורציפים בקצב כ-300 לדקה בין ה-QRS, בלי קו בסיס איזואלקטרי."
    },
    "ecg": {
     "c": [
@@ -21784,8 +21784,8 @@
    ],
    "multiStep": false,
    "stem": {
-    "en": "A 28-year-old with palpitations. A regular narrow tachycardia. A retrograde P wave sits in the ST segment, closer to the QRS before it than to the next one.",
-    "he": "בת 28 עם דפיקות לב. טכיקרדיה צרה וסדירה. גל P רטרוגרדי נמצא בקטע ה-ST, קרוב ל-QRS שלפניו יותר מאשר לבא אחריו."
+    "en": "A 28-year-old with palpitations. A regular narrow tachycardia. A retrograde P wave is visible in the ST segment.",
+    "he": "בת 28 עם דפיקות לב. טכיקרדיה צרה וסדירה. גל P רטרוגרדי נראה בקטע ה-ST."
    },
    "ecg": {
     "c": [
@@ -21802,7 +21802,7 @@
      "options": [
       {
        "id": "a",
-       "text": "Orthodromic AVRT: P after the QRS, RP < PR, narrow QRS",
+       "text": "Orthodromic AVRT: accessory pathway, short RP, narrow QRS",
        "correct": true,
        "why": "A separate retrograde P after the QRS with RP shorter than PR points to a circuit that includes an accessory pathway. The QRS is narrow because the ventricles are activated through the AV node.",
        "src": [
@@ -21811,7 +21811,7 @@
         "HS p.87"
        ],
        "cond": "avrt_ortho",
-       "text_he": "AVRT אורתודרומי: P אחרי ה-QRS, ‏RP < PR, ‏QRS צר",
+       "text_he": "AVRT אורתודרומי: מסלול עזר, RP קצר, QRS צר",
        "why_he": "P רטרוגרדי נפרד אחרי ה-QRS עם RP קצר מ-PR מצביע על מעגל שכולל מסלול עזר. ה-QRS צר כי החדרים מופעלים דרך צומת AV.",
        "short": {
         "en": "Orthodromic AVRT",
@@ -22119,67 +22119,70 @@
      "options": [
       {
        "id": "a",
-       "text": "A drug that slows the sinus node (β-blocker)",
+       "text": "Slowing drug: a drug that slows the sinus node (β-blocker)",
        "correct": true,
        "why": "The rhythm is sinus bradycardia. Drugs that slow the SA node include β-blockers (carvedilol), verapamil/diltiazem, digoxin, ivabradine and amiodarone. Stop or reduce the drug.",
        "src": [
         "BR p.5"
        ],
        "cond": "sinus_brady",
-       "text_he": "תרופה שמאטה את צומת הסינוס (חוסם β)",
+       "text_he": "השפעת תרופה: חוסם β שמאט את צומת הסינוס",
        "why_he": "הקצב הוא ברדיקרדיה סינוסית. תרופות שמאטות את צומת SA: חוסמי β (קרווידילול), ורפמיל/דילטיאזם, דיגוקסין, איוברדין ואמיודרון. יש להפסיק או להפחית את התרופה.",
        "short": {
-        "en": "A drug that slows the sinus node (β-blocker)",
-        "he": "תרופה שמאטה את צומת הסינוס (חוסם β)"
+        "en": "Slowing drug",
+        "he": "השפעת תרופה"
        }
       },
       {
        "id": "b",
-       "text": "Hyperthyroidism, which speeds the sinus node",
+       "text": "Complete AV block: atria and ventricles beat independently",
        "correct": false,
-       "why": "Hyperthyroidism causes sinus tachycardia. A slow sinus rate with an under-active thyroid is the pairing to know.",
+       "why": "In complete AV block the P waves march on independently of the QRS and the PR keeps changing. Here every QRS has a P before it with a constant PR, so conduction is intact.",
        "src": [
-        "HS p.82",
-        "BR p.5"
+        "BR p.3",
+        "BR p.4",
+        "HS p.79"
        ],
-       "cond": "sinus_tach",
-       "text_he": "יתר פעילות של בלוטת התריס, שמאיצה את צומת הסינוס",
-       "why_he": "יתר פעילות של בלוטת התריס גורם לטכיקרדיה סינוסית. ברדיקרדיה קשורה לתת פעילות של בלוטת התריס.",
+       "cond": "cavb",
+       "text_he": "חסם AV מלא: העליות והחדרים פועלים בנפרד",
+       "why_he": "בחסם AV מלא גלי ה-P ממשיכים בקצב משלהם בלי קשר ל-QRS וה-PR משתנה. כאן לפני כל QRS יש P עם PR קבוע, ולכן ההולכה תקינה.",
        "short": {
-        "en": "Hyperthyroidism, which speeds the sinus node",
-        "he": "יתר פעילות של בלוטת התריס, שמאיצה את צומת הסינוס"
+        "en": "Complete AV block",
+        "he": "חסם AV מלא"
        }
       },
       {
        "id": "c",
-       "text": "Fever, which raises the sinus rate",
+       "text": "2:1 AV block: every second P wave is blocked",
        "correct": false,
-       "why": "Fever is a cause of sinus tachycardia, not bradycardia.",
+       "why": "In 2:1 block there are two P waves for each QRS. Here there is one P before every QRS and the PR is constant.",
        "src": [
-        "HS p.82"
+        "BR p.3",
+        "BR p.4"
        ],
-       "cond": "sinus_tach",
-       "text_he": "חום, שמעלה את קצב הסינוס",
-       "why_he": "חום הוא סיבה לטכיקרדיה סינוסית ולא לברדיקרדיה.",
+       "cond": "avb21",
+       "text_he": "חסם AV 2:1: כל גל P שני חסום",
+       "why_he": "בחסם 2:1 יש שני גלי P לכל QRS. כאן יש P אחד לפני כל QRS וה-PR קבוע.",
        "short": {
-        "en": "Fever, which raises the sinus rate",
-        "he": "חום, שמעלה את קצב הסינוס"
+        "en": "2:1 AV block",
+        "he": "חסם AV 2:1"
        }
       },
       {
        "id": "d",
-       "text": "Pulmonary embolism, which gives a sinus tachycardia",
+       "text": "Sinus arrest: the sinus node intermittently stops firing",
        "correct": false,
-       "why": "PE is listed among the pathologic causes of sinus tachycardia.",
+       "why": "A sick node gives a long pause with no P at all. Here a P comes before every QRS at a steady slow rate.",
        "src": [
-        "HS p.82"
+        "BR p.5",
+        "BR p.6"
        ],
-       "cond": "sinus_tach",
-       "text_he": "תסחיף ריאתי, שנותן טכיקרדיה סינוסית",
-       "why_he": "תסחיף ריאתי נמנה בין הסיבות הפתולוגיות לטכיקרדיה סינוסית.",
+       "cond": "sss",
+       "text_he": "עצירה סינוסית: צומת הסינוס מפסיק לפעמים לירות",
+       "why_he": "צומת חולה נותן הפוגה ארוכה בלי P בכלל. כאן יש P לפני כל QRS בקצב איטי ויציב.",
        "short": {
-        "en": "Pulmonary embolism, which gives a sinus tachycardia",
-        "he": "תסחיף ריאתי, שנותן טכיקרדיה סינוסית"
+        "en": "Sinus arrest",
+        "he": "עצירה סינוסית"
        }
       }
      ]
@@ -22299,8 +22302,8 @@
        "text_he": "חסם 2:1: כל P שני חסום",
        "why_he": "בחסם 2:1 יש שני גלי P לכל QRS, ולכן מחפשים P חבוי ב-T. כאן יש P אחד לכל QRS.",
        "short": {
-        "en": "2",
-        "he": "חסם 2"
+        "en": "2:1 AV block",
+        "he": "חסם AV 2:1"
        }
       },
       {
@@ -22555,8 +22558,8 @@
    ],
    "multiStep": false,
    "stem": {
-    "en": "A 30-year-old with \"missed beats\". The strip shows an early wide beat with no P in front of it. After it, the next sinus beat arrives exactly on time.",
-    "he": "בת 30 עם \"פעימות שמדלגות\". ברצועה פעימה רחבה מוקדמת בלי P לפניה. אחריה, פעימת הסינוס הבאה מגיעה בדיוק בזמן."
+    "en": "A 30-year-old with \"missed beats\". The strip shows an early wide beat with no P in front of it. The interval from the sinus beat before it to the sinus beat after it equals two normal R–R intervals.",
+    "he": "בת 30 עם \"פעימות שמדלגות\". ברצועה פעימה רחבה מוקדמת בלי P לפניה. המרווח מפעימת הסינוס שלפניה ועד פעימת הסינוס שאחריה שווה לשני מרווחי R–R תקינים."
    },
    "ecg": {
     "c": [
@@ -23398,11 +23401,11 @@
         "HS p.87"
        ],
        "cond": "avrt_anti",
-       "text_he": "AVRT אנטי-דרומי: למטה במסלול עזר, למעלה בצומת AV",
+       "text_he": "AVRT אנטידרומי: למטה במסלול עזר, למעלה בצומת AV",
        "why_he": "הוא מופיע בעיקר בצעירים עם WPW ודורש גל דלתא באק\"ג סינוסי. שום דבר כאן לא מרמז על מסלול עזר.",
        "short": {
         "en": "Antidromic AVRT",
-        "he": "AVRT אנטי-דרומי"
+        "he": "AVRT אנטידרומי"
        }
       },
       {
@@ -23475,7 +23478,7 @@
    "multiStep": false,
    "stem": {
     "en": "A 21-year-old, regular wide-complex tachycardia, stable. You cannot tell VT from antidromic AVRT on this strip.",
-    "he": "בן 21, טכיקרדיה סדירה עם QRS רחב, יציב. מהרצועה הזו אי אפשר להבדיל בין VT ל-AVRT אנטי-דרומי."
+    "he": "בן 21, טכיקרדיה סדירה עם QRS רחב, יציב. מהרצועה הזו אי אפשר להבדיל בין VT ל-AVRT אנטידרומי."
    },
    "ecg": {
     "c": [
@@ -23501,7 +23504,7 @@
        ],
        "cond": "avrt_anti",
        "text_he": "אק\"ג ישן בסינוס: גל דלתא מצביע על AVRT",
-       "why_he": "AVRT אנטי-דרומי קשה מאוד להבדלה מ-VT על הרצועה עצמה. אם באק\"ג הסינוסי יש pre-excitation (גל דלתא ו-PR קצר), קיים מסלול עזר וסביר ש-AVRT. בלעדיו סביר VT.",
+       "why_he": "AVRT אנטידרומי קשה מאוד להבדלה מ-VT על הרצועה עצמה. אם באק\"ג הסינוסי יש pre-excitation (גל דלתא ו-PR קצר), קיים מסלול עזר וסביר ש-AVRT. בלעדיו סביר VT.",
        "short": {
         "en": "An old sinus ECG",
         "he": "אק\"ג ישן בסינוס"
@@ -23518,7 +23521,7 @@
        ],
        "cond": "vt_mono",
        "text_he": "רוחב ה-QRS: מעל 120 ms מוכיח מקור חדרי",
-       "why_he": "שני הקצבים רחבים. מסלול עזר מפעיל את החדר תא אל תא, ולכן ה-QRS רחב גם ב-AVRT אנטי-דרומי.",
+       "why_he": "שני הקצבים רחבים. מסלול עזר מפעיל את החדר תא אל תא, ולכן ה-QRS רחב גם ב-AVRT אנטידרומי.",
        "short": {
         "en": "QRS width",
         "he": "רוחב ה-QRS"
@@ -23542,18 +23545,18 @@
       },
       {
        "id": "d",
-       "text": "The patient's age: under 40 excludes VT",
+       "text": "The regularity of the rhythm: a regular rhythm excludes VT",
        "correct": false,
-       "why": "Age is not a criterion in the lecture. The old sinus-rhythm ECG is: a delta wave points to a pathway.",
+       "why": "Monomorphic VT and antidromic AVRT are both regular wide-complex tachycardias, so regularity does not separate them. The old sinus-rhythm ECG does: a delta wave points to a pathway.",
        "src": [
         "HS p.87"
        ],
        "cond": "vt_mono",
-       "text_he": "גיל המטופל: מתחת ל-40 שולל VT",
-       "why_he": "גיל אינו קריטריון בהרצאה. האק\"ג הסינוסי הישן הוא הקריטריון: גל דלתא מצביע על מסלול עזר.",
+       "text_he": "סדירות הקצב: קצב סדיר שולל VT",
+       "why_he": "VT מונומורפי ו-AVRT אנטידרומי הם שניהם טכיקרדיות רחבות וסדירות, ולכן הסדירות אינה מבדילה ביניהם. האק\"ג הסינוסי הישן כן מבדיל: גל דלתא מצביע על מסלול עזר.",
        "short": {
-        "en": "The patient's age",
-        "he": "גיל המטופל"
+        "en": "The regularity of the rhythm",
+        "he": "סדירות הקצב"
        }
       }
      ]
