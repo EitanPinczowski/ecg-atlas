@@ -187,6 +187,17 @@
     return { learning, review: rv, new: nw, next, counts: { new: nw.length, learning: learning.length, review: rv.length } };
   }
 
+  // ONE definition of "today's cards" for the Today plan, the catch-up line and the Cards tab: the queue of the deck "all" with the plan's cap on new
+  // cards (PLAN_NEW, or less when newPerDay is lower), the reviews-per-day cap (settings.reviewsPerDay) and the last-days rule (no new cards).
+  // {due: learning + review today, new, total, minutes, learning, review, backlog: every due card ignoring the review cap}
+  const PLAN_NEW = 15, SEC_PER_CARD = 24;
+  const planOpts = o => { o = opts(o); return Object.assign({}, o, { newPerDay: Math.min(o.newPerDay, PLAN_NEW) }); };
+  function todayCounts(ids, cards, log, now, o) {
+    const po = planOpts(o), q = queue(ids, cards, log, now, po), all = queue(ids, cards, log, now, Object.assign({}, po, { reviewsPerDay: 1e9 }));
+    const due = q.learning.length + q.review.length, nw = q.new.length, total = due + nw;
+    return { due, new: nw, total, minutes: total ? Math.max(1, Math.round(total * SEC_PER_CARD / 60)) : 0, learning: q.learning.length, review: q.review.length, backlog: all.learning.length + all.review.length };
+  }
+
   // load per day (for the balancer) and the forecast of due reviews until the exam
   function loadMap(cards, o) { o = opts(o); const m = {}; for (const c of Object.values(cards || {})) if (c && c.state === 'review' && !c.suspended) { const k = dayKey(c.due, o); m[k] = (m[k] || 0) + 1; } return m; }
   function forecast(cards, now, o) {
@@ -244,11 +255,23 @@
     if (/^lv[123]$/.test(deck)) return list.filter(c => dflt(c) && c.level === +deck[2]).map(c => c.id);
     if (deck.startsWith('ty-')) return list.filter(c => vis(c) && (c.type === deck.slice(3) || (deck === 'ty-ecg' && c.type === 'occl'))).map(c => c.id);
     if (deck === 'hy') return list.filter(c => c.hy && dflt(c)).map(c => c.id);
-    if (deck === 'mistakes') return list.filter(c => state[c.id] && state[c.id].lapses > 0).map(c => c.id);
+    if (deck === 'mistakes') return mistakeCards(list, o.mistakeConds);
     if (deck === 'exam') return list.filter(c => state[c.id] && state[c.id].state !== 'new' && state[c.id].due < o.examAt).map(c => c.id);
     return list.filter(c => c.cat === deck && dflt(c)).map(c => c.id);
   }
-  const hiddenByDefault = c => c.type === 'quiz' || c.type === 'ap' || c.type === 'axis' || (c.type === 'measure' && c.range === true);
+  // "My mistakes" deck: it comes from the SAME list as the quiz (ECGQuiz.mistakesList): for the condition of each open mistake, up to `per` real cards
+  // (a tracing first, then the lowest level). Quiz-case (MCQ) cards, Terms cards and her own cards are never part of it. conds: condition ids, in list order.
+  function mistakeCards(list, conds, per) {
+    per = per || 3; const out = [], seen = new Set();
+    for (const cond of conds || []) {
+      if (seen.has(cond)) continue; seen.add(cond);
+      const pic = c => (c.type === 'ecg' || c.type === 'occl' || c.image ? 0 : 1);
+      list.filter(c => c.cond === cond && c.deck !== 'terms' && c.type !== 'quiz' && c.type !== 'mine' && !hiddenByDefault(c))
+        .sort((a, b) => pic(a) - pic(b) || (a.level || 1) - (b.level || 1) || (a.id < b.id ? -1 : 1)).slice(0, per).forEach(c => out.push(c.id));
+    }
+    return out;
+  }
+  const hiddenByDefault =c => c.type === 'quiz' || c.type === 'ap' || c.type === 'axis' || (c.type === 'measure' && c.range === true);
 
   // --- leeches & contrast drill ---
   const leeches = (state, o) => { o = opts(o); return Object.keys(state || {}).filter(id => state[id] && (state[id].leech || state[id].lapses >= o.leechLapses)); };
@@ -300,7 +323,7 @@
   function search(list, q, notes) { const n = norm(q).trim(); if (!n) return list.slice(); const parts = n.split(/\s+/);
     return list.filter(c => { const h = norm([c.id, c.front && c.front.en, c.front && c.front.he, c.back && c.back.en, c.back && c.back.he, notes && notes[c.id]].join(' ')); return parts.every(p => h.includes(p)); }); }
 
-  const api = { cards, clozeOf, deckIds, hiddenByDefault, leeches, contrastDrill, isCram, cramQueue, heatmap, streak, trueRetention, search, W, DEFAULTS, EXAM_AT, MIN, DAY, opts, retrievability, ivlFor, initS, initD, nextD, newCard, answer, preview, fmt,
+  const api = { cards, clozeOf, deckIds, mistakeCards, todayCounts, planOpts, PLAN_NEW, hiddenByDefault, leeches, contrastDrill, isCram, cramQueue, heatmap, streak, trueRetention, search, W, DEFAULTS, EXAM_AT, MIN, DAY, opts, retrievability, ivlFor, initS, initD, nextD, newCard, answer, preview, fmt,
     pushUndo, undo, queue, daysLeft, lastDays, isNewAllowed, doneToday, loadMap, forecast, balance, dayKey, dayStart, fromLeitner, migrate, gradeFromQuiz, rng, hash };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SRS = Object.assign(root.SRS || {}, api);
 })(typeof window !== 'undefined' ? window : globalThis);

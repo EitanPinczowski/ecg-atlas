@@ -17,9 +17,11 @@ test('day 1 offers only High-yield level 1-2 cards, spread over many conditions;
   const { page, context, errors } = await open({ viewport: { width: 390, height: 844 } });
   try {
     const r = await page.evaluate(() => { const R = ECGReview, by = Object.fromEntries(R.allCards().map(c => [c.id, c])), q = R.newQueue('all'); return q.map(id => ({ id, level: by[id].level, hy: by[id].hy, type: by[id].type, cond: by[id].cond })); });
-    assert.equal(r.length, 40, 'new cards per day');
+    assert.equal(r.length, 15, 'new cards in the daily queue: the plan size, the same number the Today plan shows');
     assert.ok(r.every(c => c.hy && c.level <= 2), 'only High-yield L1/L2 on day 1');
-    assert.ok(new Set(r.map(c => c.cond)).size >= 25);
+    assert.ok(new Set(r.map(c => c.cond)).size >= 10);
+    const hy = await page.evaluate(() => ECGReview.newQueue('hy').map(id => ECGReview.byId(id).cond)); // the High-yield deck keeps 40 a day
+    assert.equal(hy.length, 40); assert.ok(new Set(hy).size >= 25);
     assert.ok(r.every(c => c.type !== 'term'), 'no Terms cards by default');
     // the first card on screen is one of them, with its level chip, in Hebrew
     await H.go(page, 'review-all');
@@ -47,7 +49,7 @@ test('difficulty ladder (more than 14 days left): level 2 opens after a conditio
     assert.ok((await locked(info.l3)).every(x => !x), 'L3 open after L2 was Good');
     // the new queue follows
     const q = await page.evaluate(() => ECGReview.newQueue('all'));
-    assert.equal(q.length, 34, '40 a day minus the 6 cards counted as new today'); assert.ok(q.every(id => !id.startsWith('term:')));
+    assert.equal(q.length, 9, '15 in the plan minus the 6 cards counted as new today'); assert.ok(q.every(id => !id.startsWith('term:')));
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });

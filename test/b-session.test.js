@@ -249,7 +249,7 @@ test('U14 (he): quiz h1 is "תרגול", the timed round is not called a mock ex
     await H.go(page, 'quiz');
     assert.equal(await page.locator('#quizView h1').innerText(), 'תרגול');
     const home = await page.locator('#quizView').innerText();
-    assert.match(home, /הסשן של היום \(עד 8 שאלות\)/);
+    assert.doesNotMatch(home, /הסשן של היום/, 'the Today plan covers the day: no second "today" card on the quiz home');
     assert.match(await page.locator('#quizView .qmore').textContent(), /סבב מתוזמן/); // under "עוד מצבים"
     assert.doesNotMatch(home, /סימולציית מבחן/);
     assert.equal(await page.locator('#quizView a[href="#mock"]').count(), 1, 'one way to the mock exam');

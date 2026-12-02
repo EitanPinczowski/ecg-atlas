@@ -169,6 +169,38 @@
       calibration: Object.fromEntries(Object.entries(conf).map(([k, v]) => [k, { n: v[1], acc: pct(v) }])), confusion, tags,
       kinds: Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, { n: v[1], acc: pct(v) }])), n: attempts.length };
   }
+  // ---------- the weakest subject, the next new condition, and the opening order of a session ----------
+  // the weakest subject: the lowest accuracy over all tiers, with at least `minN` answers; null when there is no data. Ties go to the first subject met.
+  function weakCategory(attempts, questions, minN) {
+    minN = minN || 3; const heat = stats(attempts || [], questions || []).heat || {}; let best = null;
+    for (const [cat, tiers] of Object.entries(heat)) {
+      let a = 0, n = 0; for (const v of Object.values(tiers)) { a += v[0]; n += v[1]; }
+      if (n >= minN && (!best || a / n < best.acc)) best = { cat, acc: a / n, n };
+    }
+    return best;
+  }
+  // ONE picker for "the next new condition" (Today's plan and the Learn tab): the highest-yield condition she has not opened,
+  // in the weakest subject; with no data (weakCat null) or nothing left there, the first in list order.
+  // o: {order: ids in list order (High yield first), cat: id -> subject, level: id -> 'High'|'Med'|'Low', skip: id -> truthy, weakCat}
+  function pickNewCondition(o) {
+    const rank = { High: 0, Med: 1, Low: 2 }, lv = id => (rank[o.level && o.level(id)] != null ? rank[o.level(id)] : 1);
+    let pool = (o.order || []).filter(id => !(o.skip && o.skip(id)));
+    if (o.weakCat) { const w = pool.filter(id => o.cat(id) === o.weakCat); if (w.length) pool = w; }
+    let best = null; for (const id of pool) if (best == null || lv(id) < lv(best)) best = id; // the first of the best yield: list order breaks ties
+    return best;
+  }
+  // a session never opens with a Tier 3 item (it forces a typed reading before the options): within the first k places a Tier 3 id is swapped with the next
+  // non-Tier-3 id further down (the order is otherwise kept). tierOf: id -> tier. A list with too few other items keeps what it has.
+  function noTier3First(ids, tierOf, k) {
+    k = k == null ? 3 : k; const out = ids.slice(); let j = k;
+    for (let i = 0; i < Math.min(k, out.length); i++) {
+      if (tierOf(out[i]) !== 3) continue;
+      while (j < out.length && tierOf(out[j]) === 3) j++;
+      if (j >= out.length) break;
+      const t = out[i]; out[i] = out[j]; out[j] = t; j++;
+    }
+    return out;
+  }
   // calibration target: Sure ≈ 90 %+, Think ≈ 60–80 %, Guess ≈ 25–50 %
   const CAL_TARGET = { sure: 0.9, think: 0.7, guess: 0.35 };
 
@@ -294,6 +326,6 @@
     return { R, acc, cal, score: R * acc * cal, n: att.length };
   }
 
-  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, countdownText, pickExamDate, mergeStored, srUpdate, queue, mistakes, MISTAKE_DAYS, MISTAKE_OUT, stats, CAL_TARGET, validDb, merge, EXAM_DEFAULT, examAt, todayQueue, reviewOnly: isReviewOnly, NO_NEW_DAYS, encodeProgress, decodeProgress, encodeProgressAsync, decodeProgressAsync, dueNow, scoreReading, rhythmOf, readiness };
+  const api = { BOX, rng, shuffle, shuffleOptions, fill, frac, keywords, daysLeft, countdownText, pickExamDate, mergeStored, srUpdate, queue, mistakes, MISTAKE_DAYS, MISTAKE_OUT, stats, CAL_TARGET, validDb, merge, EXAM_DEFAULT, examAt, todayQueue, weakCategory, pickNewCondition, noTier3First, reviewOnly: isReviewOnly, NO_NEW_DAYS, encodeProgress, decodeProgress, encodeProgressAsync, decodeProgressAsync, dueNow, scoreReading, rhythmOf, readiness };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ECGQuizCore = api;
 })(typeof self !== 'undefined' ? self : this);

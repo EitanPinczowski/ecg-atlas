@@ -127,7 +127,7 @@ test('catch-up planner: a backlog shows the line, the stepper changes the pace a
   const { page, errors, context } = await H.open(b, { viewport: PHONE, init: he, clock: CLOCK, hash: 'home' });
   await seedAfter(page, 116);
   const line = await page.textContent('.catchup');
-  assert.match(line, /116 כרטיסים לחזרה · בקצב של 25 ביום תסיימי עד \d+\.12/);
+  assert.match(line, /116 כרטיסים לחזרה בסך הכול · בקצב של 25 ביום תסיימי עד \d+\.12/);
   const fin = d => +d.match(/עד (\d+)\.12/)[1];
   assert.ok(fin(line) <= 11, 'finish at least 2 days before the exam (13 Dec): ' + line);
   await page.click('[data-home="cap-"]');

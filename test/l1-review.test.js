@@ -76,7 +76,7 @@ test('stats and browser: flag, suspend, note, add my own card', () => {
   st = JSON.parse(mem.srs); assert.strictEqual(st.notes[id], 'my note'); assert.strictEqual(st.mine.length, 1);
   assert.ok(R.allCards().some(c => c.type === 'mine' && c.front.en === 'Q?'));
   // suspended card is not offered for review
-  assert.strictEqual(R.counts('all').new, 40);
+  assert.strictEqual(R.counts('all').new, 15); // the daily queue is the plan size
 });
 
 test('quiz → SRS: wrong → Again, right → least confident step decides', () => {

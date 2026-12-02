@@ -63,7 +63,10 @@ test('decks: category, high-yield, mistakes, due before exam', () => {
   const st = {};
   st[list[0].id] = Object.assign(SRS.newCard(), { state: 'review', lapses: 2, due: now + SRS.DAY });
   st[list[1].id] = Object.assign(SRS.newCard(), { state: 'review', lapses: 0, due: SRS.EXAM_AT + 5 * SRS.DAY });
-  assert.deepStrictEqual(SRS.deckIds(list, 'mistakes', st, now), [list[0].id]);
+  // "My mistakes" follows the quiz's open mistakes (their conditions), not a card's own lapses; never a quiz-case card
+  assert.deepStrictEqual(SRS.deckIds(list, 'mistakes', st, now), []);
+  const mk = SRS.deckIds(list, 'mistakes', st, now, { mistakeConds: [list[0].cond] });
+  assert.ok(mk.length > 0 && mk.length <= 3 && mk.every(id => { const c = list.find(x => x.id === id); return c.cond === list[0].cond && c.type !== 'quiz' && c.deck !== 'terms'; }));
   assert.deepStrictEqual(SRS.deckIds(list, 'exam', st, now), [list[0].id]);
   assert.ok(SRS.deckIds(list, 'hy', st, now).length > 0);
   const ish = SRS.deckIds(list, 'ischemia', st, now);
