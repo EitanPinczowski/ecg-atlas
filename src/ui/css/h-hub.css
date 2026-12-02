@@ -67,3 +67,6 @@ a.hs:hover, button.hs:hover:not(:disabled), .hs:focus-visible { border-color: va
 .hub button.btn, .hub-after button.btn { min-height: 44px; }
 .hub-next { justify-content: center; }
 .lrn-next small { color: inherit; }
+
+/* long next-step labels wrap instead of clipping at large text sizes */
+.hub-next, .hub-panel a.btn, .rd-go a.btn { white-space: normal; height: auto; overflow-wrap: anywhere; flex-wrap: wrap; }
