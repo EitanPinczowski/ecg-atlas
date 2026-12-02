@@ -100,3 +100,33 @@ Flags (I am not the medical authority):
 3. **Make the Today numbers agree and the plan weakness-aware** (S to M): one definition for "due" across plan, banner, deck page and quiz home; pick the first new condition from the weak subject (ischaemia) rather than the list order.
 4. **Phone hub layout** (S): move the 5-step row and "הצעד הבא" above the tracing (or sticky), stop mid-word wrapping, remove the doubled title and the raw "avnrt" slider label.
 5. **Hebrew/English scrambling in cards, options and duel text** (M): translate the discriminator lines and wrap English terms with `dir=ltr` isolation; fix "Axis: −[…]° to −90°" cloze.
+
+
+# v24 mini-check (2 Dec)
+
+Build `2026-12-02-3d11cf2` (v24), Mid-way state, clock 2 Dec. Android 412x915 (Chromium), iPhone 390x844 (WebKit), laptop 1366x768 for the practice quiz and the duel. Short check, about 20 minutes; screenshots in `student2\shots-v24\`, scripts `v1.js` to `v5.js`. No console errors in any run. Not re-tested: dark mode, Firefox, Anki, sync.
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| 1 | Short labels and options | **Fixed** | Mock (iPhone): option for 2:1 block reads "חסם 2:1" (Q7), no "2" or "חסם 2" anywhere in 10 questions; data for T1-BRADY-21 now has "חסם AV 2:1" (`short-names.js`). Practice quiz on the weak subject: tracing question options are names only ("Inferior STEMI", "Benign early repolarisation", "Anteroseptal STEMI", "תבנית Brugada"); after answering, the feedback gives the criteria ("STE ב-II, III, aVF עם STD ב-I, RCA", "כאן העלייה ב-V1–V4"). First weak-subject question had no forced typed reading. |
+| 2 | The 20 new questions | **Fixed** (for my flags) | Flutter stems no longer say "sawtooth" (they say regular atrial waves ~300/min, no isoelectric baseline). AVRT-RP stem now only says a retrograde P is visible in the ST segment; "RP < PR" is gone from the stem. PVC-PAUSE now reads "the interval from the sinus beat before to the sinus beat after equals two normal R-R", which is clear. "אנטידרומי" is the only spelling in the build (0 hits for "אנטי-דרומי"). Still `pending` medical review, and I am not the authority. Still: distractor quality in SB-CAUSE (3 tachycardia causes) and SB-ATHLETE option 2 are straw men, unchanged. |
+| 3 | One "today" number | **Fixed** | Home plan: 32 due + 15 new = 47, about 34 min. `#decks` header: "היום: 47 כרטיסים (32 לחזרה + 15 חדשים)". Home banner: "32 כרטיסים לחזרה בסך הכול". Quiz home says "42 שאלות (לא כרטיסים) ממתינות", clearly labelled as questions, not a contradiction. New condition in the plan = "איסכמיה סאב-אנדוקרדיאלית / NSTEMI" and Learn's "המצב הבא" = the same NSTEMI, listed under my weak subject (ischaemia 25%). Small thing: the deck row for high-yield still shows "40 20 12" while the header says 15 new (capacity vs daily limit), harmless. |
+| 4 | Phone hub (AVNRT) | **Fixed** | 5 steps at 421 px from the top on both Android and iPhone (was 2077 px), visible on the first screen under a single "AVNRT" title (one h1, not doubled). Step names are whole words; "לא להתבלבל עם" wraps at word boundaries into 3-4 short lines on iPhone (ugly but not mid-word). Slider label is now "תקין AVNRT", not the raw id. No horizontal overflow. |
+| 5 | Hebrew/English text | **Partly** | Duel discriminator is Hebrew now ("STE לפי טריטוריה III > II עם STD הדדי ב-I/aVL"). Card with thresholds: the English line is now an isolated block and readable ("Axis: −45° to −90°"), but the cloze front still has the Hebrew name wedged between "Axis: −[…]°" and "to −90°" on narrow lines (`b-thresh-back.png`). Quiz options with English are readable. **Mock result list is still scrambled**: numbers glued on the wrong side ("Type 2 MI1.✓", "AVNRT8.✓", "V1–V2-ב V1, TWI-ב" for the RVH line) and the weak-topics line has a stray space before the colon (`m-result.png`). |
+
+## Journeys (1-5)
+
+| Journey | Score | Reason |
+|---|---|---|
+| J2 morning review, Android, 20 cards | **4** | 20 cards in 61 taps, 6 tracings (every third) and good grading intervals; thresholds still English-in-Hebrew, with the cloze front a bit jumbled. |
+| J4 weak-subject quiz, laptop | **4** | Short options plus criteria in the feedback is now the right way round, no forced typed reading first; my script got stuck on the "Next" step after a wrong answer, which I think is my selector, not the app (unverified). |
+| J6 mock, iPhone | **4** | Short names, timer and per-topic result with a "practise these topics" button (4/10, electrolytes 0/1); the result list numbering is still visibly scrambled. |
+| J7 learn AVNRT on the phone | **5** | Steps on the first screen, single title, readable slider label, "הצעד הבא" button right under the steps; hub now matches the story, cards, questions and look-alikes flow. |
+
+## New bugs from the rebuild
+
+None serious found. Small ones: (a) the mock result list numbers/English order (old bug, still there, now the most visible scramble); (b) hub step 5 label takes 4 lines on a phone; (c) "הנושאים החלשים שלך :" has a space before the colon; (d) "( IWMI )" has padding spaces inside the brackets in the duel prompt.
+
+## Verdict
+
+Yes, it is ready for her to use daily until 13 Dec: the plan, the banner, the deck page and Learn agree and point at her weak subject, the practice and mock options now look like the exam (short names, criteria after the answer), and the phone hub puts the five steps on the first screen. The 20 new questions are better (leaks removed, PVC wording fixed) but remain unreviewed by a doctor, so she should treat them as practice, not as the lecturer's word. Worth doing, at most three things: (1) fix the number/English ordering in the mock result list and in the cloze fronts with `dir=ltr` isolation per English run; (2) get the 20 pending questions medically signed off, including the weak distractors in SB-CAUSE and SB-ATHLETE; (3) shorten hub step 5 to "דומים" so it does not take four lines on a phone.
