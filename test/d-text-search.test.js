@@ -108,7 +108,7 @@ test('Hebrew mode: a quiz option with English text is an RTL line, right-aligned
   assert.ok(info.length >= 2);
   for (const o of info) {
     assert.equal(o.dir, 'rtl', 'option is RTL: ' + o.text);
-    assert.ok(o.bdi >= 1, 'Latin text is isolated: ' + o.text);
+    if (/[A-Za-z]/.test(o.text)) assert.ok(o.bdi >= 1, 'Latin text is isolated: ' + o.text); // short Hebrew-only names have no Latin run
     assert.ok(o.gapEnd <= 2, 'right-aligned (text ends at the right edge): ' + JSON.stringify(o));
   }
   assert.equal(await page.locator('.qopt span[dir="auto"]').count(), 0, 'no dir=auto left on options');
