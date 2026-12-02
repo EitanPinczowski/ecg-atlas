@@ -208,7 +208,7 @@
     const rows = vs.map((v, i) => { const pick = v.options.find(o => o.id === SS.picks[i]); return { cat: v.cat, ok: !!(pick && pick.correct) }; });
     const bd = breakdown(rows), catName = k => { const c = (A.CATS || []).find(x => x[0] === k); return c ? (he() ? c[2] : c[1]) : k; };
     const topics = bd.order.map(k => `<tr><td>${esc(catName(k))}</td><td dir="ltr">${bd.by[k].right}/${bd.by[k].n}</td></tr>`).join('');
-    const weak = bd.weakest.length ? `<p class="qweak"><b>${T('Your weakest topics', 'הנושאים החלשים שלך')}</b>: ${bd.weakest.map(k => `${esc(catName(k))} <span dir="ltr">(${bd.by[k].right}/${bd.by[k].n})</span>`).join(' · ')}</p>
+    const weak = bd.weakest.length ? `<p class="qweak"><b>${T('Your weakest topics', 'הנושאים החלשים שלך')}:</b> ${bd.weakest.map(k => `${esc(catName(k))} <span dir="ltr">(${bd.by[k].right}/${bd.by[k].n})</span>`).join(' · ')}</p>
       <div class="seg"><button class="btn on" data-mk="practice" data-val="${esc(bd.weakest.join(','))}">${T('Practise these topics: 10 questions', 'לתרגל את הנושאים האלה: 10 שאלות')}</button></div>` : `<p class="qweak">${T('Every item was right: no weak topic this time.', 'כל התשובות נכונות: אין נושא חלש הפעם.')}</p>`;
     el.innerHTML = wrap(`<h1>${T('Mock exam: results', 'מבחן דמה: תוצאות')}</h1><p class="qbig" dir="ltr">${s}/${n}</p>
       <h2 class="sec">${T('By topic', 'לפי נושא')}</h2><table class="meas" data-mkbd><tbody>${topics}</tbody></table>${weak}
@@ -216,7 +216,7 @@
       <h2 class="sec">${T('Item by item', 'שאלה אחר שאלה')}</h2>
       ${SS.items.map((it, i) => {
         const v = vs[i], cor = v.options.find(o => o.correct), pick = v.options.find(o => o.id === SS.picks[i]), good = pick && pick.correct;
-        return `<details class="mini" data-mkrev="${i}"><summary>${good ? '✓' : '✗'} <bdi dir="ltr">${i + 1}.</bdi> <span ${UI.dirAttr()}>${UI.bidi(cor.text)}</span></summary>
+        return `<details class="mini" data-mkrev="${i}"><summary><span class="mk-n">${good ? '✓' : '✗'} <bdi dir="ltr">${i + 1}.</bdi></span> <span ${UI.dirAttr()}>${UI.bidi(cor.text)}</span></summary>
           ${v.stem ? `<p>${esc(v.stem)}</p>` : ''}${paper('mkR' + i)}
           ${good ? '' : `<p><b>${T('Your answer', 'התשובה שלך')}:</b> <span ${UI.dirAttr()}>${pick ? UI.bidi(pick.text) : T('none', 'אין')}</span>${pick && pick.why ? ' · <span ' + UI.dirAttr() + '>' + UI.bidi(pick.why) + '</span>' : ''}</p>`}
           <p><b>${T('Correct', 'נכון')}:</b> <span ${UI.dirAttr()}>${UI.bidi(cor.text)}</span>. <span ${UI.dirAttr()}>${UI.bidi(cor.why)}</span> ${chips(cor.src)}</p>

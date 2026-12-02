@@ -5,3 +5,7 @@
 .mlist li > a.linkbtn { flex: 1 1 12em; min-width: 0; display: inline-flex; align-items: center; min-height: 44px; }
 .mlist li > .legend { display: inline; flex: 0 0 auto; white-space: nowrap; }
 .mlist li > button.linkbtn { flex: 0 0 auto; margin-inline-start: auto; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+
+/* v25: the mock result number keeps a gap from the answer; an English formula inside a Hebrew card wraps as one LTR block */
+.mk-n { display: inline-block; margin-inline-end: .5em; white-space: nowrap; }
+.rv-big bdi[dir="ltr"], .rv-txt bdi[dir="ltr"] { display: inline-block; max-width: 100%; }

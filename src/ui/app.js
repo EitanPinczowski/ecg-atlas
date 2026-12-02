@@ -557,7 +557,8 @@
       const core = trimRun(m[0]);
       out += esc(t.slice(last, m.index)) + '<bdi dir="ltr">' + esc(core) + '</bdi>'; last = m.index + core.length; LATRUN.lastIndex = last;
     }
-    return out + esc(t.slice(last));
+    // one wrapper: inside a flex button or caption the pieces would otherwise become separate items with gaps ("( IWMI )")
+    return "<span class=\"bd\">" + out + esc(t.slice(last)) + "</span>";
   }
   const dirAttr = () => (S.lang === 'he' ? 'dir="rtl"' : '');
   window.ECGUI = Object.assign(window.ECGUI || {}, {

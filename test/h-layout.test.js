@@ -72,7 +72,7 @@ test('hub: 5 steps, and the one next-step button follows story -> cards -> quest
   await page.waitForSelector('.hub .hs');
   assert.equal(await page.locator('.hub .hs').count(), 5, 'five steps');
   const steps = await page.locator('.hub .hs .hs-t').allInnerTexts();
-  assert.deepEqual(steps, ['לראות', 'סיפור', 'לשנן', 'ליישם', 'לא להתבלבל עם']);
+  assert.deepEqual(steps, ['לראות', 'סיפור', 'לשנן', 'ליישם', 'דומים']);
   assert.equal(await page.locator('.hub .hs').first().evaluate(e => e.classList.contains('on') && e.classList.contains('done')), true, 'step 1 (see) is open by default');
   const next = () => page.locator('.hub-next').innerText();
   assert.match(await next(), /הצעד הבא: לראות איך זה קורה/);
@@ -176,7 +176,7 @@ test('hub works in English too', async t => {
   const x = await open({ hash: 'atlas-' + COND, init: en }); if (!x) return t.skip('chromium not installed');
   const { page, errors, context } = x;
   await page.waitForSelector('.hub .hs');
-  assert.deepEqual(await page.locator('.hub .hs .hs-t').allInnerTexts(), ['See', 'Story', 'Memorise', 'Apply', 'Do not confuse with']);
+  assert.deepEqual(await page.locator('.hub .hs .hs-t').allInnerTexts(), ['See', 'Story', 'Memorise', 'Apply', 'Look-alikes']);
   assert.match(await page.locator('.hub-next').innerText(), /Next step: Watch how it happens/);
   assert.deepEqual(errors, []);
   await context.close();

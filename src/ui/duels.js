@@ -95,7 +95,7 @@
     const tg = TAG(), done = it.pick != null;
     const fig = k => { const id = k ? it.right : it.left, cls = done ? (id === it.ask ? 'right' : it.pick === id ? 'wrong' : '') : '';
       return `<figure class="du-fig"><div class="rd-img" id="duImg${k}"></div><figcaption><b class="du-tag" aria-hidden="true">${tg[k]}</b>${done ? ` ${bd(cname(id))}` : ''}</figcaption><button type="button" class="qopt du-pick ${cls}" data-du-pick="${k}" ${done ? 'disabled' : ''}><kbd>${k + 1}</kbd><span>${P2('This is it', 'זה הוא')} (${tg[k]})</span></button></figure>`; };
-    return `<h2 id="duq" class="rd-ask">${P2('Which of them is', 'איזה מהם הוא')} ${bd(cname(it.ask))}?</h2><p class="legend">${P2('Two tracings, one from each condition. Tap the one you think is', 'שני אק״גים, אחד מכל מצב. לוחצים על זה שלדעתך הוא')} ${bd(cname(it.ask))}.</p><div class="du-pair">${fig(0)}${fig(1)}</div>${done ? revealHtml(it) : ''}`;
+    return `<h2 id="duq" class="rd-ask">${P2('Which of them is', 'איזה מהם הוא')} ${bd(cname(it.ask))}?</h2><p class="legend"><span>${P2('Two tracings, one from each condition. Tap the one you think is', 'שני אק״גים, אחד מכל מצב. לוחצים על זה שלדעתך הוא')} ${bd(cname(it.ask))}.</span></p><div class="du-pair">${fig(0)}${fig(1)}</div>${done ? revealHtml(it) : ''}`;
   }
   function summaryHtml() {
     const n = DU.items.length, ok = DU.items.filter(i => i.pick === i.ask).length, miss = {};

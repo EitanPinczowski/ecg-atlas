@@ -84,7 +84,7 @@
       p.story.has ? step(2, 'story', P2('Story', 'סיפור'), p.story.done ? P2('Watched ✓', 'נצפה ✓') : P2('Not watched', 'טרם נצפה'), { href: '#story-' + id, done: p.story.done }) : '',
       step(3, 'cards', P2('Memorise', 'לשנן'), p.cards.total ? P2(p.cards.seen + '/' + p.cards.total + ' cards seen', p.cards.seen + '/' + p.cards.total + ' כרטיסים') : P2('No cards', 'אין כרטיסים'), { href: p.cards.total ? '#review-cond-' + id : '', off: !p.cards.total, done: p.cards.total > 0 && p.cards.seen >= p.cards.total }),
       step(4, 'quiz', P2('Apply', 'ליישם'), p.qs.n ? P2(p.qs.answered + '/' + p.qs.n + ' answered', p.qs.answered + '/' + p.qs.n + ' נענו') : P2('No questions yet', 'אין עדיין שאלות'), { off: !p.qs.n, done: p.qs.n > 0 && p.qs.answered >= p.qs.n }),
-      step(5, 'alike', P2('Do not confuse with', 'לא להתבלבל עם'), p.alike.length ? P2(p.alike.length + ' look-alikes', p.alike.length + ' דומים') : '–', { off: !p.alike.length })
+      step(5, 'alike', P2('Look-alikes', 'דומים'), p.alike.length ? P2(p.alike.length + ' look-alikes', p.alike.length + ' דומים') : '–', { off: !p.alike.length })
     ].join('');
     const nextBtn = nx.href ? `<a class="btn primary hub-next" href="${nx.href}" data-hubnext="${nx.k}">▶ ${P2('Next step', 'הצעד הבא')}: ${esc(nx.label)}</a>` : `<button type="button" class="btn primary hub-next" data-hub="quiz" data-hubnext="${nx.k}">▶ ${P2('Next step', 'הצעד הבא')}: ${esc(nx.label)}</button>`;
     const alike = p.alike.length ? `<details class="hub-alike" id="hubAlike"><summary>${P2('5 · Do not confuse with', '5 · לא להתבלבל עם')}</summary><div class="hub-pairs">${p.alike.map(l => `<div class="hub-pair">
