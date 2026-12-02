@@ -299,15 +299,18 @@
   "lookAlikes": [
     {
       "id": "af",
-      "tell": "AF: chaotic fine f waves and random R–R."
+      "tell": "AF: chaotic fine f waves and random R–R.",
+      "he": "AF: גלי f עדינים וכאוטיים ו-R–R אקראי."
     },
     {
       "id": "sinus_tach",
-      "tell": "Sinus tach at 150 has a flat TP baseline and a single upright P."
+      "tell": "Sinus tach at 150 has a flat TP baseline and a single upright P.",
+      "he": "לטכיקרדיה סינוסית ב-150 יש קו בסיס TP שטוח וגל P זקוף יחיד."
     },
     {
       "id": "atrial_tach",
-      "tell": "AT: discrete P with an isoelectric baseline."
+      "tell": "AT: discrete P with an isoelectric baseline.",
+      "he": "AT: גל P נפרד עם קו בסיס איזואלקטרי."
     }
   ],
   "interventions": {

@@ -257,11 +257,13 @@
   "lookAlikes": [
     {
       "id": "af",
-      "tell": "AF has no distinct P waves."
+      "tell": "AF has no distinct P waves.",
+      "he": "ב-AF אין גלי P ברורים."
     },
     {
       "id": "pac",
-      "tell": "Frequent PACs: one dominant sinus P with occasional early beats."
+      "tell": "Frequent PACs: one dominant sinus P with occasional early beats.",
+      "he": "PAC תכופים: גל P סינוסי דומיננטי אחד עם פעימות מוקדמות מדי פעם."
     }
   ],
   "interventions": {

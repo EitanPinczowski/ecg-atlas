@@ -278,19 +278,23 @@
   "lookAlikes": [
     {
       "id": "af",
-      "tell": "Ordinary AF: narrow, usually < 200."
+      "tell": "Ordinary AF: narrow, usually < 200.",
+      "he": "AF רגיל: צר, בדרך כלל < 200."
     },
     {
       "id": "af_bbb",
-      "tell": "AF + BBB: every QRS the SAME wide shape; slower."
+      "tell": "AF + BBB: every QRS the SAME wide shape; slower.",
+      "he": "AF + BBB: כל QRS באותה צורה רחבה; איטי יותר."
     },
     {
       "id": "vt_mono",
-      "tell": "Monomorphic VT is regular."
+      "tell": "Monomorphic VT is regular.",
+      "he": "VT מונומורפי סדיר."
     },
     {
       "id": "tdp",
-      "tell": "TdP: twisting amplitude after long QT."
+      "tell": "TdP: twisting amplitude after long QT.",
+      "he": "TdP: משרעת מתפתלת אחרי QT ארוך."
     }
   ],
   "interventions": {

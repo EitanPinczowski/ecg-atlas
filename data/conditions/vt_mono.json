@@ -266,19 +266,23 @@
   "lookAlikes": [
     {
       "id": "svt_aberr",
-      "tell": "Aberrancy has a typical BBB shape."
+      "tell": "Aberrancy has a typical BBB shape.",
+      "he": "לאברציה יש צורת BBB אופיינית."
     },
     {
       "id": "avrt_anti",
-      "tell": "Prior sinus ECG with a delta wave."
+      "tell": "Prior sinus ECG with a delta wave.",
+      "he": "אק״ג סינוסי קודם עם גל דלתא."
     },
     {
       "id": "af_wpw",
-      "tell": "Irregular and varying."
+      "tell": "Irregular and varying.",
+      "he": "לא סדיר ומשתנה."
     },
     {
       "id": "tdp",
-      "tell": "Polymorphic, twisting, long QT."
+      "tell": "Polymorphic, twisting, long QT.",
+      "he": "פולימורפי, מתפתל, QT ארוך."
     }
   ],
   "interventions": {

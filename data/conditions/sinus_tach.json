@@ -245,15 +245,18 @@
   "lookAlikes": [
     {
       "id": "atrial_tach",
-      "tell": "Atrial tachycardia: P of a different (often negative) axis, abrupt onset."
+      "tell": "Atrial tachycardia: P of a different (often negative) axis, abrupt onset.",
+      "he": "טכיקרדיה עלייתית: P בציר שונה (לעיתים קרובות שלילי), התחלה פתאומית."
     },
     {
       "id": "avnrt",
-      "tell": "No visible P, abrupt start, 150–250 fixed."
+      "tell": "No visible P, abrupt start, 150–250 fixed.",
+      "he": "אין P נראה, התחלה פתאומית, 150–250 קבוע."
     },
     {
       "id": "flutter",
-      "tell": "2:1 flutter at exactly ~150: look for a second F wave."
+      "tell": "2:1 flutter at exactly ~150: look for a second F wave.",
+      "he": "Flutter 2:1 בדיוק ב-~150: לחפש גל F שני."
     }
   ],
   "interventions": {

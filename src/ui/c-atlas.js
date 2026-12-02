@@ -71,7 +71,10 @@
       if (b.hasAttribute('aria-pressed')) b.removeAttribute('aria-pressed');
     }
   }
+  // a one-row tab strip: keep the selected condition in view (only the strip scrolls, never the page)
+  function keepOn(list) { const b = list && list.querySelector(':scope > .on'); if (!b || list.scrollWidth <= list.clientWidth) return; const l = list.getBoundingClientRect(), r = b.getBoundingClientRect(); list.scrollLeft += (r.left + r.right) / 2 - (l.left + l.right) / 2; }
   function a11y() {
+    keepOn(document.getElementById('tabs'));
     for (const id in NAMES) { const b = document.getElementById(id); if (b && !b.getAttribute('aria-label')) b.setAttribute('aria-label', NAMES[id]); }
     ['cats', 'tabs', 'lgbar'].forEach(id => tabRoles(document.getElementById(id)));
     // the tracing boxes scroll sideways: make them reachable by keyboard (arrow keys scroll them)

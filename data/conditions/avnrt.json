@@ -291,15 +291,18 @@
   "lookAlikes": [
     {
       "id": "avrt_ortho",
-      "tell": "Orthodromic AVRT: retrograde P separate from the QRS, in the ST (RP < PR)."
+      "tell": "Orthodromic AVRT: retrograde P separate from the QRS, in the ST (RP < PR).",
+      "he": "AVRT אורתודרומי: גל P רטרוגרדי נפרד מה-QRS, בתוך ה-ST (RP < PR)."
     },
     {
       "id": "sinus_tach",
-      "tell": "Upright P before each QRS, gradual onset."
+      "tell": "Upright P before each QRS, gradual onset.",
+      "he": "גל P זקוף לפני כל QRS, התחלה הדרגתית."
     },
     {
       "id": "flutter",
-      "tell": "Flutter 2:1 at 150: F waves in II/III/aVF."
+      "tell": "Flutter 2:1 at 150: F waves in II/III/aVF.",
+      "he": "Flutter 2:1 בקצב 150: גלי F ב-II/III/aVF."
     }
   ],
   "interventions": {

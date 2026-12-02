@@ -292,19 +292,23 @@
   "lookAlikes": [
     {
       "id": "ber",
-      "tell": "Slower rate, tall T, J notch, no PR depression, stable."
+      "tell": "Slower rate, tall T, J notch, no PR depression, stable.",
+      "he": "קצב איטי יותר, T גבוה, חריץ J, בלי דיכוי PR, יציב."
     },
     {
       "id": "stemi_inf_rv",
-      "tell": "Territorial STE III > II with reciprocal STD in I/aVL."
+      "tell": "Territorial STE III > II with reciprocal STD in I/aVL.",
+      "he": "STE לפי טריטוריה III > II עם STD הדדי ב-I/aVL."
     },
     {
       "id": "stemi_antlat",
-      "tell": "Reciprocal STD in III/aVF, convex STE."
+      "tell": "Reciprocal STD in III/aVF, convex STE.",
+      "he": "STD הדדי ב-III/aVF, STE קמור."
     },
     {
       "id": "lmca",
-      "tell": "The mirror image: aVR STE with diffuse STD."
+      "tell": "The mirror image: aVR STE with diffuse STD.",
+      "he": "תמונת המראה: STE ב-aVR עם STD מפושט."
     }
   ],
   "interventions": {

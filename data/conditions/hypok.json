@@ -287,15 +287,18 @@
   "lookAlikes": [
     {
       "id": "nstemi",
-      "tell": "Territorial STD, no U wave."
+      "tell": "Territorial STD, no U wave.",
+      "he": "STD לפי טריטוריה, בלי גל U."
     },
     {
       "id": "hyperk",
-      "tell": "Opposite: tall narrow T, short QT."
+      "tell": "Opposite: tall narrow T, short QT.",
+      "he": "ההפך: T גבוה וצר, QT קצר."
     },
     {
       "id": "tdp",
-      "tell": "The arrhythmia hypoK can trigger (long QU)."
+      "tell": "The arrhythmia hypoK can trigger (long QU).",
+      "he": "הדיסריתמיה שהיפוקלמיה יכולה לעורר (QU ארוך)."
     }
   ],
   "interventions": {

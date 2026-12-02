@@ -244,15 +244,18 @@
   "lookAlikes": [
     {
       "id": "af_wpw",
-      "tell": "Varying width and > 200."
+      "tell": "Varying width and > 200.",
+      "he": "רוחב משתנה ו-> 200."
     },
     {
       "id": "tdp",
-      "tell": "Twisting amplitude, long QT."
+      "tell": "Twisting amplitude, long QT.",
+      "he": "משרעת מתפתלת, QT ארוך."
     },
     {
       "id": "vt_mono",
-      "tell": "Regular."
+      "tell": "Regular.",
+      "he": "סדיר."
     }
   ],
   "interventions": {

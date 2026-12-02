@@ -255,11 +255,13 @@
   "lookAlikes": [
     {
       "id": "pac",
-      "tell": "Aberrant PAC is wide too, but an early P precedes it and the pause is non-compensatory."
+      "tell": "Aberrant PAC is wide too, but an early P precedes it and the pause is non-compensatory.",
+      "he": "גם PAC עם הולכה אברנטית רחב, אבל לפניו יש P מוקדם וההפסקה אינה מפצה."
     },
     {
       "id": "vt_mono",
-      "tell": "≥3 PVCs in a row at > 100 = VT [external]."
+      "tell": "≥3 PVCs in a row at > 100 = VT [external].",
+      "he": "≥3 PVC ברצף ב-> 100 = VT [חיצוני]."
     }
   ],
   "interventions": {

@@ -283,15 +283,18 @@
   "lookAlikes": [
     {
       "id": "stemi_ext_ant",
-      "tell": "V1 also elevated (proximal LAD)."
+      "tell": "V1 also elevated (proximal LAD).",
+      "he": "גם V1 מורם (LAD פרוקסימלי)."
     },
     {
       "id": "pericarditis",
-      "tell": "Diffuse STE, PR depression, no reciprocal except aVR."
+      "tell": "Diffuse STE, PR depression, no reciprocal except aVR.",
+      "he": "STE מפושט, דיכוי PR, אין שינוי הדדי חוץ מ-aVR."
     },
     {
       "id": "ber",
-      "tell": "Concave STE V2–V5, no reciprocal, stable over time."
+      "tell": "Concave STE V2–V5, no reciprocal, stable over time.",
+      "he": "STE קעור ב-V2–V5, בלי שינוי הדדי, יציב לאורך זמן."
     }
   ],
   "interventions": {

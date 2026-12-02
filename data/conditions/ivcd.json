@@ -230,15 +230,18 @@
   "lookAlikes": [
     {
       "id": "rbbb",
-      "tell": "rSR′ in V1."
+      "tell": "rSR′ in V1.",
+      "he": "rSR′ ב-V1."
     },
     {
       "id": "lbbb",
-      "tell": "No septal q, broad notched R in V6."
+      "tell": "No septal q, broad notched R in V6.",
+      "he": "אין q מחיצתי, R רחב עם חריץ ב-V6."
     },
     {
       "id": "hyperk",
-      "tell": "Peaked T + P loss + widening QRS."
+      "tell": "Peaked T + P loss + widening QRS.",
+      "he": "T מחודד + אובדן P + QRS מתרחב."
     }
   ],
   "interventions": {

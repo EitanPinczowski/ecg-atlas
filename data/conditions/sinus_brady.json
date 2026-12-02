@@ -284,15 +284,18 @@
   "lookAlikes": [
     {
       "id": "avb21",
-      "tell": "2:1 block can look like a slow sinus rhythm: look for a P hidden in the T (P–P is half the R–R)."
+      "tell": "2:1 block can look like a slow sinus rhythm: look for a P hidden in the T (P–P is half the R–R).",
+      "he": "חסם 2:1 יכול להיראות כקצב סינוסי איטי: לחפש P חבוי ב-T (P–P הוא חצי מ-R–R)."
     },
     {
       "id": "sss",
-      "tell": "Sick sinus alternates fast AF with pauses and slow sinus."
+      "tell": "Sick sinus alternates fast AF with pauses and slow sinus.",
+      "he": "סינוס חולה מתחלף בין AF מהיר להפסקות וסינוס איטי."
     },
     {
       "id": "cavb",
-      "tell": "In CAVB the P waves march through at a faster rate, unrelated to QRS."
+      "tell": "In CAVB the P waves march through at a faster rate, unrelated to QRS.",
+      "he": "ב-CAVB גלי ה-P צועדים בקצב מהיר יותר, בלי קשר ל-QRS."
     }
   ],
   "interventions": {

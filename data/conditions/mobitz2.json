@@ -283,15 +283,18 @@
   "lookAlikes": [
     {
       "id": "mobitz1",
-      "tell": "PR grows before the drop and the post-drop PR is the shortest."
+      "tell": "PR grows before the drop and the post-drop PR is the shortest.",
+      "he": "ה-PR גדל לפני הנפילה וה-PR שאחרי הנפילה הוא הקצר ביותר."
     },
     {
       "id": "avb21",
-      "tell": "2:1 hides the pattern; use QRS width and the PR of conducted beats."
+      "tell": "2:1 hides the pattern; use QRS width and the PR of conducted beats.",
+      "he": "2:1 מסתיר את הדפוס; להשתמש ברוחב ה-QRS וב-PR של הפעימות המוּולכות."
     },
     {
       "id": "pac",
-      "tell": "A blocked PAC is early and has a different P shape; P–P is not constant."
+      "tell": "A blocked PAC is early and has a different P shape; P–P is not constant.",
+      "he": "PAC חסום מוקדם ויש לו צורת P שונה; P–P אינו קבוע."
     }
   ],
   "interventions": {

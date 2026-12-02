@@ -244,15 +244,18 @@
   "lookAlikes": [
     {
       "id": "vt_mono",
-      "tell": "VT: atypical/bizarre, AV dissociation, old MI."
+      "tell": "VT: atypical/bizarre, AV dissociation, old MI.",
+      "he": "VT: לא אופייני/מוזר, דיסוציאציה AV, MI ישן."
     },
     {
       "id": "avrt_anti",
-      "tell": "Pre-excited QRS, delta on the old ECG."
+      "tell": "Pre-excited QRS, delta on the old ECG.",
+      "he": "QRS עם קדם-עירור, דלתא באק״ג הישן."
     },
     {
       "id": "af_bbb",
-      "tell": "AF + BBB is irregular."
+      "tell": "AF + BBB is irregular.",
+      "he": "AF + BBB הוא לא סדיר."
     }
   ],
   "interventions": {

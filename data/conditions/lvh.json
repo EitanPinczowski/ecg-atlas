@@ -289,15 +289,18 @@
   "lookAlikes": [
     {
       "id": "nstemi",
-      "tell": "STD without voltage, often dynamic."
+      "tell": "STD without voltage, often dynamic.",
+      "he": "STD בלי מתח, לעיתים קרובות דינמי."
     },
     {
       "id": "apical_hcm",
-      "tell": "Giant symmetric TWI deepest V3–V5."
+      "tell": "Giant symmetric TWI deepest V3–V5.",
+      "he": "TWI סימטרי ענק, עמוק ביותר ב-V3–V5."
     },
     {
       "id": "lbbb",
-      "tell": "QRS ≥ 120, no septal q in V6, broad notched R."
+      "tell": "QRS ≥ 120, no septal q in V6, broad notched R.",
+      "he": "QRS ≥ 120, אין q מחיצתי ב-V6, R רחב עם חריץ."
     }
   ],
   "interventions": {

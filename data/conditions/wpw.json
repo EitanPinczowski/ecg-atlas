@@ -255,15 +255,18 @@
   "lookAlikes": [
     {
       "id": "lbbb",
-      "tell": "LBBB is wide too but the PR is normal and there is no early slur."
+      "tell": "LBBB is wide too but the PR is normal and there is no early slur.",
+      "he": "גם LBBB רחב, אבל ה-PR תקין ואין החלקה מוקדמת."
     },
     {
       "id": "old_mi",
-      "tell": "Negative delta waves can mimic Q waves (pseudo-infarct)."
+      "tell": "Negative delta waves can mimic Q waves (pseudo-infarct).",
+      "he": "גלי דלתא שליליים יכולים לחקות גלי Q (פסאודו-אוטם)."
     },
     {
       "id": "ivcd",
-      "tell": "IVCD: wide QRS, normal PR."
+      "tell": "IVCD: wide QRS, normal PR.",
+      "he": "IVCD: QRS רחב, PR תקין."
     }
   ],
   "interventions": {

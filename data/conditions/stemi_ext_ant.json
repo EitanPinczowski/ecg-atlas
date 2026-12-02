@@ -279,15 +279,18 @@
   "lookAlikes": [
     {
       "id": "stemi_antsep",
-      "tell": "Limited to V1–V4."
+      "tell": "Limited to V1–V4.",
+      "he": "מוגבל ל-V1–V4."
     },
     {
       "id": "stemi_antlat",
-      "tell": "V1 spared."
+      "tell": "V1 spared.",
+      "he": "V1 נחסך."
     },
     {
       "id": "pericarditis",
-      "tell": "No reciprocal STD; PR depression."
+      "tell": "No reciprocal STD; PR depression.",
+      "he": "אין STD הדדי; דיכוי PR."
     }
   ],
   "interventions": {

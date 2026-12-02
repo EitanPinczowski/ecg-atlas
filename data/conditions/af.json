@@ -351,19 +351,23 @@
   "lookAlikes": [
     {
       "id": "flutter",
-      "tell": "Flutter has organised sawtooth F waves at ~300 in II/III/aVF and V1, and a mostly regular R–R (2:1 → 150). It is irregular only with variable block, and then still in a regular-ratio pattern."
+      "tell": "Flutter has organised sawtooth F waves at ~300 in II/III/aVF and V1, and a mostly regular R–R (2:1 → 150). It is irregular only with variable block, and then still in a regular-ratio pattern.",
+      "he": "ב-flutter יש גלי F מסודרים בצורת שן-מסור בקצב ~300 ב-II/III/aVF וב-V1, ו-R–R סדיר ברובו (2:1 → 150). הוא לא סדיר רק עם חסם משתנה, וגם אז בדפוס של יחס קבוע."
     },
     {
       "id": "mat",
-      "tell": "MAT is also irregular but has distinct P waves of ≥3 different shapes (COPD / lung disease)."
+      "tell": "MAT is also irregular but has distinct P waves of ≥3 different shapes (COPD / lung disease).",
+      "he": "גם MAT לא סדיר, אבל יש בו גלי P ברורים בלפחות 3 צורות שונות (COPD / מחלת ריאות)."
     },
     {
       "id": "normal",
-      "tell": "Sinus arrhythmia varies with breathing but every QRS has the same sinus P before it."
+      "tell": "Sinus arrhythmia varies with breathing but every QRS has the same sinus P before it.",
+      "he": "אריתמיה סינוסית משתנה עם הנשימה, אבל לפני כל QRS יש אותו גל P סינוסי."
     },
     {
       "id": "af_wpw",
-      "tell": "Pre-excited AF is irregular too, but very fast (>200) with wide, bizarre and changing QRS."
+      "tell": "Pre-excited AF is irregular too, but very fast (>200) with wide, bizarre and changing QRS.",
+      "he": "גם AF עם קדם-עירור לא סדיר, אבל מהיר מאוד (>200) עם QRS רחב, מוזר ומשתנה."
     }
   ],
   "interventions": {

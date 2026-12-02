@@ -257,15 +257,18 @@
   "lookAlikes": [
     {
       "id": "pvc",
-      "tell": "PVC: wide bizarre, no P, discordant T, compensatory pause."
+      "tell": "PVC: wide bizarre, no P, discordant T, compensatory pause.",
+      "he": "PVC: רחב ומוזר, בלי P, T דיסקורדנטי, הפסקה מפצה."
     },
     {
       "id": "mobitz2",
-      "tell": "A blocked PAC mimics a dropped beat, but its P comes early."
+      "tell": "A blocked PAC mimics a dropped beat, but its P comes early.",
+      "he": "PAC חסום מחקה פעימה שנפלה, אבל ה-P שלו מגיע מוקדם."
     },
     {
       "id": "mat",
-      "tell": "MAT has ≥3 P shapes continuously, not single early beats."
+      "tell": "MAT has ≥3 P shapes continuously, not single early beats.",
+      "he": "ב-MAT יש לפחות 3 צורות P ברציפות, לא פעימות מוקדמות בודדות."
     }
   ],
   "interventions": {

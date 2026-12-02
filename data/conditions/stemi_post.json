@@ -280,15 +280,18 @@
   "lookAlikes": [
     {
       "id": "nstemi",
-      "tell": "STD with no tall R and no STE in V7–V9."
+      "tell": "STD with no tall R and no STE in V7–V9.",
+      "he": "STD בלי R גבוה ובלי STE ב-V7–V9."
     },
     {
       "id": "rvh",
-      "tell": "Tall R V1 with RAD and TWI (strain) in V1–V2."
+      "tell": "Tall R V1 with RAD and TWI (strain) in V1–V2.",
+      "he": "R גבוה ב-V1 עם RAD ו-TWI (strain) ב-V1–V2."
     },
     {
       "id": "rbbb",
-      "tell": "Tall R′ with wide QRS and discordant T."
+      "tell": "Tall R′ with wide QRS and discordant T.",
+      "he": "R′ גבוה עם QRS רחב ו-T דיסקורדנטי."
     }
   ],
   "interventions": {

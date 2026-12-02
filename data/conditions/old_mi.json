@@ -295,15 +295,18 @@
   "lookAlikes": [
     {
       "id": "lahb",
-      "tell": "Narrow q in I/aVL, rS (not QS) inferior, axis < −45."
+      "tell": "Narrow q in I/aVL, rS (not QS) inferior, axis < −45.",
+      "he": "q צר ב-I/aVL, rS (לא QS) תחתון, ציר < −45."
     },
     {
       "id": "stemi_antsep",
-      "tell": "Acute: STE with evolution and symptoms."
+      "tell": "Acute: STE with evolution and symptoms.",
+      "he": "חד: STE עם התפתחות ותסמינים."
     },
     {
       "id": "wpw",
-      "tell": "Negative delta wave can mimic Q; short PR."
+      "tell": "Negative delta wave can mimic Q; short PR.",
+      "he": "גל דלתא שלילי יכול לחקות Q; PR קצר."
     }
   ],
   "interventions": {

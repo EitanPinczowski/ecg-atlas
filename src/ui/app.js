@@ -333,12 +333,12 @@
     const riskIcon = { safe: '✓ Safe', urgent: '! Urgent', lethal: '⚠ Lethal' };
     const stageSel = pre.stages ? `<div><h2 class="sec">${esc(pre.stageLabel || 'Stage')}</h2><div class="seg">${(pre.stageOrder || Object.keys(pre.stages)).map(s => `<button class="btn ${S.stage === s ? 'on' : ''}" data-stage="${s}">${s}${pre.stageTimes ? `<span class="btn-sub">${esc(pre.stageTimes[s])}</span>` : ''}</button>`).join('')}</div>${c.evolutionNote ? `<div class="legend" style="margin-top:6px">${esc(c.evolutionNote.en)} ${srcChips(c.evolutionNote.src)}</div>` : ''}</div>` : '';
     const varSel = pre.variants ? `<div><h2 class="sec">View</h2><div class="seg"><button class="btn ${!S.variant ? 'on' : ''}" data-variant="">${esc(c.id.toUpperCase())} alone</button>${Object.keys(pre.variants).map(v => `<button class="btn ${S.variant === v ? 'on' : ''}" data-variant="${v}">+ ${v} (MI)</button>`).join('')}</div></div>` : '';
-    const morph = `<div class="morph"><span>Normal</span><input type="range" id="morph" min="0" max="1" step="0.05" value="${S.morph}" aria-label="Normal to pathology morph"><span>${hidden ? 'Pathology' : esc(c.id)}</span></div>`;
+    const morph = `<div class="morph"><span>Normal</span><input type="range" id="morph" min="0" max="1" step="0.05" value="${S.morph}" aria-label="Normal to pathology morph"><span${hidden ? '' : ' data-noi18n'}>${hidden ? 'Pathology' : window.ECGUI.bidi(cname(c.id))}</span></div>`;
     const blindTop = S.blind ? `<div class="blindq"><h1>Blind case</h1><div class="legend">Work through the checklist, predicting each step before you reveal it. Then commit to a diagnosis.</div>
       ${S.blindGuess ? `<div class="risk ${S.blindGuess === c.id ? 'safe' : 'lethal'}"><strong>${S.blindGuess === c.id ? '✓ Correct' : '✗ Not quite'}</strong><span>This was ${esc(c.names.en)}.</span></div>` : `<div class="seg">${ORDER.map(id => `<button class="btn" data-guess="${id}">${esc(name(id))}</button>`).join('')}</div>`}</div>` : '';
     if (hidden) { el.innerHTML = blindTop + morph + checklistHtml(c) + ddxNow(c) + axisHtml(); return; }
     el.innerHTML = blindTop + `
-      <div><h1>${esc(c.names.en)}</h1><div class="he" lang="he" dir="rtl">${esc(c.names.he)}</div></div>
+      <div class="ph-title"><h1>${esc(c.names.en)}</h1>${c.names.he && c.names.he !== c.names.en ? `<div class="he" lang="he" dir="rtl">${esc(c.names.he)}</div>` : ''}</div>
       <div class="chips"><span class="chip yield">Exam yield: ${esc(c.examYield.level)}</span>${c.names.aka.slice(0, 3).map(a => `<span class="chip">${esc(a)}</span>`).join('')}<button class="chip" id="lectBtn" aria-expanded="${S.lecturer}">❝ Lecturer's words</button></div>
       ${S.lecturer ? `<div class="quote he" lang="he" dir="rtl">${esc(c.lecturerWords.he)} <span class="chips" style="display:inline-flex">${srcChips(c.lecturerWords.src)}</span></div>` : ''}
       ${c.risk ? `<div class="risk ${c.risk.level}"><strong>${riskIcon[c.risk.level]}</strong><span>${T(c.risk)}</span></div>` : ''}
@@ -535,13 +535,26 @@
   const arrowHtml = (k, chev) => `<span class="arr" aria-hidden="true">${arrow(k, chev)}</span>`;
   // mixed Hebrew/English text: in Hebrew mode every Latin run (PR 40-20, atropine, QRS) is isolated in <bdi dir="ltr"> so it keeps its order inside an RTL line.
   // Returns safe HTML. Pair it with dirAttr() on the element ('dir="rtl"' in Hebrew mode, nothing in English).
-  const LATRUN = /[A-Za-z0-9][A-Za-z0-9 .,:;%°+\-–−\/'’()=<>≥≤×±]*/g;
+  // a run starts at a Latin letter or digit and goes on through Latin text, numbers and the punctuation that belongs to them, including the cloze blank "[…]",
+  // the minus sign and the degree sign ("Axis: −[…]° to −90°" is one run). A bracket only stays in the run when its partner is inside it, so "(AVNRT)"
+  // in Hebrew text keeps its own brackets outside the isolate (the old code swallowed the closing one: "(IWMI))").
+  const LATRUN = /[A-Za-z0-9][A-Za-z0-9 .,:;%°+\-–−\/'’()=<>≥≤×±\[\]…·]*/g;
+  const cnt = (r, ch) => r.split(ch).length - 1;
+  const trimRun = r => {
+    const tail = /[^A-Za-z0-9%°)\]…]+$/;
+    r = r.replace(tail, '');
+    for (;;) {
+      if (cnt(r, ')') > cnt(r, '(') && r.endsWith(')')) r = r.slice(0, -1).replace(tail, '');
+      else if (cnt(r, ']') > cnt(r, '[') && r.endsWith(']')) r = r.slice(0, -1).replace(tail, '');
+      else return r;
+    }
+  };
   function bidi(text, force) {
     const t = String(text == null ? '' : text); if (S.lang !== 'he' && !force) return esc(t);
     if (!/[֐-׿]/.test(t)) return t ? '<bdi dir="ltr">' + esc(t) + '</bdi>' : ''; // no Hebrew at all: one isolated run
     let out = '', last = 0, m; LATRUN.lastIndex = 0;
     while ((m = LATRUN.exec(t))) {
-      const core = m[0].replace(/[^A-Za-z0-9%°)]+$/, '');
+      const core = trimRun(m[0]);
       out += esc(t.slice(last, m.index)) + '<bdi dir="ltr">' + esc(core) + '</bdi>'; last = m.index + core.length; LATRUN.lastIndex = last;
     }
     return out + esc(t.slice(last));

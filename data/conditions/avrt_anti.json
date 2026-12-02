@@ -244,15 +244,18 @@
   "lookAlikes": [
     {
       "id": "vt_mono",
-      "tell": "VT: AV dissociation, no delta on prior ECG; same initial treatment."
+      "tell": "VT: AV dissociation, no delta on prior ECG; same initial treatment.",
+      "he": "VT: דיסוציאציה AV, אין דלתא באק״ג קודם; אותו טיפול התחלתי."
     },
     {
       "id": "svt_aberr",
-      "tell": "Typical RBBB/LBBB morphology."
+      "tell": "Typical RBBB/LBBB morphology.",
+      "he": "מורפולוגיה אופיינית של RBBB/LBBB."
     },
     {
       "id": "af_wpw",
-      "tell": "Pre-excited AF is IRREGULAR and varying in width."
+      "tell": "Pre-excited AF is IRREGULAR and varying in width.",
+      "he": "AF עם קדם-עירור הוא לא סדיר ומשתנה ברוחב."
     }
   ],
   "interventions": {

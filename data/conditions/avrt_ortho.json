@@ -274,15 +274,18 @@
   "lookAlikes": [
     {
       "id": "avnrt",
-      "tell": "AVNRT: the P is inside or at the end of the QRS."
+      "tell": "AVNRT: the P is inside or at the end of the QRS.",
+      "he": "AVNRT: גל ה-P בתוך ה-QRS או בסופו."
     },
     {
       "id": "atrial_tach",
-      "tell": "AT: long RP (P closer to the next QRS); adenosine does not stop it."
+      "tell": "AT: long RP (P closer to the next QRS); adenosine does not stop it.",
+      "he": "AT: RP ארוך (ה-P קרוב ל-QRS הבא); אדנוזין לא עוצר אותו."
     },
     {
       "id": "avrt_anti",
-      "tell": "Antidromic: wide QRS."
+      "tell": "Antidromic: wide QRS.",
+      "he": "אנטידרומי: QRS רחב."
     }
   ],
   "interventions": {

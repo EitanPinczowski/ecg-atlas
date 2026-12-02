@@ -256,15 +256,18 @@
   "lookAlikes": [
     {
       "id": "mobitz1",
-      "tell": "Mobitz I also has long PRs but they lengthen until a QRS drops."
+      "tell": "Mobitz I also has long PRs but they lengthen until a QRS drops.",
+      "he": "גם ב-Mobitz I יש PR ארוך, אבל הוא מתארך עד שנופל QRS."
     },
     {
       "id": "avb21",
-      "tell": "In 2:1 with a long PR every second P is blocked; look for the P in the T."
+      "tell": "In 2:1 with a long PR every second P is blocked; look for the P in the T.",
+      "he": "ב-2:1 עם PR ארוך, כל גל P שני חסום; לחפש את ה-P בתוך ה-T."
     },
     {
       "id": "trifasc",
-      "tell": "Long PR + RBBB + LAD = trifascicular."
+      "tell": "Long PR + RBBB + LAD = trifascicular.",
+      "he": "PR ארוך + RBBB + LAD = טריפסיקולרי."
     }
   ],
   "interventions": {

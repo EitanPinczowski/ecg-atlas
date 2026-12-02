@@ -254,11 +254,13 @@
   "lookAlikes": [
     {
       "id": "hyperk",
-      "tell": "Narrow, symmetric, tented T; diffuse; P loss and QRS widening later."
+      "tell": "Narrow, symmetric, tented T; diffuse; P loss and QRS widening later.",
+      "he": "T צר, סימטרי, בצורת אוהל; מפושט; אובדן P והרחבת QRS בשלב מאוחר יותר."
     },
     {
       "id": "ber",
-      "tell": "Stable big T with concave STE and J notch."
+      "tell": "Stable big T with concave STE and J notch.",
+      "he": "T גדול יציב עם STE קעור וחריץ J."
     }
   ],
   "interventions": {

@@ -297,19 +297,23 @@
   "lookAlikes": [
     {
       "id": "stemi_post",
-      "tell": "STD V1–V3 with tall R and upright T = posterior STEMI (posterior leads show STE)."
+      "tell": "STD V1–V3 with tall R and upright T = posterior STEMI (posterior leads show STE).",
+      "he": "STD ב-V1–V3 עם R גבוה ו-T זקוף = STEMI אחורי (בלידים האחוריים יש STE)."
     },
     {
       "id": "lmca",
-      "tell": "Diffuse STD + STE in aVR."
+      "tell": "Diffuse STD + STE in aVR.",
+      "he": "STD מפושט + STE ב-aVR."
     },
     {
       "id": "hypok",
-      "tell": "Diffuse sagging ST with prominent U and flat T."
+      "tell": "Diffuse sagging ST with prominent U and flat T.",
+      "he": "ST שוקע מפושט עם U בולט ו-T שטוח."
     },
     {
       "id": "lvh",
-      "tell": "Strain follows tall voltage, asymmetric TWI in I, aVL, V5–V6."
+      "tell": "Strain follows tall voltage, asymmetric TWI in I, aVL, V5–V6.",
+      "he": "Strain בא בעקבות מתח גבוה, TWI א-סימטרי ב-I, aVL, V5–V6."
     }
   ],
   "interventions": {

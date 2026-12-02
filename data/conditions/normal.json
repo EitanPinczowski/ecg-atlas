@@ -306,11 +306,13 @@
   "lookAlikes": [
     {
       "id": "ber",
-      "tell": "Early repolarisation adds concave STE with a J notch in a young man; otherwise normal."
+      "tell": "Early repolarisation adds concave STE with a J notch in a young man; otherwise normal.",
+      "he": "רפולריזציה מוקדמת מוסיפה STE קעור עם חריץ J אצל גבר צעיר; אחרת תקין."
     },
     {
       "id": "sinus_brady",
-      "tell": "Same morphology, rate < 60."
+      "tell": "Same morphology, rate < 60.",
+      "he": "אותה מורפולוגיה, קצב < 60."
     }
   ],
   "interventions": {

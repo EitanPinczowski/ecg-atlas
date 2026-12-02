@@ -271,15 +271,18 @@
   "lookAlikes": [
     {
       "id": "vt_mono",
-      "tell": "Monomorphic: same shape every beat."
+      "tell": "Monomorphic: same shape every beat.",
+      "he": "מונומורפי: אותה צורה בכל פעימה."
     },
     {
       "id": "vf",
-      "tell": "VF: no organised complexes."
+      "tell": "VF: no organised complexes.",
+      "he": "VF: אין קומפלקסים מסודרים."
     },
     {
       "id": "af_wpw",
-      "tell": "Pre-excited AF: irregular but no twisting, short PR on sinus ECG."
+      "tell": "Pre-excited AF: irregular but no twisting, short PR on sinus ECG.",
+      "he": "AF עם קדם-עירור: לא סדיר אבל בלי התפתלות, PR קצר באק״ג סינוסי."
     }
   ],
   "interventions": {

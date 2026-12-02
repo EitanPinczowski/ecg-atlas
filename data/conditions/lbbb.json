@@ -390,23 +390,28 @@
   "lookAlikes": [
     {
       "id": "rbbb",
-      "tell": "RBBB: rSR′ ('M') in V1–V3 and a wide slurred S in I/V6; the septal q is preserved."
+      "tell": "RBBB: rSR′ ('M') in V1–V3 and a wide slurred S in I/V6; the septal q is preserved.",
+      "he": "RBBB: rSR′ ('M') ב-V1–V3 ו-S רחב ומרוח ב-I/V6; ה-q המחיצתי נשמר."
     },
     {
       "id": "vpaced",
-      "tell": "A ventricular paced rhythm is LBBB-like but every QRS follows a pacing spike."
+      "tell": "A ventricular paced rhythm is LBBB-like but every QRS follows a pacing spike.",
+      "he": "קצב מוקצב חדרי דומה ל-LBBB, אבל כל QRS בא אחרי ספייק של קוצב."
     },
     {
       "id": "lvh",
-      "tell": "LVH with strain: tall voltage and lateral STD/TWI, but QRS <120 ms and a septal q is present."
+      "tell": "LVH with strain: tall voltage and lateral STD/TWI, but QRS <120 ms and a septal q is present.",
+      "he": "LVH עם strain: מתח גבוה ו-STD/TWI צדדיים, אבל QRS <120 מ״ש ויש q מחיצתי."
     },
     {
       "id": "ivcd",
-      "tell": "Nonspecific IVCD: wide QRS that meets neither the LBBB nor the RBBB criteria."
+      "tell": "Nonspecific IVCD: wide QRS that meets neither the LBBB nor the RBBB criteria.",
+      "he": "IVCD לא ספציפי: QRS רחב שלא עונה לא על קריטריוני LBBB ולא על קריטריוני RBBB."
     },
     {
       "id": "lahb",
-      "tell": "LAHB: axis −45° to −90°, rS in II/III/aVF, QRS only ~100–120 ms."
+      "tell": "LAHB: axis −45° to −90°, rS in II/III/aVF, QRS only ~100–120 ms.",
+      "he": "LAHB: ציר −45° עד −90°, rS ב-II/III/aVF, QRS רק ~100–120 מ״ש."
     }
   ],
   "interventions": {

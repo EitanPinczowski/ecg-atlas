@@ -300,19 +300,23 @@
   "lookAlikes": [
     {
       "id": "ber",
-      "tell": "Concave STE with a J notch, R preserved, no evolution."
+      "tell": "Concave STE with a J notch, R preserved, no evolution.",
+      "he": "STE קעור עם חריץ J, R נשמר, בלי התפתחות."
     },
     {
       "id": "brugada",
-      "tell": "Coved STE V1–V2 with TWI, no territorial evolution."
+      "tell": "Coved STE V1–V2 with TWI, no territorial evolution.",
+      "he": "STE מסוג coved ב-V1–V2 עם TWI, בלי התפתחות לפי טריטוריה."
     },
     {
       "id": "lbbb",
-      "tell": "Wide QRS with discordant STE V1–V3 (secondary)."
+      "tell": "Wide QRS with discordant STE V1–V3 (secondary).",
+      "he": "QRS רחב עם STE דיסקורדנטי ב-V1–V3 (משני)."
     },
     {
       "id": "old_mi",
-      "tell": "Q/QS with ST back to baseline (or stable STE = aneurysm)."
+      "tell": "Q/QS with ST back to baseline (or stable STE = aneurysm).",
+      "he": "Q/QS עם ST שחזר לקו הבסיס (או STE יציב = אנאוריזמה)."
     }
   ],
   "interventions": {

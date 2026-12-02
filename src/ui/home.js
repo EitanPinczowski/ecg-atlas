@@ -205,7 +205,7 @@
     const whatsnew = d > 0 && store.get('tourDone', false) && store.get('tourV', 1) < TOUR_V ? `<p class="remind whatsnew">✨ ${P2('New: one Today screen with a single start button, five tabs (Today / Learn / Cards / Practice / Exam) and a ⋯ menu for everything else.', 'חדש: מסך "היום" אחד עם כפתור התחלה, חמש לשוניות (היום / ללמוד / כרטיסים / תרגול / מבחן) ותפריט ⋯ לכל השאר.')} <button class="linkbtn" data-home="tour">${P2('Take the 1-minute tour', 'לסיור של דקה')}</button> · <button class="linkbtn" data-home="tourno">${P2('Not now', 'לא עכשיו')}</button></p>` : '';
     let main = '', plan = [];
     if (d === 0) {
-      main = `<section class="hdone"><h2>${P2('Good luck! No studying today', 'בהצלחה! היום לא לומדים')}</h2><p>${P2('You are ready. Eat, breathe, walk in calm.', 'את מוכנה. לאכול, לנשום ולהגיע רגועה.')}</p></section>`;
+      main = `<section class="hdone"><h2>${P2('Good luck! No studying today.', 'בהצלחה! היום לא לומדים.')}</h2><p>${P2('You are ready. Eat, breathe, walk in calm.', 'את מוכנה. לאכול, לנשום ולהגיע רגועה.')}</p></section>`;
     } else if (d < 0) {
       main = `<section class="hdone"><h2>${P2('The exam is over', 'המבחן עבר')}</h2><p>${P2('Your progress stays on this device. Pick a new date to keep studying, or save your progress first.', 'ההתקדמות נשמרת במכשיר הזה. קבעי תאריך חדש כדי להמשיך ללמוד, או שמרי קודם את ההתקדמות.')}</p>
         <div class="seg"><button class="btn on" data-home="newdate">${P2('Set a new date', 'קבעי תאריך חדש')}</button><button class="btn" data-sync="file">${P2('Save progress', 'שמרי התקדמות')}</button></div>

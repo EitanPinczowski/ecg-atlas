@@ -240,11 +240,13 @@
   "lookAlikes": [
     {
       "id": "lbbb",
-      "tell": "Same shape but no spikes."
+      "tell": "Same shape but no spikes.",
+      "he": "אותה צורה אבל בלי ספייקים."
     },
     {
       "id": "vt_mono",
-      "tell": "Fast, no spikes."
+      "tell": "Fast, no spikes.",
+      "he": "מהיר, בלי ספייקים."
     }
   ],
   "interventions": {

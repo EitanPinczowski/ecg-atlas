@@ -248,15 +248,18 @@
   "lookAlikes": [
     {
       "id": "rae",
-      "tell": "Tall pointed, not wide."
+      "tell": "Tall pointed, not wide.",
+      "he": "גבוה ומחודד, לא רחב."
     },
     {
       "id": "biatrial",
-      "tell": "Both tall and wide."
+      "tell": "Both tall and wide.",
+      "he": "גם גבוה וגם רחב."
     },
     {
       "id": "avb21",
-      "tell": "Two separate P waves per QRS, not one notched P."
+      "tell": "Two separate P waves per QRS, not one notched P.",
+      "he": "שני גלי P נפרדים לכל QRS, לא גל P אחד עם חריץ."
     }
   ],
   "interventions": {

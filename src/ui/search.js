@@ -19,9 +19,9 @@
     return `<ul class="srch-list">${hits.slice(0, 8).map(id => `<li><button type="button" class="srch-row" data-sres="${id}"><span class="srch-n">${esc(cn(id))}</span><small lang="${he() ? 'en' : 'he'}">${esc(other(id))}</small><span class="srch-y">${esc(P2(YL[COND[id].examYield.level][0], YL[COND[id].examYield.level][1]))}</span></button></li>`).join('')}</ul>`;
   }
   function previewHtml(id) {
-    const c = COND[id], en = (s) => `<span lang="en" dir="ltr">${esc(s)}</span>`;
-    const give = (c.deadGiveaways || []).slice(0, 3).map(g => `<li><b>${en(g.name)}</b>. ${en(g.en)}</li>`).join('');
-    const thr = (c.thresholds || []).slice(0, 4).map(t => `<li>${en(t.name)}: <b>${en(t.value)}</b></li>`).join('');
+    const c = COND[id], en = (s) => `<span lang="en" dir="ltr">${esc(s)}</span>`, line = h => `<bdi lang="en" dir="ltr">${h}</bdi>`; // one isolate per line, so the full stop after a name stays inside it
+    const give = (c.deadGiveaways || []).slice(0, 3).map(g => `<li>${line(`<b>${esc(g.name)}</b>. ${esc(g.en)}`)}</li>`).join('');
+    const thr = (c.thresholds || []).slice(0, 4).map(t => `<li>${line(`${esc(t.name)}: <b>${esc(t.value)}</b>`)}</li>`).join('');
     return `<div class="srch-prev"><button type="button" class="linkbtn srch-back" data-sback>${ECGUI.arrowHtml('back')} ${P2('Results', 'תוצאות')}</button>
       <h2>${esc(cn(id))} <small lang="${he() ? 'en' : 'he'}">${esc(other(id))}</small></h2>
       ${give ? `<h3>${P2('Giveaways', 'סימני היכר')}</h3><ul>${give}</ul>` : ''}${thr ? `<h3>${P2('Thresholds', 'ספי ערכים')}</h3><ul>${thr}</ul>` : ''}

@@ -266,15 +266,18 @@
   "lookAlikes": [
     {
       "id": "old_mi",
-      "tell": "Old inferior MI: QS (no r) in II/III/aVF."
+      "tell": "Old inferior MI: QS (no r) in II/III/aVF.",
+      "he": "MI תחתון ישן: QS (בלי r) ב-II/III/aVF."
     },
     {
       "id": "lphb",
-      "tell": "LPHB: RAD with rS in I."
+      "tell": "LPHB: RAD with rS in I.",
+      "he": "LPHB: RAD עם rS ב-I."
     },
     {
       "id": "lvh",
-      "tell": "LVH: LAD with high voltage."
+      "tell": "LVH: LAD with high voltage.",
+      "he": "LVH: LAD עם מתח גבוה."
     }
   ],
   "interventions": {

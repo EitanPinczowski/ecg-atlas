@@ -236,11 +236,13 @@
   "lookAlikes": [
     {
       "id": "tdp",
-      "tell": "TdP has identifiable twisting complexes."
+      "tell": "TdP has identifiable twisting complexes.",
+      "he": "ל-TdP יש קומפלקסים מתפתלים שניתנים לזיהוי."
     },
     {
       "id": "vt_mono",
-      "tell": "VT has regular wide complexes."
+      "tell": "VT has regular wide complexes.",
+      "he": "ל-VT יש קומפלקסים רחבים וסדירים."
     }
   ],
   "interventions": {

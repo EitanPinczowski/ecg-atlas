@@ -393,19 +393,23 @@
   "lookAlikes": [
     {
       "id": "pericarditis",
-      "tell": "Pericarditis: diffuse concave STE that is not territorial, PR depression, STD only in aVR, II > III, no reciprocal STD."
+      "tell": "Pericarditis: diffuse concave STE that is not territorial, PR depression, STD only in aVR, II > III, no reciprocal STD.",
+      "he": "פריקרדיטיס: STE קעור מפושט שאינו לפי טריטוריה, דיכוי PR, STD רק ב-aVR, II > III, בלי STD הדדי."
     },
     {
       "id": "ber",
-      "tell": "Early repolarization: concave STE with a J notch in young men, stable on serial ECGs, no reciprocal change."
+      "tell": "Early repolarization: concave STE with a J notch in young men, stable on serial ECGs, no reciprocal change.",
+      "he": "רפולריזציה מוקדמת: STE קעור עם חריץ J אצל גברים צעירים, יציב באק״גים עוקבים, בלי שינוי הדדי."
     },
     {
       "id": "stemi_post",
-      "tell": "Posterior MI: STD in V1–V3 with tall R and upright T; confirm with STE in V7–V9 (it often accompanies inferior MI)."
+      "tell": "Posterior MI: STD in V1–V3 with tall R and upright T; confirm with STE in V7–V9 (it often accompanies inferior MI).",
+      "he": "MI אחורי: STD ב-V1–V3 עם R גבוה ו-T זקוף; לאשר עם STE ב-V7–V9 (הוא מלווה לעיתים קרובות MI תחתון)."
     },
     {
       "id": "hyperk",
-      "tell": "Hyperacute T of early MI is broad; hyperK T is narrow, pointed and diffuse, without territorial STE."
+      "tell": "Hyperacute T of early MI is broad; hyperK T is narrow, pointed and diffuse, without territorial STE.",
+      "he": "T היפר-אקוטי של MI מוקדם הוא רחב; T של היפרקלמיה צר, מחודד ומפושט, בלי STE לפי טריטוריה."
     }
   ],
   "interventions": {

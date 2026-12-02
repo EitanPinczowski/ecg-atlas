@@ -288,19 +288,23 @@
   "lookAlikes": [
     {
       "id": "lbbb",
-      "tell": "LBBB: QS/rS in V1 and a broad notched R in V6 without q."
+      "tell": "LBBB: QS/rS in V1 and a broad notched R in V6 without q.",
+      "he": "LBBB: QS/rS ב-V1 ו-R רחב עם חריץ ב-V6 בלי q."
     },
     {
       "id": "ivcd",
-      "tell": "IVCD: wide but no rSR′."
+      "tell": "IVCD: wide but no rSR′.",
+      "he": "IVCD: רחב אבל בלי rSR′."
     },
     {
       "id": "brugada",
-      "tell": "Brugada: coved STE in V1–V2 (RBBB-like)."
+      "tell": "Brugada: coved STE in V1–V2 (RBBB-like).",
+      "he": "Brugada: STE מסוג coved ב-V1–V2 (דמוי RBBB)."
     },
     {
       "id": "wpw",
-      "tell": "WPW: short PR + delta."
+      "tell": "WPW: short PR + delta.",
+      "he": "WPW: PR קצר + דלתא."
     }
   ],
   "interventions": {

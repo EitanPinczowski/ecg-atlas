@@ -28,7 +28,7 @@
     return list.map(e => ({ a: e.a, b: e.b, src: src(e), score: e.score }));
   }
   // the tell about `y` as written on `x`'s look-alike list (it describes y's feature), or ''
-  function tellOf(by, x, y) { const l = ((by[x] && by[x].lookAlikes) || []).find(z => z.id === y); return l && l.tell ? l.tell : ''; }
+  function tellOf(by, x, y, he) { const l = ((by[x] && by[x].lookAlikes) || []).find(z => z.id === y); return l && l.tell ? (he && l.he ? l.he : l.tell) : ''; }
   // one duel: which side is which, which condition she is asked about
   function makeDuel(p, r, seed) { const swap = r() < 0.5, ask = r() < 0.5 ? p.a : p.b; return { a: p.a, b: p.b, src: p.src, left: swap ? p.b : p.a, right: swap ? p.a : p.b, ask, seedL: seed(), seedR: seed(), pick: null }; }
 
@@ -81,7 +81,7 @@
   function leadsOf(id) { const c = A.COND[id], l = c && c.leads && c.leads.affected; return l && l.length ? l.join(', ') : ''; }
   function revealHtml(it) {
     const by = A.COND, ok = it.pick === it.ask, tg = TAG(), side = id => (it.left === id ? tg[0] : tg[1]);
-    const line = (x, y) => { const t = tellOf(by, x, y); return t ? `<li><b>${bd(cname(y))}</b> (${side(y)}): <span lang="en" dir="ltr">${bd(t)}</span></li>` : ''; };
+    const line = (x, y) => { const t = tellOf(by, x, y, he()), hb = /[֐-׿]/.test(t); return t ? `<li><b>${bd(cname(y))}</b> (${side(y)}): ${hb ? `<span lang="he" dir="rtl">${bd(t)}</span>` : `<bdi lang="en" dir="ltr">${esc(t)}</bdi>`}</li>` : ''; };
     const tells = line(it.a, it.b) + line(it.b, it.a);
     const lead = [it.left, it.right].map((id, k) => { const l = leadsOf(id); return l ? `<li>${tg[k]} · ${bd(cname(id))}: <span dir="ltr">${esc(l)}</span></li>` : ''; }).join('');
     const last = DU.i >= DU.items.length - 1;

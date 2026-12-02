@@ -250,15 +250,18 @@
   "lookAlikes": [
     {
       "id": "lae",
-      "tell": "Wide notched P, deep terminal V1."
+      "tell": "Wide notched P, deep terminal V1.",
+      "he": "P רחב עם חריץ, חלק סופי עמוק ב-V1."
     },
     {
       "id": "biatrial",
-      "tell": "Tall and wide."
+      "tell": "Tall and wide.",
+      "he": "גבוה ורחב."
     },
     {
       "id": "hyperk",
-      "tell": "Peaked T (not P); P flattens."
+      "tell": "Peaked T (not P); P flattens.",
+      "he": "T מחודד (לא P); ה-P משתטח."
     }
   ],
   "interventions": {

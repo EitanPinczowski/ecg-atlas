@@ -216,7 +216,7 @@
       <h2 class="sec">${T('Item by item', 'שאלה אחר שאלה')}</h2>
       ${SS.items.map((it, i) => {
         const v = vs[i], cor = v.options.find(o => o.correct), pick = v.options.find(o => o.id === SS.picks[i]), good = pick && pick.correct;
-        return `<details class="mini" data-mkrev="${i}"><summary>${good ? '✓' : '✗'} ${i + 1}. <span ${UI.dirAttr()}>${UI.bidi(cor.text)}</span></summary>
+        return `<details class="mini" data-mkrev="${i}"><summary>${good ? '✓' : '✗'} <bdi dir="ltr">${i + 1}.</bdi> <span ${UI.dirAttr()}>${UI.bidi(cor.text)}</span></summary>
           ${v.stem ? `<p>${esc(v.stem)}</p>` : ''}${paper('mkR' + i)}
           ${good ? '' : `<p><b>${T('Your answer', 'התשובה שלך')}:</b> <span ${UI.dirAttr()}>${pick ? UI.bidi(pick.text) : T('none', 'אין')}</span>${pick && pick.why ? ' · <span ' + UI.dirAttr() + '>' + UI.bidi(pick.why) + '</span>' : ''}</p>`}
           <p><b>${T('Correct', 'נכון')}:</b> <span ${UI.dirAttr()}>${UI.bidi(cor.text)}</span>. <span ${UI.dirAttr()}>${UI.bidi(cor.why)}</span> ${chips(cor.src)}</p>

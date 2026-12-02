@@ -265,15 +265,18 @@
   "lookAlikes": [
     {
       "id": "sinus_tach",
-      "tell": "Sinus P is upright in II; gradual onset."
+      "tell": "Sinus P is upright in II; gradual onset.",
+      "he": "גל P סינוסי זקוף ב-II; התחלה הדרגתית."
     },
     {
       "id": "flutter",
-      "tell": "Flutter: continuous sawtooth at 300, no isoelectric baseline."
+      "tell": "Flutter: continuous sawtooth at 300, no isoelectric baseline.",
+      "he": "Flutter: שן-מסור רציפה בקצב 300, בלי קו בסיס איזואלקטרי."
     },
     {
       "id": "avnrt",
-      "tell": "AVNRT: no visible P; adenosine terminates it."
+      "tell": "AVNRT: no visible P; adenosine terminates it.",
+      "he": "AVNRT: אין גל P נראה; אדנוזין מפסיק אותו."
     }
   ],
   "interventions": {

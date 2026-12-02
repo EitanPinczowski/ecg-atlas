@@ -110,6 +110,16 @@ for (const f of fs.readdirSync(R('data/conditions')).filter(f => f.endsWith('.js
   if (changed && !check) fs.writeFileSync(R('data/conditions', f), JSON.stringify(c, null, 2) + '\n');
   lint(c);
 }
+// Hebrew look-alike lines (data/src/lookalikes-he.js): lookAlikes[].he next to the English tell; every pair must have one
+{
+  const HE = require(R('data/src/lookalikes-he.js')); let added = 0;
+  for (const f of fs.readdirSync(R('data/conditions')).filter(f => f.endsWith('.json'))) {
+    const c = JSON.parse(fs.readFileSync(R('data/conditions', f), 'utf8')); let ch = false;
+    for (const l of c.lookAlikes) { const h = HE[c.id + '>' + l.id]; if (!h) { problems.push(`${c.id}: no Hebrew look-alike line for ${l.id}`); } else if (l.he !== h) { l.he = h; ch = true; added++; } }
+    if (ch && !check) fs.writeFileSync(R('data/conditions', f), JSON.stringify(c, null, 2) + '\n');
+  }
+  if (added) console.log(`Hebrew look-alike lines ${check ? 'to add' : 'written'}: ${added}`);
+}
 const have = new Set(fs.readdirSync(R('data/conditions')).map(f => f.replace('.json', '')));
 const missing = index.filter(c => !have.has(c.id) && !texts[c.id]).map(c => c.id);
 console.log(`wrote ${wrote} entries; ${have.size} on disk; missing: ${missing.join(', ') || 'none'}`);

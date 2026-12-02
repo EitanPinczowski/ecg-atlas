@@ -274,15 +274,18 @@
   "lookAlikes": [
     {
       "id": "nstemi",
-      "tell": "STD limited to one territory, aVR not elevated."
+      "tell": "STD limited to one territory, aVR not elevated.",
+      "he": "STD מוגבל לטריטוריה אחת, aVR לא מורם."
     },
     {
       "id": "pericarditis",
-      "tell": "Mirror image: diffuse STE with aVR STD and PR elevation."
+      "tell": "Mirror image: diffuse STE with aVR STD and PR elevation.",
+      "he": "תמונת מראה: STE מפושט עם STD ב-aVR והרמת PR."
     },
     {
       "id": "hypok",
-      "tell": "Diffuse sagging ST with U waves, aVR not elevated."
+      "tell": "Diffuse sagging ST with U waves, aVR not elevated.",
+      "he": "ST שוקע מפושט עם גלי U, aVR לא מורם."
     }
   ],
   "interventions": {

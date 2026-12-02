@@ -263,15 +263,18 @@
   "lookAlikes": [
     {
       "id": "apical_hcm",
-      "tell": "Giant TWI deepest V3–V5 with LVH voltage, no chest pain story."
+      "tell": "Giant TWI deepest V3–V5 with LVH voltage, no chest pain story.",
+      "he": "TWI ענק, עמוק ביותר ב-V3–V5 עם מתח LVH, בלי סיפור של כאב בחזה."
     },
     {
       "id": "nstemi",
-      "tell": "STD as well, not confined to V2–V3."
+      "tell": "STD as well, not confined to V2–V3.",
+      "he": "גם STD, לא מוגבל ל-V2–V3."
     },
     {
       "id": "hypok",
-      "tell": "Flat T with U waves, diffuse."
+      "tell": "Flat T with U waves, diffuse.",
+      "he": "T שטוח עם גלי U, מפושט."
     }
   ],
   "interventions": {

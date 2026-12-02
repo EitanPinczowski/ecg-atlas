@@ -263,19 +263,23 @@
   "lookAlikes": [
     {
       "id": "pericarditis",
-      "tell": "PR depression, faster rate, lower T, aVR STD."
+      "tell": "PR depression, faster rate, lower T, aVR STD.",
+      "he": "דיכוי PR, קצב מהיר יותר, T נמוך יותר, STD ב-aVR."
     },
     {
       "id": "stemi_antsep",
-      "tell": "Convex/tombstone STE, reciprocal STD, evolution."
+      "tell": "Convex/tombstone STE, reciprocal STD, evolution.",
+      "he": "STE קמור/מצבה, STD הדדי, התפתחות."
     },
     {
       "id": "hyperacute",
-      "tell": "Broad tall T in a patient with chest pain, evolving."
+      "tell": "Broad tall T in a patient with chest pain, evolving.",
+      "he": "T רחב וגבוה אצל מטופל עם כאב בחזה, מתפתח."
     },
     {
       "id": "brugada",
-      "tell": "Coved STE V1–V2 with TWI."
+      "tell": "Coved STE V1–V2 with TWI.",
+      "he": "STE מסוג coved ב-V1–V2 עם TWI."
     }
   ],
   "interventions": {

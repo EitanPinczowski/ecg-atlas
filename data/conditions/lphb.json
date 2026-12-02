@@ -244,15 +244,18 @@
   "lookAlikes": [
     {
       "id": "rvh",
-      "tell": "RVH: tall R in V1, deep S V6, RAE."
+      "tell": "RVH: tall R in V1, deep S V6, RAE.",
+      "he": "RVH: R גבוה ב-V1, S עמוק ב-V6, RAE."
     },
     {
       "id": "lahb",
-      "tell": "LAHB: LAD."
+      "tell": "LAHB: LAD.",
+      "he": "LAHB: LAD."
     },
     {
       "id": "old_mi",
-      "tell": "Lateral MI: Q in I/aVL."
+      "tell": "Lateral MI: Q in I/aVL.",
+      "he": "MI צדדי: Q ב-I/aVL."
     }
   ],
   "interventions": {

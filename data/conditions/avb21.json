@@ -297,19 +297,23 @@
   "lookAlikes": [
     {
       "id": "sinus_brady",
-      "tell": "Slow sinus has one P per QRS; in 2:1 look inside the T for the second P."
+      "tell": "Slow sinus has one P per QRS; in 2:1 look inside the T for the second P.",
+      "he": "בברדיקרדיה סינוסית יש גל P אחד לכל QRS; ב-2:1 לחפש בתוך ה-T את גל ה-P השני."
     },
     {
       "id": "mobitz1",
-      "tell": "A longer strip may reveal 3:2 cycles with lengthening PR."
+      "tell": "A longer strip may reveal 3:2 cycles with lengthening PR.",
+      "he": "רצועה ארוכה יותר עשויה להראות מחזורי 3:2 עם התארכות PR."
     },
     {
       "id": "mobitz2",
-      "tell": "A longer strip may show 3:2 with constant PR."
+      "tell": "A longer strip may show 3:2 with constant PR.",
+      "he": "רצועה ארוכה יותר עשויה להראות 3:2 עם PR קבוע."
     },
     {
       "id": "cavb",
-      "tell": "In CAVB the PR varies; in 2:1 the conducted PR is constant."
+      "tell": "In CAVB the PR varies; in 2:1 the conducted PR is constant.",
+      "he": "ב-CAVB ה-PR משתנה; ב-2:1 ה-PR של פעימות מוּולכות קבוע."
     }
   ],
   "interventions": {

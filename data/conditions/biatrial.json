@@ -231,11 +231,13 @@
   "lookAlikes": [
     {
       "id": "rae",
-      "tell": "Tall but not wide."
+      "tell": "Tall but not wide.",
+      "he": "גבוה אבל לא רחב."
     },
     {
       "id": "lae",
-      "tell": "Wide but not tall."
+      "tell": "Wide but not tall.",
+      "he": "רחב אבל לא גבוה."
     }
   ],
   "interventions": {

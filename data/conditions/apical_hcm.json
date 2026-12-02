@@ -248,15 +248,18 @@
   "lookAlikes": [
     {
       "id": "wellens",
-      "tell": "V2–V3 TWI after chest pain, no LVH voltage."
+      "tell": "V2–V3 TWI after chest pain, no LVH voltage.",
+      "he": "TWI ב-V2–V3 אחרי כאב בחזה, בלי מתח של LVH."
     },
     {
       "id": "lvh",
-      "tell": "Lateral asymmetric strain TWI, not maximal at V4."
+      "tell": "Lateral asymmetric strain TWI, not maximal at V4.",
+      "he": "TWI צדדי א-סימטרי מסוג strain, לא מקסימלי ב-V4."
     },
     {
       "id": "nstemi",
-      "tell": "Dynamic, with symptoms and troponin."
+      "tell": "Dynamic, with symptoms and troponin.",
+      "he": "דינמי, עם תסמינים וטרופונין."
     }
   ],
   "interventions": {

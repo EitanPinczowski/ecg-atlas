@@ -266,15 +266,18 @@
   "lookAlikes": [
     {
       "id": "rbbb",
-      "tell": "Isolated RBBB: normal axis."
+      "tell": "Isolated RBBB: normal axis.",
+      "he": "RBBB בודד: ציר תקין."
     },
     {
       "id": "trifasc",
-      "tell": "+ PR > 200."
+      "tell": "+ PR > 200.",
+      "he": "+ PR > 200."
     },
     {
       "id": "lbbb",
-      "tell": "LBBB: QS in V1, no R′."
+      "tell": "LBBB: QS in V1, no R′.",
+      "he": "LBBB: QS ב-V1, בלי R′."
     }
   ],
   "interventions": {

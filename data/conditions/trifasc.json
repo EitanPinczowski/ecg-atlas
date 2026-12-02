@@ -260,15 +260,18 @@
   "lookAlikes": [
     {
       "id": "bifasc",
-      "tell": "No long PR."
+      "tell": "No long PR.",
+      "he": "אין PR ארוך."
     },
     {
       "id": "avb1",
-      "tell": "Long PR without BBB."
+      "tell": "Long PR without BBB.",
+      "he": "PR ארוך בלי BBB."
     },
     {
       "id": "cavb",
-      "tell": "Progression: no P–QRS relation."
+      "tell": "Progression: no P–QRS relation.",
+      "he": "התקדמות: אין קשר P–QRS."
     }
   ],
   "interventions": {

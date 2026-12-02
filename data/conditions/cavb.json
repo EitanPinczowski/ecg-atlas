@@ -278,15 +278,18 @@
   "lookAlikes": [
     {
       "id": "avb21",
-      "tell": "2:1 has a constant conducted PR."
+      "tell": "2:1 has a constant conducted PR.",
+      "he": "ל-2:1 יש PR מוּולך קבוע."
     },
     {
       "id": "mobitz2",
-      "tell": "Some conducted beats with a constant PR."
+      "tell": "Some conducted beats with a constant PR.",
+      "he": "חלק מהפעימות מוּולכות עם PR קבוע."
     },
     {
       "id": "sinus_brady",
-      "tell": "One P before every QRS."
+      "tell": "One P before every QRS.",
+      "he": "גל P אחד לפני כל QRS."
     }
   ],
   "interventions": {

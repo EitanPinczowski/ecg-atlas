@@ -353,19 +353,23 @@
   "lookAlikes": [
     {
       "id": "stemi_antlat",
-      "tell": "Hyperacute T of early MI is tall but BROAD and territorial, usually with STE and reciprocal change."
+      "tell": "Hyperacute T of early MI is tall but BROAD and territorial, usually with STE and reciprocal change.",
+      "he": "T היפר-אקוטי של MI מוקדם גבוה אבל רחב ומוגבל לטריטוריה, בדרך כלל עם STE ושינוי הדדי."
     },
     {
       "id": "ber",
-      "tell": "Early repolarization: tall but asymmetric T, J-point notch, concave STE, normal QT."
+      "tell": "Early repolarization: tall but asymmetric T, J-point notch, concave STE, normal QT.",
+      "he": "רפולריזציה מוקדמת: T גבוה אבל א-סימטרי, חריץ בנקודת J, STE קעור, QT תקין."
     },
     {
       "id": "lbbb",
-      "tell": "In severe hyperK the wide QRS can mimic a BBB, but the P is lost and the T is peaked and narrow."
+      "tell": "In severe hyperK the wide QRS can mimic a BBB, but the P is lost and the T is peaked and narrow.",
+      "he": "בהיפרקלמיה קשה ה-QRS הרחב יכול לחקות BBB, אבל ה-P נעלם וה-T מחודד וצר."
     },
     {
       "id": "hypok",
-      "tell": "The opposite picture: flat T, prominent U, ST sagging, long QU."
+      "tell": "The opposite picture: flat T, prominent U, ST sagging, long QU.",
+      "he": "התמונה ההפוכה: T שטוח, U בולט, ST שוקע, QU ארוך."
     }
   ],
   "interventions": {

@@ -252,11 +252,13 @@
   "lookAlikes": [
     {
       "id": "af",
-      "tell": "Plain AF has no pause and no sinus segment."
+      "tell": "Plain AF has no pause and no sinus segment.",
+      "he": "ל-AF רגיל אין הפסקות ואין קטע סינוסי."
     },
     {
       "id": "sinus_brady",
-      "tell": "Sinus brady has no AF and no pauses."
+      "tell": "Sinus brady has no AF and no pauses.",
+      "he": "לברדיקרדיה סינוסית אין AF ואין הפסקות."
     }
   ],
   "interventions": {

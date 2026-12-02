@@ -303,19 +303,23 @@
   "lookAlikes": [
     {
       "id": "mobitz2",
-      "tell": "In Mobitz II the PR is constant before the drop; Mobitz I has progressive PR prolongation."
+      "tell": "In Mobitz II the PR is constant before the drop; Mobitz I has progressive PR prolongation.",
+      "he": "ב-Mobitz II ה-PR קבוע לפני הנפילה; ב-Mobitz I יש התארכות PR מתקדמת."
     },
     {
       "id": "avb21",
-      "tell": "With 2:1 you can't see PR progression. A long conducted PR and narrow QRS favour type I."
+      "tell": "With 2:1 you can't see PR progression. A long conducted PR and narrow QRS favour type I.",
+      "he": "עם 2:1 אי אפשר לראות את התקדמות ה-PR. PR מוּולך ארוך ו-QRS צר מרמזים על סוג I."
     },
     {
       "id": "pac",
-      "tell": "A blocked PAC: the P comes early and looks different. In Mobitz I every P is on time and identical."
+      "tell": "A blocked PAC: the P comes early and looks different. In Mobitz I every P is on time and identical.",
+      "he": "PAC חסום: ה-P מגיע מוקדם ונראה שונה. ב-Mobitz I כל P בזמן ועם אותה צורה."
     },
     {
       "id": "sinus_brady",
-      "tell": "In sinus brady every P conducts with a constant PR."
+      "tell": "In sinus brady every P conducts with a constant PR.",
+      "he": "בברדיקרדיה סינוסית כל P מוּולך עם PR קבוע."
     }
   ],
   "interventions": {

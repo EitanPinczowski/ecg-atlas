@@ -266,15 +266,18 @@
   "lookAlikes": [
     {
       "id": "rbbb",
-      "tell": "Wide QRS, slurred S in I/V6, no coved STE."
+      "tell": "Wide QRS, slurred S in I/V6, no coved STE.",
+      "he": "QRS רחב, S מרוח ב-I/V6, בלי STE מסוג coved."
     },
     {
       "id": "stemi_antsep",
-      "tell": "STE V1–V4 with R loss and evolution."
+      "tell": "STE V1–V4 with R loss and evolution.",
+      "he": "STE ב-V1–V4 עם אובדן R והתפתחות."
     },
     {
       "id": "ber",
-      "tell": "Concave STE V2–V5 with upright T."
+      "tell": "Concave STE V2–V5 with upright T.",
+      "he": "STE קעור ב-V2–V5 עם T זקוף."
     }
   ],
   "interventions": {
