@@ -176,7 +176,7 @@ test('hub works in English too', async t => {
   const x = await open({ hash: 'atlas-' + COND, init: en }); if (!x) return t.skip('chromium not installed');
   const { page, errors, context } = x;
   await page.waitForSelector('.hub .hs');
-  assert.deepEqual(await page.locator('.hub .hs .hs-t').allInnerTexts(), ['See', 'Story', 'Memorise', 'Apply', 'Look-alikes']);
+  assert.deepEqual(await page.locator('.hub .hs .hs-t').allInnerTexts(), ['See', 'Story', 'Memorise', 'Apply', 'Similar']);
   assert.match(await page.locator('.hub-next').innerText(), /Next step: Watch how it happens/);
   assert.deepEqual(errors, []);
   await context.close();
