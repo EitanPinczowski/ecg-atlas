@@ -130,6 +130,8 @@
         <div class="seg">${mist ? `<button class="btn on" data-qstart="mistakes">${P2('Practise my mistakes', 'לתרגל את הטעויות')} (<span dir="ltr">${Math.min(mist, PRACTICE_N)}</span>)</button>` : ''}<a class="btn" href="#review-mistakes">${P2('Mistake cards', 'כרטיסי הטעויות')}</a></div></section>
       <button class="hero alt" data-home="today"><span class="hico" aria-hidden="true">▶</span><span><b>Today's session (up to ${TODAY_N} questions)</b><small>Reviews due + weakest topic + new High-yield cases</small></span></button>
       <details class="qmore" id="qMore"><summary>${P2('More modes', 'עוד מצבים')}</summary><div class="qcards">
+        <div class="qcard" data-xmode="read"><h2>${P2('Blind read', 'קריאה עיוורת')}</h2><p>${P2('A tracing with no name. Walk rate, rhythm, axis, intervals, ST/T and other, then name it. 5 tracings.', 'אק״ג בלי שם. עוברים על קצב, מקצב, ציר, מרווחים, ST/T ואחר, ורק בסוף מנחשים את האבחנה. 5 אק״גים.')}</p><a class="btn on" href="#quiz-read">${P2('Start blind read', 'להתחיל קריאה עיוורת')}</a></div>
+        <div class="qcard" data-xmode="duel"><h2>${P2('Look-alike duel', 'דו-קרב דומים')}</h2><p>${P2('Two tracings from conditions you tend to mix up: which one is which? 8 duels, starting with your most confusing pairs.', 'שני אק״גים של מצבים שמתבלבלים ביניהם: מי מהם מי? 8 דו-קרבות, מתחילים מהזוגות שהכי מבלבלים אותך.')}</p><a class="btn on" href="#quiz-duel">${P2('Start duels', 'להתחיל דו-קרבות')}</a></div>
         <div class="qcard"><h2>Timed round</h2><p>12 mixed questions with multi-step cases, 18 minutes, no hints, feedback at the end.</p><p class="legend">Want the exam format itself (10 ECGs, 15 minutes)? That is the Mock exam.</p><div class="seg"><button class="btn on" data-qstart="exam">Start round</button><a class="btn" href="#mock">Mock exam</a></div></div>
         <div class="qcard"><h2>Spot-the-Trap Sprint</h2><p>60 seconds. One ECG, two look-alike answers. How many can you get?</p><button class="btn on" data-qstart="sprint">Start sprint</button></div>
         <div class="qcard"><h2>Flash</h2><p>The ECG shows for 4 seconds, then disappears. Train the gestalt.</p><button class="btn on" data-qstart="flash">Start flash</button></div></div></details>
@@ -368,8 +370,13 @@
   }
 
   // ---------------- router entry + events ----------------
+  const MODES_X = {}; let EXT = null; // EXT: the extra mode on screen (it handles its own keys; the session keys below stay quiet)
   function renderRoute(el, sub) {
-    if (sub === 'tracker') { tracker(el); chip(); return; }
+    if (sub === 'tracker') { EXT = null; tracker(el); chip(); return; }
+    // extra practice modes in their own files (blind reading #quiz-read, look-alike duels #quiz-duel[-a_vs_b]): registerMode(name, render(el, rest))
+    const xm = sub && MODES_X[sub.split('-')[0]];
+    if (xm) { EXT = sub.split('-')[0]; xm(el, sub.slice(EXT.length + 1)); chip(); return; }
+    EXT = null;
     // the quiz home keeps an open session ("Continue question 4/10"); a mode route without a session falls back to the home
     // a session found in storage after a reload waits on the home until she taps "Continue question X/Y"
     if (!sub || !SS || SS.restored || !['practice', 'drill', 'exam', 'sprint', 'flash', 'today', 'mistakes'].includes(sub)) { home(el); chip(); return; }
@@ -388,7 +395,18 @@
   function capMistakeDue(qid) { try { const m = QC.mistakes(DB, Date.now()).find(x => x.qid === qid), r = DB.sr[qid]; if (m && r && r.due > m.due) r.due = m.due; } catch (e) { /* never block */ } }
   // a session saved by a previous page load, offered as "Continue question X/Y" on the quiz home (never opened by itself)
   function restoreSession() { if (SS) return; const s = savedSession(); if (s) SS = s; else if (store.get(RUN_KEY, null)) clearSession(); }
-  window.ECGQuiz = { mistakesCount, mistakesList, mistakesDue, render: renderRoute, _db: () => fresh(), _setDb: x => { DB = x; save(DB); }, _session: () => SS, start, openSession, setExamDate: d => { fresh(); DB.examDate = d; save(DB); } };
+  // a wrong diagnosis made in another mode (the blind-reading drill): saved as a missed attempt of one of that condition's questions (the one answered least),
+  // so it joins "My mistakes" and the confusion matrix. Returns the question id, or null when the condition has no question.
+  function recordMiss(trueCond, chosenCond, mode) {
+    fresh(); const pool = QS.filter(x => (x.conditions || [])[0] === trueCond), qs = pool.length ? pool : QS.filter(x => (x.conditions || []).includes(trueCond));
+    if (!qs.length) return null;
+    const n = id => DB.attempts.filter(a => a.qid === id).length, q = qs.slice().sort((a, b) => n(a.id) - n(b.id) || a.tier - b.tier || (a.id < b.id ? -1 : 1))[0];
+    const a = { qid: q.id, t: Date.now(), mode: mode || 'read', steps: [{ ok: false, chosen: null, chosenCond: chosenCond || null, trueCond, kind: 'dx' }], frac: 0, hints: 0, tags: ['misread'] };
+    DB.attempts.push(a); DB.sr[q.id] = QC.srUpdate(DB.sr[q.id], 0, Date.now(), dLeft(), { examAt: QC.examAt(examDate()), high: yieldOf(q) === 'High' }); capMistakeDue(q.id); save(DB);
+    if (window.ECGReview && ECGReview.fromQuiz) { try { ECGReview.fromQuiz(q.id, [{ ok: false }]); } catch (e) { /* cards are optional */ } }
+    return q.id;
+  }
+  window.ECGQuiz = { recordMiss, registerMode: (name, fn) => { MODES_X[name] = fn; }, mistakesCount, mistakesList, mistakesDue, render: renderRoute, _db: () => fresh(), _setDb: x => { DB = x; save(DB); }, _session: () => SS, start, openSession, setExamDate: d => { fresh(); DB.examDate = d; save(DB); } };
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button,[data-qgo]'); if (!t || $('#quizView').hidden) return;
@@ -428,7 +446,7 @@
     if (e.target.id === 'qImport' && e.target.files[0]) importDb(e.target.files[0]);
   });
   document.addEventListener('keydown', e => {
-    if ($('#quizView').hidden || !SS || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if ($('#quizView').hidden || EXT || !SS || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     const el = $('#quizView'), cur = SS.cur, k = e.key;
     if (SS.mode === 'sprint' || SS.mode === 'flash') { if (cur && !cur.pick && /^[1-4]$/.test(k) && cur.opts[+k - 1]) speedPick(cur.opts[+k - 1]); else if (k === 'Enter' && cur && cur.pick) { cur.done = true; SS.i++; render(el); } return; }
     if (!cur) return;
@@ -437,5 +455,5 @@
     else if (k === 'h' || k === 'H') { if (SS.mode !== 'exam' && !cur.submitted) { cur.hints = Math.min(cur.q.hints.length, cur.hints + 1); render(el); } }
     else if (k === 'Enter') { e.preventDefault(); if (!cur.submitted) submit(); else if ($('#qNextQ') || (cur.auto && cur.step === cur.q.steps.length - 1)) nextQuestion(); else next(); }
   });
-  window.addEventListener('resize', () => { if (!$('#quizView').hidden && SS && SS.cur && SS.cur.q && SS.cur.ecg) drawQ(SS.cur); });
+  window.addEventListener('resize', () => { if (!$('#quizView').hidden && !EXT && SS && SS.cur && SS.cur.q && SS.cur.ecg) drawQ(SS.cur); });
 })();

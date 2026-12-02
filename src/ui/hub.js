@@ -89,7 +89,7 @@
     const alike = p.alike.length ? `<details class="hub-alike" id="hubAlike"><summary>${P2('5 · Do not confuse with', '5 · לא להתבלבל עם')}</summary><div class="hub-pairs">${p.alike.map(l => `<div class="hub-pair">
         <div class="hp-cols"><a class="hp-a" href="#atlas-${id}">${esc(cn(id))}</a><span aria-hidden="true">≠</span><a class="hp-b" href="#atlas-${l.id}">${esc(cn(l.id))}</a></div>
         <p class="hp-tell" lang="en" dir="ltr">${esc(firstSentence(l.tell))}</p>
-        <a class="linkbtn" href="#traps-${id}_vs_${l.id}">${P2('Compare the two tracings', 'להשוות את שני האק״גים')}</a></div>`).join('')}</div></details>` : '';
+        <div class="hub-links"><a class="linkbtn" href="#traps-${id}_vs_${l.id}">${P2('Compare the two tracings', 'להשוות את שני האק״גים')}</a><a class="linkbtn hp-duel" href="#quiz-duel-${id}_vs_${l.id}" data-hubduel="${l.id}">${P2('Duel: which one is which?', 'דו-קרב: מי מהם מי?')}</a></div></div>`).join('')}</div></details>` : '';
     return `<nav class="hub" aria-label="${P2('Learning path for this condition', 'מסלול הלמידה של המצב')}">
       <div class="hub-top"><a class="linkbtn" href="#learn">${UI.arrowHtml('back')} ${P2('All conditions', 'כל המצבים')}</a></div>
       <ol class="hub-steps">${steps}</ol>${nextBtn}${alike}</nav>`;
