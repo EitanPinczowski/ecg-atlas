@@ -29,8 +29,9 @@ a.hs:hover, button.hs:hover:not(:disabled), .hs:focus-visible { border-color: va
 .hs.done .hs-n { background: var(--ok); border-color: var(--ok); color: #fff; }
 .hs.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .hs-t { grid-area: t; font-weight: 600; font-size: calc(14px * var(--fz)); }
-.hs-t, .hs-s { word-break: keep-all; overflow-wrap: normal; hyphens: none; }
-.hs-s { grid-area: s; color: var(--muted); font-size: calc(12px * var(--fz)); }
+.hs-t { word-break: keep-all; overflow-wrap: normal; hyphens: none; }
+.hub-steps > li, .hs { min-width: 0; }
+.hs-s { overflow-wrap: anywhere; grid-area: s; color: var(--muted); font-size: calc(12px * var(--fz)); }
 .hs.off { opacity: .6; cursor: default; }
 .hub-next { min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
 .hub-alike { border: 1px dashed var(--line); border-radius: 10px; padding: 4px 8px; }
