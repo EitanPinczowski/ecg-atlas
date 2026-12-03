@@ -114,6 +114,42 @@ test('v26: a finished mock stays viewable after she leaves and reloads', async t
   } finally { await context.close(); }
 });
 
+test('v26: practice does not end when its time is up (timed round counts extra time; the sprint lets her finish the ECG on screen)', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({});
+  try {
+    // timed round: the deadline passes, the question stays, the timer counts the extra time in red
+    await H.go(page, 'quiz');
+    await page.evaluate(() => ECGQuiz.start('exam'));
+    await page.locator('#quizView .qstem').first().waitFor();
+    const qn = async () => (await page.locator('#quizView .qbar').innerText()).match(/Question \d+\/\d+/)[0];
+    const q1 = await qn();
+    await page.evaluate(() => { ECGQuiz._session().deadline = Date.now() - 5000; });
+    await page.clock.runFor(2000);
+    await page.locator('#qTimer.over').waitFor();
+    assert.match(await page.locator('#qTimer').innerText(), /\+0:0\d/);
+    assert.ok(await page.locator('#quizView .qstem').count() > 0, 'the question is still there');
+    assert.equal(await qn(), q1, 'still on the same question');
+    await page.clock.runFor(90e3);
+    assert.match(await page.locator('#qTimer').innerText(), /\+1:3\d/, 'extra time keeps counting');
+    await page.locator('[data-qfinish]').click();
+    await page.locator('#quizView .qsum').waitFor();
+    assert.match(await page.locator('#quizView .qsum').innerText(), /extra time: \+1:3\d/);
+    // sprint: time is up while an ECG is on screen; she can still answer it and see the feedback, the score comes on Next
+    await page.evaluate(() => ECGQuiz.start('sprint'));
+    await page.locator('[data-qsp]').first().waitFor();
+    await page.evaluate(() => { ECGQuiz._session().deadline = Date.now() - 1000; });
+    await page.clock.runFor(2000);
+    assert.ok(await page.locator('[data-qsp]').count() > 0, 'the ECG on screen can still be answered');
+    assert.match(await page.locator('#qTimer').innerText(), /time is up/);
+    await page.locator('[data-qsp]').first().click();
+    assert.equal(await page.locator('#quizView h1').filter({ hasText: 'Sprint over' }).count(), 0, 'no score before she has seen the feedback');
+    await page.keyboard.press('Enter');
+    await page.locator('#quizView h1').filter({ hasText: 'Sprint over' }).waitFor();
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
 // ---- U3: quiz session survives navigation ----
 async function startPractice(page, tier = '1', cat = '') {
   await H.go(page, 'quiz');

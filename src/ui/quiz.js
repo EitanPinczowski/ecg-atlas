@@ -234,7 +234,16 @@
   }
   function startTimer() {
     stopTimer();
-    const upd = () => { const t = $('#qTimer'); const left = Math.max(0, SS.deadline - Date.now()); if (t) t.textContent = `⏱ ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`; if (!left) { stopTimer(); finish($('#quizView')); } };
+    const mm = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+    const upd = () => {
+      if (!SS || !SS.deadline) { stopTimer(); return; }
+      const t = $('#qTimer'), d = SS.deadline - Date.now();
+      // nothing ends by itself when the time is up: the timed round keeps going and counts the extra time in red, she finishes when she is ready;
+      // the sprint lets her answer the ECG on screen and see its feedback, and the score comes on "Next" (render() finishes a sprint past its deadline)
+      if (SS.mode === 'exam') { if (t) { t.textContent = d > 0 ? `⏱ ${mm(d)}` : `⏱ +${mm(-d)}`; t.classList.toggle('over', d <= 0); t.title = d > 0 ? '' : (HE() ? 'הזמן נגמר: אפשר לסיים כשתהיי מוכנה' : 'Time is up: finish when you are ready'); } return; }
+      if (t) { t.textContent = d > 0 ? `⏱ ${mm(d)}` : (HE() ? '⏱ 0:00 · הזמן נגמר: עוד התשובה הזאת' : '⏱ 0:00 · time is up: finish this one'); t.classList.toggle('over', d <= 0); }
+      if (d <= 0) stopTimer();
+    };
     upd(); tick = setInterval(upd, 500);
   }
 
@@ -340,7 +349,8 @@
     // weakest topic of this session: lowest accuracy among the categories with a mistake (most mistakes breaks a tie)
     const weak = Object.entries(by).filter(([, v]) => v[0] < v[1]).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1] || (y[1][1] - y[1][0]) - (x[1][1] - x[1][0]))[0];
     const row = a => { const q = QI[a.qid]; return `<tr><td>${a.frac >= 0.5 ? '◐' : '✗'}</td><td>${esc(q.id)}</td><td class="wrapcell" ${UI.dirAttr()}>${UI.bidi(q.steps.map(s => OT(s.options.find(o => o.correct))).join(' → '))}</td><td><button class="linkbtn" data-qreview="${esc(a.qid)}">Try again</button> <button class="linkbtn" data-qatlas="${esc(q.atlas)}">Atlas page</button></td></tr>`; };
-    el.innerHTML = `<div class="qrun qsum"><h1>${mode === 'exam' ? 'Timed round: results' : early ? 'Session summary' : 'Session done'}</h1><p class="qbig">${(100 * tot / Math.max(1, all)).toFixed(0)}% <span class="legend">(${all} questions${skipped > 0 ? `, ${skipped} not answered (count as 0)` : ''}, multi-step scored per step)</span></p>
+    const over = mode === 'exam' && SS.deadline && Date.now() > SS.deadline ? Date.now() - SS.deadline : 0, mmo = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+    el.innerHTML = `<div class="qrun qsum"><h1>${mode === 'exam' ? 'Timed round: results' : early ? 'Session summary' : 'Session done'}</h1>${over ? `<p class="mkover">${HE() ? 'הסתיים אחרי שהזמן נגמר, זמן נוסף:' : 'Finished after the time was up, extra time:'} <span dir="ltr">+${mmo(over)}</span></p>` : ''}<p class="qbig">${(100 * tot / Math.max(1, all)).toFixed(0)}% <span class="legend">(${all} questions${skipped > 0 ? `, ${skipped} not answered (count as 0)` : ''}, multi-step scored per step)</span></p>
       ${rs.length ? `<p>Fully correct: <b dir="ltr">${rs.filter(a => a.frac === 1).length}/${rs.length}</b></p>${early ? `<p class="legend">Answered ${rs.length} of ${planned} questions</p>` : ''}` : '<p>No questions answered yet.</p>'}
       ${rs.length ? (weak ? `<p class="qweak">Weakest topic: <b>${catName(weak[0])}</b> <span class="legend" dir="ltr">${Math.round(100 * weak[1][0] / weak[1][1])}%</span> <button class="btn" data-qweak="${weak[0]}">Practise this topic</button></p>` : '<p>No weak topic this time: every answer was right.</p>') : ''}
       ${miss.length ? `<h2 class="sec">Mistakes</h2><table class="meas"><tbody>${miss.map(row).join('')}</tbody></table>` : ''}
