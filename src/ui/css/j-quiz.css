@@ -9,3 +9,7 @@
 /* v25: the mock result number keeps a gap from the answer; an English formula inside a Hebrew card wraps as one LTR block */
 .mk-n { display: inline-block; margin-inline-end: .5em; white-space: nowrap; }
 .rv-big bdi[dir="ltr"], .rv-txt bdi[dir="ltr"] { display: inline-block; max-width: 100%; }
+
+/* v26: the mock keeps going after the time is up */
+.qtimer.over { color: var(--danger); }
+.mkover { margin: 6px 0; padding: 6px 10px; border-radius: var(--r); background: var(--warn-bg); color: var(--ink); }

@@ -125,9 +125,10 @@
     stopTimer();
     const upd = () => {
       if (!SS || SS.done) { stopTimer(); return; }
-      const left = Math.max(0, SS.deadline - Date.now()), t = $('#mkTimer');
-      if (t) t.textContent = `⏱ ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
-      if (!left) finish();
+      const d = SS.deadline - Date.now(), t = $('#mkTimer');
+      // the exam never ends by itself: when the time is up the timer turns red and counts the extra time, and she finishes when she is ready
+      if (t) { t.textContent = d > 0 ? `⏱ ${mmss(d)}` : `⏱ +${mmss(-d)}`; t.classList.toggle('over', d <= 0); t.title = d > 0 ? '' : T('Time is up: finish when you are ready', 'הזמן נגמר: אפשר לסיים כשתהיי מוכנה'); }
+      const n = $('#mkOver'); if (n) n.hidden = d > 0;
     };
     upd(); if (SS && !SS.done) tick = setInterval(upd, 500);
   }
@@ -140,8 +141,8 @@
   }
   function clearRun() { try { localStorage.removeItem('ecg.' + RUN_KEY); } catch (e) { /* storage unavailable */ } }
   // a stored run, validated (an old or pasted value must never break the screen), or null
-  function savedRun() {
-    const r = A.store.get(RUN_KEY, null);
+  function savedRun() { return validRun(A.store.get(RUN_KEY, null)); }
+  function validRun(r) {
     if (!r || typeof r !== 'object' || !Array.isArray(r.items) || !r.items.length || r.items.length > 30 || !Number.isFinite(+r.deadline)) return null;
     const ok = r.items.every(it => it && Array.isArray(it.order) && Number.isFinite(+it.seed) && (it.type === 'vig' ? !!qById(it.qid) : it.type === 'plain' && !!cond(it.cond)));
     if (!ok) return null;
@@ -150,6 +151,12 @@
   }
   // the run that is open now (in memory) or waiting in storage
   const openRun = () => (SS && !SS.done ? SS : savedRun());
+  // a finished mock from the history (by its time, or the latest), ready for results(); null when it was saved before v26 without its answers
+  function pastRun(t) {
+    const h0 = A.store.get('mock', []), h = (Array.isArray(h0) ? h0 : []).filter(x => x && typeof x === 'object');
+    const x = t == null ? h.slice().reverse().find(y => validRun(y)) : h.find(y => +y.t === t);
+    const r = x && validRun(Object.assign({ deadline: 0 }, x)); return r ? Object.assign(r, { done: true, t: +x.t }) : null;
+  }
   function start() { SS = { items: buildExam(data(), Math.random), i: 0, picks: [], deadline: Date.now() + MINUTES * 60e3, done: false }; persist(); if (location.hash === '#mock-run') A.route(); else location.hash = 'mock-run'; }
   function resume() { const r = openRun(); if (!r) return; SS = r; if (location.hash === '#mock-run') A.route(); else location.hash = 'mock-run'; }
   function discard() { SS = null; stopTimer(); clearRun(); A.route(); }
@@ -180,7 +187,7 @@
   function finish(quiet) {
     if (!SS || SS.done) return;
     SS.done = true; stopTimer(); clearRun(); record();
-    const h0 = A.store.get('mock', []), h = Array.isArray(h0) ? h0 : []; h.push({ t: Date.now(), score: score(), n: SS.items.length }); A.store.set('mock', h.slice(-30));
+    const h0 = A.store.get('mock', []), h = Array.isArray(h0) ? h0 : []; SS.t = Date.now(); h.push({ t: SS.t, score: score(), n: SS.items.length, deadline: SS.deadline, items: SS.items, picks: SS.items.map((_, i) => SS.picks[i] || null) }); A.store.set('mock', h.slice(-30));
     if (!quiet && A.S.view === 'mock') A.route();
   }
 
@@ -188,13 +195,13 @@
     const h0 = A.store.get('mock', []), h = (Array.isArray(h0) ? h0 : []).filter(x => x && typeof x === 'object').slice(-5).reverse(), run = openRun();
     el.innerHTML = wrap(`<h1>${T('Mock exam', 'מבחן דמה')}</h1>
       <p>${T(`10 ECG items like the real exam: some with a short case, some just "what's on the ECG?". ${MINUTES} minutes (practice pace), no feedback until the end.`, `10 שאלות ECG כמו במבחן: חלקן עם סיפור קצר וחלקן רק "מה רואים ב-ECG?". ‏${MINUTES} דקות (קצב לתרגול), בלי משוב עד הסוף.`)} ${chips(['HS p.213'])}</p>
-      ${run ? `<div class="mkresume" role="group" aria-label="${T('Unfinished mock exam', 'מבחן דמה פתוח')}"><p><b>${T('You have an unfinished mock exam.', 'יש לך מבחן דמה שלא הסתיים.')}</b></p><div class="seg"><button class="btn on" data-mk="resume">${T('Continue', 'המשך')} (<span dir="ltr">${mmss(run.deadline - Date.now())}</span> ${T('left', 'נותרו')})</button><button class="btn" data-mk="discard">${T('Discard it', 'בטלי')}</button></div></div>` : ''}
+      ${run ? `<div class="mkresume" role="group" aria-label="${T('Unfinished mock exam', 'מבחן דמה פתוח')}"><p><b>${T('You have an unfinished mock exam.', 'יש לך מבחן דמה שלא הסתיים.')}</b></p><div class="seg"><button class="btn on" data-mk="resume">${T('Continue', 'המשך')} (${run.deadline > Date.now() ? `<span dir="ltr">${mmss(run.deadline - Date.now())}</span> ${T('left', 'נותרו')}` : T('time is up', 'הזמן נגמר')})</button><button class="btn" data-mk="discard">${T('Discard it', 'בטלי')}</button></div></div>` : ''}
       <div class="seg"><button class="btn ${run ? '' : 'on'}" data-mk="start">${T('Start a mock exam', 'להתחיל מבחן דמה')}</button><a class="btn" href="#mock-eve">${T('Exam-eve page', 'דף ערב המבחן')}</a></div>
-      ${h.length ? `<h2 class="sec">${T('Last results', 'תוצאות אחרונות')}</h2><ul class="bul">${h.map(x => `<li><span dir="ltr">${esc(new Date(+x.t || 0).toLocaleDateString('en-GB'))} · ${num(x.score)}/${num(x.n)}</span></li>`).join('')}</ul>` : ''}`);
+      ${h.length ? `<h2 class="sec">${T('Last results', 'תוצאות אחרונות')}</h2><ul class="bul">${h.map(x => `<li><span dir="ltr">${esc(new Date(+x.t || 0).toLocaleDateString('en-GB'))} · ${num(x.score)}/${num(x.n)}</span>${validRun(x) ? ` <a href="#mock-res-${num(x.t)}">${T('See the results', 'לתוצאות')}</a>` : ''}</li>`).join('')}</ul>` : ''}`);
   }
   function runView(el) {
     const it = SS.items[SS.i], v = view(it), n = SS.items.length, answered = SS.items.filter((_, i) => SS.picks[i]).length;
-    el.innerHTML = wrap(`<div class="qbar"><a class="linkbtn" href="#mock">${T('Mock exam', 'מבחן דמה')}</a><span dir="ltr">${SS.i + 1}/${n}</span><span id="mkTimer" class="qtimer" dir="ltr"></span></div>
+    el.innerHTML = wrap(`<div class="qbar"><a class="linkbtn" href="#mock">${T('Mock exam', 'מבחן דמה')}</a><span dir="ltr">${SS.i + 1}/${n}</span><span id="mkTimer" class="qtimer" dir="ltr"></span></div><p id="mkOver" class="mkover" role="status" hidden>${T('Time is up. You can keep going and finish when you are ready; the result shows how long it took.', 'הזמן נגמר. אפשר להמשיך ולסיים כשתהיי מוכנה; בתוצאות יופיע כמה זמן זה לקח.')}</p>
       ${v.stem ? `<p class="qstem">${esc(v.stem)}</p>` : ''}
       ${paper('mkCv')}
       <details class="mini"><summary>${T('Extra leads V4R · V7–V9', 'לידים נוספים V4R · V7–V9')}</summary>${paper('mkCvX')}</details>
@@ -210,7 +217,7 @@
     const topics = bd.order.map(k => `<tr><td>${esc(catName(k))}</td><td dir="ltr">${bd.by[k].right}/${bd.by[k].n}</td></tr>`).join('');
     const weak = bd.weakest.length ? `<p class="qweak"><b>${T('Your weakest topics', 'הנושאים החלשים שלך')}:</b> ${bd.weakest.map(k => `${esc(catName(k))} <span dir="ltr">(${bd.by[k].right}/${bd.by[k].n})</span>`).join(' · ')}</p>
       <div class="seg"><button class="btn on" data-mk="practice" data-val="${esc(bd.weakest.join(','))}">${T('Practise these topics: 10 questions', 'לתרגל את הנושאים האלה: 10 שאלות')}</button></div>` : `<p class="qweak">${T('Every item was right: no weak topic this time.', 'כל התשובות נכונות: אין נושא חלש הפעם.')}</p>`;
-    el.innerHTML = wrap(`<h1>${T('Mock exam: results', 'מבחן דמה: תוצאות')}</h1><p class="qbig" dir="ltr">${s}/${n}</p>
+    el.innerHTML = wrap(`<h1>${T('Mock exam: results', 'מבחן דמה: תוצאות')}</h1><p class="qbig" dir="ltr">${s}/${n}</p>${SS.t && SS.deadline && SS.t > SS.deadline ? `<p class="mkover">${T('Finished after the time was up, extra time:', 'הסתיים אחרי שהזמן נגמר, זמן נוסף:')} <span dir="ltr">+${mmss(SS.t - SS.deadline)}</span></p>` : ''}
       <h2 class="sec">${T('By topic', 'לפי נושא')}</h2><table class="meas" data-mkbd><tbody>${topics}</tbody></table>${weak}
       <div class="seg"><button class="btn" data-mk="start">${T('New mock exam', 'מבחן דמה חדש')}</button><a class="btn" href="#mock-eve">${T('Exam-eve page', 'דף ערב המבחן')}</a></div>
       <h2 class="sec">${T('Item by item', 'שאלה אחר שאלה')}</h2>
@@ -249,9 +256,8 @@
 
   function render(el, sub) {
     if (sub === 'eve') { eve(el); return; }
-    if (!SS || SS.done) { const r = savedRun(); if (r && Date.now() >= r.deadline) SS = r; } // reloaded after the time was up
-    if (SS && !SS.done && Date.now() >= SS.deadline) { finish(true); if (sub === 'run') results(el); else location.hash = 'mock-run'; return; } // time ran out while she was away: straight to the results
     if (sub === 'run' && SS) { if (SS.done) results(el); else runView(el); return; }
+    if (sub === 'run' || /^res-\d+$/.test(sub || '')) { const r = pastRun(sub === 'run' ? null : +sub.slice(4)); if (r) { stopTimer(); SS = r; results(el); return; } }
     intro(el);
   }
   function click(t, ds) {
@@ -280,7 +286,7 @@
   }
   function homeCard() {
     const eveNow = isExamEve(examDate(), Date.now()), run = openRun(), left = run ? run.deadline - Date.now() : 0;
-    const open = run ? `<p><b>${left > 0 ? T('A mock exam is open', 'מבחן דמה פתוח') : T('The mock exam time is up', 'הזמן במבחן הדמה נגמר')}</b></p><a class="btn on" href="#mock">${left > 0 ? `${T('Continue', 'המשך')} (<span dir="ltr">${mmss(left)}</span> ${T('left', 'נותרו')})` : T('See the results', 'לתוצאות')}</a> ` : '';
+    const open = run ? `<p><b>${left > 0 ? T('A mock exam is open', 'מבחן דמה פתוח') : T('The mock exam time is up', 'הזמן במבחן הדמה נגמר')}</b></p><a class="btn on" href="#mock">${left > 0 ? `${T('Continue', 'המשך')} (<span dir="ltr">${mmss(left)}</span> ${T('left', 'נותרו')})` : T('Continue and finish', 'להמשיך ולסיים')}</a> ` : '';
     return `<h3>${eveNow ? T('Exam eve', 'ערב המבחן') : T('Mock exam', 'מבחן דמה')}</h3><p>${eveNow ? T('One page + only what you missed.', 'דף אחד + רק מה שטעית בו.') : T('10 ECGs, like the real thing.', '10 רישומי ECG, כמו במבחן.')}</p>` + open +
       (eveNow ? `<a class="btn primary" href="#mock-eve">${T('Open', 'לפתוח')}</a> ` : '') + `<a class="btn" href="#mock">${T('Mock exam', 'מבחן דמה')}</a>`;
   }

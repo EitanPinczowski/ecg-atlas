@@ -48,7 +48,7 @@ test('U2: the mock exam resumes after a reload, with the time left, and keeps th
   } finally { await context.close(); }
 });
 
-test('U2: time that ran out while she was away goes straight to the results; "discard" clears the run', async t => {
+test('U2 (v26): time that ran out while she was away keeps the exam open with the extra time shown; "discard" clears the run', async t => {
   if (!need(t)) return;
   const { page, context, errors } = await open({});
   try {
@@ -65,9 +65,51 @@ test('U2: time that ran out while she was away goes straight to the results; "di
     await page.keyboard.press('1');
     await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('ecg.mockRun')); r.deadline = Date.now() - 5000; localStorage.setItem('ecg.mockRun', JSON.stringify(r)); });
     await page.reload(); await page.waitForFunction(() => window.ECGUI && document.querySelector('button'));
+    await page.locator('#pageView [data-mk="resume"]').waitFor(); // the exam is still open, not finished
+    assert.match(await page.locator('[data-mk="resume"]').innerText(), /time is up/);
+    await page.locator('[data-mk="resume"]').click();
+    await page.locator('[data-mk="pick"]').first().waitFor(); // still the exam, not the results
+    assert.equal(await page.locator('[data-mk="pick"].on').count(), 1, 'her answer is kept');
+    await page.locator('#mkTimer.over').waitFor(); assert.match(await page.locator('#mkTimer').innerText(), /\+\d+:\d\d/);
+    assert.equal(await page.locator('#mkOver').isVisible(), true);
+    assert.ok(await lsGet(page, 'ecg.mockRun'), 'the run is still saved');
+    await page.clock.runFor(120e3); assert.match(await page.locator('#mkTimer').innerText(), /\+2:\d\d/, 'extra time keeps counting, the exam does not end');
+    await page.locator('[data-mk="finish"]').click(); await page.locator('.notice [data-na="0"]').click();
     await page.locator('#pageView h1').filter({ hasText: 'results' }).waitFor();
     assert.match(await page.locator('.qbig').innerText(), /^\d+\/10$/);
+    assert.match(await page.locator('#pageView').innerText(), /extra time: \+2:\d\d/);
     assert.equal(await lsGet(page, 'ecg.mockRun'), null);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('v26: a finished mock stays viewable after she leaves and reloads', async t => {
+  if (!need(t)) return;
+  const { page, context, errors } = await open({});
+  try {
+    await H.go(page, 'mock');
+    await page.locator('[data-mk="start"]').click(); await page.locator('[data-mk="pick"]').first().waitFor();
+    await page.keyboard.press('2'); await page.locator('[data-mk="next"]').click(); await page.keyboard.press('1');
+    await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('ecg.mockRun')); r.deadline = Date.now() - 5000; localStorage.setItem('ecg.mockRun', JSON.stringify(r)); });
+    await page.reload(); await page.waitForFunction(() => window.ECGUI && document.querySelector('button'));
+    await page.locator('#pageView [data-mk="resume"]').click();
+    await page.locator('[data-mk="finish"]').click(); await page.locator('.notice [data-na="0"]').click();
+    await page.locator('#pageView h1').filter({ hasText: 'results' }).waitFor();
+    const first = await page.locator('.qbig').innerText(), list = await page.locator('[data-mkrev]').allInnerTexts();
+    // she leaves, the tab is reloaded later: the history links to the same result
+    await H.go(page, 'today'); await page.reload(); await page.waitForFunction(() => window.ECGUI && document.querySelector('button'));
+    await H.go(page, 'mock');
+    const link = page.locator('#pageView a[href^="#mock-res-"]'); assert.equal(await link.count(), 1, 'the finished mock has a results link');
+    await link.click();
+    await page.locator('#pageView h1').filter({ hasText: 'results' }).waitFor();
+    assert.equal(await page.locator('.qbig').innerText(), first);
+    assert.deepEqual(await page.locator('[data-mkrev]').allInnerTexts(), list);
+    // #mock-run after a reload shows the latest result, not the start page
+    await page.reload(); await H.go(page, 'mock-run');
+    await page.locator('#pageView h1').filter({ hasText: 'results' }).waitFor();
+    assert.equal(await page.locator('.qbig').innerText(), first);
+    // the saved result does not reopen as a running exam
+    assert.equal(await page.locator('[data-mk="pick"]').count(), 0);
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
